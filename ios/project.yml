@@ -1,4 +1,4 @@
-# The Xcode project of the iPad app, made by XcodeGen (`xcodegen` in this
+# The Xcode project of the iPad and iPhone app, made by XcodeGen (`xcodegen` in this
 # folder); build.sh does all steps.
 name: MB3D
 options:
@@ -53,7 +53,7 @@ targets:
       base:
         PRODUCT_NAME: OrbitTrap
         PRODUCT_BUNDLE_IDENTIFIER: io.github.thr32423.orbittrap
-        TARGETED_DEVICE_FAMILY: "2"
+        TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
         SWIFT_OBJC_BRIDGING_HEADER: App/Bridging-Header.h
         HEADER_SEARCH_PATHS: $(PROJECT_DIR)/../capi/include
@@ -69,6 +69,9 @@ targets:
         INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Saves your rendered pictures to Photos."
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        # the iPhone too (its own small-screen layout in the same views); upside
+        # down only on the iPad, as Apple's own iPhone apps
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         MARKETING_VERSION: "0.1"
         CURRENT_PROJECT_VERSION: "1"
@@ -85,7 +88,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.thr32423.orbittrap.uitests
-        TARGETED_DEVICE_FAMILY: "2"
+        TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: MB3D

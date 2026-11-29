@@ -218,6 +218,44 @@ jobs:
           xcrun xcresulttool export attachments --path build/UITests.xcresult --output-path "$screens/attachments" >/dev/null 2>&1 || true
           ls "$screens" | grep -E "^test-|^live-" | head -80 || true
           exit $status
+      # the same app on a simulated iPhone (the small-screen layout): the
+      # picture, settings pages and windows, upright and on its side
+      - name: Run on a simulated iPhone
+        if: ${{ !inputs.showcase }}
+        continue-on-error: true
+        run: |
+          xcrun simctl shutdown all || true
+          killall Simulator || true
+          mkdir -p screens
+          xcrun simctl list devices available | grep -E 'iPhone' > screens/iphones.txt || true
+          udid=$(grep -m1 -E 'iPhone [0-9]+ Pro \(' screens/iphones.txt | grep -oE '[0-9A-F-]{36}')
+          [ -n "$udid" ] || udid=$(grep -m1 . screens/iphones.txt | grep -oE '[0-9A-F-]{36}')
+          echo "iPhone: $(grep -m1 "$udid" screens/iphones.txt)"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" ios/build/Release-iphonesimulator/OrbitTrap.app
+          ex="${{ inputs.example || 'ABoxScale2Start' }}"
+          shot() {  # NAME, then the app's arguments
+            local name=$1 wait=$2; shift 2
+            xcrun simctl terminate "$udid" io.github.thr32423.orbittrap || true
+            xcrun simctl launch "$udid" io.github.thr32423.orbittrap -open "$ex" "$@"
+            sleep "$wait"
+            xcrun simctl io "$udid" screenshot "screens/iphone-$name.png"
+          }
+          shot start 40
+          for page in picture fractal formulas lighting colours effects ground; do shot "page-$page" 25 -page "$page"; done
+          for sheet in variations animation model curves; do shot "sheet-$sheet" 60 -sheet "$sheet"; done
+          xcrun simctl terminate "$udid" io.github.thr32423.orbittrap || true
+          open -a Simulator --args -CurrentDeviceUDID "$udid"
+          sleep 15
+          osascript -e 'tell application "Simulator" to activate' -e 'delay 2' \
+            -e 'tell application "System Events" to key code 124 using command down' \
+            || echo "rotating the simulator failed (no accessibility access?)"
+          sleep 5
+          shot land-start 30
+          for page in formulas lighting; do shot "land-page-$page" 25 -page "$page"; done
+          for sheet in variations animation; do shot "land-sheet-$sheet" 60 -sheet "$sheet"; done
+          for f in screens/iphone-land-*.png; do sips -r 90 "$f" >/dev/null; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

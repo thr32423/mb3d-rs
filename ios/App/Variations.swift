@@ -152,6 +152,8 @@ struct VariationsView: View {
     @State private var comparing = false
     @State private var showMutation = false
     @Environment(\.dismiss) private var dismiss
+    /// compact on an iPhone: a shorter toolbar, the mutation in a sheet
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     private let columns = [GridItem(.adaptive(minimum: 112, maximum: 200), spacing: 10)]
 
@@ -209,7 +211,11 @@ struct VariationsView: View {
                     Button {
                         if let s = chosenScene ?? studio.currentScene { breeder.breed(from: s) }
                     } label: {
-                        Label("Breed", systemImage: "leaf.arrow.triangle.circlepath").labelStyle(.titleAndIcon)
+                        if sizeClass == .compact {
+                            Label("Breed", systemImage: "leaf.arrow.triangle.circlepath").labelStyle(.iconOnly)
+                        } else {
+                            Label("Breed", systemImage: "leaf.arrow.triangle.circlepath").labelStyle(.titleAndIcon)
+                        }
                     }
                     .disabled(breeder.busy)
                     Button("Use") {
@@ -253,8 +259,9 @@ struct VariationsView: View {
                 Button("MutaGen's own values", systemImage: "arrow.counterclockwise") { breeder.resetMutation() }
             }
         }
-        .frame(minWidth: 380, minHeight: 620)
-        .presentationCompactAdaptation(.popover)
+        .frame(minWidth: sizeClass == .compact ? nil : 380, minHeight: sizeClass == .compact ? nil : 620)
+        .presentationDetents(sizeClass == .compact ? [.medium, .large] : [.large])
+        .presentationCompactAdaptation(sizeClass == .compact ? .sheet : .popover)
     }
 
     private var chosenScene: FractalScene? {

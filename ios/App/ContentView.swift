@@ -2,13 +2,16 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// The app's one screen: the picture fills it; the settings' groups are
-/// icons on a rail (at the right, at the bottom on an upright iPad) and
+/// icons on a rail (at the right, at the bottom on an upright iPad or iPhone) and
 /// the group chosen opens in a panel beside the picture, as do the
 /// animation and the 3D model. While a value is held the rail and the
 /// panel fade, so the picture shows the change. The interface is dark
 /// around the picture, whatever the system's appearance.
 struct ContentView: View {
     @Bindable var studio: Studio
+    /// compact on an iPhone (and an iPad's narrow split view): fewer words
+    /// in the toolbar
+    @Environment(\.horizontalSizeClass) private var sizeClass
     /// the panel of an upright iPad drawn up higher
     @State private var raised = false
     @State private var exporting = false
@@ -126,7 +129,11 @@ struct ContentView: View {
                 Button("Render", systemImage: "play.fill") { studio.render() }
                 Button("Monte Carlo (soft light)", systemImage: "sun.haze") { studio.renderMonteCarlo() }
             } label: {
-                Label("Render", systemImage: "play.fill").labelStyle(.titleAndIcon)
+                if sizeClass == .compact {
+                    Label("Render", systemImage: "play.fill").labelStyle(.iconOnly)
+                } else {
+                    Label("Render", systemImage: "play.fill").labelStyle(.titleAndIcon)
+                }
             } primaryAction: {
                 studio.render()
             }

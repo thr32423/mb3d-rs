@@ -6,7 +6,7 @@ import SwiftUI
 /// The animation (in the panel beside the picture, its keyframes also in
 /// a strip under the picture): keyframes taken from the views (or a turntable
 /// around the object), the frames between them interpolated, rendered into
-/// an MP4 video with the iPad's own encoder.
+/// an MP4 video with the device's own encoder.
 @MainActor
 @Observable
 final class Director {
@@ -383,6 +383,8 @@ struct KeyframeStrip: View {
     @State private var film: Film?
     @State private var frame = 0.0
     @State private var showCurves = false
+    /// compact on an iPhone: the curves fill a sheet, not a popover
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         VStack(spacing: 6) {
@@ -408,7 +410,7 @@ struct KeyframeStrip: View {
                                     .navigationTitle("Curves")
                                     .navigationBarTitleDisplayMode(.inline)
                             }
-                            .frame(minWidth: 440, minHeight: 560)
+                            .frame(minWidth: sizeClass == .compact ? nil : 440, minHeight: sizeClass == .compact ? nil : 560)
                         }
                 }
                 .onChange(of: frame) {

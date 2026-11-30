@@ -277,6 +277,7 @@ final class Studio {
 
     func open(_ url: URL) {
         selected = url
+        fogBeforePicture = nil
         error = nil
         do {
             let s = try FractalScene.open(url)
@@ -904,7 +905,16 @@ final class Studio {
         }
     }
 
+    /// The depth fog the scene had before its background picture: the fog
+    /// paints over the picture (it lies at infinity, where the fog is
+    /// thickest), so a picture turns it off and "Remove" brings it back.
+    @ObservationIgnored private var fogBeforePicture: String?
+
     private func useBackground(_ name: String) {
+        if doc["background_image"] == nil, let fog = doc["depth_fog"], (Double(fog) ?? 0) > 0 {
+            fogBeforePicture = fog
+            doc["depth_fog"] = "0"
+        }
         doc["background_image"] = name
         if doc["background_direct"] == nil { doc["background_direct"] = "true" }
         if doc["background_brightness"] == nil { doc["background_brightness"] = "40" }
@@ -917,6 +927,10 @@ final class Studio {
                   "background_ambient"] {
             doc[k] = nil
         }
+        if let fog = fogBeforePicture, (Double(doc["depth_fog"] ?? "0") ?? 0) == 0 {
+            doc["depth_fog"] = fog
+        }
+        fogBeforePicture = nil
         commit()
     }
 

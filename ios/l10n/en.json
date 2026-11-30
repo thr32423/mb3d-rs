@@ -494,5 +494,6 @@
  "wrap2",
  "Licences and credits",
  "Source code",
- "New scene"
+ "New scene",
+ "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze."
 ]

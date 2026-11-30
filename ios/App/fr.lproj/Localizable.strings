@@ -496,3 +496,4 @@
 "Licences and credits" = "Licences et crédits";
 "Source code" = "Code source";
 "New scene" = "Nouvelle scène";
+"Depth fog covers the picture: choosing one sets it to 0; raise it again for haze." = "Le brouillard de profondeur couvre l’image : en choisir une le met à 0 ; augmentez-le à nouveau pour une brume.";

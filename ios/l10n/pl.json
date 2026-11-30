@@ -494,5 +494,6 @@
   "wrap2": "wrap2",
   "Licences and credits": "Licencje i podziękowania",
   "Source code": "Kod źródłowy",
-  "New scene": "Nowa scena"
+  "New scene": "Nowa scena",
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "Mgła głębi zakrywa obraz: wybranie obrazu ustawia ją na 0; zwiększ ją ponownie, aby uzyskać zamglenie."
 }

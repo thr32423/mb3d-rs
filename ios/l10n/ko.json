@@ -494,5 +494,6 @@
   "wrap2": "wrap2",
   "Licences and credits": "라이선스 및 만든 사람들",
   "Source code": "소스 코드",
-  "New scene": "새 장면"
+  "New scene": "새 장면",
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "깊이 안개가 그림을 가립니다. 그림을 고르면 0이 됩니다. 연무를 원하면 다시 올리세요."
 }

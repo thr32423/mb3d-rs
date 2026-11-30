@@ -494,5 +494,6 @@
   "wrap2": "wrap2",
   "Licences and credits": "Licencias y créditos",
   "Source code": "Código fuente",
-  "New scene": "Nueva escena"
+  "New scene": "Nueva escena",
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "La niebla de profundidad cubre la imagen: al elegir una se pone a 0; súbela de nuevo para tener bruma."
 }

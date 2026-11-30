@@ -58,6 +58,13 @@ jobs:
           mkdir data && tar xzf rel.tar.gz -C data --strip-components=1 \
             "mb3d-rs-$tag-x86_64-unknown-linux-gnu/M3Formulas" "mb3d-rs-$tag-x86_64-unknown-linux-gnu/EM_JIT_M3Formulas" \
             "mb3d-rs-$tag-x86_64-unknown-linux-gnu/M3Maps" "mb3d-rs-$tag-x86_64-unknown-linux-gnu/M3Parameter"
+          # the macOS mb3d of the same release: build.sh renders the
+          # examples' gallery pictures with it
+          curl -sSfL -o mac.tar.gz $release/mb3d-rs-macos-arm64.tar.gz
+          curl -sSfL $release/SHA256SUMS | grep ' mb3d-rs-macos-arm64.tar.gz$' | sed 's/mb3d-rs-macos-arm64.tar.gz/mac.tar.gz/' > sum
+          shasum -a 256 -c sum
+          mkdir mac && tar xzf mac.tar.gz -C mac --strip-components=1 "mb3d-rs-$tag-aarch64-apple-darwin/mb3d" "mb3d-rs-$tag-aarch64-apple-darwin/oidn"
+          echo "MB3D_CLI=$PWD/mac/mb3d" >> "$GITHUB_ENV"
       # the showcase scenes (own scenes on built-in formulas) join the
       # examples of this build only
       - name: Showcase scenes
@@ -298,6 +305,13 @@ jobs:
           mkdir data && tar xzf rel.tar.gz -C data --strip-components=1 \
             "mb3d-rs-$tag-x86_64-unknown-linux-gnu/M3Formulas" "mb3d-rs-$tag-x86_64-unknown-linux-gnu/EM_JIT_M3Formulas" \
             "mb3d-rs-$tag-x86_64-unknown-linux-gnu/M3Maps" "mb3d-rs-$tag-x86_64-unknown-linux-gnu/M3Parameter"
+          # the macOS mb3d of the same release: build.sh renders the
+          # examples' gallery pictures with it
+          curl -sSfL -o mac.tar.gz $release/mb3d-rs-macos-arm64.tar.gz
+          curl -sSfL $release/SHA256SUMS | grep ' mb3d-rs-macos-arm64.tar.gz$' | sed 's/mb3d-rs-macos-arm64.tar.gz/mac.tar.gz/' > sum
+          shasum -a 256 -c sum
+          mkdir mac && tar xzf mac.tar.gz -C mac --strip-components=1 "mb3d-rs-$tag-aarch64-apple-darwin/mb3d" "mb3d-rs-$tag-aarch64-apple-darwin/oidn"
+          echo "MB3D_CLI=$PWD/mac/mb3d" >> "$GITHUB_ENV"
       - name: Engine and project
         run: ios/build.sh "$PWD/data"
       # signed by hand with the team's distribution certificate and the App

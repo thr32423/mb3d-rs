@@ -496,3 +496,4 @@
 "Licences and credits" = "授權與致謝";
 "Source code" = "原始碼";
 "New scene" = "新增場景";
+"Depth fog covers the picture: choosing one sets it to 0; raise it again for haze." = "深度霧會遮住圖片：選擇圖片時會將其設為 0；需要薄霧時再調高。";

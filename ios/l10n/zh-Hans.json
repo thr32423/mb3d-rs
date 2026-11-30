@@ -494,5 +494,6 @@
   "wrap2": "wrap2",
   "Licences and credits": "许可与致谢",
   "Source code": "源代码",
-  "New scene": "新建场景"
+  "New scene": "新建场景",
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "深度雾会遮住图片：选择图片时会将其设为 0；需要薄雾时再调高。"
 }

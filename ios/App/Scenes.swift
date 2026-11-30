@@ -41,7 +41,7 @@ final class Thumbnails {
         self.job = job
         Task.detached(priority: .utility) {
             let file = Thumbnails.file(for: url)
-            let image = Thumbnails.load(file) ?? Thumbnails.make(url, job, file)
+            let image = Thumbnails.bundled(url) ?? Thumbnails.load(file) ?? Thumbnails.make(url, job, file)
             await MainActor.run {
                 let me = Thumbnails.shared
                 if let image {
@@ -63,6 +63,17 @@ final class Thumbnails {
         let stamp = Int(date?.timeIntervalSince1970 ?? 0)
         let folder = url.deletingLastPathComponent().lastPathComponent
         return dir.appendingPathComponent("\(folder)-\(url.lastPathComponent)-\(stamp).png")
+    }
+
+    /// An example's picture made by the build machine (build.sh: Data/
+    /// Thumbnails, same size), so the examples show at once instead of
+    /// being rendered one after the other on the iPad.
+    nonisolated private static func bundled(_ url: URL) -> CGImage? {
+        guard let data = Bundle.main.url(forResource: "Data", withExtension: nil),
+              url.deletingLastPathComponent().standardizedFileURL == data.appendingPathComponent("M3Parameter").standardizedFileURL
+        else { return nil }
+        return load(data.appendingPathComponent("Thumbnails")
+            .appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".png"))
     }
 
     nonisolated private static func load(_ file: URL) -> CGImage? {

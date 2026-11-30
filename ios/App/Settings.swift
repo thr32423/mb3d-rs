@@ -417,7 +417,9 @@ struct FogPage: View {
                 if !studio.backgroundName.isEmpty {
                     Toggle("As full background sphere", isOn: studio.backgroundSphere())
                     LabeledSlider(title: "Brightness", value: studio.number("background_brightness", 40, whole: true),
-                                  range: 0...255, format: "%.0f", done: studio.commit)
+                                  // (MB3D's scale: 1.04 to the power of value - 40;
+                                  // above 100 the picture is only white)
+                                  range: 0...100, format: "%.0f", done: studio.commit)
                     ForEach(0..<3) { i in
                         LabeledSlider(title: (["Turn about x", "Turn about y", "Turn about z"] as [LocalizedStringKey])[i],
                                       value: studio.component("background_rotation", i, [0, 0, 0]),
@@ -433,7 +435,10 @@ struct FogPage: View {
             } header: {
                 Text("Background picture")
             } footer: {
-                Text("An HDR picture lights the scene in a Monte Carlo render. Pictures are kept in the app's Backgrounds folder.")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.")
+                    Text("An HDR picture lights the scene in a Monte Carlo render. Pictures are kept in the app's Backgrounds folder.")
+                }
             }
             .onChange(of: photo) {
                 guard let item = photo else { return }

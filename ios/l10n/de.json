@@ -494,5 +494,6 @@
   "wrap2": "wrap2",
   "Licences and credits": "Lizenzen und Mitwirkende",
   "Source code": "Quellcode",
-  "New scene": "Neue Szene"
+  "New scene": "Neue Szene",
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "Tiefennebel verdeckt das Bild: Wählt man eines, wird er auf 0 gesetzt; für Dunst wieder erhöhen."
 }

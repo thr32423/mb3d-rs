@@ -496,3 +496,4 @@
 "Licences and credits" = "ライセンスとクレジット";
 "Source code" = "ソースコード";
 "New scene" = "新しいシーン";
+"Depth fog covers the picture: choosing one sets it to 0; raise it again for haze." = "奥行きの霧は画像を覆います。画像を選ぶと 0 になります。もやが欲しいときは再び上げてください。";

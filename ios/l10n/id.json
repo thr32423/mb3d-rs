@@ -494,5 +494,6 @@
   "wrap2": "wrap2",
   "Licences and credits": "Lisensi dan kredit",
   "Source code": "Kode sumber",
-  "New scene": "Adegan baru"
+  "New scene": "Adegan baru",
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "Kabut kedalaman menutupi gambar: memilih gambar membuatnya 0; naikkan lagi untuk kabut tipis."
 }

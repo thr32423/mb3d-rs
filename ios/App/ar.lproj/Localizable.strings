@@ -496,3 +496,4 @@
 "Licences and credits" = "التراخيص والشكر";
 "Source code" = "الشيفرة المصدرية";
 "New scene" = "مشهد جديد";
+"Depth fog covers the picture: choosing one sets it to 0; raise it again for haze." = "ضباب العمق يغطي الصورة: اختيار صورة يضبطه على 0؛ ارفعه مرة أخرى للحصول على ضباب خفيف.";

@@ -494,5 +494,6 @@
   "wrap2": "wrap2",
   "Licences and credits": "உரிமங்களும் நன்றியும்",
   "Source code": "மூலக் குறியீடு",
-  "New scene": "புதிய காட்சி"
+  "New scene": "புதிய காட்சி",
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "ஆழ மூடுபனி படத்தை மறைக்கிறது: ஒரு படத்தைத் தேர்ந்தால் அது 0 ஆகும்; மெல்லிய மூடுபனிக்கு மீண்டும் உயர்த்துங்கள்."
 }

@@ -70,7 +70,16 @@ jobs:
       - name: Showcase scenes
         if: inputs.showcase
         run: cp ios/showcase/*.m3p data/M3Parameter/
+      # the examples' gallery pictures of earlier builds (build.sh renders
+      # only new or changed examples)
+      - uses: actions/cache@v4
+        with:
+          path: thumb-cache
+          key: thumbs-v1-${{ github.run_id }}-${{ github.job }}
+          restore-keys: thumbs-v1-
       - name: Engine and project
+        env:
+          THUMB_CACHE: ${{ github.workspace }}/thumb-cache
         run: ios/build.sh "$PWD/data"
       - name: Build for the Simulator
         run: |
@@ -312,7 +321,16 @@ jobs:
           shasum -a 256 -c sum
           mkdir mac && tar xzf mac.tar.gz -C mac --strip-components=1 "mb3d-rs-$tag-aarch64-apple-darwin/mb3d" "mb3d-rs-$tag-aarch64-apple-darwin/oidn"
           echo "MB3D_CLI=$PWD/mac/mb3d" >> "$GITHUB_ENV"
+      # the examples' gallery pictures of earlier builds (build.sh renders
+      # only new or changed examples)
+      - uses: actions/cache@v4
+        with:
+          path: thumb-cache
+          key: thumbs-v1-${{ github.run_id }}-${{ github.job }}
+          restore-keys: thumbs-v1-
       - name: Engine and project
+        env:
+          THUMB_CACHE: ${{ github.workspace }}/thumb-cache
         run: ios/build.sh "$PWD/data"
       # signed by hand with the team's distribution certificate and the App
       # Store profile (made through the API: an App Manager key may not use

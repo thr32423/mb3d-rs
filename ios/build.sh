@@ -23,20 +23,33 @@ done
 
 # the examples' gallery pictures (the size of Thumbnails.side, 240 on the
 # longer side), made here so the iPad shows them at once: MB3D_CLI is a
-# macOS mb3d of the same release; without it the iPad renders them itself
+# macOS mb3d of the same release; without it the iPad renders them itself.
+# THUMB_CACHE (optional): a folder that keeps each picture under the
+# SHA-256 of its example and the renderer, so an unchanged example is not
+# rendered again (the workflow keeps it between builds)
 if [ -n "${MB3D_CLI:-}" ]; then
   mkdir -p "$here/Data/Thumbnails"
+  cache=${THUMB_CACHE:-}
+  [ -n "$cache" ] && mkdir -p "$cache"
+  engine=$(shasum -a 256 "$MB3D_CLI" | cut -c1-16)
   ( cd "$here/Data"
     for f in M3Parameter/*.m3p; do
       name=$(basename "$f" .m3p)
       out="Thumbnails/$name.png"
+      key="$(shasum -a 256 "$f" | cut -c1-32)-$engine.png"
+      if [ -n "$cache" ] && [ -s "$cache/$key" ]; then
+        cp "$cache/$key" "$out"; echo kept >> "$here/.thumbs"; continue
+      fi
       "$MB3D_CLI" "$f" --cpu -W 240 -o "$out" >/dev/null 2>&1 || { echo "no thumbnail: $name"; rm -f "$out"; continue; }
       # an upright picture: 240 high instead
       if [ "$(sips -g pixelHeight "$out" | awk '/pixelHeight/ {print $2}')" -gt 240 ]; then
-        "$MB3D_CLI" "$f" --cpu -H 240 -o "$out" >/dev/null 2>&1 || { echo "no thumbnail: $name"; rm -f "$out"; }
+        "$MB3D_CLI" "$f" --cpu -H 240 -o "$out" >/dev/null 2>&1 || { echo "no thumbnail: $name"; rm -f "$out"; continue; }
       fi
+      [ -n "$cache" ] && cp "$out" "$cache/$key"
+      echo made >> "$here/.thumbs"
     done )
-  echo "thumbnails: $(ls "$here/Data/Thumbnails" | wc -l | tr -d ' ') of $(ls "$here/Data/M3Parameter"/*.m3p | wc -l | tr -d ' ')"
+  echo "thumbnails: $(ls "$here/Data/Thumbnails" | wc -l | tr -d ' ') of $(ls "$here/Data/M3Parameter"/*.m3p | wc -l | tr -d ' ') ($(grep -c kept "$here/.thumbs" 2>/dev/null || true) from the cache, $(grep -c made "$here/.thumbs" 2>/dev/null || true) rendered)"
+  rm -f "$here/.thumbs"
 fi
 
 cd "$here" && xcodegen

@@ -507,5 +507,6 @@
   "AR needs a real device.": "AR には実機が必要です。",
   "Made smaller to fit: %lld cm": "収まるように縮小: %lld cm",
   "Trace the object first.": "先にオブジェクトをトレースしてください。",
-  "Nothing of the object is left there.": "そこにはオブジェクトが何も残りません。"
+  "Nothing of the object is left there.": "そこにはオブジェクトが何も残りません。",
+  "The scene has changed since this model was traced: trace the object again to see the new one.": "このモデルをトレースした後にシーンが変わりました。新しいものを見るには、もう一度オブジェクトをトレースしてください。"
 }

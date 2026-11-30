@@ -507,5 +507,6 @@
  "AR needs a real device.",
  "Made smaller to fit: %lld cm",
  "Trace the object first.",
- "Nothing of the object is left there."
+ "Nothing of the object is left there.",
+ "The scene has changed since this model was traced: trace the object again to see the new one."
 ]

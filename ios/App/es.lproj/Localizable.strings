@@ -509,3 +509,4 @@
 "Made smaller to fit: %lld cm" = "Reducido para que quepa: %lld cm";
 "Trace the object first." = "Primero traza el objeto.";
 "Nothing of the object is left there." = "No queda nada del objeto ahí.";
+"The scene has changed since this model was traced: trace the object again to see the new one." = "La escena ha cambiado desde que se trazó este modelo: vuelve a trazar el objeto para ver el nuevo.";

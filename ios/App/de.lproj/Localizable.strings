@@ -509,3 +509,4 @@
 "Made smaller to fit: %lld cm" = "Zum Einpassen verkleinert: %lld cm";
 "Trace the object first." = "Zuerst das Objekt abtasten.";
 "Nothing of the object is left there." = "Dort bleibt vom Objekt nichts übrig.";
+"The scene has changed since this model was traced: trace the object again to see the new one." = "Die Szene hat sich geändert, seit dieses Modell abgetastet wurde: Das Objekt erneut abtasten, um das neue zu sehen.";

@@ -23,6 +23,9 @@ final class Sculptor {
     /// around the room from them)
     @ObservationIgnored private(set) var mesh: Mesh?
     @ObservationIgnored private(set) var traced: FractalScene?
+    /// the traced scene's text: the model is of the scene on screen only
+    /// while the two are the same
+    private(set) var tracedText: String?
     @ObservationIgnored private var job: RenderJob?
 
     var busy: Bool { job != nil }
@@ -41,6 +44,7 @@ final class Sculptor {
         files = []
         mesh = nil
         traced = nil
+        tracedText = nil
         progress = 0
         status = String(localized: "Tracing")
         let (res, col, smooth, size) = (resolution, colours, smoothing, size)
@@ -68,6 +72,7 @@ final class Sculptor {
                     self.files = ready
                     self.mesh = mesh
                     self.traced = s
+                    self.tracedText = s.text
                     self.usdz = FileManager.default.fileExists(atPath: u.path) ? u : nil
                 }
             } catch {
@@ -303,6 +308,13 @@ struct SculptureView: View {
                 }
                 if !sculptor.busy, sculptor.usdz != nil || !sculptor.files.isEmpty {
                     Section("The model") {
+                        // (the scene changed since: this model is of the one before)
+                        if let t = sculptor.tracedText, studio.currentScene?.text != t {
+                            Label("The scene has changed since this model was traced: trace the object again to see the new one.",
+                                  systemImage: "exclamationmark.triangle")
+                                .font(.callout)
+                                .foregroundStyle(.orange)
+                        }
                         if sculptor.mesh != nil {
                             Button("See it in your room", systemImage: "sofa") { inRoom = true }
                         }

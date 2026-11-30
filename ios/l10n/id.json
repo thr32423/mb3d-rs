@@ -507,5 +507,6 @@
   "AR needs a real device.": "AR memerlukan perangkat nyata.",
   "Made smaller to fit: %lld cm": "Diperkecil agar muat: %lld cm",
   "Trace the object first.": "Lacak objek terlebih dahulu.",
-  "Nothing of the object is left there.": "Tidak ada bagian objek yang tersisa di sana."
+  "Nothing of the object is left there.": "Tidak ada bagian objek yang tersisa di sana.",
+  "The scene has changed since this model was traced: trace the object again to see the new one.": "Adegan telah berubah sejak model ini dilacak: lacak objek lagi untuk melihat yang baru."
 }

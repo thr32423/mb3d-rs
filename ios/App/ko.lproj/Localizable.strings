@@ -509,3 +509,4 @@
 "Made smaller to fit: %lld cm" = "맞도록 축소: %lld cm";
 "Trace the object first." = "먼저 물체를 추적하세요.";
 "Nothing of the object is left there." = "그곳에는 물체가 남지 않습니다.";
+"The scene has changed since this model was traced: trace the object again to see the new one." = "이 모델을 추적한 뒤 장면이 바뀌었습니다. 새 모델을 보려면 물체를 다시 추적하세요.";

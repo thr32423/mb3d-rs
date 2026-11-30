@@ -507,5 +507,6 @@
   "AR needs a real device.": "الواقع المعزز يحتاج إلى جهاز حقيقي.",
   "Made smaller to fit: %lld cm": "تم تصغيره ليلائم: %lld سم",
   "Trace the object first.": "تتبّع الجسم أولًا.",
-  "Nothing of the object is left there.": "لا يبقى شيء من الجسم هناك."
+  "Nothing of the object is left there.": "لا يبقى شيء من الجسم هناك.",
+  "The scene has changed since this model was traced: trace the object again to see the new one.": "تغيّر المشهد منذ تتبّع هذا النموذج: تتبّع الجسم مرة أخرى لرؤية الجديد."
 }

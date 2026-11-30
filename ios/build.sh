@@ -52,4 +52,14 @@ if [ -n "${MB3D_CLI:-}" ]; then
   rm -f "$here/.thumbs"
 fi
 
-cd "$here" && xcodegen
+# the room view (Arrr, a private package): with ios/Arrr there the project
+# gets the package and the app its "See it in your room"; without it the
+# app is built as the public source gives it
+spec="$here/project.yml"
+if [ -f "$here/Arrr/Package.swift" ]; then
+  spec="$here/project.arrr.yml"
+  perl -pe 's/^# arrr:packages.*$/packages:\n  Arrr:\n    path: Arrr/; s/^    # arrr:dependency.*$/    dependencies:\n      - package: Arrr/' "$here/project.yml" > "$spec"
+  echo "with the Arrr package"
+fi
+
+cd "$here" && xcodegen --spec "$spec"

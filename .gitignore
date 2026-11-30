@@ -11,3 +11,5 @@ scenes/
 /build/
 __pycache__/
 !ios/App/Assets.xcassets/AppIcon.appiconset/*.png
+/ios/Arrr/
+/ios/project.arrr.yml

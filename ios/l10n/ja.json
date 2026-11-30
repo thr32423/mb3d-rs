@@ -495,5 +495,17 @@
   "Licences and credits": "ライセンスとクレジット",
   "Source code": "ソースコード",
   "New scene": "新しいシーン",
-  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "奥行きの霧は画像を覆います。画像を選ぶと 0 になります。もやが欲しいときは再び上げてください。"
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "奥行きの霧は画像を覆います。画像を選ぶと 0 になります。もやが欲しいときは再び上げてください。",
+  "See it in your room": "自分の部屋で見る",
+  "Move the device slowly to scan the room, then tap where the object should stand.": "デバイスをゆっくり動かして部屋をスキャンし、オブジェクトを置く場所をタップします。",
+  "No surface found there.": "そこには面が見つかりません。",
+  "Fit to the free space": "空いている場所に合わせる",
+  "Shape around the room": "部屋に合わせて形づくる",
+  "Shaping around the room…": "部屋に合わせて形づくっています…",
+  "Room as background picture": "部屋を背景画像にする",
+  "The room's picture is now the scene's background.": "部屋の画像がシーンの背景になりました。",
+  "AR needs a real device.": "AR には実機が必要です。",
+  "Made smaller to fit: %lld cm": "収まるように縮小: %lld cm",
+  "Trace the object first.": "先にオブジェクトをトレースしてください。",
+  "Nothing of the object is left there.": "そこにはオブジェクトが何も残りません。"
 }

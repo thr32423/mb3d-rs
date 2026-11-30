@@ -497,3 +497,15 @@
 "Source code" = "Broncode";
 "New scene" = "Nieuwe scène";
 "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze." = "Dieptemist bedekt de afbeelding: als je er een kiest, wordt die op 0 gezet; zet hem weer hoger voor nevel.";
+"See it in your room" = "Bekijk het in je kamer";
+"Move the device slowly to scan the room, then tap where the object should stand." = "Beweeg het apparaat langzaam om de kamer te scannen en tik dan waar het object moet staan.";
+"No surface found there." = "Daar is geen oppervlak gevonden.";
+"Fit to the free space" = "Aanpassen aan de vrije ruimte";
+"Shape around the room" = "Rond de kamer vormen";
+"Shaping around the room…" = "Vormen rond de kamer…";
+"Room as background picture" = "Kamer als achtergrondafbeelding";
+"The room's picture is now the scene's background." = "De afbeelding van de kamer is nu de achtergrond van de scène.";
+"AR needs a real device." = "AR heeft een echt apparaat nodig.";
+"Made smaller to fit: %lld cm" = "Kleiner gemaakt om te passen: %lld cm";
+"Trace the object first." = "Trace eerst het object.";
+"Nothing of the object is left there." = "Daar blijft niets van het object over.";

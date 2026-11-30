@@ -497,3 +497,15 @@
 "Source code" = "Quellcode";
 "New scene" = "Neue Szene";
 "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze." = "Tiefennebel verdeckt das Bild: Wählt man eines, wird er auf 0 gesetzt; für Dunst wieder erhöhen.";
+"See it in your room" = "Im eigenen Raum ansehen";
+"Move the device slowly to scan the room, then tap where the object should stand." = "Das Gerät langsam bewegen, um den Raum zu erfassen, dann dorthin tippen, wo das Objekt stehen soll.";
+"No surface found there." = "Dort wurde keine Fläche gefunden.";
+"Fit to the free space" = "An den freien Platz anpassen";
+"Shape around the room" = "Um den Raum herum formen";
+"Shaping around the room…" = "Wird um den Raum herum geformt …";
+"Room as background picture" = "Raum als Hintergrundbild";
+"The room's picture is now the scene's background." = "Das Bild des Raums ist jetzt der Hintergrund der Szene.";
+"AR needs a real device." = "AR braucht ein echtes Gerät.";
+"Made smaller to fit: %lld cm" = "Zum Einpassen verkleinert: %lld cm";
+"Trace the object first." = "Zuerst das Objekt abtasten.";
+"Nothing of the object is left there." = "Dort bleibt vom Objekt nichts übrig.";

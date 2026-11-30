@@ -495,5 +495,17 @@
   "Licences and credits": "Licenças e créditos",
   "Source code": "Código-fonte",
   "New scene": "Nova cena",
-  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "A névoa de profundidade cobre a imagem: escolher uma a define como 0; aumente-a de novo para ter neblina."
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "A névoa de profundidade cobre a imagem: escolher uma a define como 0; aumente-a de novo para ter neblina.",
+  "See it in your room": "Ver no seu ambiente",
+  "Move the device slowly to scan the room, then tap where the object should stand.": "Mova o aparelho devagar para escanear o ambiente e toque onde o objeto deve ficar.",
+  "No surface found there.": "Nenhuma superfície encontrada ali.",
+  "Fit to the free space": "Ajustar ao espaço livre",
+  "Shape around the room": "Moldar ao redor do ambiente",
+  "Shaping around the room…": "Moldando ao redor do ambiente…",
+  "Room as background picture": "Ambiente como imagem de fundo",
+  "The room's picture is now the scene's background.": "A imagem do ambiente agora é o fundo da cena.",
+  "AR needs a real device.": "A RA precisa de um aparelho real.",
+  "Made smaller to fit: %lld cm": "Reduzido para caber: %lld cm",
+  "Trace the object first.": "Trace o objeto primeiro.",
+  "Nothing of the object is left there.": "Não sobra nada do objeto ali."
 }

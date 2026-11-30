@@ -495,5 +495,17 @@
   "Licences and credits": "لائسنس اور اعتراف",
   "Source code": "سورس کوڈ",
   "New scene": "نیا منظر",
-  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "گہرائی کی دھند تصویر کو ڈھانپ لیتی ہے: تصویر چننے پر یہ 0 ہو جاتی ہے؛ ہلکی دھند کے لیے اسے دوبارہ بڑھائیں۔"
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "گہرائی کی دھند تصویر کو ڈھانپ لیتی ہے: تصویر چننے پر یہ 0 ہو جاتی ہے؛ ہلکی دھند کے لیے اسے دوبارہ بڑھائیں۔",
+  "See it in your room": "اپنے کمرے میں دیکھیں",
+  "Move the device slowly to scan the room, then tap where the object should stand.": "کمرہ اسکین کرنے کے لیے آلہ آہستہ حرکت دیں، پھر وہاں تھپتھپائیں جہاں شے رکھنی ہے۔",
+  "No surface found there.": "وہاں کوئی سطح نہیں ملی۔",
+  "Fit to the free space": "خالی جگہ کے مطابق کریں",
+  "Shape around the room": "کمرے کے گرد شکل دیں",
+  "Shaping around the room…": "کمرے کے گرد شکل دی جا رہی ہے…",
+  "Room as background picture": "کمرہ بطور پس منظر تصویر",
+  "The room's picture is now the scene's background.": "کمرے کی تصویر اب منظر کا پس منظر ہے۔",
+  "AR needs a real device.": "اے آر کے لیے اصل آلہ درکار ہے۔",
+  "Made smaller to fit: %lld cm": "سمانے کے لیے چھوٹا کیا گیا: %lld سم",
+  "Trace the object first.": "پہلے شے کو ٹریس کریں۔",
+  "Nothing of the object is left there.": "وہاں شے کا کچھ نہیں بچتا۔"
 }

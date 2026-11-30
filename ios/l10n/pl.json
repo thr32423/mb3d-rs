@@ -495,5 +495,17 @@
   "Licences and credits": "Licencje i podziękowania",
   "Source code": "Kod źródłowy",
   "New scene": "Nowa scena",
-  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "Mgła głębi zakrywa obraz: wybranie obrazu ustawia ją na 0; zwiększ ją ponownie, aby uzyskać zamglenie."
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "Mgła głębi zakrywa obraz: wybranie obrazu ustawia ją na 0; zwiększ ją ponownie, aby uzyskać zamglenie.",
+  "See it in your room": "Zobacz w swoim pokoju",
+  "Move the device slowly to scan the room, then tap where the object should stand.": "Powoli poruszaj urządzeniem, aby zeskanować pokój, a potem stuknij miejsce, w którym ma stanąć obiekt.",
+  "No surface found there.": "Nie znaleziono tam powierzchni.",
+  "Fit to the free space": "Dopasuj do wolnego miejsca",
+  "Shape around the room": "Ukształtuj wokół pokoju",
+  "Shaping around the room…": "Kształtowanie wokół pokoju…",
+  "Room as background picture": "Pokój jako obraz tła",
+  "The room's picture is now the scene's background.": "Obraz pokoju jest teraz tłem sceny.",
+  "AR needs a real device.": "AR wymaga prawdziwego urządzenia.",
+  "Made smaller to fit: %lld cm": "Pomniejszono, aby się zmieścił: %lld cm",
+  "Trace the object first.": "Najpierw prześledź obiekt.",
+  "Nothing of the object is left there.": "Nic z obiektu tam nie zostaje."
 }

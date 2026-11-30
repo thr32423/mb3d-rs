@@ -497,3 +497,15 @@
 "Source code" = "மூலக் குறியீடு";
 "New scene" = "புதிய காட்சி";
 "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze." = "ஆழ மூடுபனி படத்தை மறைக்கிறது: ஒரு படத்தைத் தேர்ந்தால் அது 0 ஆகும்; மெல்லிய மூடுபனிக்கு மீண்டும் உயர்த்துங்கள்.";
+"See it in your room" = "உங்கள் அறையில் பாருங்கள்";
+"Move the device slowly to scan the room, then tap where the object should stand." = "அறையை ஸ்கேன் செய்ய சாதனத்தை மெதுவாக நகர்த்தி, பொருள் நிற்க வேண்டிய இடத்தைத் தட்டுங்கள்.";
+"No surface found there." = "அங்கே மேற்பரப்பு எதுவும் கிடைக்கவில்லை.";
+"Fit to the free space" = "காலி இடத்திற்குப் பொருத்து";
+"Shape around the room" = "அறையைச் சுற்றி வடிவமை";
+"Shaping around the room…" = "அறையைச் சுற்றி வடிவமைக்கிறது…";
+"Room as background picture" = "அறையைப் பின்னணிப் படமாக";
+"The room's picture is now the scene's background." = "அறையின் படம் இப்போது காட்சியின் பின்னணி.";
+"AR needs a real device." = "AR-க்கு உண்மையான சாதனம் தேவை.";
+"Made smaller to fit: %lld cm" = "பொருந்த சிறிதாக்கப்பட்டது: %lld செ.மீ";
+"Trace the object first." = "முதலில் பொருளைத் தடமறியுங்கள்.";
+"Nothing of the object is left there." = "அங்கே பொருளில் எதுவும் மீதமில்லை.";

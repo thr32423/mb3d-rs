@@ -495,5 +495,17 @@
   "Licences and credits": "라이선스 및 만든 사람들",
   "Source code": "소스 코드",
   "New scene": "새 장면",
-  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "깊이 안개가 그림을 가립니다. 그림을 고르면 0이 됩니다. 연무를 원하면 다시 올리세요."
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "깊이 안개가 그림을 가립니다. 그림을 고르면 0이 됩니다. 연무를 원하면 다시 올리세요.",
+  "See it in your room": "내 방에서 보기",
+  "Move the device slowly to scan the room, then tap where the object should stand.": "기기를 천천히 움직여 방을 스캔한 다음 물체를 놓을 곳을 탭하세요.",
+  "No surface found there.": "그곳에서 표면을 찾지 못했습니다.",
+  "Fit to the free space": "빈 공간에 맞추기",
+  "Shape around the room": "방에 맞춰 형태 만들기",
+  "Shaping around the room…": "방에 맞춰 형태를 만드는 중…",
+  "Room as background picture": "방을 배경 그림으로",
+  "The room's picture is now the scene's background.": "방의 그림이 이제 장면의 배경입니다.",
+  "AR needs a real device.": "AR에는 실제 기기가 필요합니다.",
+  "Made smaller to fit: %lld cm": "맞도록 축소: %lld cm",
+  "Trace the object first.": "먼저 물체를 추적하세요.",
+  "Nothing of the object is left there.": "그곳에는 물체가 남지 않습니다."
 }

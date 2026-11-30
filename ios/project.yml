@@ -5,9 +5,12 @@ options:
   bundleIdPrefix: io.github.thr32423
   deploymentTarget:
     iOS: "17.0"
+# arrr:packages (build.sh puts the Arrr package here when ios/Arrr is there:
+# the room view, a private package; without it the app has Quick Look's AR)
 targets:
   MB3D:
     type: application
+    # arrr:dependency
     platform: iOS
     # the UI tests run with the scheme's Test action (the workflow's
     # touch checks)
@@ -67,6 +70,7 @@ targets:
         DEVELOPMENT_TEAM: VZR9K6NY6T
         CODE_SIGN_STYLE: Automatic
         INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Saves your rendered pictures to Photos."
+        INFOPLIST_KEY_NSCameraUsageDescription: "Shows your 3D model in your room and scans the room so the model fits into it."
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         # the iPhone too (its own small-screen layout in the same views); upside

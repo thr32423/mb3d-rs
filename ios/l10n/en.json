@@ -495,5 +495,17 @@
  "Licences and credits",
  "Source code",
  "New scene",
- "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze."
+ "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.",
+ "See it in your room",
+ "Move the device slowly to scan the room, then tap where the object should stand.",
+ "No surface found there.",
+ "Fit to the free space",
+ "Shape around the room",
+ "Shaping around the room…",
+ "Room as background picture",
+ "The room's picture is now the scene's background.",
+ "AR needs a real device.",
+ "Made smaller to fit: %lld cm",
+ "Trace the object first.",
+ "Nothing of the object is left there."
 ]

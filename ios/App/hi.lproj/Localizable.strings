@@ -497,3 +497,15 @@
 "Source code" = "सोर्स कोड";
 "New scene" = "नया दृश्य";
 "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze." = "गहराई का कोहरा चित्र को ढक देता है: चित्र चुनने पर यह 0 हो जाता है; धुंध के लिए इसे फिर बढ़ाएँ।";
+"See it in your room" = "अपने कमरे में देखें";
+"Move the device slowly to scan the room, then tap where the object should stand." = "कमरा स्कैन करने के लिए डिवाइस को धीरे-धीरे घुमाएँ, फिर वहाँ टैप करें जहाँ वस्तु रखनी है।";
+"No surface found there." = "वहाँ कोई सतह नहीं मिली।";
+"Fit to the free space" = "खाली जगह के अनुसार करें";
+"Shape around the room" = "कमरे के चारों ओर आकार दें";
+"Shaping around the room…" = "कमरे के चारों ओर आकार दिया जा रहा है…";
+"Room as background picture" = "कमरा पृष्ठभूमि चित्र के रूप में";
+"The room's picture is now the scene's background." = "कमरे का चित्र अब दृश्य की पृष्ठभूमि है।";
+"AR needs a real device." = "AR के लिए असली डिवाइस चाहिए।";
+"Made smaller to fit: %lld cm" = "फिट होने के लिए छोटा किया गया: %lld सेमी";
+"Trace the object first." = "पहले वस्तु को ट्रेस करें।";
+"Nothing of the object is left there." = "वहाँ वस्तु का कुछ नहीं बचता।";

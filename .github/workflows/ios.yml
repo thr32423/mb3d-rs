@@ -70,6 +70,22 @@ jobs:
       - name: Showcase scenes
         if: inputs.showcase
         run: cp ios/showcase/*.m3p data/M3Parameter/
+      # the room view (a private package): fetched with the deploy key in the
+      # secret ARRR_DEPLOY_KEY; without the secret the app is built without it
+      - name: Arrr
+        env:
+          ARRR_DEPLOY_KEY: ${{ secrets.ARRR_DEPLOY_KEY }}
+        run: |
+          if [ -n "$ARRR_DEPLOY_KEY" ]; then
+            key="$RUNNER_TEMP/arrr_key"
+            printf '%s\n' "$ARRR_DEPLOY_KEY" > "$key" && chmod 600 "$key"
+            GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+              git clone --depth 1 git@github.com:${{ github.repository_owner }}/arrr.git ios/Arrr
+            rm -f "$key"
+            rm -rf ios/Arrr/.git
+          else
+            echo "no ARRR_DEPLOY_KEY: built without the room view"
+          fi
       # the examples' gallery pictures of earlier builds (build.sh renders
       # only new or changed examples)
       - uses: actions/cache@v4
@@ -84,7 +100,10 @@ jobs:
       - name: Build for the Simulator
         run: |
           cd ios
-          xcodebuild -project MB3D.xcodeproj -target MB3D -configuration Release -sdk iphonesimulator \
+          # (with the Arrr package the scheme is built: a target alone does
+          # not find a package's module)
+          if [ -d Arrr ]; then what=(-scheme MB3D -destination 'generic/platform=iOS Simulator'); else what=(-target MB3D -sdk iphonesimulator); fi
+          xcodebuild -project MB3D.xcodeproj "${what[@]}" -configuration Release \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build | tail -40
           ls build/Release-iphonesimulator
       # pictures for showing the app: each scene finished (two minutes to
@@ -321,6 +340,22 @@ jobs:
           shasum -a 256 -c sum
           mkdir mac && tar xzf mac.tar.gz -C mac --strip-components=1 "mb3d-rs-$tag-aarch64-apple-darwin/mb3d" "mb3d-rs-$tag-aarch64-apple-darwin/oidn"
           echo "MB3D_CLI=$PWD/mac/mb3d" >> "$GITHUB_ENV"
+      # the room view (a private package): fetched with the deploy key in the
+      # secret ARRR_DEPLOY_KEY; without the secret the app is built without it
+      - name: Arrr
+        env:
+          ARRR_DEPLOY_KEY: ${{ secrets.ARRR_DEPLOY_KEY }}
+        run: |
+          if [ -n "$ARRR_DEPLOY_KEY" ]; then
+            key="$RUNNER_TEMP/arrr_key"
+            printf '%s\n' "$ARRR_DEPLOY_KEY" > "$key" && chmod 600 "$key"
+            GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+              git clone --depth 1 git@github.com:${{ github.repository_owner }}/arrr.git ios/Arrr
+            rm -f "$key"
+            rm -rf ios/Arrr/.git
+          else
+            echo "no ARRR_DEPLOY_KEY: built without the room view"
+          fi
       # the examples' gallery pictures of earlier builds (build.sh renders
       # only new or changed examples)
       - uses: actions/cache@v4

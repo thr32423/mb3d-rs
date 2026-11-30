@@ -495,5 +495,17 @@
   "Licences and credits": "Licences et crédits",
   "Source code": "Code source",
   "New scene": "Nouvelle scène",
-  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "Le brouillard de profondeur couvre l’image : en choisir une le met à 0 ; augmentez-le à nouveau pour une brume."
+  "Depth fog covers the picture: choosing one sets it to 0; raise it again for haze.": "Le brouillard de profondeur couvre l’image : en choisir une le met à 0 ; augmentez-le à nouveau pour une brume.",
+  "See it in your room": "Voir dans votre pièce",
+  "Move the device slowly to scan the room, then tap where the object should stand.": "Déplacez lentement l’appareil pour scanner la pièce, puis touchez l’endroit où placer l’objet.",
+  "No surface found there.": "Aucune surface trouvée à cet endroit.",
+  "Fit to the free space": "Adapter à l’espace libre",
+  "Shape around the room": "Façonner autour de la pièce",
+  "Shaping around the room…": "Façonnage autour de la pièce…",
+  "Room as background picture": "La pièce comme image d’arrière-plan",
+  "The room's picture is now the scene's background.": "L’image de la pièce est maintenant l’arrière-plan de la scène.",
+  "AR needs a real device.": "La RA nécessite un véritable appareil.",
+  "Made smaller to fit: %lld cm": "Réduit pour tenir : %lld cm",
+  "Trace the object first.": "Tracez d’abord l’objet.",
+  "Nothing of the object is left there.": "Il ne reste rien de l’objet à cet endroit."
 }

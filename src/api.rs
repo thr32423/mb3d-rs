@@ -502,6 +502,9 @@ impl Film {
 pub struct Mesh3D {
     mesh: crate::mesh::Mesh,
     normals: Vec<[f32; 3]>,
+    /// how the mesh lies in the trace's grid ([`Fractal::mesh_around`]
+    /// lays its mesh the same)
+    placing: crate::mesh::Placing,
 }
 
 impl Fractal {
@@ -518,15 +521,49 @@ impl Fractal {
             }
         };
         let cancel = || opt.cancel.is_some_and(|c| c());
-        let mut mesh = crate::mesh::trace(&self.scene, &mp, threads, &progress, &cancel)?;
+        let (mut mesh, mut placing) = crate::mesh::trace_placed(&self.scene, &mp, threads, &progress, &cancel, None, None)?;
         if cancel() {
             return Err("cancelled".into());
         }
         if size > 0.0 {
-            mesh.center(size);
+            let (shift, scale) = mesh.center(size);
+            placing = placing.then(shift, scale);
         }
         let normals = mesh.normals();
-        Ok(Mesh3D { mesh, normals })
+        Ok(Mesh3D { mesh, normals, placing })
+    }
+
+    /// The object traced again where `like` (an earlier [`Fractal::mesh`]
+    /// of this scene) lies, keeping `margin` away from `triangles` (9
+    /// numbers each: three corners), both in `like`'s coordinates: a
+    /// scanned room for AR, so the object does not go through what stands
+    /// there. The new mesh lies exactly over `like`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn mesh_around(
+        &self,
+        resolution: usize,
+        colors: bool,
+        smooth: u32,
+        like: &Mesh3D,
+        triangles: &[[f32; 9]],
+        margin: f64,
+        opt: &RenderOptions,
+    ) -> Result<Mesh3D, String> {
+        let mp = crate::mesh::MeshParams { resolution: resolution.clamp(8, 2048), colors, smooth, ..Default::default() };
+        let threads = std::thread::available_parallelism().map_or(4, |n| n.get());
+        let progress = |done: usize, total: usize| {
+            if let Some(p) = opt.progress {
+                p("Tracing", done, total);
+            }
+        };
+        let cancel = || opt.cancel.is_some_and(|c| c());
+        let keep = crate::mesh::KeepOut::new(triangles, &like.placing, margin.max(0.0));
+        let (mesh, placing) = crate::mesh::trace_placed(&self.scene, &mp, threads, &progress, &cancel, keep.as_ref(), Some(like.placing))?;
+        if cancel() {
+            return Err("cancelled".into());
+        }
+        let normals = mesh.normals();
+        Ok(Mesh3D { mesh, normals, placing })
     }
 }
 
@@ -779,5 +816,33 @@ mod pick_tests {
         let t = f.mb3d_text("t");
         assert!(t.starts_with("Mandelbulb3Dv18{"));
         assert!(Fractal::from_text(&t).is_ok(), "the text opens again");
+    }
+
+    /// The room for AR: the object traced again keeps away from a wall
+    /// through its middle and lies over the first trace.
+    #[test]
+    fn a_mesh_keeps_away_from_the_room() {
+        let f = Fractal::preset("Amazing Box").unwrap();
+        let first = f.mesh(40, false, 0, 1.0, &RenderOptions::default()).unwrap();
+        let xs = |m: &Mesh3D| m.vertices().iter().fold((f32::MAX, f32::MIN), |(lo, hi), v| (lo.min(v[0]), hi.max(v[0])));
+        let (lo, hi) = xs(&first);
+        assert!(lo < -0.4 && hi > 0.4, "{lo} {hi}");
+        assert!(first.vertices().iter().any(|v| v[0].abs() < 0.04), "the first mesh crosses the middle");
+        // without a room: the same mesh at the same place
+        let again = f.mesh_around(40, false, 0, &first, &[], 0.05, &RenderOptions::default()).unwrap();
+        assert_eq!(again.vertices().len(), first.vertices().len());
+        for (a, b) in again.vertices().iter().zip(first.vertices()) {
+            assert!((0..3).all(|c| (a[c] - b[c]).abs() < 1e-4), "{a:?} {b:?}");
+        }
+        // a wall at x = 0 (two big triangles)
+        let wall = [[0.0, -2.0, -2.0, 0.0, 2.0, -2.0, 0.0, 2.0, 2.0], [0.0, -2.0, -2.0, 0.0, 2.0, 2.0, 0.0, -2.0, 2.0]];
+        let cut = f.mesh_around(40, false, 0, &first, &wall, 0.05, &RenderOptions::default()).unwrap();
+        assert!(!cut.vertices().is_empty());
+        let nearest = cut.vertices().iter().map(|v| v[0].abs()).fold(f32::MAX, f32::min);
+        assert!(nearest > 0.03, "nothing within the margin of the wall: {nearest}");
+        assert!(nearest < 0.09, "and no further away than needed: {nearest}");
+        // the rest stays where it was
+        let (lo2, hi2) = xs(&cut);
+        assert!((lo2 - lo).abs() < 0.02 && (hi2 - hi).abs() < 0.02, "{lo2} {hi2}");
     }
 }

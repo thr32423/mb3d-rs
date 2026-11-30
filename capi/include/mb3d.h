@@ -241,6 +241,12 @@ int mb3d_film_set_curve_key(mb3d_film *film, uint32_t param, uint32_t key, doubl
 typedef struct mb3d_mesh mb3d_mesh;
 mb3d_mesh *mb3d_mesh_trace(const mb3d_scene *scene, uint32_t resolution, int colors, uint32_t smooth, double size,
                            mb3d_progress progress, void *user);
+/* The object traced again where `like` (an earlier mb3d_mesh_trace of the
+ * scene) lies, keeping `margin` away from `count` triangles (9 floats each),
+ * both in `like`'s coordinates: a scanned room, for AR. */
+mb3d_mesh *mb3d_mesh_trace_around(const mb3d_scene *scene, uint32_t resolution, int colors, uint32_t smooth,
+                                  const mb3d_mesh *like, const float *triangles, size_t count, double margin,
+                                  mb3d_progress progress, void *user);
 void mb3d_mesh_free(mb3d_mesh *mesh);
 size_t mb3d_mesh_vertex_count(const mb3d_mesh *mesh);
 size_t mb3d_mesh_face_count(const mb3d_mesh *mesh);

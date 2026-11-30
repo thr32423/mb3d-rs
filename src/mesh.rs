@@ -298,6 +298,184 @@ pub fn trace_with(
     cancel: &(dyn Fn() -> bool + Sync),
     ck: Option<&MeshCheckpoint>,
 ) -> Result<Mesh, String> {
+    trace_inner(sc, mp, threads, progress, cancel, ck, None, None).map(|(m, _)| m)
+}
+
+/// How a traced mesh lies in its grid: a grid point `g` (0..100 on each
+/// axis) is the vertex `(g + shift) * scale`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Placing {
+    pub shift: [f64; 3],
+    pub scale: f64,
+}
+
+impl Placing {
+    /// This placing, then a centring by `(shift, scale)` of its result.
+    pub fn then(&self, shift: [f64; 3], scale: f64) -> Placing {
+        Placing { shift: [0, 1, 2].map(|c| self.shift[c] + shift[c] / self.scale), scale: self.scale * scale }
+    }
+
+    /// The grid point of a vertex.
+    pub fn grid(&self, v: [f32; 3]) -> [f64; 3] {
+        [0, 1, 2].map(|c| v[c] as f64 / self.scale - self.shift[c])
+    }
+}
+
+/// Places the object must keep away from (a scanned room, for AR): the
+/// distance to the nearest of them on a grid over the trace's cube.
+pub struct KeepOut {
+    /// cells per side
+    n: usize,
+    /// distance in grid units at each cell's centre
+    dist: Vec<f32>,
+    /// how far the object stays away (grid units)
+    margin: f64,
+}
+
+impl KeepOut {
+    const CELLS: usize = 128;
+
+    /// From triangles given in the coordinates of a mesh placed by
+    /// `placing` (9 numbers each), with `margin` in the same units. None
+    /// when no triangle comes near the cube.
+    pub fn new(triangles: &[[f32; 9]], placing: &Placing, margin: f64) -> Option<KeepOut> {
+        let n = Self::CELLS;
+        let cell = GRID / n as f64;
+        const FAR: f32 = 1e20;
+        let mut sq = vec![FAR; n * n * n];
+        let mut any = false;
+        let mut seed = |g: [f64; 3]| {
+            let q = g.map(|v| (v / cell).floor());
+            if q.iter().all(|v| *v >= 0.0 && *v < n as f64) {
+                sq[(q[0] as usize * n + q[1] as usize) * n + q[2] as usize] = 0.0;
+                any = true;
+            }
+        };
+        for t in triangles {
+            let [a, b, c] = [0, 3, 6].map(|i| placing.grid([t[i], t[i + 1], t[i + 2]]));
+            if (0..3).any(|k| a[k].max(b[k]).max(c[k]) < -cell || a[k].min(b[k]).min(c[k]) > GRID + cell) || a.iter().chain(&b).chain(&c).any(|v| !v.is_finite()) {
+                continue;
+            }
+            // points on the triangle no further apart than half a cell
+            let len = |p: [f64; 3], q: [f64; 3]| (0..3).map(|k| (p[k] - q[k]).powi(2)).sum::<f64>().sqrt();
+            let m = ((len(a, b).max(len(b, c)).max(len(c, a)) / (cell * 0.5)).ceil() as usize).clamp(1, 400);
+            for i in 0..=m {
+                for j in 0..=(m - i) {
+                    let (u, v) = (i as f64 / m as f64, j as f64 / m as f64);
+                    seed([0, 1, 2].map(|k| a[k] + (b[k] - a[k]) * u + (c[k] - a[k]) * v));
+                }
+            }
+        }
+        if !any {
+            return None;
+        }
+        // the squared distance to the nearest seed, axis after axis
+        // (Felzenszwalb and Huttenlocher's lower envelope of parabolas)
+        let mut f = vec![0f32; n];
+        let mut d = vec![0f32; n];
+        let mut v = vec![0usize; n];
+        let mut z = vec![0f32; n + 1];
+        let mut line = |f: &[f32], d: &mut [f32]| {
+            let mut k = 0usize;
+            v[0] = 0;
+            z[0] = -FAR;
+            z[1] = FAR;
+            for q in 1..n {
+                loop {
+                    let p = v[k];
+                    let s = ((f[q] + (q * q) as f32) - (f[p] + (p * p) as f32)) / (2.0 * (q as f32 - p as f32));
+                    if s <= z[k] && k > 0 {
+                        k -= 1;
+                    } else {
+                        k += 1;
+                        v[k] = q;
+                        z[k] = s;
+                        z[k + 1] = FAR;
+                        break;
+                    }
+                }
+            }
+            k = 0;
+            for (q, dq) in d.iter_mut().enumerate() {
+                while z[k + 1] < q as f32 {
+                    k += 1;
+                }
+                let p = v[k];
+                *dq = (q as f32 - p as f32).powi(2) + f[p];
+            }
+        };
+        for axis in 0..3 {
+            let stride = [n * n, n, 1][axis];
+            for i in 0..n {
+                for j in 0..n {
+                    let start = match axis {
+                        0 => i * n + j,
+                        1 => i * n * n + j,
+                        _ => (i * n + j) * n,
+                    };
+                    for (q, fq) in f.iter_mut().enumerate() {
+                        *fq = sq[start + q * stride].min(1e12);
+                    }
+                    line(&f, &mut d);
+                    for (q, dq) in d.iter().enumerate() {
+                        sq[start + q * stride] = *dq;
+                    }
+                }
+            }
+        }
+        let dist = sq.iter().map(|s| s.sqrt() * cell as f32).collect();
+        Some(KeepOut { n, dist, margin: margin / placing.scale })
+    }
+
+    /// The distance to the nearest kept-out place at a grid point, less the
+    /// margin: negative where the object may not be.
+    pub fn room(&self, x: f64, y: f64, z: f64) -> f64 {
+        let n = self.n;
+        let cell = GRID / n as f64;
+        // (the values lie at the cells' centres)
+        let q = [x, y, z].map(|v| (v / cell - 0.5).clamp(0.0, (n - 1) as f64));
+        let i = q.map(|v| (v.floor() as usize).min(n - 2));
+        let t = [0, 1, 2].map(|k| q[k] - i[k] as f64);
+        let at = |a: usize, b: usize, c: usize| self.dist[((i[0] + a) * n + i[1] + b) * n + i[2] + c] as f64;
+        let mut sum = 0.0;
+        for a in 0..2 {
+            for b in 0..2 {
+                for c in 0..2 {
+                    let w = (if a == 1 { t[0] } else { 1.0 - t[0] }) * (if b == 1 { t[1] } else { 1.0 - t[1] }) * (if c == 1 { t[2] } else { 1.0 - t[2] });
+                    sum += w * at(a, b, c);
+                }
+            }
+        }
+        sum - self.margin
+    }
+}
+
+/// [`trace`] of an object that keeps away from `keep` and lies as `place`
+/// says (as an earlier trace of it lay, so the two fit over each other);
+/// the mesh and how it lies.
+pub fn trace_placed(
+    sc: &Scene,
+    mp: &MeshParams,
+    threads: usize,
+    progress: &(dyn Fn(usize, usize) + Sync),
+    cancel: &(dyn Fn() -> bool + Sync),
+    keep: Option<&KeepOut>,
+    place: Option<Placing>,
+) -> Result<(Mesh, Placing), String> {
+    trace_inner(sc, mp, threads, progress, cancel, None, keep, place)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn trace_inner(
+    sc: &Scene,
+    mp: &MeshParams,
+    threads: usize,
+    progress: &(dyn Fn(usize, usize) + Sync),
+    cancel: &(dyn Fn() -> bool + Sync),
+    ck: Option<&MeshCheckpoint>,
+    keep: Option<&KeepOut>,
+    place: Option<Placing>,
+) -> Result<(Mesh, Placing), String> {
     let n = mp.resolution.clamp(4, 4096);
     let sampler = Sampler::new(sc, mp)?;
     let step = GRID / (n - 1) as f64;
@@ -332,6 +510,11 @@ pub fn trace_with(
                             // CloseMesh: the bounds count as outside
                             if mp.close && outside(x, y, z) {
                                 smp.w = smp.w.min(0.0) - 100.0;
+                            }
+                            // kept-out places count as outside, the
+                            // surface lying at the margin
+                            if let Some(k) = keep {
+                                smp.w = smp.w.min((k.room(x, y, z) / step) as f32);
                             }
                         }
                         rows.locked()[j * side..(j + 1) * side].copy_from_slice(&buf);
@@ -398,8 +581,19 @@ pub fn trace_with(
     if mp.decimate > 0.0 && mp.decimate < 100.0 {
         mesh.decimate(mp.decimate / 100.0);
     }
-    mesh.center(1.0);
-    Ok(mesh)
+    let placing = match place {
+        Some(p) => {
+            for v in mesh.vertices.iter_mut() {
+                *v = [0, 1, 2].map(|c| ((v[c] as f64 + p.shift[c]) * p.scale) as f32);
+            }
+            p
+        }
+        None => {
+            let (shift, scale) = mesh.center(1.0);
+            Placing { shift, scale }
+        }
+    };
+    Ok((mesh, placing))
 }
 
 /// How often [`trace_with`] keeps its state (seconds).
@@ -560,10 +754,10 @@ impl MeshCheckpoint {
 
 impl Mesh {
     /// `DoCenter`: centre the bounding box at 0 and scale its largest side
-    /// to `size`.
-    pub fn center(&mut self, size: f64) {
+    /// to `size`; what was added to each vertex and the factor after it.
+    pub fn center(&mut self, size: f64) -> ([f64; 3], f64) {
         if self.vertices.is_empty() {
-            return;
+            return ([0.0; 3], 1.0);
         }
         let mut lo = [f64::MAX; 3];
         let mut hi = [f64::MIN; 3];
@@ -581,6 +775,7 @@ impl Mesh {
                 v[c] = ((v[c] as f64 + d[c]) * scale) as f32;
             }
         }
+        ([d[0], d[1], d[2]], scale)
     }
 
     /// `CalculateVertexNormals`: sums of the (area weighted) face normals.

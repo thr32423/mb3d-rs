@@ -1065,6 +1065,53 @@ pub unsafe extern "C" fn mb3d_mesh_free(mesh: *mut Mesh3D) {
     }
 }
 
+/// The object traced again where `like` (an earlier mb3d_mesh_trace of
+/// this scene) lies, keeping `margin` away from `count` triangles (9
+/// floats each: three corners x, y, z), both in `like`'s coordinates: a
+/// scanned room for AR. The new mesh lies exactly over `like`.
+///
+/// # Safety
+/// `scene` and `like` are of this library; `triangles` points to
+/// `count` * 9 floats (or is null with `count` 0).
+#[no_mangle]
+pub unsafe extern "C" fn mb3d_mesh_trace_around(
+    scene: *const Fractal,
+    resolution: u32,
+    colors: c_int,
+    smooth: u32,
+    like: *const Mesh3D,
+    triangles: *const f32,
+    count: usize,
+    margin: f64,
+    progress: Mb3dProgress,
+    user: *mut c_void,
+) -> *mut Mesh3D {
+    boxed(guard(|| {
+        let f = scene_ref(scene)?;
+        let like = mesh_ref(like).ok_or("the mesh is null")?;
+        if count > 20_000_000 {
+            return Err("too many triangles".into());
+        }
+        let tris: Vec<[f32; 9]> = if triangles.is_null() || count == 0 {
+            Vec::new()
+        } else {
+            // SAFETY: `count` * 9 floats, the header's contract
+            unsafe { std::slice::from_raw_parts(triangles, count * 9) }.chunks_exact(9).map(|c| [c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]]).collect()
+        };
+        let stop = AtomicBool::new(false);
+        let user = Mutex::new(User(user));
+        let report = |stage: &str, done: usize, total: usize| {
+            let (Some(call), Ok(u), Ok(stage)) = (progress, user.lock(), CString::new(stage)) else { return };
+            // SAFETY: the caller's function with the caller's pointer
+            if unsafe { call(u.0, stage.as_ptr(), done, total) } != 0 {
+                stop.store(true, Ordering::SeqCst);
+            }
+        };
+        let cancel = || stop.load(Ordering::SeqCst);
+        f.mesh_around(resolution as usize, colors != 0, smooth, like, &tris, margin, &RenderOptions { progress: Some(&report), cancel: Some(&cancel) })
+    }))
+}
+
 /// # Safety
 /// `mesh` is a mesh of this library.
 #[no_mangle]

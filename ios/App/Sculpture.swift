@@ -1,6 +1,3 @@
-#if canImport(Arrr)
-import Arrr
-#endif
 import QuickLook
 import SceneKit
 import SwiftUI
@@ -171,7 +168,6 @@ final class Mesh: @unchecked Sendable {
     }
 }
 
-#if canImport(Arrr)
 extension Mesh {
     /// The mesh for the room view: the palette's colours as a strip
     /// picture the vertices point into by their palette position.
@@ -261,7 +257,6 @@ extension Sculptor {
         )
     }
 }
-#endif
 
 struct SculptureView: View {
     let studio: Studio
@@ -308,11 +303,9 @@ struct SculptureView: View {
                 }
                 if !sculptor.busy, sculptor.usdz != nil || !sculptor.files.isEmpty {
                     Section("The model") {
-                        #if canImport(Arrr)
                         if sculptor.mesh != nil {
                             Button("See it in your room", systemImage: "sofa") { inRoom = true }
                         }
-                        #endif
                         if let u = sculptor.usdz {
                             Button("See it in AR", systemImage: "arkit") { preview = u }
                             ShareLink(item: u) { Label("Share as USDZ", systemImage: "square.and.arrow.up") }
@@ -333,11 +326,9 @@ struct SculptureView: View {
                 }
             }
             .quickLookPreview($preview)
-            #if canImport(Arrr)
             .fullScreenCover(isPresented: $inRoom) {
                 sculptor.roomView(studio: studio) { inRoom = false }
             }
-            #endif
             .alert("3D model", isPresented: Binding(
                 get: { sculptor.error != nil },
                 set: { if !$0 { sculptor.error = nil } }

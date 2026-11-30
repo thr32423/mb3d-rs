@@ -5,12 +5,9 @@ options:
   bundleIdPrefix: io.github.thr32423
   deploymentTarget:
     iOS: "17.0"
-# arrr:packages (build.sh puts the Arrr package here when ios/Arrr is there:
-# the room view, a private package; without it the app has Quick Look's AR)
 targets:
   MB3D:
     type: application
-    # arrr:dependency
     platform: iOS
     # the UI tests run with the scheme's Test action (the workflow's
     # touch checks)

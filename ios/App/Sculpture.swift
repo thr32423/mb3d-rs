@@ -270,6 +270,34 @@ struct SculptureView: View {
     let close: () -> Void
     @State private var preview: URL?
     @State private var inRoom = false
+    /// what to open once the running trace is done
+    @State private var wanted: Showing?
+
+    private enum Showing { case room, quickLook }
+
+    /// The traced model is of the scene as it is now.
+    private var isCurrent: Bool {
+        guard let t = sculptor.tracedText else { return false }
+        return studio.currentScene?.text == t
+    }
+
+    private func trace() {
+        if let s = studio.currentScene { sculptor.trace(s, name: studio.title) }
+    }
+
+    /// Opens the model in the room or in Quick Look, tracing it first when
+    /// it is missing or of an earlier scene.
+    private func show(_ what: Showing) {
+        guard isCurrent else {
+            wanted = what
+            trace()
+            return
+        }
+        switch what {
+        case .room: inRoom = sculptor.mesh != nil
+        case .quickLook: preview = sculptor.usdz
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -296,30 +324,27 @@ struct SculptureView: View {
                     if sculptor.busy {
                         ProgressView(value: sculptor.progress ?? 0)
                         Text(sculptor.status).font(.caption).foregroundStyle(.secondary)
-                        Button("Stop", systemImage: "stop.fill", role: .destructive) { sculptor.stop() }
-                    } else {
-                        Button("Trace the object", systemImage: "cube.transparent") {
-                            if let s = studio.currentScene { sculptor.trace(s, name: studio.title) }
+                        Button("Stop", systemImage: "stop.fill", role: .destructive) {
+                            wanted = nil
+                            sculptor.stop()
                         }
-                        if !sculptor.status.isEmpty {
+                    } else {
+                        // (one tap: the object is traced first when there is
+                        // no model of the scene as it is now)
+                        Button("See it in your room", systemImage: "sofa") { show(.room) }
+                        Button("See it in AR", systemImage: "arkit") { show(.quickLook) }
+                        Button("Trace the object", systemImage: "cube.transparent") { trace() }
+                        if !sculptor.status.isEmpty, isCurrent {
                             Text(sculptor.status).font(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
-                if !sculptor.busy, sculptor.usdz != nil || !sculptor.files.isEmpty {
+                .disabled(studio.currentScene == nil)
+                // (the files of the scene as it is now only: after a change
+                // they would be the object from before)
+                if !sculptor.busy, isCurrent, sculptor.usdz != nil || !sculptor.files.isEmpty {
                     Section("The model") {
-                        // (the scene changed since: this model is of the one before)
-                        if let t = sculptor.tracedText, studio.currentScene?.text != t {
-                            Label("The scene has changed since this model was traced: trace the object again to see the new one.",
-                                  systemImage: "exclamationmark.triangle")
-                                .font(.callout)
-                                .foregroundStyle(.orange)
-                        }
-                        if sculptor.mesh != nil {
-                            Button("See it in your room", systemImage: "sofa") { inRoom = true }
-                        }
                         if let u = sculptor.usdz {
-                            Button("See it in AR", systemImage: "arkit") { preview = u }
                             ShareLink(item: u) { Label("Share as USDZ", systemImage: "square.and.arrow.up") }
                         }
                         ForEach(sculptor.files, id: \.self) { f in
@@ -338,6 +363,13 @@ struct SculptureView: View {
                 }
             }
             .quickLookPreview($preview)
+            .onChange(of: sculptor.busy) {
+                // (the trace asked for by a tap on "See it ...": open it)
+                if !sculptor.busy, let w = wanted {
+                    wanted = nil
+                    if isCurrent { show(w) }
+                }
+            }
             .fullScreenCover(isPresented: $inRoom) {
                 sculptor.roomView(studio: studio) { inRoom = false }
             }

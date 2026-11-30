@@ -509,4 +509,3 @@
 "Made smaller to fit: %lld cm" = "已缩小以适应：%lld 厘米";
 "Trace the object first." = "请先追踪物体。";
 "Nothing of the object is left there." = "那里没有留下物体的任何部分。";
-"The scene has changed since this model was traced: trace the object again to see the new one." = "自追踪此模型后场景已更改：请重新追踪物体以查看新的模型。";

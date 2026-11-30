@@ -509,4 +509,3 @@
 "Made smaller to fit: %lld cm" = "फिट होने के लिए छोटा किया गया: %lld सेमी";
 "Trace the object first." = "पहले वस्तु को ट्रेस करें।";
 "Nothing of the object is left there." = "वहाँ वस्तु का कुछ नहीं बचता।";
-"The scene has changed since this model was traced: trace the object again to see the new one." = "इस मॉडल के ट्रेस होने के बाद दृश्य बदल गया है: नया देखने के लिए वस्तु को फिर से ट्रेस करें।";

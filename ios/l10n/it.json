@@ -507,6 +507,5 @@
   "AR needs a real device.": "L’AR richiede un dispositivo reale.",
   "Made smaller to fit: %lld cm": "Rimpicciolito per farlo stare: %lld cm",
   "Trace the object first.": "Prima traccia l’oggetto.",
-  "Nothing of the object is left there.": "Lì non resta nulla dell’oggetto.",
-  "The scene has changed since this model was traced: trace the object again to see the new one.": "La scena è cambiata da quando è stato tracciato questo modello: traccia di nuovo l’oggetto per vedere quello nuovo."
+  "Nothing of the object is left there.": "Lì non resta nulla dell’oggetto."
 }

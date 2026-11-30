@@ -507,6 +507,5 @@
   "AR needs a real device.": "AR-க்கு உண்மையான சாதனம் தேவை.",
   "Made smaller to fit: %lld cm": "பொருந்த சிறிதாக்கப்பட்டது: %lld செ.மீ",
   "Trace the object first.": "முதலில் பொருளைத் தடமறியுங்கள்.",
-  "Nothing of the object is left there.": "அங்கே பொருளில் எதுவும் மீதமில்லை.",
-  "The scene has changed since this model was traced: trace the object again to see the new one.": "இந்த மாதிரி தடமறியப்பட்ட பிறகு காட்சி மாறியுள்ளது: புதியதைக் காண பொருளை மீண்டும் தடமறியுங்கள்."
+  "Nothing of the object is left there.": "அங்கே பொருளில் எதுவும் மீதமில்லை."
 }

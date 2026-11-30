@@ -509,4 +509,3 @@
 "Made smaller to fit: %lld cm" = "Kleiner gemaakt om te passen: %lld cm";
 "Trace the object first." = "Trace eerst het object.";
 "Nothing of the object is left there." = "Daar blijft niets van het object over.";
-"The scene has changed since this model was traced: trace the object again to see the new one." = "De scène is veranderd sinds dit model is getraceerd: trace het object opnieuw om het nieuwe te zien.";

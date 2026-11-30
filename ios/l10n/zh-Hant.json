@@ -507,6 +507,5 @@
   "AR needs a real device.": "AR 需要實體裝置。",
   "Made smaller to fit: %lld cm": "已縮小以配合：%lld 公分",
   "Trace the object first.": "請先追蹤物體。",
-  "Nothing of the object is left there.": "那裡沒有留下物體的任何部分。",
-  "The scene has changed since this model was traced: trace the object again to see the new one.": "自追蹤此模型後場景已變更：請重新追蹤物體以檢視新的模型。"
+  "Nothing of the object is left there.": "那裡沒有留下物體的任何部分。"
 }

@@ -392,6 +392,10 @@ struct ContentView: View {
                 Task { await studio.demo() }
             }
         }
+        // `-new FORMULA` (the build machine's screenshots): a new scene of it
+        if let f = Tour.argument("-new"), let start = Studio.starts.first(where: { $0.formula == f }) {
+            studio.newScene(start.name, formula: start.formula)
+        }
         if studio.selected == nil { studio.showScenes = true }
     }
 }

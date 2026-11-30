@@ -231,6 +231,27 @@ final class Studio {
         return b.id
     }
 
+    /// The formulas a new scene can start from (the engine frames each),
+    /// with the name shown for it.
+    static let starts: [(name: String, formula: String)] = [
+        ("Mandelbulb", "Integer Power"), ("Amazing Box", "Amazing Box"), ("Bulbox", "Bulbox"),
+        ("Quaternion Julia", "Quaternion"), ("Tricorn", "Tricorn"), ("Folding Int Pow", "Folding Int Pow"),
+        ("Aexion C", "Aexion C"),
+    ]
+
+    /// A new scene of a formula among the user's scenes (named after it),
+    /// opened at once.
+    func newScene(_ name: String, formula: String) {
+        do {
+            let dest = Library.freeName(name, "m3p")
+            try FractalScene.preset(formula).saveM3P(to: dest)
+            myScenes = Library.scenes()
+            open(dest)
+        } catch {
+            self.error = "\(error)"
+        }
+    }
+
     /// A copy of one of the user's scenes beside it.
     func duplicate(_ url: URL) {
         let dest = Library.freeName(url.deletingPathExtension().lastPathComponent, url.pathExtension)

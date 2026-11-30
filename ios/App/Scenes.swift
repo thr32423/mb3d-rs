@@ -126,6 +126,17 @@ struct ScenesView: View {
                     Button("Close") { dismiss() }
                 }
                 ToolbarItemGroup(placement: .primaryAction) {
+                    // a new scene from one of the start formulas
+                    Menu("New scene", systemImage: "plus") {
+                        ForEach(Studio.starts, id: \.formula) { start in
+                            Button {
+                                studio.newScene(start.name, formula: start.formula)
+                                dismiss()
+                            } label: {
+                                Text(verbatim: start.name)
+                            }
+                        }
+                    }
                     Button("Paste parameters", systemImage: "doc.on.clipboard") {
                         studio.pasteParameters()
                         dismiss()

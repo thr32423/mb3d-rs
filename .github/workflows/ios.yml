@@ -243,6 +243,13 @@ jobs:
             xcrun simctl io "$udid" screenshot "screens/iphone-$name.png"
           }
           shot start 40
+          # New scene: each start formula as the menu makes it
+          for f in "Integer Power" "Amazing Box" "Quaternion"; do
+            xcrun simctl terminate "$udid" io.github.thr32423.orbittrap || true
+            xcrun simctl launch "$udid" io.github.thr32423.orbittrap -new "$f"
+            sleep 40
+            xcrun simctl io "$udid" screenshot "screens/iphone-new-${f// /-}.png"
+          done
           for page in picture fractal formulas lighting colours effects ground; do shot "page-$page" 25 -page "$page"; done
           for sheet in variations animation model curves; do shot "sheet-$sheet" 60 -sheet "$sheet"; done
           xcrun simctl terminate "$udid" io.github.thr32423.orbittrap || true

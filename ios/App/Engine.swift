@@ -167,6 +167,13 @@ final class FractalScene: @unchecked Sendable {
         return FractalScene(p)
     }
 
+    /// A new scene of a formula, with a camera that shows it (the engine's
+    /// start scene for that formula).
+    static func preset(_ formula: String) throws -> FractalScene {
+        guard let p = formula.withCString({ mb3d_preset($0) }) else { throw EngineError(Engine.lastError()) }
+        return FractalScene(p)
+    }
+
     /// A scene from its whole text (as `text` gives it).
     convenience init(text: String) throws {
         guard let p = text.withCString({ mb3d_open_text($0) }) else { throw EngineError(Engine.lastError()) }

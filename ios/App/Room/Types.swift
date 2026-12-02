@@ -48,13 +48,13 @@ public struct ArrrRoom: Sendable {
 /// The view's texts, for the app to translate.
 public struct ArrrLabels: Sendable {
     public var close = "Close"
-    public var scan = "Move the device slowly to scan the room, then tap where the object should stand."
+    public var scan = "Move the device slowly so it can see the surfaces around you, then tap where the object should stand."
     public var noSurface = "No surface found there."
     public var fit = "Fit to the free space"
-    public var shape = "Shape around the room"
-    public var shaping = "Shaping around the room…"
-    public var roomPicture = "Room as background picture"
-    public var pictureTaken = "The room's picture is now the background."
+    public var shape = "Shape around what is there"
+    public var shaping = "Shaping around what is there…"
+    public var roomPicture = "Camera picture as background"
+    public var pictureTaken = "The camera's picture is now the background."
     public var needsDevice = "AR needs a real device."
     public var madeSmaller: @Sendable (Int) -> String = { "Made smaller to fit: \($0) cm" }
 

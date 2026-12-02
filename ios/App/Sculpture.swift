@@ -185,13 +185,13 @@ extension Sculptor {
     func roomView(studio: Studio, close: @escaping () -> Void) -> some View {
         var labels = ArrrLabels()
         labels.close = String(localized: "Close")
-        labels.scan = String(localized: "Move the device slowly to scan the room, then tap where the object should stand.")
+        labels.scan = String(localized: "Move the device slowly so it can see the surfaces around you, then tap where the object should stand.")
         labels.noSurface = String(localized: "No surface found there.")
         labels.fit = String(localized: "Fit to the free space")
-        labels.shape = String(localized: "Shape around the room")
-        labels.shaping = String(localized: "Shaping around the room…")
-        labels.roomPicture = String(localized: "Room as background picture")
-        labels.pictureTaken = String(localized: "The room's picture is now the scene's background.")
+        labels.shape = String(localized: "Shape around what is there")
+        labels.shaping = String(localized: "Shaping around what is there…")
+        labels.roomPicture = String(localized: "Camera picture as background")
+        labels.pictureTaken = String(localized: "The camera's picture is now the scene's background.")
         labels.needsDevice = String(localized: "AR needs a real device.")
         labels.madeSmaller = { cm in String(localized: "Made smaller to fit: \(cm) cm") }
         let (like, scene) = (mesh, traced)

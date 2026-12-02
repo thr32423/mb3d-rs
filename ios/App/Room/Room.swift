@@ -26,8 +26,14 @@ final class RoomController: NSObject, ObservableObject {
     private let labels: ArrrLabels
 
     private weak var view: ARView?
+    /// holds the model, its shadow's catcher and the sun
+    private let anchor = AnchorEntity(world: SIMD3<Float>(repeating: 0))
     /// moved, turned and scaled; holds the model
     private let holder = Entity()
+    /// the surface the model stands on, unseen, catching its shadow (on
+    /// devices without LiDAR the room has no surfaces of its own for it)
+    private let catcher = ModelEntity(mesh: .generatePlane(width: 1, depth: 1),
+                                      materials: [OcclusionMaterial(receivesDynamicLighting: true)])
     private var model: ModelEntity?
     /// the model's box in its own coordinates
     private var center = SIMD3<Float>(repeating: 0)
@@ -72,6 +78,13 @@ final class RoomController: NSObject, ObservableObject {
             c.frameSemantics.insert(.personSegmentationWithDepth)
         }
         v.session.run(c)
+        // a sun from above, a little from the side: the model's shadow on
+        // the floor and in its own folds, on top of the room's light
+        let sun = DirectionalLight()
+        sun.light.intensity = 1500
+        sun.shadow = DirectionalLightComponent.Shadow(maximumDistance: 5, depthBias: 1)
+        sun.look(at: .zero, from: SIMD3(0.5, 2, 0.7), relativeTo: nil)
+        anchor.addChild(sun)
         v.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(_:))))
         v.addGestureRecognizer(UIPinchGestureRecognizer(target: self, action: #selector(pinched(_:))))
         v.addGestureRecognizer(UIRotationGestureRecognizer(target: self, action: #selector(turned(_:))))
@@ -177,8 +190,8 @@ final class RoomController: NSObject, ObservableObject {
     private func place() {
         guard let view, let hit, model != nil else { return }
         if holder.parent == nil {
-            let anchor = AnchorEntity(world: SIMD3<Float>(repeating: 0))
             anchor.addChild(holder)
+            anchor.addChild(catcher)
             view.scene.addAnchor(anchor)
         }
         var s = unit * userScale
@@ -195,6 +208,10 @@ final class RoomController: NSObject, ObservableObject {
         holder.scale = SIMD3(repeating: s)
         holder.orientation = simd_quatf(angle: yaw, axis: SIMD3(0, 1, 0))
         holder.position = hit.point + n * (half + 0.005)
+        // (wide enough for the shadow of a sun from the side)
+        catcher.scale = SIMD3(repeating: max(extent.x, extent.y, extent.z) * s * 4)
+        catcher.orientation = simd_quatf(from: SIMD3(0, 1, 0), to: n)
+        catcher.position = hit.point + n * 0.002
         isPlaced = true
         status = note
     }

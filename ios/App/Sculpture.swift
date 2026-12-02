@@ -1,14 +1,13 @@
-import QuickLook
-import SceneKit
 import SwiftUI
+import UIKit
 
-/// The BulbTracer: the object as a triangle mesh, seen in AR (USDZ in
-/// Quick Look) or shared as OBJ, PLY or STL for 3D printing and other
-/// programs.
+/// The BulbTracer: the object as a triangle mesh, seen in the room (AR) or
+/// shared as USDZ, OBJ, PLY or STL for 3D printing and other programs.
 @MainActor
 @Observable
 final class Sculptor {
-    var resolution = 192
+    /// (512: about as fine as the picture of the object)
+    var resolution = 512
     var colours = true
     var smoothing = 2
     /// the model's size in AR, in metres
@@ -17,8 +16,6 @@ final class Sculptor {
     var progress: Double?
     var status = ""
     var error: String?
-    var usdz: URL?
-    var files: [URL] = []
     /// the traced mesh and its scene (the room view shapes the object
     /// around the room from them)
     @ObservationIgnored private(set) var mesh: Mesh?
@@ -26,6 +23,11 @@ final class Sculptor {
     /// the traced scene's text: the model is of the scene on screen only
     /// while the two are the same
     private(set) var tracedText: String?
+    /// the files' name
+    @ObservationIgnored private var name = "model"
+    /// the model's files written so far, by extension (written when asked
+    /// for: at high detail each is hundreds of megabytes)
+    @ObservationIgnored private var written: [String: URL] = [:]
     @ObservationIgnored private var job: RenderJob?
 
     var busy: Bool { job != nil }
@@ -40,11 +42,11 @@ final class Sculptor {
             }
         }
         self.job = job
-        usdz = nil
-        files = []
         mesh = nil
         traced = nil
         tracedText = nil
+        written = [:]
+        self.name = name
         progress = 0
         status = String(localized: "Tracing")
         let (res, col, smooth, size) = (resolution, colours, smoothing, size)
@@ -52,28 +54,15 @@ final class Sculptor {
             do {
                 let mesh = try Mesh(tracing: s, resolution: res, colours: col, smoothing: smooth, size: size, job: job)
                 guard mesh.faceCount > 0 else { throw EngineError(String(localized: "No surface found: the object may be bigger than the view.")) }
-                let dir = FileManager.default.temporaryDirectory.appendingPathComponent("mesh-\(UUID().uuidString)")
-                try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-                var out: [URL] = []
-                for ext in ["obj", "ply", "stl"] {
-                    let u = dir.appendingPathComponent(name).appendingPathExtension(ext)
-                    try mesh.save(to: u)
-                    out.append(u)
-                }
-                let u = dir.appendingPathComponent(name).appendingPathExtension("usdz")
-                try mesh.scene().write(to: u, options: nil, delegate: nil, progressHandler: nil)
                 let faces = mesh.faceCount
-                let ready = out
                 await MainActor.run { [weak self] in
                     guard let self, self.job === job else { return }
                     self.job = nil
                     self.progress = nil
                     self.status = String(localized: "\(faces.formatted()) triangles")
-                    self.files = ready
                     self.mesh = mesh
                     self.traced = s
                     self.tracedText = s.text
-                    self.usdz = FileManager.default.fileExists(atPath: u.path) ? u : nil
                 }
             } catch {
                 await MainActor.run { [weak self] in
@@ -85,6 +74,23 @@ final class Sculptor {
                 }
             }
         }
+    }
+
+    /// The model as a file of the type `ext` (usdz, obj, ply, stl),
+    /// written the first time it is asked for.
+    func file(_ ext: String) async throws -> URL {
+        if let u = written[ext], FileManager.default.fileExists(atPath: u.path) { return u }
+        guard let mesh else { throw EngineError(String(localized: "Trace the object first.")) }
+        let name = self.name
+        let u = try await Task.detached(priority: .userInitiated) { () throws -> URL in
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("mesh-\(UUID().uuidString)")
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            let u = dir.appendingPathComponent(name).appendingPathExtension(ext)
+            try mesh.save(to: u)
+            return u
+        }.value
+        written[ext] = u
+        return u
     }
 
     func stop() {
@@ -135,47 +141,16 @@ final class Mesh: @unchecked Sendable {
     var vertexCount: Int { Int(mb3d_mesh_vertex_count(ptr)) }
     var faceCount: Int { Int(mb3d_mesh_face_count(ptr)) }
 
-    /// OBJ, PLY or STL by the file's extension.
+    /// OBJ, PLY, STL or USDZ by the file's extension (USDZ with the
+    /// palette's colours as a picture: Quick Look shows no vertex colours).
     func save(to url: URL) throws {
         if url.path.withCString({ mb3d_mesh_save(ptr, $0) }) != 0 { throw EngineError(Engine.lastError()) }
-    }
-
-    /// A SceneKit scene of the mesh (vertex colours when traced with them).
-    func scene() -> SCNScene {
-        let n = vertexCount
-        let f = faceCount
-        let v = Data(bytes: mb3d_mesh_vertices(ptr), count: n * 3 * 4)
-        let nm = Data(bytes: mb3d_mesh_normals(ptr), count: n * 3 * 4)
-        let idx = Data(bytes: mb3d_mesh_faces(ptr), count: f * 3 * 4)
-        var sources = [
-            SCNGeometrySource(data: v, semantic: .vertex, vectorCount: n, usesFloatComponents: true,
-                              componentsPerVector: 3, bytesPerComponent: 4, dataOffset: 0, dataStride: 12),
-            SCNGeometrySource(data: nm, semantic: .normal, vectorCount: n, usesFloatComponents: true,
-                              componentsPerVector: 3, bytesPerComponent: 4, dataOffset: 0, dataStride: 12),
-        ]
-        if let c = mb3d_mesh_colors(ptr) {
-            // red, green, blue, palette position: the first three
-            sources.append(SCNGeometrySource(data: Data(bytes: c, count: n * 4 * 4), semantic: .color, vectorCount: n,
-                                             usesFloatComponents: true, componentsPerVector: 3, bytesPerComponent: 4,
-                                             dataOffset: 0, dataStride: 16))
-        }
-        let element = SCNGeometryElement(data: idx, primitiveType: .triangles, primitiveCount: f, bytesPerIndex: 4)
-        let geometry = SCNGeometry(sources: sources, elements: [element])
-        let m = SCNMaterial()
-        m.lightingModel = .physicallyBased
-        m.diffuse.contents = mb3d_mesh_colors(ptr) == nil ? UIColor(white: 0.8, alpha: 1) : UIColor.white
-        m.roughness.contents = 0.5
-        m.isDoubleSided = true
-        geometry.materials = [m]
-        let scene = SCNScene()
-        scene.rootNode.addChildNode(SCNNode(geometry: geometry))
-        return scene
     }
 }
 
 extension Mesh {
-    /// The mesh for the room view: the palette's colours as a strip
-    /// picture the vertices point into by their palette position.
+    /// The mesh for the room view, with the engine's picture of its
+    /// colours (RealityKit shows no vertex colours).
     func arrr() -> ArrrMesh {
         let n = vertexCount
         let f = faceCount
@@ -185,45 +160,20 @@ extension Mesh {
         }
         var out = ArrrMesh(positions: vectors(mb3d_mesh_vertices(ptr)), normals: vectors(mb3d_mesh_normals(ptr)),
                            indices: Array(UnsafeBufferPointer(start: mb3d_mesh_faces(ptr), count: f * 3)))
-        guard let c = mb3d_mesh_colors(ptr), n > 0 else { return out }
-        var lo = Float.greatestFiniteMagnitude
-        var hi = -Float.greatestFiniteMagnitude
-        for i in 0..<n where c[i * 4 + 3].isFinite {
-            lo = min(lo, c[i * 4 + 3])
-            hi = max(hi, c[i * 4 + 3])
-        }
-        guard lo <= hi else { return out }
-        let span = max(hi - lo, 1e-9)
-        let bins = 256
-        var sums = [SIMD3<Float>](repeating: SIMD3(repeating: 0), count: bins)
-        var counts = [Float](repeating: 0, count: bins)
-        var uvs = [SIMD2<Float>](repeating: SIMD2(0.5, 0.5), count: n)
-        for i in 0..<n {
-            let t = c[i * 4 + 3].isFinite ? (c[i * 4 + 3] - lo) / span : 0
-            let b = min(bins - 1, max(0, Int(t * Float(bins))))
-            sums[b] += SIMD3(c[i * 4], c[i * 4 + 1], c[i * 4 + 2])
-            counts[b] += 1
-            uvs[i] = SIMD2((Float(b) + 0.5) / Float(bins), 0.5)
-        }
-        // (a bin without vertices takes its nearest neighbour's colour)
-        let filled = (0..<bins).filter { counts[$0] > 0 }
-        var pixels = [UInt8](repeating: 255, count: bins * 4)
-        for b in 0..<bins {
-            guard let from = filled.min(by: { abs($0 - b) < abs($1 - b) }) else { break }
-            let colour = sums[from] / counts[from]
-            for k in 0..<3 {
-                pixels[b * 4 + k] = UInt8(min(255, max(0, (colour[k] * 255).rounded())))
-            }
-        }
-        let image = pixels.withUnsafeMutableBytes { raw -> CGImage? in
-            CGContext(data: raw.baseAddress, width: bins, height: 1, bitsPerComponent: 8, bytesPerRow: bins * 4,
-                      space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
-                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)?.makeImage()
-        }
-        if let image {
-            out.uvs = uvs
-            out.baseColor = image
-        }
+        // the engine's picture of the colours: the palette along it, darker
+        // towards the top for the crevices
+        var w = 0
+        var h = 0
+        guard n > 0, let map = mb3d_mesh_colour_map(ptr, &w, &h), let places = mb3d_mesh_colour_places(ptr), w > 0, h > 0,
+              let provider = CGDataProvider(data: Data(bytes: map, count: w * h * 4) as CFData),
+              let image = CGImage(width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: w * 4,
+                                  space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
+                                  bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        else { return out }
+        // (RealityKit counts the picture's places from the bottom)
+        out.uvs = (0..<n).map { SIMD2(places[$0 * 2], 1 - places[$0 * 2 + 1]) }
+        out.baseColor = image
         return out
     }
 }
@@ -268,12 +218,17 @@ struct SculptureView: View {
     @Bindable var sculptor: Sculptor
     /// (in the panel beside the picture)
     let close: () -> Void
-    @State private var preview: URL?
     @State private var inRoom = false
-    /// what to open once the running trace is done
-    @State private var wanted: Showing?
+    /// open the room once the running trace is done
+    @State private var wanted = false
+    /// the file being written for sharing, and the one to share
+    @State private var writing: String?
+    @State private var sharing: SharedFile?
 
-    private enum Showing { case room, quickLook }
+    private struct SharedFile: Identifiable {
+        let url: URL
+        var id: URL { url }
+    }
 
     /// The traced model is of the scene as it is now.
     private var isCurrent: Bool {
@@ -285,17 +240,26 @@ struct SculptureView: View {
         if let s = studio.currentScene { sculptor.trace(s, name: studio.title) }
     }
 
-    /// Opens the model in the room or in Quick Look, tracing it first when
-    /// it is missing or of an earlier scene.
-    private func show(_ what: Showing) {
+    /// Opens the model in the room, tracing it first when it is missing or
+    /// of an earlier scene.
+    private func show() {
         guard isCurrent else {
-            wanted = what
+            wanted = true
             trace()
             return
         }
-        switch what {
-        case .room: inRoom = sculptor.mesh != nil
-        case .quickLook: preview = sculptor.usdz
+        inRoom = sculptor.mesh != nil
+    }
+
+    private func share(_ ext: String) {
+        writing = ext
+        Task {
+            do {
+                sharing = SharedFile(url: try await sculptor.file(ext))
+            } catch {
+                sculptor.error = "\(error)"
+            }
+            writing = nil
         }
     }
 
@@ -325,14 +289,13 @@ struct SculptureView: View {
                         ProgressView(value: sculptor.progress ?? 0)
                         Text(sculptor.status).font(.caption).foregroundStyle(.secondary)
                         Button("Stop", systemImage: "stop.fill", role: .destructive) {
-                            wanted = nil
+                            wanted = false
                             sculptor.stop()
                         }
                     } else {
                         // (one tap: the object is traced first when there is
                         // no model of the scene as it is now)
-                        Button("See it in your room", systemImage: "sofa") { show(.room) }
-                        Button("See it in AR", systemImage: "arkit") { show(.quickLook) }
+                        Button("See it in AR", systemImage: "arkit") { show() }
                         Button("Trace the object", systemImage: "cube.transparent") { trace() }
                         if !sculptor.status.isEmpty, isCurrent {
                             Text(sculptor.status).font(.caption).foregroundStyle(.secondary)
@@ -342,15 +305,21 @@ struct SculptureView: View {
                 .disabled(studio.currentScene == nil)
                 // (the files of the scene as it is now only: after a change
                 // they would be the object from before)
-                if !sculptor.busy, isCurrent, sculptor.usdz != nil || !sculptor.files.isEmpty {
+                if !sculptor.busy, isCurrent {
                     Section("The model") {
-                        if let u = sculptor.usdz {
-                            ShareLink(item: u) { Label("Share as USDZ", systemImage: "square.and.arrow.up") }
-                        }
-                        ForEach(sculptor.files, id: \.self) { f in
-                            ShareLink(item: f) {
-                                Label("Share as \(f.pathExtension.uppercased())", systemImage: "square.and.arrow.up")
+                        ForEach(["usdz", "obj", "ply", "stl"], id: \.self) { ext in
+                            Button {
+                                share(ext)
+                            } label: {
+                                HStack {
+                                    Label("Share as \(ext.uppercased())", systemImage: "square.and.arrow.up")
+                                    if writing == ext {
+                                        Spacer()
+                                        ProgressView()
+                                    }
+                                }
                             }
+                            .disabled(writing != nil)
                         }
                     }
                 }
@@ -362,16 +331,18 @@ struct SculptureView: View {
                     Button("Close", systemImage: "xmark", action: close)
                 }
             }
-            .quickLookPreview($preview)
             .onChange(of: sculptor.busy) {
                 // (the trace asked for by a tap on "See it ...": open it)
-                if !sculptor.busy, let w = wanted {
-                    wanted = nil
-                    if isCurrent { show(w) }
+                if !sculptor.busy, wanted {
+                    wanted = false
+                    if isCurrent { show() }
                 }
             }
             .fullScreenCover(isPresented: $inRoom) {
                 sculptor.roomView(studio: studio) { inRoom = false }
+            }
+            .sheet(item: $sharing) { f in
+                ShareSheet(url: f.url)
             }
             .alert("3D model", isPresented: Binding(
                 get: { sculptor.error != nil },
@@ -383,4 +354,15 @@ struct SculptureView: View {
             }
         }
     }
+}
+
+/// The system's share sheet for a file.
+private struct ShareSheet: UIViewControllerRepresentable {
+    let url: URL
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: [url], applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }

@@ -1154,6 +1154,39 @@ pub unsafe extern "C" fn mb3d_mesh_colors(mesh: *const Mesh3D) -> *const f32 {
     mesh_ref(mesh).and_then(|m| m.colors()).map_or(std::ptr::null(), |c| c.as_ptr().cast())
 }
 
+/// The colours as a picture for AR (which shows no vertex colours): its
+/// RGBA rows from the top, `width` and `height` set; the palette along it,
+/// darker towards the top for the crevices.  NULL without colours; valid
+/// while the mesh lives.
+///
+/// # Safety
+/// `mesh` is a mesh of this library; `width` and `height` are null or
+/// point to writable sizes.
+#[no_mangle]
+pub unsafe extern "C" fn mb3d_mesh_colour_map(mesh: *const Mesh3D, width: *mut usize, height: *mut usize) -> *const u8 {
+    let Some((w, h, rgba, _)) = mesh_ref(mesh).and_then(|m| m.colour_map()) else { return std::ptr::null() };
+    // SAFETY: null or writable, the header's contract
+    unsafe {
+        if let Some(p) = width.as_mut() {
+            *p = w;
+        }
+        if let Some(p) = height.as_mut() {
+            *p = h;
+        }
+    }
+    rgba.as_ptr()
+}
+
+/// 2 floats per vertex: its place on mb3d_mesh_colour_map's picture (0..1
+/// from the left and from the top), or NULL without colours.
+///
+/// # Safety
+/// `mesh` is a mesh of this library.
+#[no_mangle]
+pub unsafe extern "C" fn mb3d_mesh_colour_places(mesh: *const Mesh3D) -> *const f32 {
+    mesh_ref(mesh).and_then(|m| m.colour_map()).map_or(std::ptr::null(), |(_, _, _, uv)| uv.as_ptr().cast())
+}
+
 /// Three vertex numbers (from 0) per triangle; valid while the mesh lives.
 ///
 /// # Safety
@@ -1163,7 +1196,7 @@ pub unsafe extern "C" fn mb3d_mesh_faces(mesh: *const Mesh3D) -> *const u32 {
     mesh_ref(mesh).map_or(std::ptr::null(), |m| m.faces().as_ptr().cast())
 }
 
-/// Writes the mesh as OBJ, PLY or STL (by the path's extension).
+/// Writes the mesh as OBJ, PLY, STL or USDZ (by the path's extension).
 ///
 /// # Safety
 /// `mesh` is a mesh of this library; `path` a zero-terminated text.

@@ -16,7 +16,7 @@ USAGE:
     mb3d animate ANIMATION | KEYFRAME_FILES... [OPTIONS]           render an animation
     mb3d batch FILES... | --list LISTFILE [OPTIONS]                render many files
     mb3d voxel FILE [OPTIONS]                                      voxel slices (PNG stack)
-    mb3d mesh FILE -o mesh.obj|.ply|.stl [OPTIONS]                 triangle mesh
+    mb3d mesh FILE -o mesh.obj|.ply|.stl|.usdz [OPTIONS]                 triangle mesh
     mb3d splat FILE -o splats.ply [OPTIONS]                        Gaussian splats (Blender, splat viewers)
     mb3d mutagen FILE [-o DIR] [OPTIONS]                           random variations
     mb3d montecarlo FILE [-o image.png] [OPTIONS]                  path traced image
@@ -2228,11 +2228,12 @@ USAGE:
 The distance estimate is sampled on a grid of N x N x N steps in a cube around
 the scene middle (2.2 / (zoom * scale) scene units wide), and marching cubes
 builds the surface where the DE is 1 / sharpness steps. OUTPUT is .obj or .ply
-(as MB3D writes them, with normals and optional vertex colours) or binary .stl.
+(as MB3D writes them, with normals and optional vertex colours), binary .stl
+or .usdz (for AR on Apple devices; the colours as a picture of the palette).
 The mesh is centred and scaled to size 1.
 
 OPTIONS:
-    -o, --output <FILE>      Output mesh (.obj, .ply, .stl)
+    -o, --output <FILE>      Output mesh (.obj, .ply, .stl, .usdz)
         --resolution <N>     Grid steps per side (default 128; time and size grow with N^3)
         --sharpness <F>      Surface sharpness (default 0.5; larger = closer to the
                              surface, more detail)
@@ -2307,10 +2308,10 @@ fn mesh_cmd(argv: &[String]) -> Result<(), String> {
     }
     let file = file.ok_or_else(|| format!("no parameter file given\n\n{MESH_USAGE}"))?;
     args_read();
-    let out = out.ok_or("no output file given (-o mesh.obj / .ply / .stl)")?;
+    let out = out.ok_or("no output file given (-o mesh.obj / .ply / .stl / .usdz)")?;
     let ext = std::path::Path::new(&out).extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
-    if !["obj", "ply", "stl"].contains(&ext.as_str()) {
-        return Err(format!("{out}: use .obj, .ply or .stl"));
+    if !["obj", "ply", "stl", "usdz"].contains(&ext.as_str()) {
+        return Err(format!("{out}: use .obj, .ply, .stl or .usdz"));
     }
     let scene = load_for_export(&file, &overrides, quiet)?;
     if !quiet {

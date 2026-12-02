@@ -1632,9 +1632,10 @@ final class Studio {
         if let s = scene { sculptor.trace(s, name: "model") }
         try? await Task.sleep(for: .milliseconds(300))
         while sculptor.busy { try? await Task.sleep(for: .milliseconds(300)) }
-        print("MB3D demo: mesh \(sculptor.status) \(sculptor.error ?? ""), usdz \(sculptor.usdz != nil)")
-        keep(sculptor.usdz)
-        keep(sculptor.files.first)
+        let usdz = try? await sculptor.file("usdz")
+        print("MB3D demo: mesh \(sculptor.status) \(sculptor.error ?? ""), usdz \(usdz != nil)")
+        keep(usdz)
+        keep(try? await sculptor.file("obj"))
         // phase 4: a Monte Carlo render of 3 passes (montecarlo.png)
         status = String(localized: "Monte Carlo")
         renderMonteCarlo(maxPasses: 3)

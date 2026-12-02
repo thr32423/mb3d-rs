@@ -26,6 +26,11 @@ fn crc32(table: &[u32; 256], data: &[u8]) -> u32 {
     c ^ 0xFFFF_FFFF
 }
 
+/// The CRC-32 of `data` (as PNG chunks and zip entries carry it).
+pub(crate) fn crc32_of(data: &[u8]) -> u32 {
+    crc32(&crc32_table(), data)
+}
+
 fn adler32(data: &[u8]) -> u32 {
     let (mut a, mut b) = (1u32, 0u32);
     for chunk in data.chunks(5552) {

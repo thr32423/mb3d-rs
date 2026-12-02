@@ -505,15 +505,31 @@ pub struct Mesh3D {
     /// how the mesh lies in the trace's grid ([`Fractal::mesh_around`]
     /// lays its mesh the same)
     placing: crate::mesh::Placing,
+    /// the cube it was traced in
+    fit: MeshFit,
+    /// the colours as a picture: width, height, RGBA, the place of each
+    /// vertex on it ([`crate::mesh::Mesh::colour_map`])
+    map: Option<(usize, usize, Vec<u8>, Vec<[f32; 2]>)>,
+}
+
+/// The cube of a mesh trace in the BulbTracer's default cube: its middle
+/// from the default's (scene units) and its side as a part of it.
+#[derive(Clone, Copy, Debug)]
+struct MeshFit {
+    offset: [f64; 3],
+    part: f64,
 }
 
 impl Fractal {
-    /// Traces the object in a `resolution`³ grid of the BulbTracer's
-    /// default cube, with the palette's colours when `colors`, `smooth`
-    /// smoothing passes; centred with its largest side `size` long when
-    /// `size` > 0.
+    /// Traces the object in a `resolution`³ grid, with the palette's
+    /// colours when `colors`, `smooth` smoothing passes; centred with its
+    /// largest side `size` long when `size` > 0.  The object is traced as
+    /// the picture shows it: the cube (the BulbTracer's default one) is
+    /// made as small as the object allows and stands as the picture does
+    /// (y is up, z towards the viewer), the surface lies half a grid cell
+    /// off the object, the colours are the surface's, and the object ends
+    /// at the scene's ground.
     pub fn mesh(&self, resolution: usize, colors: bool, smooth: u32, size: f64, opt: &RenderOptions) -> Result<Mesh3D, String> {
-        let mp = crate::mesh::MeshParams { resolution: resolution.clamp(8, 2048), colors, smooth, ..Default::default() };
         let threads = std::thread::available_parallelism().map_or(4, |n| n.get());
         let progress = |done: usize, total: usize| {
             if let Some(p) = opt.progress {
@@ -521,7 +537,9 @@ impl Fractal {
             }
         };
         let cancel = || opt.cancel.is_some_and(|c| c());
-        let (mut mesh, mut placing) = crate::mesh::trace_placed(&self.scene, &mp, threads, &progress, &cancel, None, None)?;
+        let fit = self.mesh_fit(threads, &cancel);
+        let (scene, mp) = self.mesh_setup(&fit, resolution, colors, smooth)?;
+        let (mut mesh, mut placing) = crate::mesh::trace_placed(&scene, &mp, threads, &progress, &cancel, None, None)?;
         if cancel() {
             return Err("cancelled".into());
         }
@@ -530,7 +548,115 @@ impl Fractal {
             placing = placing.then(shift, scale);
         }
         let normals = mesh.normals();
-        Ok(Mesh3D { mesh, normals, placing })
+        let map = mesh.colour_map();
+        Ok(Mesh3D { mesh, normals, placing, fit, map })
+    }
+
+    /// The trace's axes in the scene: x to the picture's right, y up, z
+    /// towards the viewer.  With a ground, up is away from it and the
+    /// other two lie on it.
+    fn mesh_axes(&self) -> crate::math::Mat3 {
+        let unit = |v: [f64; 3]| {
+            let l = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+            (l > 1e-300).then(|| v.map(|c| c / l))
+        };
+        let cross = |a: [f64; 3], b: [f64; 3]| [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+        let dot = |a: [f64; 3], b: [f64; 3]| a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        let vg = self.scene.vgrads;
+        let (Some(right), Some(down), Some(ahead)) = (unit(vg[0]), unit(vg[1]), unit(vg[2])) else {
+            return [[1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]];
+        };
+        let mut up = down.map(|c| -c);
+        let mut back = ahead.map(|c| -c);
+        if let Some(g) = &self.scene.ground {
+            let mut n = [0.0; 3];
+            n[g.axis as usize % 3] = 1.0;
+            // (the side the picture's top, or seen from above its viewer, is on)
+            let side = if dot(n, up).abs() > 1e-6 { dot(n, up) } else { dot(n, back) };
+            up = if side < 0.0 { n.map(|c| -c) } else { n };
+            // towards the viewer, along the ground (looking straight down:
+            // the picture's bottom)
+            let flat = |v: [f64; 3]| unit([0, 1, 2].map(|k| v[k] - dot(v, up) * up[k]));
+            back = flat(back).filter(|b| dot(*b, ahead) < -0.05).or_else(|| flat(down)).unwrap_or(back);
+        }
+        let right = unit(cross(up, back)).unwrap_or(right);
+        [right, up, cross(right, up)]
+    }
+
+    /// The cube around the object: a coarse trace of the BulbTracer's
+    /// default cube (with a thick surface, so that thin parts count) and
+    /// the box of what it finds above the ground.  The default cube where
+    /// nothing is found or the object fills it.
+    fn mesh_fit(&self, threads: usize, cancel: &(dyn Fn() -> bool + Sync)) -> MeshFit {
+        let whole = MeshFit { offset: [0.0; 3], part: 1.0 };
+        let mp = crate::mesh::MeshParams { resolution: 48, sharpness: 0.3, axes: Some(self.mesh_axes()), ..Default::default() };
+        let Ok((mesh, placing)) = crate::mesh::trace_placed(&self.scene, &mp, threads, &|_, _| {}, cancel, None, None) else { return whole };
+        if mesh.vertices.is_empty() {
+            return whole;
+        }
+        let (mut lo, mut hi) = ([f64::MAX; 3], [f64::MIN; 3]);
+        for v in &mesh.vertices {
+            let g = placing.grid(*v);
+            for k in 0..3 {
+                lo[k] = lo[k].min(g[k]);
+                hi[k] = hi[k].max(g[k]);
+            }
+        }
+        // a grid unit of the default cube in scene units (as the sampler's)
+        let unit = 2.2 / (self.scene.zoom * mp.scale * 99.0);
+        if let Some(h) = self.mesh_ground() {
+            lo[1] = lo[1].max(50.0 + h / unit);
+            if lo[1] >= hi[1] {
+                return whole;
+            }
+        }
+        let side = (0..3).map(|k| hi[k] - lo[k]).fold(0.0, f64::max) * 1.08 + 2.0;
+        if side.is_nan() || side >= 90.0 {
+            return whole;
+        }
+        MeshFit { offset: [0, 1, 2].map(|k| ((lo[k] + hi[k]) * 0.5 - 50.0) * unit), part: side.max(1.0) / 100.0 }
+    }
+
+    /// How high the scene's ground lies over the scene's middle, along the
+    /// trace's up axis (scene units).
+    fn mesh_ground(&self) -> Option<f64> {
+        let g = self.scene.ground.as_ref()?;
+        let k = g.axis as usize % 3;
+        Some((g.pos - self.scene.mid[k]) * self.mesh_axes()[1][k])
+    }
+
+    /// The scene and the settings of a trace in a fitted cube.
+    fn mesh_setup(&self, fit: &MeshFit, resolution: usize, colors: bool, smooth: u32) -> Result<(crate::scene::Scene, crate::mesh::MeshParams), String> {
+        let mut scene = self.scene.clone();
+        // (the zoom makes the cube smaller and the distance estimate's
+        // steps with it)
+        scene.zoom /= fit.part;
+        let mut mp = crate::mesh::MeshParams {
+            resolution: resolution.clamp(8, 2048),
+            colors,
+            surface_colors: true,
+            smooth,
+            offset: fit.offset,
+            axes: Some(self.mesh_axes()),
+            ..Default::default()
+        };
+        let sampler = crate::mesh::Sampler::new(&scene, &mp)?;
+        // the surface half a grid cell off the object: closer, and the
+        // parts thinner than a cell fall apart
+        let cell = 100.0 / (mp.resolution - 1) as f64 * sampler.steps_per_unit();
+        mp.sharpness = (2.0 / cell.max(1e-9)).max(0.5);
+        // the object ends at the ground, closed there: it stands on it
+        if let Some(h) = self.mesh_ground() {
+            let unit = 2.2 / (scene.zoom * mp.scale * 99.0);
+            let floor = 50.0 + (h - fit.offset[1]) / unit;
+            if floor > 0.0 {
+                // (on a grid plane: the trace closes the mesh at those)
+                let step = 100.0 / (mp.resolution - 1) as f64;
+                mp.bounds[1][0] = (floor / step).round() * step;
+                mp.close = true;
+            }
+        }
+        Ok((scene, mp))
     }
 
     /// The object traced again where `like` (an earlier [`Fractal::mesh`]
@@ -549,7 +675,7 @@ impl Fractal {
         margin: f64,
         opt: &RenderOptions,
     ) -> Result<Mesh3D, String> {
-        let mp = crate::mesh::MeshParams { resolution: resolution.clamp(8, 2048), colors, smooth, ..Default::default() };
+        let (scene, mp) = self.mesh_setup(&like.fit, resolution, colors, smooth)?;
         let threads = std::thread::available_parallelism().map_or(4, |n| n.get());
         let progress = |done: usize, total: usize| {
             if let Some(p) = opt.progress {
@@ -558,12 +684,13 @@ impl Fractal {
         };
         let cancel = || opt.cancel.is_some_and(|c| c());
         let keep = crate::mesh::KeepOut::new(triangles, &like.placing, margin.max(0.0));
-        let (mesh, placing) = crate::mesh::trace_placed(&self.scene, &mp, threads, &progress, &cancel, keep.as_ref(), Some(like.placing))?;
+        let (mesh, placing) = crate::mesh::trace_placed(&scene, &mp, threads, &progress, &cancel, keep.as_ref(), Some(like.placing))?;
         if cancel() {
             return Err("cancelled".into());
         }
         let normals = mesh.normals();
-        Ok(Mesh3D { mesh, normals, placing })
+        let map = mesh.colour_map();
+        Ok(Mesh3D { mesh, normals, placing, fit: like.fit, map })
     }
 }
 
@@ -578,6 +705,14 @@ impl Mesh3D {
 
     pub fn normals(&self) -> &[[f32; 3]] {
         &self.normals
+    }
+
+    /// The colours as a picture (width, height, RGBA rows from the top)
+    /// and the place of each vertex on it (0..1 from the left and the
+    /// top): the palette along it, darker towards the top for the
+    /// crevices.  For AR, which shows no vertex colours.
+    pub fn colour_map(&self) -> Option<(usize, usize, &[u8], &[[f32; 2]])> {
+        self.map.as_ref().map(|(w, h, p, uv)| (*w, *h, p.as_slice(), uv.as_slice()))
     }
 
     /// Red, green, blue (0..1) and the palette position of each vertex.
@@ -844,5 +979,33 @@ mod pick_tests {
         // the rest stays where it was
         let (lo2, hi2) = xs(&cut);
         assert!((lo2 - lo).abs() < 0.02 && (hi2 - hi).abs() < 0.02, "{lo2} {hi2}");
+    }
+
+    /// The mesh as the picture shows the object: standing on the scene's
+    /// ground (cut there, y up), filling its grid, coloured.
+    #[test]
+    fn a_mesh_stands_as_in_the_picture() {
+        let mut f = Fractal::preset("Integer Power").unwrap();
+        let whole = f.mesh(48, true, 0, 1.0, &RenderOptions::default()).unwrap();
+        let height = |m: &Mesh3D| m.vertices().iter().fold((f32::MAX, f32::MIN), |(lo, hi), v| (lo.min(v[1]), hi.max(v[1])));
+        let (lo, hi) = height(&whole);
+        assert!(hi - lo > 0.8, "the bulb fills the grid: {lo} {hi}");
+        let c = whole.colors().unwrap();
+        assert!(c.iter().any(|x| (x[3] - c[0][3]).abs() > 0.02), "one colour only");
+        // the picture for AR: every vertex on it, darker in the crevices
+        let (w, h, rgba, uv) = whole.colour_map().unwrap();
+        assert_eq!((rgba.len(), uv.len()), (w * h * 4, whole.vertices().len()));
+        let shades: Vec<f32> = uv.iter().map(|p| p[1]).collect();
+        let open = shades.iter().filter(|&&v| v > 0.95).count();
+        let deep = shades.iter().filter(|&&v| v < 0.5).count();
+        assert!(open * 20 > shades.len() && deep * 20 > shades.len(), "open places and crevices: {open}, {deep} of {}", shades.len());
+        // a ground through the middle: the half on the picture's upper side
+        f.set("ground = y, 0").unwrap();
+        let half = f.mesh(48, true, 0, 0.0, &RenderOptions::default()).unwrap();
+        let (lo, hi) = height(&half);
+        let flat = half.vertices().iter().filter(|v| v[1] - lo < 0.01 * (hi - lo)).count();
+        assert!(flat * 20 > half.vertices().len(), "a flat bottom: {flat} of {}", half.vertices().len());
+        let wide = half.vertices().iter().fold((f32::MAX, f32::MIN), |(a, b), v| (a.min(v[0]), b.max(v[0])));
+        assert!((hi - lo) < 0.75 * (wide.1 - wide.0), "half as high as wide: {lo} {hi} {wide:?}");
     }
 }

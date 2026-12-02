@@ -1328,6 +1328,24 @@ impl<'a> Marcher<'a> {
         (si.si_gradient, si.otrap)
     }
 
+    /// Colouring values as a picture's surface has them (the end of
+    /// `surface_found`), for the point last passed to
+    /// [`Marcher::de_at_point`] with `smooth`, which lies `de` steps off
+    /// the surface; and whether the point is inside the object.
+    pub fn surface_color_values(&mut self, de: f64) -> (u16, u16, bool) {
+        let p = self.p;
+        let inside = self.it.it_result >= self.max_its_result;
+        let nn = self.it.smooth_it;
+        let far = ((de.max(1e-30) * p.step_width).ln()) as f32;
+        let mut si = SiLight { si_gradient: min_max_clip_15bit(32767.0 - (nn + p.d_col_plus + p.col_var_de_stop_mul * far) * p.mcts_m), ..SiLight::default() };
+        if p.color_on_it != 0 {
+            self.it.calc_sit = false;
+            self.do_color_on_it();
+        }
+        self.do_color(&mut si);
+        (si.si_gradient, si.otrap, inside)
+    }
+
     /// `CalcDEanalytic` / `CalcDEnoADE`, and the ground plane: the
     /// smaller of their distances (in steps).
     pub fn calc_de(&mut self) -> f64 {

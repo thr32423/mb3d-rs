@@ -2,8 +2,8 @@
 //! VertexList.pas, MeshWriter.pas): the distance estimate is sampled on a
 //! grid, each grid point gets the weight `1 - sharpness * DE`, and marching
 //! cubes builds the surface where the weight is 0.  The triangles are
-//! written as OBJ or PLY (as MB3D) or binary STL, optionally with the
-//! palette colours of the surface.
+//! written as OBJ or PLY (as MB3D), binary STL or USDZ, optionally with
+//! the palette colours of the surface.
 //!
 //! Like BulbTracer2, the grid covers a cube of 100 units around the scene
 //! middle, `2.2 / (zoom * scale)` scene units wide, turned by its own three
@@ -29,6 +29,9 @@ pub struct MeshParams {
     pub scale: f64,
     /// Rotation of the cube in degrees (`XAngle`, `YAngle`, `ZAngle`)
     pub angles: [f64; 3],
+    /// The cube's axes in the scene (rows: its x, y and z, right-handed)
+    /// instead of the angles (not in MB3D)
+    pub axes: Option<Mat3>,
     /// `SurfaceDetail` ("surface sharpness"): the surface lies where the DE
     /// is 1 / sharpness steps
     pub sharpness: f64,
@@ -36,6 +39,11 @@ pub struct MeshParams {
     pub resolution: usize,
     /// Vertex colours from the palette (`WithColors`)
     pub colors: bool,
+    /// The colours are taken on the surface under each vertex, as a
+    /// picture's are, instead of between the grid points around it (which
+    /// lie off the surface, where the colouring values are others: MB3D's
+    /// way, paler and without the picture's pattern)
+    pub surface_colors: bool,
     /// Only this part of the cube (grid units 0..100, `TraceXMin` ..)
     pub bounds: [[f64; 2]; 3],
     /// Close the mesh at the bounds (`CloseMesh`)
@@ -57,9 +65,11 @@ impl Default for MeshParams {
             offset: [0.0; 3],
             scale: 0.5,
             angles: [0.0; 3],
+            axes: None,
             sharpness: 0.5,
             resolution: 128,
             colors: false,
+            surface_colors: false,
             bounds: [[0.0, GRID]; 3],
             close: false,
             smooth: 0,
@@ -76,6 +86,10 @@ pub struct Mesh {
     pub faces: Vec<[u32; 3]>,
     /// per vertex: red, green, blue (0..1) and the palette position
     pub colors: Option<Vec<[f32; 4]>>,
+    /// per vertex: how open the surface is around it (0 in a deep
+    /// crevice, 1 in the open: the light the room gives it), with
+    /// `surface_colors`
+    pub shade: Option<Vec<f32>>,
 }
 
 /// One grid sample: weight and colour.
@@ -92,6 +106,13 @@ pub struct Sampler {
     /// rows: scene vector per grid unit in x, y, z
     m: Mat3,
     origin: Vec3,
+    /// a grid unit in scene units
+    unit: f64,
+    /// colours at the grid points (not with `surface_colors`)
+    grid_colors: bool,
+    /// how near the surface its colour is taken (steps): where the
+    /// rays of the scene's picture stop
+    color_stop: f64,
 }
 
 impl Sampler {
@@ -114,7 +135,7 @@ impl Sampler {
         }
         let p = CalcParams::new(&s)?;
         let d = 2.2 / (sc.zoom * mp.scale.max(1e-12) * (GRID - 1.0));
-        let r = crate::math::build_rot_matrix(mp.angles[0].to_radians(), mp.angles[1].to_radians(), mp.angles[2].to_radians());
+        let r = mp.axes.unwrap_or_else(|| crate::math::build_rot_matrix(mp.angles[0].to_radians(), mp.angles[1].to_radians(), mp.angles[2].to_radians()));
         let m = normalise_matrix_to(d, &r);
         let mut origin = sc.mid;
         let f = [-GRID * 0.5 + mp.offset[0] / d, -GRID * 0.5 + mp.offset[1] / d, -GRID * 0.5 + mp.offset[2] / d];
@@ -127,7 +148,8 @@ impl Sampler {
             let l = &s.lighting;
             crate::lighting::LightVals::new(l, s.z_step_div, s.dfog_on_it, s.z_end - s.z_start, s.step_width(), s.width, 1.0)
         });
-        Ok(Sampler { p, lv, m, origin })
+        let color_stop = (sc.de_stop * sc.step_width() / p.step_width.max(1e-300)).clamp(0.02, (p.de_stop as f64).max(0.02));
+        Ok(Sampler { p, lv, m, origin, unit: d, grid_colors: mp.colors && !mp.surface_colors, color_stop })
     }
 
     /// A marcher for [`Sampler::de`].
@@ -150,9 +172,9 @@ impl Sampler {
     }
 
     fn sample(&self, m: &mut Marcher, x: f64, y: f64, z: f64, sharpness: f64) -> Sample {
-        let de = m.de_at_point(self.pos(x, y, z), self.lv.is_some());
+        let de = m.de_at_point(self.pos(x, y, z), self.grid_colors);
         let w = (1.0 - sharpness * de) as f32;
-        let col = match &self.lv {
+        let col = match self.lv.as_ref().filter(|_| self.grid_colors) {
             Some(lv) => {
                 let (si, ot) = m.color_values(de);
                 let (c, idx) = lv.palette_color(si, ot);
@@ -161,6 +183,83 @@ impl Sampler {
             None => [0.0; 4],
         };
         Sample { w, col }
+    }
+}
+
+impl Sampler {
+    /// Distance estimate steps in a grid unit.
+    pub fn steps_per_unit(&self) -> f64 {
+        self.unit / self.p.step_width.max(1e-300)
+    }
+
+    /// The colour of the surface under a grid position `at` with the
+    /// outward `normal`, as a picture has it: the way down is walked by
+    /// the distance estimate until the surface is as near as a picture's
+    /// rays stop at it, and the nearest place still outside the object
+    /// gives the colour.
+    fn surface_color(&self, m: &mut Marcher, at: [f32; 3], normal: [f32; 3]) -> ([f32; 4], [f64; 3]) {
+        let Some(lv) = &self.lv else { return ([0.0; 4], at.map(|v| v as f64)) };
+        let per_step = 1.0 / self.steps_per_unit();
+        let stop = self.color_stop;
+        m.ms_de_stop = stop as f32;
+        let mut q = at.map(|v| v as f64);
+        let mut col = None;
+        // the last move towards the object (steps)
+        let mut moved = 0f64;
+        for _ in 0..16 {
+            let de = m.de_at_point(self.pos(q[0], q[1], q[2]), true);
+            let (si, ot, inside) = m.surface_color_values(de);
+            let go = if inside {
+                // out again: half the last move back (a vertex inside the
+                // object: out along the normal)
+                if moved == 0.0 { -2.0 * stop } else { -0.5 * moved }
+            } else {
+                let (c, idx) = lv.palette_color(si, ot);
+                col = Some([c[0], c[1], c[2], idx]);
+                if de <= stop * 1.25 {
+                    break;
+                }
+                (de - stop) * 0.9
+            };
+            if go.abs() < stop * 0.1 {
+                break;
+            }
+            for k in 0..3 {
+                q[k] -= normal[k] as f64 * go * per_step;
+            }
+            moved = go.abs();
+        }
+        match col {
+            Some(c) => (c, q),
+            None => {
+                let q = at.map(|v| v as f64);
+                let de = m.de_at_point(self.pos(q[0], q[1], q[2]), true);
+                let (si, ot, _) = m.surface_color_values(de);
+                let (c, idx) = lv.palette_color(si, ot);
+                ([c[0], c[1], c[2], idx], q)
+            }
+        }
+    }
+
+    /// How open the surface at the grid position `at` (outward `normal`)
+    /// is: the distance estimate at growing distances along the normal,
+    /// against the distance itself (where something is nearer than the
+    /// way out, the place lies in a crevice).  From half a grid unit to
+    /// a sixth of the grid: the fine folds and the big hollows.
+    fn openness(&self, m: &mut Marcher, at: [f64; 3], normal: [f32; 3]) -> f32 {
+        let per_unit = self.steps_per_unit();
+        let (mut occ, mut all) = (0.0, 0.0);
+        let mut weight = 1.0;
+        let mut d = 0.5;
+        while d < 17.0 {
+            let q = [0, 1, 2].map(|k| at[k] + normal[k] as f64 * d);
+            let de = m.de_at_point(self.pos(q[0], q[1], q[2]), false) / per_unit;
+            occ += weight * ((d - de) / d).clamp(0.0, 1.0);
+            all += weight;
+            weight *= 0.75;
+            d *= 2.0;
+        }
+        (1.0 - 1.6 * occ / all).clamp(0.0, 1.0) as f32
     }
 }
 
@@ -581,6 +680,29 @@ fn trace_inner(
     if mp.decimate > 0.0 && mp.decimate < 100.0 {
         mesh.decimate(mp.decimate / 100.0);
     }
+    if mp.colors && mp.surface_colors && !mesh.vertices.is_empty() && !cancel() {
+        let normals = mesh.normals();
+        let mut out = vec![([0f32; 4], 1f32); mesh.vertices.len()];
+        let chunk = out.len().div_ceil(threads.max(1)).max(1);
+        std::thread::scope(|s| {
+            for (t, part) in out.chunks_mut(chunk).enumerate() {
+                let (sampler, vertices, normals) = (&sampler, &mesh.vertices, &normals);
+                s.spawn(move || {
+                    let mut m = Marcher::new(&sampler.p, 1);
+                    for (i, c) in part.iter_mut().enumerate() {
+                        if i % 1024 == 0 && cancel() {
+                            return;
+                        }
+                        let (v, n) = (vertices[t * chunk + i], normals[t * chunk + i]);
+                        let (col, at) = sampler.surface_color(&mut m, v, n);
+                        *c = (col, sampler.openness(&mut m, at, n));
+                    }
+                });
+            }
+        });
+        mesh.colors = Some(out.iter().map(|c| c.0).collect());
+        mesh.shade = Some(out.iter().map(|c| c.1).collect());
+    }
     let placing = match place {
         Some(p) => {
             for v in mesh.vertices.iter_mut() {
@@ -750,6 +872,61 @@ impl MeshCheckpoint {
     pub fn finish(self) {
         self.store.finish();
     }
+}
+
+/// A USDZ package: a zip archive without compression whose files' data
+/// start at multiples of 64 bytes; the first file is the layer shown.
+fn write_usdz_package(w: &mut dyn Write, files: &[(&str, Vec<u8>)]) -> std::io::Result<()> {
+    let too_big = || std::io::Error::other("the model is too big for a USDZ file");
+    let mut pos = 0usize;
+    let mut dir = Vec::new();
+    for (name, data) in files {
+        let size = u32::try_from(data.len()).map_err(|_| too_big())?;
+        let at = u32::try_from(pos).map_err(|_| too_big())?;
+        let crc = crate::png::crc32_of(data);
+        // (an extra field of at least its 4 byte header fills up to the
+        // next multiple of 64)
+        let mut pad = (64 - (pos + 30 + name.len()) % 64) % 64;
+        if pad > 0 && pad < 4 {
+            pad += 64;
+        }
+        let mut extra = Vec::with_capacity(pad);
+        if pad > 0 {
+            extra.extend([0x86, 0x19]);
+            extra.extend(((pad - 4) as u16).to_le_bytes());
+            extra.resize(pad, 0);
+        }
+        // version 1.0, no flags, stored, no time, 1 Jan 1980
+        let mut common = Vec::with_capacity(26);
+        common.extend([10, 0, 0, 0, 0, 0, 0, 0, 0x21, 0]);
+        common.extend(crc.to_le_bytes());
+        common.extend(size.to_le_bytes());
+        common.extend(size.to_le_bytes());
+        common.extend((name.len() as u16).to_le_bytes());
+        w.write_all(b"PK\x03\x04")?;
+        w.write_all(&common)?;
+        w.write_all(&(extra.len() as u16).to_le_bytes())?;
+        w.write_all(name.as_bytes())?;
+        w.write_all(&extra)?;
+        w.write_all(data)?;
+        pos += 30 + name.len() + extra.len() + data.len();
+        dir.extend(b"PK\x01\x02");
+        dir.extend([10, 0]);
+        dir.extend(&common);
+        // no extra field, comment, disk, attributes
+        dir.extend([0u8; 12]);
+        dir.extend(at.to_le_bytes());
+        dir.extend(name.as_bytes());
+    }
+    let at = u32::try_from(pos).map_err(|_| too_big())?;
+    w.write_all(&dir)?;
+    w.write_all(b"PK\x05\x06\0\0\0\0")?;
+    for _ in 0..2 {
+        w.write_all(&(files.len() as u16).to_le_bytes())?;
+    }
+    w.write_all(&(dir.len() as u32).to_le_bytes())?;
+    w.write_all(&at.to_le_bytes())?;
+    w.write_all(&[0, 0])
 }
 
 impl Mesh {
@@ -924,7 +1101,145 @@ impl Mesh {
         Ok(())
     }
 
-    /// Writes the mesh by the file extension (.obj, .ply, .stl).
+    /// The colours as a picture the vertices point into, for programs
+    /// that show a model's picture but not its vertex colours (AR): along
+    /// it the palette (the vertices' colours averaged by their palette
+    /// position), down it darker by the shade (the top row in a deep
+    /// crevice, the bottom one in the open).  Width, height, RGBA rows and
+    /// the place of each vertex (0..1, 0..1).
+    pub fn colour_map(&self) -> Option<(usize, usize, Vec<u8>, Vec<[f32; 2]>)> {
+        const W: usize = 1024;
+        const H: usize = 32;
+        let c = self.colors.as_ref().filter(|c| !c.is_empty() && c.len() == self.vertices.len())?;
+        let shade = self.shade.as_ref().filter(|s| s.len() == c.len());
+        let (lo, hi) = c.iter().filter(|x| x[3].is_finite()).fold((f32::MAX, f32::MIN), |(lo, hi), x| (lo.min(x[3]), hi.max(x[3])));
+        if lo > hi {
+            return None;
+        }
+        let d = (hi - lo).max(1e-9);
+        let mut sums = vec![[0f64; 3]; W];
+        let mut counts = vec![0u32; W];
+        let mut uv = Vec::with_capacity(c.len());
+        for (i, x) in c.iter().enumerate() {
+            let t = if x[3].is_finite() { ((x[3] - lo) / d).clamp(0.0, 1.0) } else { 0.0 };
+            let at = t * (W - 1) as f32;
+            let b = at.round() as usize;
+            for k in 0..3 {
+                sums[b][k] += x[k] as f64;
+            }
+            counts[b] += 1;
+            let s = shade.map_or(1.0, |s| s[i].clamp(0.0, 1.0));
+            // (pixel centres: the first and the last pixel are the ends)
+            uv.push([(at + 0.5) / W as f32, (s * (H - 1) as f32 + 0.5) / H as f32]);
+        }
+        // a place on the strip without vertices: between its neighbours
+        let filled: Vec<usize> = (0..W).filter(|&b| counts[b] > 0).collect();
+        let colour = |b: usize| -> [f64; 3] { sums[b].map(|v| v / counts[b] as f64) };
+        let mut strip = Vec::with_capacity(W);
+        let mut next = 0;
+        for b in 0..W {
+            while next < filled.len() && filled[next] < b {
+                next += 1;
+            }
+            strip.push(match (next.checked_sub(1).map(|i| filled[i]), filled.get(next).copied()) {
+                (_, Some(r)) if r == b => colour(b),
+                (Some(l), Some(r)) => {
+                    let t = (b - l) as f64 / (r - l) as f64;
+                    let (a, z) = (colour(l), colour(r));
+                    [a[0] + (z[0] - a[0]) * t, a[1] + (z[1] - a[1]) * t, a[2] + (z[2] - a[2]) * t]
+                }
+                (Some(l), None) => colour(l),
+                (None, Some(r)) => colour(r),
+                (None, None) => [0.8; 3],
+            });
+        }
+        // darker in light (linear) units, the picture in sRGB
+        let lin = |v: f64| if v <= 0.04045 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) };
+        let srgb = |v: f64| if v <= 0.0031308 { v * 12.92 } else { 1.055 * v.powf(1.0 / 2.4) - 0.055 };
+        let mut rgba = Vec::with_capacity(W * H * 4);
+        for row in 0..H {
+            let f = row as f64 / (H - 1) as f64;
+            for col in &strip {
+                for v in col {
+                    rgba.push((srgb(lin(v.clamp(0.0, 1.0)) * f) * 255.0).round().clamp(0.0, 255.0) as u8);
+                }
+                rgba.push(255);
+            }
+        }
+        Some((W, H, rgba, uv))
+    }
+
+    /// USDZ (for AR on Apple devices; not in MB3D): a text USD layer with
+    /// the mesh and its material, and with colours the palette as a picture
+    /// ([`Mesh::colour_map`]: the palette, darker in the crevices) the
+    /// vertices point into.  One unit is a
+    /// metre, y is up and the object stands on the ground.
+    pub fn write_usdz(&self, w: &mut dyn Write) -> std::io::Result<()> {
+        use std::fmt::Write as _;
+        let n = self.normals();
+        let strip = self.colour_map();
+        let floor = self.vertices.iter().fold(f32::MAX, |a, v| a.min(v[1]));
+        let floor = if floor == f32::MAX { 0.0 } else { floor };
+        let mut t = String::with_capacity(256 + self.vertices.len() * 64 + self.faces.len() * 24);
+        t.push_str("#usda 1.0\n(\n    customLayerData = {\n        string creator = \"mb3d-rs\"\n    }\n    defaultPrim = \"Object\"\n    metersPerUnit = 1\n    upAxis = \"Y\"\n)\n\n");
+        t.push_str("def Xform \"Object\" (\n    kind = \"component\"\n)\n{\n");
+        let _ = writeln!(t, "    double3 xformOp:translate = (0, {}, 0)", -floor);
+        t.push_str("    uniform token[] xformOpOrder = [\"xformOp:translate\"]\n\n");
+        t.push_str("    def Mesh \"Surface\" (\n        prepend apiSchemas = [\"MaterialBindingAPI\"]\n    )\n    {\n");
+        t.push_str("        uniform bool doubleSided = 1\n        int[] faceVertexCounts = [");
+        for i in 0..self.faces.len() {
+            t.push_str(if i == 0 { "3" } else { ",3" });
+        }
+        t.push_str("]\n        int[] faceVertexIndices = [");
+        for (i, f) in self.faces.iter().enumerate() {
+            let _ = write!(t, "{}{},{},{}", if i == 0 { "" } else { "," }, f[0], f[1], f[2]);
+        }
+        t.push_str("]\n        rel material:binding = </Object/Material>\n        normal3f[] normals = [");
+        for (i, v) in n.iter().enumerate() {
+            let _ = write!(t, "{}({:.4},{:.4},{:.4})", if i == 0 { "" } else { "," }, v[0], v[1], v[2]);
+        }
+        t.push_str("] (\n            interpolation = \"vertex\"\n        )\n        point3f[] points = [");
+        let (mut lo, mut hi) = ([0f32; 3], [0f32; 3]);
+        for (i, v) in self.vertices.iter().enumerate() {
+            let _ = write!(t, "{}({},{},{})", if i == 0 { "" } else { "," }, v[0], v[1], v[2]);
+            for k in 0..3 {
+                lo[k] = if i == 0 { v[k] } else { lo[k].min(v[k]) };
+                hi[k] = if i == 0 { v[k] } else { hi[k].max(v[k]) };
+            }
+        }
+        t.push_str("]\n");
+        let _ = writeln!(t, "        float3[] extent = [({},{},{}),({},{},{})]", lo[0], lo[1], lo[2], hi[0], hi[1], hi[2]);
+        if let Some((_, h, _, uv)) = &strip {
+            t.push_str("        texCoord2f[] primvars:st = [");
+            for (i, x) in uv.iter().enumerate() {
+                // (USD's t runs upwards: the picture's first row is at 1)
+                let _ = write!(t, "{}({:.5},{:.4})", if i == 0 { "" } else { "," }, x[0], 1.0 - x[1]);
+            }
+            let _ = h;
+            t.push_str("] (\n            interpolation = \"vertex\"\n        )\n");
+        }
+        t.push_str("        uniform token subdivisionScheme = \"none\"\n    }\n\n");
+        t.push_str("    def Material \"Material\"\n    {\n        token outputs:surface.connect = </Object/Material/Surface.outputs:surface>\n\n");
+        t.push_str("        def Shader \"Surface\"\n        {\n            uniform token info:id = \"UsdPreviewSurface\"\n");
+        if strip.is_some() {
+            t.push_str("            color3f inputs:diffuseColor.connect = </Object/Material/Palette.outputs:rgb>\n");
+        } else {
+            t.push_str("            color3f inputs:diffuseColor = (0.8, 0.8, 0.8)\n");
+        }
+        t.push_str("            float inputs:metallic = 0\n            float inputs:roughness = 0.5\n            token outputs:surface\n        }\n");
+        if strip.is_some() {
+            t.push_str("\n        def Shader \"Place\"\n        {\n            uniform token info:id = \"UsdPrimvarReader_float2\"\n            string inputs:varname = \"st\"\n            float2 outputs:result\n        }\n");
+            t.push_str("\n        def Shader \"Palette\"\n        {\n            uniform token info:id = \"UsdUVTexture\"\n            asset inputs:file = @palette.png@\n            token inputs:sourceColorSpace = \"sRGB\"\n            float2 inputs:st.connect = </Object/Material/Place.outputs:result>\n            token inputs:wrapS = \"clamp\"\n            token inputs:wrapT = \"clamp\"\n            float3 outputs:rgb\n        }\n");
+        }
+        t.push_str("    }\n}\n");
+        let mut files: Vec<(&str, Vec<u8>)> = vec![("model.usda", t.into_bytes())];
+        if let Some((w, h, rgba, _)) = &strip {
+            files.push(("palette.png", crate::png::encode_rgba(*w, *h, rgba)));
+        }
+        write_usdz_package(w, &files)
+    }
+
+    /// Writes the mesh by the file extension (.obj, .ply, .stl, .usdz).
     pub fn save(&self, path: &std::path::Path) -> Result<(), String> {
         let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
         let f = std::fs::File::create(path).map_err(|e| format!("{}: {e}", path.display()))?;
@@ -933,7 +1248,8 @@ impl Mesh {
             "obj" => self.write_obj(&mut w),
             "ply" => self.write_ply(&mut w),
             "stl" => self.write_stl(&mut w),
-            _ => return Err(format!("{}: unknown mesh format (use .obj, .ply or .stl)", path.display())),
+            "usdz" => self.write_usdz(&mut w),
+            _ => return Err(format!("{}: unknown mesh format (use .obj, .ply, .stl or .usdz)", path.display())),
         };
         r.and_then(|_| w.flush()).map_err(|e| format!("{}: {e}", path.display()))
     }
@@ -1127,6 +1443,7 @@ mod tests {
             vertices: vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [1.0, 1.0, 0.0], [5.0, 5.0, 5.0], [5.1, 5.0, 5.0], [5.0, 5.1, 5.0]],
             faces: vec![[0, 1, 2], [1, 3, 2], [4, 5, 6]],
             colors: Some(vec![[1.0, 0.0, 0.0, 1.0]; 7]),
+            shade: None,
         }
     }
 
@@ -1165,7 +1482,7 @@ mod tests {
                 faces.push([i + 1, i + n as u32 + 1, i + n as u32]);
             }
         }
-        let mut m = Mesh { vertices, faces, colors: None };
+        let mut m = Mesh { vertices, faces, colors: None, shade: None };
         let before = m.vertices.len();
         m.decimate(0.25);
         let after = m.vertices.len();
@@ -1237,6 +1554,19 @@ mod tests {
         let mut stl = Vec::new();
         m.write_stl(&mut stl).unwrap();
         assert_eq!(stl.len(), 84 + 50 * m.faces.len());
+        // USDZ: the layer and the palette's picture, each at a multiple
+        // of 64 bytes, and every vertex with a place on the picture
+        let mut usdz = Vec::new();
+        m.write_usdz(&mut usdz).unwrap();
+        let find = |what: &[u8]| usdz.windows(what.len()).position(|w| w == what).unwrap();
+        assert_eq!(find(b"#usda 1.0") % 64, 0);
+        assert_eq!(find(b"\x89PNG") % 64, 0);
+        let (w, h, rgba, uv) = m.colour_map().unwrap();
+        assert_eq!(rgba.len(), w * h * 4);
+        assert_eq!(uv.len(), m.vertices.len());
+        assert!(uv.iter().all(|x| (0.0..=1.0).contains(&x[0]) && (0.0..=1.0).contains(&x[1])));
+        let last = &rgba[(h - 1) * w * 4..];
+        assert!(last.chunks_exact(4).any(|p| p != &last[..4]), "the palette's picture has one colour only");
     }
 
     #[test]

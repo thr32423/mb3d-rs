@@ -257,7 +257,14 @@ const float *mb3d_mesh_normals(const mb3d_mesh *mesh);
 const float *mb3d_mesh_colors(const mb3d_mesh *mesh);
 /* 3 vertex numbers per triangle. */
 const uint32_t *mb3d_mesh_faces(const mb3d_mesh *mesh);
-/* OBJ, PLY or STL by the extension; 0 or -1. */
+/* The colours as a picture for AR: RGBA rows from the top, its size into
+   width and height (either may be NULL); the palette along it, darker towards
+   the top for the crevices. NULL without colours. */
+const uint8_t *mb3d_mesh_colour_map(const mb3d_mesh *mesh, size_t *width, size_t *height);
+/* 2 floats per vertex: its place on that picture (0..1 from the left and the
+   top), or NULL without colours. */
+const float *mb3d_mesh_colour_places(const mb3d_mesh *mesh);
+/* OBJ, PLY, STL or USDZ by the extension; 0 or -1. */
 int mb3d_mesh_save(const mb3d_mesh *mesh, const char *path);
 
 #ifdef __cplusplus

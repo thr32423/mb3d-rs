@@ -2227,9 +2227,10 @@ USAGE:
 
 The distance estimate is sampled on a grid of N x N x N steps in a cube around
 the scene middle (2.2 / (zoom * scale) scene units wide), and marching cubes
-builds the surface where the DE is 1 / sharpness steps. OUTPUT is .obj or .ply
-(as MB3D writes them, with normals and optional vertex colours), binary .stl
-or .usdz (for AR on Apple devices; the colours as a picture of the palette).
+builds the surface where the DE is 1 / sharpness steps. OUTPUT is .obj (as MB3D
+writes it, with normals and optional vertex colours), .ply (the same, binary),
+binary .stl or .usdz (for AR on Apple devices, binary USD; the colours as a
+picture of the palette).
 The mesh is centred and scaled to size 1.
 
 OPTIONS:
@@ -2247,6 +2248,8 @@ OPTIONS:
                              largest piece's triangles (the flying parts)
         --decimate <PCT>     Reduce the mesh to PCT percent of its vertices
                              (vertex clustering)
+        --simplify <CELLS>   Fewer triangles where the surface is flat: it moves
+                             about CELLS grid cells at most (e.g. 0.1)
         --colors             Vertex colours from the palette
         --smooth <N>         Taubin smoothing passes afterwards
     -s, --set <KEY=VALUE>    Change a scene key (may be repeated)
@@ -2296,6 +2299,7 @@ fn mesh_cmd(argv: &[String]) -> Result<(), String> {
             "--smooth" => mp.smooth = num(val()?, "--smooth")?.clamp(0.0, 1000.0) as u32,
             "--islands" => mp.islands = num(val()?, "--islands")?.clamp(0.0, 100.0),
             "--decimate" => mp.decimate = num(val()?, "--decimate")?.clamp(0.1, 100.0),
+            "--simplify" => mp.simplify = num(val()?, "--simplify")?.clamp(0.0, 100.0),
             "-s" | "--set" => overrides.push(val()?),
             "-t" | "--threads" => threads = val()?.parse().map_err(|_| "bad --threads value".to_string())?,
             "-q" | "--quiet" => quiet = true,

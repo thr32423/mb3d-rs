@@ -58,6 +58,8 @@ pub mod earlier;
 pub mod emission;
 pub mod subsurface;
 mod svec;
+pub mod simplify;
+pub mod usdc;
 pub mod experimental;
 #[cfg(feature = "oidn")]
 // Intel Open Image Denoise is a C library: its calls are unsafe by Rust's definition

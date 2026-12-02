@@ -638,6 +638,9 @@ impl Fractal {
             smooth,
             offset: fit.offset,
             axes: Some(self.mesh_axes()),
+            // (a cell: as fine as the trace, a quarter of the triangles or
+            // fewer, the files and the AR view lighter)
+            simplify: 1.0,
             ..Default::default()
         };
         let sampler = crate::mesh::Sampler::new(&scene, &mp)?;

@@ -26,7 +26,7 @@ final class Sculptor {
     /// the files' name
     @ObservationIgnored private var name = "model"
     /// the model's files written so far, by extension (written when asked
-    /// for: at high detail each is hundreds of megabytes)
+    /// for: at high detail each is tens of megabytes)
     @ObservationIgnored private var written: [String: URL] = [:]
     @ObservationIgnored private var job: RenderJob?
 

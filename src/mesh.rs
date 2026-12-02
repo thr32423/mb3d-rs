@@ -57,6 +57,10 @@ pub struct MeshParams {
     /// reduce the mesh to this share of its vertices, in percent, by
     /// vertex clustering; 100 (or 0) keeps it as traced (not in MB3D)
     pub decimate: f64,
+    /// fewer triangles where the surface is flat: edges collapse while
+    /// the surface moves less than about this many grid cells; 0 keeps
+    /// every triangle (not in MB3D)
+    pub simplify: f64,
 }
 
 impl Default for MeshParams {
@@ -75,6 +79,7 @@ impl Default for MeshParams {
             smooth: 0,
             islands: 0.0,
             decimate: 100.0,
+            simplify: 0.0,
         }
     }
 }
@@ -680,6 +685,9 @@ fn trace_inner(
     if mp.decimate > 0.0 && mp.decimate < 100.0 {
         mesh.decimate(mp.decimate / 100.0);
     }
+    if mp.simplify > 0.0 {
+        mesh.simplify(mp.simplify * step, cancel);
+    }
     if mp.colors && mp.surface_colors && !mesh.vertices.is_empty() && !cancel() {
         let normals = mesh.normals();
         let mut out = vec![([0f32; 4], 1f32); mesh.vertices.len()];
@@ -1050,11 +1058,12 @@ impl Mesh {
         writeln!(w, "# {} faces\n# End of File", self.faces.len())
     }
 
-    /// `TPlyFileWriter.SaveToFile` (ASCII PLY with normals and colours)
+    /// `TPlyFileWriter.SaveToFile`, binary (MB3D writes ASCII: the same
+    /// properties, a quarter of the size)
     pub fn write_ply(&self, w: &mut dyn Write) -> std::io::Result<()> {
         let n = self.normals();
         let colors = self.colors.as_ref().filter(|c| c.len() == self.vertices.len());
-        write!(w, "ply\nformat ascii 1.0\nelement vertex {}\n", self.vertices.len())?;
+        write!(w, "ply\nformat binary_little_endian 1.0\nelement vertex {}\n", self.vertices.len())?;
         write!(w, "property float x\nproperty float y\nproperty float z\n")?;
         write!(w, "property float nx\nproperty float ny\nproperty float nz\n")?;
         if colors.is_some() {
@@ -1062,15 +1071,24 @@ impl Mesh {
         }
         write!(w, "element face {}\nproperty list uchar uint vertex_indices\nend_header\n", self.faces.len())?;
         let rc = |v: f32| (255.0 * v).round().clamp(0.0, 255.0) as u8;
+        let mut b = Vec::with_capacity(27);
         for (i, v) in self.vertices.iter().enumerate() {
-            write!(w, "{} {} {} {} {} {}", v[0], v[1], v[2], n[i][0], n[i][1], n[i][2])?;
-            if let Some(c) = colors {
-                write!(w, " {} {} {}", rc(c[i][0]), rc(c[i][1]), rc(c[i][2]))?;
+            b.clear();
+            for x in v.iter().chain(&n[i]) {
+                b.extend(x.to_le_bytes());
             }
-            writeln!(w)?;
+            if let Some(c) = colors {
+                b.extend([rc(c[i][0]), rc(c[i][1]), rc(c[i][2])]);
+            }
+            w.write_all(&b)?;
         }
         for f in &self.faces {
-            writeln!(w, "3 {} {} {}", f[0], f[1], f[2])?;
+            b.clear();
+            b.push(3);
+            for i in f {
+                b.extend(i.to_le_bytes());
+            }
+            w.write_all(&b)?;
         }
         Ok(())
     }
@@ -1169,70 +1187,131 @@ impl Mesh {
         Some((W, H, rgba, uv))
     }
 
-    /// USDZ (for AR on Apple devices; not in MB3D): a text USD layer with
-    /// the mesh and its material, and with colours the palette as a picture
-    /// ([`Mesh::colour_map`]: the palette, darker in the crevices) the
-    /// vertices point into.  One unit is a
-    /// metre, y is up and the object stands on the ground.
+    /// USDZ (for AR on Apple devices; not in MB3D): a binary USD layer
+    /// ([`crate::usdc`]) with the mesh and its material, and with colours
+    /// the palette as a picture ([`Mesh::colour_map`]: the palette, darker
+    /// in the crevices) the vertices point into.  One unit is a metre, y
+    /// is up and the object stands on the ground.
     pub fn write_usdz(&self, w: &mut dyn Write) -> std::io::Result<()> {
-        use std::fmt::Write as _;
+        use crate::usdc::{Crate, Spec, Val};
         let n = self.normals();
         let strip = self.colour_map();
         let floor = self.vertices.iter().fold(f32::MAX, |a, v| a.min(v[1]));
         let floor = if floor == f32::MAX { 0.0 } else { floor };
-        let mut t = String::with_capacity(256 + self.vertices.len() * 64 + self.faces.len() * 24);
-        t.push_str("#usda 1.0\n(\n    customLayerData = {\n        string creator = \"mb3d-rs\"\n    }\n    defaultPrim = \"Object\"\n    metersPerUnit = 1\n    upAxis = \"Y\"\n)\n\n");
-        t.push_str("def Xform \"Object\" (\n    kind = \"component\"\n)\n{\n");
-        let _ = writeln!(t, "    double3 xformOp:translate = (0, {}, 0)", -floor);
-        t.push_str("    uniform token[] xformOpOrder = [\"xformOp:translate\"]\n\n");
-        t.push_str("    def Mesh \"Surface\" (\n        prepend apiSchemas = [\"MaterialBindingAPI\"]\n    )\n    {\n");
-        t.push_str("        uniform bool doubleSided = 1\n        int[] faceVertexCounts = [");
-        for i in 0..self.faces.len() {
-            t.push_str(if i == 0 { "3" } else { ",3" });
-        }
-        t.push_str("]\n        int[] faceVertexIndices = [");
-        for (i, f) in self.faces.iter().enumerate() {
-            let _ = write!(t, "{}{},{},{}", if i == 0 { "" } else { "," }, f[0], f[1], f[2]);
-        }
-        t.push_str("]\n        rel material:binding = </Object/Material>\n        normal3f[] normals = [");
-        for (i, v) in n.iter().enumerate() {
-            let _ = write!(t, "{}({:.4},{:.4},{:.4})", if i == 0 { "" } else { "," }, v[0], v[1], v[2]);
-        }
-        t.push_str("] (\n            interpolation = \"vertex\"\n        )\n        point3f[] points = [");
         let (mut lo, mut hi) = ([0f32; 3], [0f32; 3]);
         for (i, v) in self.vertices.iter().enumerate() {
-            let _ = write!(t, "{}({},{},{})", if i == 0 { "" } else { "," }, v[0], v[1], v[2]);
             for k in 0..3 {
                 lo[k] = if i == 0 { v[k] } else { lo[k].min(v[k]) };
                 hi[k] = if i == 0 { v[k] } else { hi[k].max(v[k]) };
             }
         }
-        t.push_str("]\n");
-        let _ = writeln!(t, "        float3[] extent = [({},{},{}),({},{},{})]", lo[0], lo[1], lo[2], hi[0], hi[1], hi[2]);
-        if let Some((_, h, _, uv)) = &strip {
-            t.push_str("        texCoord2f[] primvars:st = [");
-            for (i, x) in uv.iter().enumerate() {
-                // (USD's t runs upwards: the picture's first row is at 1)
-                let _ = write!(t, "{}({:.5},{:.4})", if i == 0 { "" } else { "," }, x[0], 1.0 - x[1]);
-            }
-            let _ = h;
-            t.push_str("] (\n            interpolation = \"vertex\"\n        )\n");
+        let counts = vec![3i32; self.faces.len()];
+        let indices: Vec<i32> = self.faces.iter().flatten().map(|&i| i as i32).collect();
+        // (USD's t runs upwards: the picture's first row is at 1)
+        let st: Option<Vec<[f32; 2]>> = strip.as_ref().map(|(_, _, _, uv)| uv.iter().map(|x| [x[0], 1.0 - x[1]]).collect());
+        let mut c = Crate::new();
+        let attr = |c: &mut Crate, path: &str, ty: &str, uniform: bool, more: Vec<(&str, Val)>| {
+            let mut f = vec![("custom", Val::Bool(false)), ("typeName", Val::Token(ty)), ("variability", Val::Uniform(uniform))];
+            f.extend(more);
+            c.spec(path, Spec::Attribute, &f);
+        };
+        c.spec(
+            "/",
+            Spec::PseudoRoot,
+            &[
+                ("documentation", Val::Str("mb3d-rs")),
+                ("defaultPrim", Val::Token("Object")),
+                ("metersPerUnit", Val::Double(1.0)),
+                ("upAxis", Val::Token("Y")),
+                ("primChildren", Val::Tokens(vec!["Object"])),
+            ],
+        );
+        c.spec(
+            "/Object",
+            Spec::Prim,
+            &[
+                ("specifier", Val::SpecifierDef),
+                ("typeName", Val::Token("Xform")),
+                ("kind", Val::Token("component")),
+                ("primChildren", Val::Tokens(vec!["Surface", "Material"])),
+                ("properties", Val::Tokens(vec!["xformOp:translate", "xformOpOrder"])),
+            ],
+        );
+        attr(&mut c, "/Object.xformOp:translate", "double3", false, vec![("default", Val::Vec3d([0.0, -floor as f64, 0.0]))]);
+        attr(&mut c, "/Object.xformOpOrder", "token[]", true, vec![("default", Val::TokenArray(vec!["xformOp:translate"]))]);
+        let mut props = vec!["doubleSided", "faceVertexCounts", "faceVertexIndices", "material:binding", "normals", "points", "extent"];
+        if st.is_some() {
+            props.push("primvars:st");
         }
-        t.push_str("        uniform token subdivisionScheme = \"none\"\n    }\n\n");
-        t.push_str("    def Material \"Material\"\n    {\n        token outputs:surface.connect = </Object/Material/Surface.outputs:surface>\n\n");
-        t.push_str("        def Shader \"Surface\"\n        {\n            uniform token info:id = \"UsdPreviewSurface\"\n");
+        props.push("subdivisionScheme");
+        c.spec(
+            "/Object/Surface",
+            Spec::Prim,
+            &[
+                ("specifier", Val::SpecifierDef),
+                ("typeName", Val::Token("Mesh")),
+                ("apiSchemas", Val::PrependTokens(vec!["MaterialBindingAPI"])),
+                ("properties", Val::Tokens(props)),
+            ],
+        );
+        attr(&mut c, "/Object/Surface.doubleSided", "bool", true, vec![("default", Val::Bool(true))]);
+        attr(&mut c, "/Object/Surface.faceVertexCounts", "int[]", false, vec![("default", Val::Ints(&counts))]);
+        attr(&mut c, "/Object/Surface.faceVertexIndices", "int[]", false, vec![("default", Val::Ints(&indices))]);
+        c.spec(
+            "/Object/Surface.material:binding",
+            Spec::Relationship,
+            &[("variability", Val::Uniform(true)), ("targetPaths", Val::Paths(vec!["/Object/Material"]))],
+        );
+        attr(&mut c, "/Object/Surface.normals", "normal3f[]", false, vec![("default", Val::Vec3fs(&n)), ("interpolation", Val::Token("vertex"))]);
+        attr(&mut c, "/Object/Surface.points", "point3f[]", false, vec![("default", Val::Vec3fs(&self.vertices))]);
+        attr(&mut c, "/Object/Surface.extent", "float3[]", false, vec![("default", Val::Vec3fs(&[lo, hi]))]);
+        if let Some(st) = &st {
+            attr(&mut c, "/Object/Surface.primvars:st", "texCoord2f[]", false, vec![("default", Val::Vec2fs(st)), ("interpolation", Val::Token("vertex"))]);
+        }
+        attr(&mut c, "/Object/Surface.subdivisionScheme", "token", true, vec![("default", Val::Token("none"))]);
+        let shaders = if strip.is_some() { vec!["Surface", "Place", "Palette"] } else { vec!["Surface"] };
+        c.spec(
+            "/Object/Material",
+            Spec::Prim,
+            &[
+                ("specifier", Val::SpecifierDef),
+                ("typeName", Val::Token("Material")),
+                ("primChildren", Val::Tokens(shaders)),
+                ("properties", Val::Tokens(vec!["outputs:surface"])),
+            ],
+        );
+        attr(&mut c, "/Object/Material.outputs:surface", "token", false, vec![("connectionPaths", Val::Paths(vec!["/Object/Material/Surface.outputs:surface"]))]);
+        let shader = |c: &mut Crate, path: &str, props: Vec<&str>| {
+            c.spec(path, Spec::Prim, &[("specifier", Val::SpecifierDef), ("typeName", Val::Token("Shader")), ("properties", Val::Tokens(props))]);
+        };
+        let s = "/Object/Material/Surface";
+        shader(&mut c, s, vec!["info:id", "inputs:diffuseColor", "inputs:metallic", "inputs:roughness", "outputs:surface"]);
+        attr(&mut c, &format!("{s}.info:id"), "token", true, vec![("default", Val::Token("UsdPreviewSurface"))]);
         if strip.is_some() {
-            t.push_str("            color3f inputs:diffuseColor.connect = </Object/Material/Palette.outputs:rgb>\n");
+            attr(&mut c, &format!("{s}.inputs:diffuseColor"), "color3f", false, vec![("connectionPaths", Val::Paths(vec!["/Object/Material/Palette.outputs:rgb"]))]);
         } else {
-            t.push_str("            color3f inputs:diffuseColor = (0.8, 0.8, 0.8)\n");
+            attr(&mut c, &format!("{s}.inputs:diffuseColor"), "color3f", false, vec![("default", Val::Vec3f([0.8; 3]))]);
         }
-        t.push_str("            float inputs:metallic = 0\n            float inputs:roughness = 0.5\n            token outputs:surface\n        }\n");
+        attr(&mut c, &format!("{s}.inputs:metallic"), "float", false, vec![("default", Val::Float(0.0))]);
+        attr(&mut c, &format!("{s}.inputs:roughness"), "float", false, vec![("default", Val::Float(0.5))]);
+        attr(&mut c, &format!("{s}.outputs:surface"), "token", false, vec![]);
         if strip.is_some() {
-            t.push_str("\n        def Shader \"Place\"\n        {\n            uniform token info:id = \"UsdPrimvarReader_float2\"\n            string inputs:varname = \"st\"\n            float2 outputs:result\n        }\n");
-            t.push_str("\n        def Shader \"Palette\"\n        {\n            uniform token info:id = \"UsdUVTexture\"\n            asset inputs:file = @palette.png@\n            token inputs:sourceColorSpace = \"sRGB\"\n            float2 inputs:st.connect = </Object/Material/Place.outputs:result>\n            token inputs:wrapS = \"clamp\"\n            token inputs:wrapT = \"clamp\"\n            float3 outputs:rgb\n        }\n");
+            let p = "/Object/Material/Place";
+            shader(&mut c, p, vec!["info:id", "inputs:varname", "outputs:result"]);
+            attr(&mut c, &format!("{p}.info:id"), "token", true, vec![("default", Val::Token("UsdPrimvarReader_float2"))]);
+            attr(&mut c, &format!("{p}.inputs:varname"), "string", false, vec![("default", Val::Str("st"))]);
+            attr(&mut c, &format!("{p}.outputs:result"), "float2", false, vec![]);
+            let t = "/Object/Material/Palette";
+            shader(&mut c, t, vec!["info:id", "inputs:file", "inputs:sourceColorSpace", "inputs:st", "inputs:wrapS", "inputs:wrapT", "outputs:rgb"]);
+            attr(&mut c, &format!("{t}.info:id"), "token", true, vec![("default", Val::Token("UsdUVTexture"))]);
+            attr(&mut c, &format!("{t}.inputs:file"), "asset", false, vec![("default", Val::Asset("palette.png"))]);
+            attr(&mut c, &format!("{t}.inputs:sourceColorSpace"), "token", false, vec![("default", Val::Token("sRGB"))]);
+            attr(&mut c, &format!("{t}.inputs:st"), "float2", false, vec![("connectionPaths", Val::Paths(vec!["/Object/Material/Place.outputs:result"]))]);
+            attr(&mut c, &format!("{t}.inputs:wrapS"), "token", false, vec![("default", Val::Token("clamp"))]);
+            attr(&mut c, &format!("{t}.inputs:wrapT"), "token", false, vec![("default", Val::Token("clamp"))]);
+            attr(&mut c, &format!("{t}.outputs:rgb"), "float3", false, vec![]);
         }
-        t.push_str("    }\n}\n");
-        let mut files: Vec<(&str, Vec<u8>)> = vec![("model.usda", t.into_bytes())];
+        let mut files: Vec<(&str, Vec<u8>)> = vec![("model.usdc", c.finish())];
         if let Some((w, h, rgba, _)) = &strip {
             files.push(("palette.png", crate::png::encode_rgba(*w, *h, rgba)));
         }
@@ -1393,6 +1472,14 @@ impl Mesh {
         self.drop_unused_vertices();
     }
 
+    /// Fewer triangles where the surface is flat (see [`crate::simplify`]):
+    /// the surface moves about `tolerance` at most (in the vertices' units).
+    /// The colours and shades of the vertices that stay are kept.
+    pub fn simplify(&mut self, tolerance: f64, cancel: &dyn Fn() -> bool) {
+        crate::simplify::simplify(&mut self.vertices, &mut self.faces, tolerance * tolerance, cancel);
+        self.drop_unused_vertices();
+    }
+
     /// Removes the vertices no face uses.
     fn drop_unused_vertices(&mut self) {
         let mut used = vec![false; self.vertices.len()];
@@ -1412,6 +1499,9 @@ impl Mesh {
         self.vertices = self.vertices.iter().zip(&used).filter(|(_, u)| **u).map(|(v, _)| *v).collect();
         if let Some(c) = &self.colors {
             self.colors = Some(c.iter().zip(&used).filter(|(_, u)| **u).map(|(v, _)| *v).collect());
+        }
+        if let Some(c) = &self.shade {
+            self.shade = Some(c.iter().zip(&used).filter(|(_, u)| **u).map(|(v, _)| *v).collect());
         }
         for f in &mut self.faces {
             for v in f.iter_mut() {
@@ -1532,6 +1622,54 @@ mod tests {
         assert_eq!(outward, m.vertices.len(), "normals must point outwards");
     }
 
+    /// A marching-cubes mesh of a shape given by its distance (positive
+    /// inside), on an n³ grid of the unit cube.
+    fn shape_mesh(n: usize, w: impl Fn([f64; 3]) -> f64) -> Mesh {
+        let mut fb = FaceBuilder::new(false);
+        let at = |x: usize, y: usize, z: usize| {
+            let p = [x as f64 / n as f64, y as f64 / n as f64, z as f64 / n as f64];
+            McVertex { pos: p, w: w(p) as f32, col: [0.0; 4] }
+        };
+        for i in 0..n {
+            for j in 0..n {
+                for k in 0..n {
+                    fb.cube(&[at(i, j, k), at(i + 1, j, k), at(i + 1, j + 1, k), at(i, j + 1, k),
+                        at(i, j, k + 1), at(i + 1, j, k + 1), at(i + 1, j + 1, k + 1), at(i, j + 1, k + 1)]);
+                }
+            }
+        }
+        fb.mesh
+    }
+
+    #[test]
+    fn simplifying_keeps_the_shape() {
+        let n = 48;
+        let cell = 1.0 / n as f64;
+        let r = |p: [f32; 3]| ((p[0] as f64 - 0.5).powi(2) + (p[1] as f64 - 0.52).powi(2) + (p[2] as f64 - 0.49).powi(2)).sqrt();
+        // a ball: fewer triangles, still closed, round and facing out
+        let mut ball = shape_mesh(n, |p| 0.3 - r([p[0] as f32, p[1] as f32, p[2] as f32]));
+        let before = ball.faces.len();
+        ball.simplify(cell, &|| false);
+        assert!(ball.faces.len() * 10 < before * 6, "{} of {before}", ball.faces.len());
+        let (_, open, more) = ball.edge_stats();
+        assert!(open == 0 && more == 0, "{open} {more}");
+        assert!(ball.vertices.iter().all(|&v| (r(v) - 0.3).abs() < cell), "off the ball");
+        let normals = ball.normals();
+        assert!(ball.vertices.iter().zip(&normals).all(|(v, n)| (v[0] - 0.5) * n[0] + (v[1] - 0.52) * n[1] + (v[2] - 0.49) * n[2] > 0.0));
+        // a box: its flat sides become few large triangles, the edges stay
+        let side = |p: [f64; 3]| 0.3 - (p[0] - 0.5).abs().max((p[1] - 0.52).abs()).max((p[2] - 0.49).abs());
+        let mut cube = shape_mesh(n, side);
+        let before = cube.faces.len();
+        cube.simplify(cell, &|| false);
+        assert!(cube.faces.len() * 10 < before, "{} of {before}", cube.faces.len());
+        assert!(cube.vertices.iter().all(|&v| side(v.map(|c| c as f64)).abs() < cell * 0.5), "off the box");
+        // nothing to do: nothing changes
+        let mut same = shape_mesh(16, side);
+        let faces = same.faces.clone();
+        same.simplify(0.0, &|| false);
+        assert_eq!(same.faces, faces);
+    }
+
     #[test]
     fn bulb_mesh() {
         let s = Scene::preset("Integer Power").unwrap();
@@ -1551,6 +1689,8 @@ mod tests {
         let mut ply = Vec::new();
         m.write_ply(&mut ply).unwrap();
         assert!(String::from_utf8_lossy(&ply).contains(&format!("element face {}", m.faces.len())));
+        let head = ply.windows(11).position(|w| w == b"end_header\n").unwrap() + 11;
+        assert_eq!(ply.len() - head, m.vertices.len() * 27 + m.faces.len() * 13);
         let mut stl = Vec::new();
         m.write_stl(&mut stl).unwrap();
         assert_eq!(stl.len(), 84 + 50 * m.faces.len());
@@ -1559,7 +1699,7 @@ mod tests {
         let mut usdz = Vec::new();
         m.write_usdz(&mut usdz).unwrap();
         let find = |what: &[u8]| usdz.windows(what.len()).position(|w| w == what).unwrap();
-        assert_eq!(find(b"#usda 1.0") % 64, 0);
+        assert_eq!(find(b"PXR-USDC") % 64, 0);
         assert_eq!(find(b"\x89PNG") % 64, 0);
         let (w, h, rgba, uv) = m.colour_map().unwrap();
         assert_eq!(rgba.len(), w * h * 4);

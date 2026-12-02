@@ -223,12 +223,7 @@ struct SculptureView: View {
     @State private var wanted = false
     /// the file being written for sharing, and the one to share
     @State private var writing: String?
-    @State private var sharing: SharedFile?
-
-    private struct SharedFile: Identifiable {
-        let url: URL
-        var id: URL { url }
-    }
+    @State private var sharing: URL?
 
     /// The traced model is of the scene as it is now.
     private var isCurrent: Bool {
@@ -255,12 +250,28 @@ struct SculptureView: View {
         writing = ext
         Task {
             do {
-                sharing = SharedFile(url: try await sculptor.file(ext))
+                sharing = try await sculptor.file(ext)
             } catch {
                 sculptor.error = "\(error)"
             }
             writing = nil
         }
+    }
+
+    /// "Share as ...", with a spinner while its file is written.
+    private func shareRow(_ ext: String) -> some View {
+        Button {
+            share(ext)
+        } label: {
+            HStack {
+                Label("Share as \(ext.uppercased())", systemImage: "square.and.arrow.up")
+                if writing == ext {
+                    Spacer()
+                    ProgressView()
+                }
+            }
+        }
+        .disabled(writing != nil)
     }
 
     var body: some View {
@@ -308,18 +319,7 @@ struct SculptureView: View {
                 if !sculptor.busy, isCurrent {
                     Section("The model") {
                         ForEach(["usdz", "obj", "ply", "stl"], id: \.self) { ext in
-                            Button {
-                                share(ext)
-                            } label: {
-                                HStack {
-                                    Label("Share as \(ext.uppercased())", systemImage: "square.and.arrow.up")
-                                    if writing == ext {
-                                        Spacer()
-                                        ProgressView()
-                                    }
-                                }
-                            }
-                            .disabled(writing != nil)
+                            shareRow(ext)
                         }
                     }
                 }
@@ -341,8 +341,8 @@ struct SculptureView: View {
             .fullScreenCover(isPresented: $inRoom) {
                 sculptor.roomView(studio: studio) { inRoom = false }
             }
-            .sheet(item: $sharing) { f in
-                ShareSheet(url: f.url)
+            .sheet(item: $sharing) { url in
+                ShareSheet(items: [url])
             }
             .alert("3D model", isPresented: Binding(
                 get: { sculptor.error != nil },
@@ -354,15 +354,4 @@ struct SculptureView: View {
             }
         }
     }
-}
-
-/// The system's share sheet for a file.
-private struct ShareSheet: UIViewControllerRepresentable {
-    let url: URL
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: [url], applicationActivities: nil)
-    }
-
-    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }

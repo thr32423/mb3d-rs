@@ -170,6 +170,11 @@ char *mb3d_formula_page(const char *name, uint32_t examples);
 /* The example files of a folder by the formulas they use: a line per
  * formula, its lower-case name and the files' names, parted by tabs. */
 char *mb3d_formula_examples(const char *folder);
+/* The usual values of the formulas' settings in the example files of a
+ * folder: a line per formula and setting, their lower-case names, the low
+ * and high end of the range most values lie in and how many values there
+ * were, parted by tabs; free with mb3d_string_free. */
+char *mb3d_formula_value_ranges(const char *folder);
 /* A formula's settings with their defaults as `key = value` lines of a
  * [formula] section; free with mb3d_string_free. */
 char *mb3d_formula_settings(const char *name);

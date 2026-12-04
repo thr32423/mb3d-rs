@@ -150,7 +150,8 @@ struct ContentView: View {
         let panelWidth = max(240, min(360, size.width - 92))
         let panelHeight = size.height * (raised ? 0.62 : 0.4)
         let bare = studio.pictureOnly
-        let open = studio.panel != nil && !bare
+        let open = studio.panel != nil && !bare && !studio.editingOnPicture
+        let rail: CGFloat = sizeClass == .regular ? 100 : 80
         return PictureView(studio: studio)
                 .overlay(alignment: .bottom) {
                     if studio.panel == .animation, !studio.director.turntable, !bare {
@@ -161,7 +162,7 @@ struct ContentView: View {
                             .opacity(studio.adjusting == nil ? 1 : 0.02)
                     }
                 }
-                .padding(.trailing, wide && open ? panelWidth + 80 : 0)
+                .padding(.trailing, wide && open ? panelWidth + rail : 0)
                 .padding(.bottom, !wide && open ? panelHeight + 76 : 0)
     }
 
@@ -178,17 +179,17 @@ struct ContentView: View {
                     if wide {
                         HStack(spacing: 10) {
                             Spacer(minLength: 0)
-                            if let panel = studio.panel {
+                            if let panel = studio.panel, !studio.editingOnPicture {
                                 self.panel(panel)
                                     .frame(width: panelWidth)
                                     .transition(.move(edge: .trailing).combined(with: .opacity))
                             }
-                            rail(upright: true)
+                            rail(upright: true, labels: sizeClass == .regular)
                         }
                     } else {
                         VStack(spacing: 10) {
                             Spacer(minLength: 0)
-                            if let panel = studio.panel {
+                            if let panel = studio.panel, !studio.editingOnPicture {
                                 VStack(spacing: 0) {
                                     handle
                                     self.panel(panel)
@@ -196,7 +197,7 @@ struct ContentView: View {
                                 .frame(height: panelHeight)
                                 .transition(.move(edge: .bottom).combined(with: .opacity))
                             }
-                            rail(upright: false)
+                            rail(upright: false, labels: sizeClass == .regular)
                         }
                     }
                 }
@@ -204,10 +205,36 @@ struct ContentView: View {
                 .opacity(studio.adjusting == nil ? 1 : 0.02)
                 .animation(.easeOut(duration: 0.15), value: studio.adjusting == nil)
                 if studio.selected != nil {
-                    viewControls
-                        .padding(10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                        .opacity(studio.adjusting == nil ? 1 : 0.02)
+                    HStack(alignment: .top, spacing: 10) {
+                        viewControls
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(studio.pins.filter { studio.isValid($0) }, id: \.self) { t in
+                                PinnedValue(studio: studio, target: t)
+                            }
+                        }
+                    }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .opacity(studio.adjusting == nil ? 1 : 0.02)
+                    if studio.before != nil, !studio.editingOnPicture, wide || studio.panel == nil {
+                        CompareButton(studio: studio)
+                            .padding(.leading, 12)
+                            .padding(.bottom, wide ? 14 : 84)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                            .opacity(studio.adjusting == nil ? 1 : 0.02)
+                    }
+                    Group {
+                        if let t = studio.onPicture, studio.isValid(t) {
+                            ValueBar(studio: studio, target: t) { withAnimation(.snappy) { studio.onPicture = nil } }
+                        } else if let t = studio.choosing, studio.isValid(t) {
+                            ValueStrip(studio: studio, target: t) { withAnimation(.snappy) { studio.choosing = nil } }
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.trailing, wide ? (sizeClass == .regular ? 96 : 76) : 0)
+                    .padding(.bottom, wide ? 14 : 84)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             } else {
                 Button { studio.pictureOnly = false } label: {
@@ -274,15 +301,21 @@ struct ContentView: View {
     /// The settings' groups as icons: a tap opens the group's panel, a tap
     /// on the open one closes it. A dot marks a group with something
     /// switched on.
-    private func rail(upright: Bool) -> some View {
+    private func rail(upright: Bool, labels: Bool) -> some View {
         let icons = ForEach(SettingsPage.allCases) { p in
             let on = studio.panel == .settings(p)
             Button {
+                studio.onPicture = nil
+                studio.choosing = nil
                 show(on ? nil : .settings(p))
             } label: {
-                Image(systemName: p.icon)
-                    .font(.title3)
-                    .frame(width: 46, height: 46)
+                VStack(spacing: 2) {
+                    Image(systemName: p.icon).font(.title3)
+                    if labels {
+                        Text(p.shortTitle).font(.caption2).lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                }
+                    .frame(width: labels ? 68 : 46, height: labels ? 54 : 46)
                     .foregroundStyle(on ? Color.white : Color.primary)
                     .background(on ? Color.accentColor : Color.clear,
                                 in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -390,6 +423,23 @@ struct ContentView: View {
             }
             if args.contains("-demo") {
                 Task { await studio.demo() }
+            }
+            // `-value bar|strip|pin`: formula 1's first value on the picture,
+            // as five pictures or pinned (the build machine's screenshots)
+            if let mode = Tour.argument("-value") {
+                Task {
+                    while studio.currentScene == nil { try? await Task.sleep(for: .milliseconds(200)) }
+                    try? await Task.sleep(for: .seconds(1))
+                    guard let f = studio.doc.formulas.first,
+                          let key = f.entries.first(where: { $0.key != "name" && $0.key != "iterations" })?.key
+                    else { return }
+                    let t = ValueTarget(section: f.id, key: key, formula: f["name"] ?? "")
+                    switch mode {
+                    case "bar": studio.changeOnPicture(t)
+                    case "strip": studio.chooseFromPictures(t)
+                    default: studio.pin(t)
+                    }
+                }
             }
         }
         // `-new FORMULA` (the build machine's screenshots): a new scene of it

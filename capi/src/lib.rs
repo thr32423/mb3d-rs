@@ -602,6 +602,23 @@ pub unsafe extern "C" fn mb3d_formula_examples(folder: *const c_char) -> *mut c_
     .map_or(std::ptr::null_mut(), owned_text)
 }
 
+/// The usual values of the formulas' settings in the example files of a
+/// folder: a line per formula and setting, the formula's and the
+/// setting's lower-case names, the low and high end of the range most
+/// examples' values lie in and how many values there were, parted by
+/// tabs; free it with mb3d_string_free.
+///
+/// # Safety
+/// `folder` is a zero-terminated text.
+#[no_mangle]
+pub unsafe extern "C" fn mb3d_formula_value_ranges(folder: *const c_char) -> *mut c_char {
+    guard(|| {
+        let dir = std::path::PathBuf::from(text(folder, "the folder")?);
+        Ok(api::formula_value_ranges(&dir).iter().map(|(f, k, lo, hi, n)| format!("{f}\t{k}\t{lo}\t{hi}\t{n}\n")).collect::<String>())
+    })
+    .map_or(std::ptr::null_mut(), owned_text)
+}
+
 /// A formula's settings with their default values, as `key = value` lines
 /// of a `[formula]` section; free it with mb3d_string_free.
 ///

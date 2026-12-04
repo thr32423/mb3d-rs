@@ -120,6 +120,23 @@ enum Engine {
         return map
     }
 
+    /// The usual values of the formulas' settings in the example files
+    /// (key: lower-case formula and setting parted by a tab); reads every
+    /// example, so not on the main thread.
+    static func formulaValueRanges() -> [String: UsualRange] {
+        guard let folder = examples().first?.deletingLastPathComponent(),
+              let t = folder.path.withCString({ mb3d_formula_value_ranges($0) })
+        else { return [:] }
+        defer { mb3d_string_free(t) }
+        var map: [String: UsualRange] = [:]
+        for line in String(cString: t).split(separator: "\n") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            guard f.count == 5, let lo = Double(f[2]), let hi = Double(f[3]), let n = Int(f[4]) else { continue }
+            map[f[0] + "\t" + f[1]] = UsualRange(lo: lo, hi: hi, count: n)
+        }
+        return map
+    }
+
     private static func readFormulaBook() -> [String: (kind: Int, about: String)] {
         guard let t = mb3d_formula_book() else { return [:] }
         defer { mb3d_string_free(t) }

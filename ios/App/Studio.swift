@@ -119,6 +119,13 @@ final class Studio {
     var focusCount = 0
     /// The first full picture since the scene was opened.
     var before: CGImage?
+    /// A formula value changed on the picture (a bar along its bottom;
+    /// the panel steps aside meanwhile).
+    var onPicture: ValueTarget?
+    /// A formula value chosen from five small pictures.
+    var choosing: ValueTarget?
+    /// Formula values pinned onto the picture.
+    var pins: [ValueTarget] = []
 
     /// The scene's directions of the picture's right, down and depth (the
     /// compass on the picture), following the camera.
@@ -289,6 +296,9 @@ final class Studio {
             before = nil
             views = []
             inspecting = false
+            onPicture = nil
+            choosing = nil
+            pins = []
             noteRecent(url)
             fitToRender(s)
             opened = try s.copy()

@@ -171,6 +171,13 @@ jobs:
             sleep 60
             xcrun simctl io "$udid" screenshot "screens/ui-sheet-$sheet.png"
           done
+          # a formula value on the picture, as five pictures, pinned
+          for v in bar strip pin; do
+            xcrun simctl terminate "$udid" io.github.thr32423.orbittrap || true
+            xcrun simctl launch "$udid" io.github.thr32423.orbittrap -open "$ex" -value "$v"
+            sleep 45
+            xcrun simctl io "$udid" screenshot "screens/ui-value-$v.png"
+          done
           # the iPad on its side: Simulator's Device > Rotate Right (cmd-right
           # arrow) turns the simulated iPad, as a person would; the app
           # cannot turn it itself
@@ -195,6 +202,12 @@ jobs:
             xcrun simctl launch "$udid" io.github.thr32423.orbittrap -open "$ex" -sheet "$sheet"
             sleep 60
             xcrun simctl io "$udid" screenshot "screens/land-sheet-$sheet.png"
+          done
+          for v in bar strip pin; do
+            xcrun simctl terminate "$udid" io.github.thr32423.orbittrap || true
+            xcrun simctl launch "$udid" io.github.thr32423.orbittrap -open "$ex" -value "$v"
+            sleep 45
+            xcrun simctl io "$udid" screenshot "screens/land-value-$v.png"
           done
           # (the simulator keeps its picture upright, the app on its side in
           # it: a quarter turn to the right shows it as one sees the iPad)
@@ -268,6 +281,7 @@ jobs:
           done
           for page in picture fractal formulas lighting colours effects ground; do shot "page-$page" 25 -page "$page"; done
           for sheet in variations animation model curves; do shot "sheet-$sheet" 60 -sheet "$sheet"; done
+          for v in bar strip pin; do shot "value-$v" 45 -value "$v"; done
           xcrun simctl terminate "$udid" io.github.thr32423.orbittrap || true
           open -a Simulator --args -CurrentDeviceUDID "$udid"
           sleep 15

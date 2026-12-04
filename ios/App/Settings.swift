@@ -25,6 +25,22 @@ enum SettingsPage: String, Hashable, CaseIterable, Identifiable {
         }
     }
 
+    /// The name under the rail's icon.
+    var shortTitle: LocalizedStringKey {
+        switch self {
+        case .picture: "Picture"
+        case .fractal: "Fractal"
+        case .formulas: "Formulas"
+        case .julia: "Julia"
+        case .lighting: "Lighting"
+        case .colours: "Colours"
+        case .fog: "Background"
+        case .effects: "Effects"
+        case .finishing: "Finishing"
+        case .ground: "Ground"
+        }
+    }
+
     var icon: String {
         switch self {
         case .picture: "photo"
@@ -719,36 +735,31 @@ struct GroundPage: View {
 // MARK: sections
 
 /// A `[formula]` section: which formula (changing it takes the new one's
-/// default values), its iterations and its own values.
+/// default values), its iterations and its own values (each with what
+/// it does, its usual range and default; see `FormulaValueRow`).
 struct FormulaSection: View {
     let studio: Studio
     let section: SceneText.Section
 
-    /// the formula's own values (a double tap on a number goes back to it)
-    private var defaults: [String: Double] {
-        var d: [String: Double] = [:]
-        for s in Engine.formulaSettings(section["name"] ?? "") { d[s.key] = Double(s.value) }
-        return d
-    }
-
     var body: some View {
-        let defaults = self.defaults
+        let name = section["name"] ?? ""
+        let its = studio.sectionNumber(section.id, "iterations")
         Section {
             NavigationLink {
-                FormulaPicker(names: studio.formulaNames(including: section["name"]), current: section["name"] ?? "",
+                FormulaPicker(names: studio.formulaNames(including: section["name"]), current: name,
                               own: studio.ownFormulas, preview: { studio.text(with: $0, in: section.id) }) {
                     studio.changeFormula(section.id, to: $0)
                 }
             } label: {
-                LabeledContent("Formula", value: section["name"] ?? "")
+                LabeledContent("Formula", value: name)
             }
             .accessibilityIdentifier("formula-picker")
-            ForEach(section.entries.filter { $0.key != "name" }, id: \.key) { e in
-                NumberField(title: e.key == "iterations" ? "Iterations" : LocalizedStringKey(stringLiteral: e.key),
-                            value: studio.sectionNumber(section.id, e.key),
-                            whole: e.key == "iterations",
-                            reset: e.key == "iterations" ? nil : defaults[e.key],
-                            done: studio.commit)
+            Stepper(value: Binding(get: { its.wrappedValue }, set: { its.wrappedValue = $0; studio.commitSoon() }),
+                    in: 0...1000) {
+                LabeledContent("Iterations") { Text(SceneText.format(its.wrappedValue)).monospacedDigit() }
+            }
+            ForEach(section.entries.filter { $0.key != "name" && $0.key != "iterations" }, id: \.key) { e in
+                FormulaValueRow(studio: studio, target: ValueTarget(section: section.id, key: e.key, formula: name))
             }
             if studio.doc.formulas.count > 1 {
                 Button("Remove this formula", systemImage: "minus.circle", role: .destructive) {
@@ -814,10 +825,10 @@ struct LightSection: View {
     }
 }
 
-/// A number changed by dragging it: left and right over the value, finer
-/// the further the finger moves away up or down (a tenth past 50 points, a
-/// hundredth past 120). A tap types it in, a double tap goes back to
-/// `reset` (a formula value's default).
+/// A number: − and + (held: repeated), the number between them dragged
+/// left and right (finer the further the finger moves away up or down: a
+/// tenth past 50 points, a hundredth past 120), a tap on it opens a number
+/// pad; a double tap goes back to `reset`.
 struct NumberField: View {
     let title: LocalizedStringKey
     @Binding var value: Double
@@ -833,34 +844,18 @@ struct NumberField: View {
     @State private var lastX: CGFloat = 0
     @State private var unit = 0.0
     @State private var typing = false
-    @State private var typed = 0.0
-    @FocusState private var focused: Bool
 
     var body: some View {
         LabeledContent(title) {
-            if typing {
-                TextField(title, value: $typed, format: .number.precision(.significantDigits(1...10)))
-                    .keyboardType(.numbersAndPunctuation)
-                    .multilineTextAlignment(.trailing)
-                    .monospacedDigit()
-                    .frame(maxWidth: 110)
-                    .focused($focused)
-                    // (focus on the next turn: a list row just swapped in
-                    // takes it then, not while it appears)
-                    .task { focused = true }
-                    .onSubmit {
-                        value = typed
-                        typing = false
-                        done()
-                    }
-                    // (closed when focus goes after it came, not before)
-                    .onChange(of: focused) { was, now in if was && !now { typing = false } }
-            } else {
+            HStack(spacing: 6) {
+                Button { nudge(-1) } label: { Image(systemName: "minus").frame(width: 18, height: 18) }
+                    .buttonRepeatBehavior(.enabled)
+                    .accessibilityLabel("Less")
                 Text(shown)
                     .monospacedDigit()
                     .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .frame(minWidth: 72, alignment: .trailing)
+                    .padding(.vertical, 6)
+                    .frame(minWidth: 72, alignment: .center)
                     .background(Color.secondary.opacity(0.16), in: Capsule())
                     .contentShape(Capsule())
                     .hoverEffect()
@@ -871,9 +866,13 @@ struct NumberField: View {
                             done()
                         }
                     }
-                    .onTapGesture {
-                        typed = value
-                        typing = true
+                    .onTapGesture { typing = true }
+                    .popover(isPresented: $typing) {
+                        NumberPad(title: Text(title), value: value) { v in
+                            value = whole ? v.rounded() : v
+                            done()
+                        }
+                        .presentationCompactAdaptation(.popover)
                     }
                     .onChange(of: dragging) {
                         // the finger lifted (or the drag was taken away)
@@ -885,17 +884,22 @@ struct NumberField: View {
                     }
                     .accessibilityValue(shown)
                     .accessibilityIdentifier("number")
-                    .accessibilityAdjustableAction { direction in
-                        let step = whole ? 1 : max(abs(value), 0.25) * 0.05
-                        switch direction {
-                        case .increment: value = tidy(value + step)
-                        case .decrement: value = tidy(value - step)
-                        @unknown default: break
-                        }
-                        done()
-                    }
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityHint("Types the number")
+                Button { nudge(1) } label: { Image(systemName: "plus").frame(width: 18, height: 18) }
+                    .buttonRepeatBehavior(.enabled)
+                    .accessibilityLabel("More")
             }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.circle)
         }
+    }
+
+    /// A small step: 1 when whole, else about a hundredth of the value.
+    private func nudge(_ sign: Double) {
+        let step = whole ? 1 : ValueScale.round(max(abs(value), 0.1) * 0.01)
+        value = tidy(((value + sign * step) / step).rounded() * step)
+        if let studio { studio.commitSoon() } else { done() }
     }
 
     private var shown: String {

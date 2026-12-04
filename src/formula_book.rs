@@ -257,6 +257,58 @@ pub fn hints(t: &Topic, examples: usize) -> Vec<&'static str> {
 /// is left out.
 pub fn example_index(folders: &[PathBuf]) -> HashMap<String, Vec<PathBuf>> {
     let mut map: HashMap<String, Vec<PathBuf>> = HashMap::new();
+    for_each_example(folders, |p, sc| {
+        let mut names: Vec<String> = sc.formulas.iter().filter(|f| f.iterations > 0).map(|f| f.formula.name().to_ascii_lowercase()).collect();
+        names.sort();
+        names.dedup();
+        for n in names {
+            map.entry(n).or_default().push(p.to_path_buf());
+        }
+    });
+    map
+}
+
+/// The usual values of the formulas' settings in the example files: per
+/// formula and setting (both lower case) the range the middle 80 % of the
+/// examples' values lie in, and how many values that is. A touch slider
+/// shades this range so one sees where a value usually lies.
+pub fn example_value_ranges(folders: &[PathBuf]) -> Vec<(String, String, f64, f64, usize)> {
+    let mut values: HashMap<(String, String), Vec<f64>> = HashMap::new();
+    for_each_example(folders, |_, sc| {
+        for f in sc.formulas.iter().filter(|f| f.iterations > 0) {
+            let name = f.formula.name().to_ascii_lowercase();
+            for (k, v) in f.formula.options() {
+                if v.is_finite() {
+                    values.entry((name.clone(), k.to_ascii_lowercase())).or_default().push(v);
+                }
+            }
+        }
+    });
+    let mut out: Vec<_> = values
+        .into_iter()
+        .map(|((f, k), mut v)| {
+            v.sort_by(f64::total_cmp);
+            let (lo, hi) = usual_range(&v);
+            (f, k, lo, hi, v.len())
+        })
+        .collect();
+    out.sort_by(|a, b| (&a.0, &a.1).cmp(&(&b.0, &b.1)));
+    out
+}
+
+/// The range of the middle 80 % of sorted values (all of them when there
+/// are fewer than five).
+fn usual_range(sorted: &[f64]) -> (f64, f64) {
+    let n = sorted.len();
+    if n < 5 {
+        return (sorted[0], sorted[n - 1]);
+    }
+    let at = |q: f64| sorted[((n - 1) as f64 * q).round() as usize];
+    (at(0.1), at(0.9))
+}
+
+/// Every parameter file of the folders, opened, once each.
+fn for_each_example(folders: &[PathBuf], mut each: impl FnMut(&Path, &Scene)) {
     let mut seen = std::collections::HashSet::new();
     for folder in folders {
         let Ok(rd) = std::fs::read_dir(folder) else { continue };
@@ -272,15 +324,9 @@ pub fn example_index(folders: &[PathBuf]) -> HashMap<String, Vec<PathBuf>> {
                 continue;
             }
             let Ok((sc, _)) = crate::animfile::load_scene(&p) else { continue };
-            let mut names: Vec<String> = sc.formulas.iter().filter(|f| f.iterations > 0).map(|f| f.formula.name().to_ascii_lowercase()).collect();
-            names.sort();
-            names.dedup();
-            for n in names {
-                map.entry(n).or_default().push(p.clone());
-            }
+            each(&p, &sc);
         }
     }
-    map
 }
 
 /// The scene of a formula alone at its default values, for its picture
@@ -371,6 +417,30 @@ pub fn file_title(p: &Path) -> String {
 #[cfg(all(test, feature = "gui"))]
 mod tests {
     use super::*;
+
+    #[test]
+    fn usual_range_is_the_middle_of_the_values() {
+        assert_eq!(usual_range(&[2.0]), (2.0, 2.0));
+        assert_eq!(usual_range(&[1.0, 3.0]), (1.0, 3.0));
+        let v: Vec<f64> = (0..=10).map(f64::from).collect();
+        assert_eq!(usual_range(&v), (1.0, 9.0));
+    }
+
+    #[test]
+    fn example_ranges_of_the_amazing_box() {
+        let dir = std::env::temp_dir().join(format!("mb3d-ranges-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        for (i, scale) in [1.5, 2.0, 2.5].iter().enumerate() {
+            let s = crate::api::Fractal::preset("Amazing Box").unwrap();
+            let text = s.text().replace("scale = 2\n", &format!("scale = {scale}\n"));
+            assert!(text.contains(&format!("scale = {scale}\n")));
+            std::fs::write(dir.join(format!("ex{i}.m3p")), crate::api::Fractal::from_text(&text).unwrap().m3p()).unwrap();
+        }
+        let r = example_value_ranges(&[dir.clone()]);
+        std::fs::remove_dir_all(&dir).ok();
+        let scale = r.iter().find(|e| e.0 == "amazing box" && e.1 == "scale").expect("scale of the amazing box");
+        assert_eq!((scale.2, scale.3, scale.4), (1.5, 2.5, 3));
+    }
 
     #[test]
     fn categories_follow_the_de_option() {

@@ -124,6 +124,13 @@ pub fn formula_examples(folder: &Path) -> Vec<(String, Vec<String>)> {
     v
 }
 
+/// The usual values of the formulas' settings in the example files of
+/// `folder`: formula and setting (lower case), the range most values lie
+/// in, how many values there were.
+pub fn formula_value_ranges(folder: &Path) -> Vec<(String, String, f64, f64, usize)> {
+    crate::formula_book::example_value_ranges(&[folder.to_path_buf()])
+}
+
 /// The settings of a formula with their default values (the keys of a
 /// `[formula]` section).
 pub fn formula_settings(name: &str) -> Result<Vec<(String, f64)>, String> {

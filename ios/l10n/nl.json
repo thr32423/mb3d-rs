@@ -528,5 +528,12 @@
   "Tap the picture you like: it becomes the scene, and five new ones are made around it.": "Tik op de afbeelding die je mooi vindt: die wordt de scène, en er worden vijf nieuwe omheen gemaakt.",
   "Times ten": "Keer tien",
   "Types the number": "Typ het getal",
-  "Shows the picture as it was opened while held": "Toont de afbeelding zoals die geopend werd, zolang je vasthoudt"
+  "Shows the picture as it was opened while held": "Toont de afbeelding zoals die geopend werd, zolang je vasthoudt",
+  "Back to the opened view": "Terug naar de geopende weergave",
+  "Arrow keys: look around": "Pijltjestoetsen: rondkijken",
+  "W, S: fly forward and back": "W, S: vooruit en achteruit vliegen",
+  "A, D: slide left and right": "A, D: naar links en rechts schuiven",
+  "R, F: slide up and down": "R, F: omhoog en omlaag schuiven",
+  "Q, E: roll": "Q, E: rollen",
+  "Shift: faster, Option: finer": "Shift: sneller, Option: fijner"
 }

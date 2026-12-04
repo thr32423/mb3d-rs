@@ -528,5 +528,12 @@
   "Tap the picture you like: it becomes the scene, and five new ones are made around it.": "اضغط على الصورة التي تعجبك: تصبح هي المشهد، وتُصنع حولها خمس صور جديدة.",
   "Times ten": "ضرب عشرة",
   "Types the number": "اكتب الرقم",
-  "Shows the picture as it was opened while held": "يعرض الصورة كما فُتحت ما دمت ضاغطاً"
+  "Shows the picture as it was opened while held": "يعرض الصورة كما فُتحت ما دمت ضاغطاً",
+  "Back to the opened view": "العودة إلى العرض المفتوح",
+  "Arrow keys: look around": "مفاتيح الأسهم: النظر حولك",
+  "W, S: fly forward and back": "W، S: الطيران للأمام والخلف",
+  "A, D: slide left and right": "A، D: الانزلاق يسارًا ويمينًا",
+  "R, F: slide up and down": "R، F: الانزلاق لأعلى ولأسفل",
+  "Q, E: roll": "Q، E: الدوران",
+  "Shift: faster, Option: finer": "Shift: أسرع، Option: أدق"
 }

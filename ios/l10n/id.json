@@ -528,5 +528,12 @@
   "Tap the picture you like: it becomes the scene, and five new ones are made around it.": "Ketuk gambar yang kamu suka: gambar itu menjadi adegan, dan lima gambar baru dibuat di sekitarnya.",
   "Times ten": "Kali sepuluh",
   "Types the number": "Ketik angkanya",
-  "Shows the picture as it was opened while held": "Menampilkan gambar seperti saat dibuka selama ditahan"
+  "Shows the picture as it was opened while held": "Menampilkan gambar seperti saat dibuka selama ditahan",
+  "Back to the opened view": "Kembali ke tampilan awal",
+  "Arrow keys: look around": "Tombol panah: melihat sekeliling",
+  "W, S: fly forward and back": "W, S: terbang maju dan mundur",
+  "A, D: slide left and right": "A, D: geser ke kiri dan kanan",
+  "R, F: slide up and down": "R, F: geser ke atas dan bawah",
+  "Q, E: roll": "Q, E: berguling",
+  "Shift: faster, Option: finer": "Shift: lebih cepat, Option: lebih halus"
 }

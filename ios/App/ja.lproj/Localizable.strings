@@ -530,3 +530,10 @@
 "Times ten" = "10倍";
 "Types the number" = "数値を入力";
 "Shows the picture as it was opened while held" = "押さえている間、開いたときの画像を表示";
+"Back to the opened view" = "開いたときの視点に戻る";
+"Arrow keys: look around" = "矢印キー：見回す";
+"W, S: fly forward and back" = "W, S：前後に飛ぶ";
+"A, D: slide left and right" = "A, D：左右に移動";
+"R, F: slide up and down" = "R, F：上下に移動";
+"Q, E: roll" = "Q, E：回転";
+"Shift: faster, Option: finer" = "Shift：速く、Option：細かく";

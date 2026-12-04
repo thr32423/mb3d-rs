@@ -530,3 +530,10 @@
 "Times ten" = "Fois dix";
 "Types the number" = "Saisir le nombre";
 "Shows the picture as it was opened while held" = "Montre l’image telle qu’elle a été ouverte tant que vous maintenez";
+"Back to the opened view" = "Revenir à la vue d’ouverture";
+"Arrow keys: look around" = "Flèches : regarder autour";
+"W, S: fly forward and back" = "W, S : avancer et reculer";
+"A, D: slide left and right" = "A, D : glisser à gauche et à droite";
+"R, F: slide up and down" = "R, F : glisser en haut et en bas";
+"Q, E: roll" = "Q, E : rouler";
+"Shift: faster, Option: finer" = "Maj : plus vite, Option : plus fin";

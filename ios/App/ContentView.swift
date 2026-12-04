@@ -37,10 +37,8 @@ struct ContentView: View {
                     Button("Scenes", systemImage: "square.grid.2x2") { studio.showScenes = true }
                     Button("Undo", systemImage: "arrow.uturn.backward") { studio.undo() }
                         .disabled(!studio.canUndo)
-                        .keyboardShortcut("z", modifiers: .command)
                     Button("Redo", systemImage: "arrow.uturn.forward") { studio.redo() }
                         .disabled(!studio.canRedo)
-                        .keyboardShortcut("z", modifiers: [.command, .shift])
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Menu("Create", systemImage: "wand.and.stars") {

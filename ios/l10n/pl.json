@@ -528,5 +528,12 @@
   "Tap the picture you like: it becomes the scene, and five new ones are made around it.": "Stuknij obraz, który ci się podoba: staje się sceną, a wokół niego powstaje pięć nowych.",
   "Times ten": "Razy dziesięć",
   "Types the number": "Wpisz liczbę",
-  "Shows the picture as it was opened while held": "Pokazuje obraz taki, jaki był po otwarciu, dopóki przytrzymujesz"
+  "Shows the picture as it was opened while held": "Pokazuje obraz taki, jaki był po otwarciu, dopóki przytrzymujesz",
+  "Back to the opened view": "Wróć do otwartego widoku",
+  "Arrow keys: look around": "Strzałki: rozglądanie się",
+  "W, S: fly forward and back": "W, S: lot do przodu i do tyłu",
+  "A, D: slide left and right": "A, D: przesuwanie w lewo i w prawo",
+  "R, F: slide up and down": "R, F: przesuwanie w górę i w dół",
+  "Q, E: roll": "Q, E: obrót",
+  "Shift: faster, Option: finer": "Shift: szybciej, Option: dokładniej"
 }

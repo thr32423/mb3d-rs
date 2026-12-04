@@ -528,5 +528,12 @@
  "Tap the picture you like: it becomes the scene, and five new ones are made around it.",
  "Times ten",
  "Types the number",
- "Shows the picture as it was opened while held"
+ "Shows the picture as it was opened while held",
+ "Back to the opened view",
+ "Arrow keys: look around",
+ "W, S: fly forward and back",
+ "A, D: slide left and right",
+ "R, F: slide up and down",
+ "Q, E: roll",
+ "Shift: faster, Option: finer"
 ]

@@ -530,3 +530,10 @@
 "Times ten" = "10배";
 "Types the number" = "숫자 입력";
 "Shows the picture as it was opened while held" = "누르고 있는 동안 처음 열었을 때의 그림을 보여 줍니다";
+"Back to the opened view" = "열었을 때의 시점으로";
+"Arrow keys: look around" = "화살표 키: 둘러보기";
+"W, S: fly forward and back" = "W, S: 앞뒤로 날기";
+"A, D: slide left and right" = "A, D: 좌우로 이동";
+"R, F: slide up and down" = "R, F: 위아래로 이동";
+"Q, E: roll" = "Q, E: 회전";
+"Shift: faster, Option: finer" = "Shift: 빠르게, Option: 세밀하게";

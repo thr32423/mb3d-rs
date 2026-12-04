@@ -530,3 +530,10 @@
 "Times ten" = "பத்து மடங்கு";
 "Types the number" = "எண்ணைத் தட்டச்சிடு";
 "Shows the picture as it was opened while held" = "அழுத்திப் பிடித்திருக்கும்போது திறந்தபோது இருந்த படத்தைக் காட்டும்";
+"Back to the opened view" = "திறந்த காட்சிக்குத் திரும்பு";
+"Arrow keys: look around" = "அம்புக்குறி விசைகள்: சுற்றிப் பார்";
+"W, S: fly forward and back" = "W, S: முன்னும் பின்னும் பற";
+"A, D: slide left and right" = "A, D: இடமும் வலமும் நகர்த்து";
+"R, F: slide up and down" = "R, F: மேலும் கீழும் நகர்த்து";
+"Q, E: roll" = "Q, E: சுழற்று";
+"Shift: faster, Option: finer" = "Shift: வேகமாக, Option: நுணுக்கமாக";

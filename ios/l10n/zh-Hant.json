@@ -528,5 +528,12 @@
   "Tap the picture you like: it becomes the scene, and five new ones are made around it.": "點一下你喜歡的圖像：它會成為場景，並在它周圍產生五張新圖像。",
   "Times ten": "乘以十",
   "Types the number": "輸入數字",
-  "Shows the picture as it was opened while held": "按住時顯示開啟時的圖像"
+  "Shows the picture as it was opened while held": "按住時顯示開啟時的圖像",
+  "Back to the opened view": "回到開啟時的視角",
+  "Arrow keys: look around": "方向鍵：環顧四周",
+  "W, S: fly forward and back": "W、S：向前和向後飛",
+  "A, D: slide left and right": "A、D：向左和向右平移",
+  "R, F: slide up and down": "R、F：向上和向下平移",
+  "Q, E: roll": "Q、E：滾轉",
+  "Shift: faster, Option: finer": "Shift：更快，Option：更精細"
 }

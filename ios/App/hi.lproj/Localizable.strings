@@ -530,3 +530,10 @@
 "Times ten" = "दस गुना";
 "Types the number" = "संख्या लिखें";
 "Shows the picture as it was opened while held" = "दबाए रखने तक चित्र वैसा दिखाता है जैसा खोला गया था";
+"Back to the opened view" = "खोले गए दृश्य पर वापस";
+"Arrow keys: look around" = "तीर कुंजियाँ: चारों ओर देखें";
+"W, S: fly forward and back" = "W, S: आगे और पीछे उड़ें";
+"A, D: slide left and right" = "A, D: बाएँ और दाएँ खिसकाएँ";
+"R, F: slide up and down" = "R, F: ऊपर और नीचे खिसकाएँ";
+"Q, E: roll" = "Q, E: घुमाएँ";
+"Shift: faster, Option: finer" = "Shift: तेज़, Option: बारीक";

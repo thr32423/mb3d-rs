@@ -89,9 +89,11 @@ struct ValueScale: Equatable {
         }
         var p = pad(mn, mx)
         if value < mn - p || value > mx + p {
+            // (room for many more steps the same way before the scale
+            // has to change again)
             mn = min(mn, value)
             mx = max(mx, value)
-            p = pad(mn, mx)
+            p = max(pad(mn, mx), (mx - mn) * 0.5)
         }
         lo = mn - p
         hi = mx + p
@@ -101,6 +103,15 @@ struct ValueScale: Equatable {
     }
 
     var span: Double { hi - lo }
+
+    /// The scale already shown while the value is still on it (and the
+    /// usual range and default have not changed), else a new one: the
+    /// marks stay put under − / + and the number pad.
+    static func steady(_ kept: ValueScale?, _ fresh: ValueScale, _ value: Double) -> ValueScale {
+        guard let k = kept, k.usual == fresh.usual, k.def == fresh.def,
+              value >= k.lo, value <= k.hi else { return fresh }
+        return k
+    }
 
     func fraction(_ v: Double) -> Double { min(max((v - lo) / span, 0), 1) }
 
@@ -201,39 +212,31 @@ struct FormulaValueRow: View {
     /// the scale while the slider is held (it must not move under the
     /// finger)
     @State private var frozen: ValueScale?
+    /// the scale shown: kept while the value stays on it, so the slider's
+    /// marks do not shift with every − / +
+    @State private var kept: ValueScale?
     @State private var typing = false
 
     var body: some View {
         let value = studio.valueBinding(target)
-        let scale = frozen ?? studio.scale(for: target, value: value.wrappedValue)
+        let scale = frozen ?? ValueScale.steady(kept, studio.scale(for: target, value: value.wrappedValue), value.wrappedValue)
+        let atDefault = scale.def.map { abs($0 - value.wrappedValue) <= scale.step / 1000 } ?? true
+        // Every part keeps its place and size whatever the value: nothing
+        // comes, goes or grows under the finger.
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
-                Text(verbatim: target.key).font(.headline)
-                if let def = scale.def, def != value.wrappedValue {
-                    Button {
-                        value.wrappedValue = def
-                        studio.commit()
-                    } label: {
-                        Label(SceneText.format(def), systemImage: "arrow.uturn.backward")
-                            .font(.footnote.monospacedDigit())
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                    .tint(.green)
-                    .accessibilityLabel("Back to the default")
+            HStack(spacing: 8) {
+                Text(verbatim: target.key).font(.headline).lineLimit(1)
+                if let def = scale.def {
+                    Text(verbatim: "· " + ValueScale.text(def)).font(.footnote.monospacedDigit())
+                        .foregroundStyle(.green).lineLimit(1)
+                        .accessibilityLabel(Text("Default"))
+                        .accessibilityValue(ValueScale.text(def))
                 }
                 Spacer(minLength: 4)
-                Button {
-                    value.wrappedValue = scale.tidy(value.wrappedValue - scale.step)
-                    studio.commitSoon()
-                } label: {
-                    Image(systemName: "minus").frame(width: 22, height: 22)
-                }
-                .buttonRepeatBehavior(.enabled)
-                .buttonStyle(.bordered)
-                .accessibilityLabel("Less")
                 Button { typing = true } label: {
-                    Text(ValueScale.text(value.wrappedValue)).monospacedDigit().frame(minWidth: 58)
+                    Text(ValueScale.text(value.wrappedValue)).monospacedDigit()
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                        .frame(width: 84)
                 }
                 .buttonStyle(.bordered)
                 .accessibilityLabel(Text(verbatim: target.key))
@@ -246,15 +249,6 @@ struct FormulaValueRow: View {
                     }
                     .presentationCompactAdaptation(.popover)
                 }
-                Button {
-                    value.wrappedValue = scale.tidy(value.wrappedValue + scale.step)
-                    studio.commitSoon()
-                } label: {
-                    Image(systemName: "plus").frame(width: 22, height: 22)
-                }
-                .buttonRepeatBehavior(.enabled)
-                .buttonStyle(.bordered)
-                .accessibilityLabel("More")
                 Menu {
                     Button("Change on the picture", systemImage: "arrow.left.and.right.square") { studio.changeOnPicture(target) }
                     Button("Five pictures to choose from", systemImage: "square.grid.3x1.below.line.grid.1x2") {
@@ -267,8 +261,6 @@ struct FormulaValueRow: View {
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle").font(.title3).frame(width: 34, height: 34)
-                } primaryAction: {
-                    studio.changeOnPicture(target)
                 }
                 .accessibilityLabel("Change on the picture")
             }
@@ -277,18 +269,50 @@ struct FormulaValueRow: View {
                 BookLabels.view(about).font(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            ValueSlider(title: target.key, value: value, scale: scale) { holding in
-                frozen = holding ? scale : nil
-                if !holding { studio.commit() }
+            HStack(spacing: 6) {
+                Button {
+                    value.wrappedValue = scale.tidy(value.wrappedValue - scale.step)
+                    studio.commitSoon()
+                } label: {
+                    Image(systemName: "minus").frame(width: 22, height: 22)
+                }
+                .buttonRepeatBehavior(.enabled)
+                .accessibilityLabel("Less")
+                ValueSlider(title: target.key, value: value, scale: scale) { holding in
+                    frozen = holding ? scale : nil
+                    if !holding { studio.commit() }
+                }
+                Button {
+                    value.wrappedValue = scale.tidy(value.wrappedValue + scale.step)
+                    studio.commitSoon()
+                } label: {
+                    Image(systemName: "plus").frame(width: 22, height: 22)
+                }
+                .buttonRepeatBehavior(.enabled)
+                .accessibilityLabel("More")
+                Button {
+                    if let def = scale.def {
+                        value.wrappedValue = def
+                        studio.commit()
+                    }
+                } label: {
+                    Image(systemName: "arrow.uturn.backward").frame(width: 22, height: 22)
+                }
+                .tint(.green)
+                .disabled(atDefault)
+                .accessibilityLabel("Back to the default")
             }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
         }
         .padding(.vertical, 4)
+        .onChange(of: scale, initial: true) { _, s in kept = s }
         .task { ValueRanges.shared.load() }
     }
 }
 
 /// A slider over a value's stretch: the usual range shaded, the default a
-/// green mark. Quick pictures follow the finger (the panel fades), the
+/// green mark. Quick pictures follow the finger (the panel stays), the
 /// full one comes when it lifts.
 struct ValueSlider: View {
     let title: String
@@ -437,6 +461,7 @@ struct ValueBar: View {
     let close: () -> Void
 
     @State private var frozen: ValueScale?
+    @State private var kept: ValueScale?
     @State private var lastX: CGFloat?
     @State private var fine = false
     /// counts the default passed (a tap one feels)
@@ -444,7 +469,7 @@ struct ValueBar: View {
 
     var body: some View {
         let value = studio.valueBinding(target)
-        let scale = frozen ?? studio.scale(for: target, value: value.wrappedValue)
+        let scale = frozen ?? ValueScale.steady(kept, studio.scale(for: target, value: value.wrappedValue), value.wrappedValue)
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 0) {
@@ -495,6 +520,7 @@ struct ValueBar: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .shadow(color: .black.opacity(0.35), radius: 14, y: 4)
         .sensoryFeedback(.selection, trigger: crossed)
+        .onChange(of: scale, initial: true) { _, s in kept = s }
         .task { ValueRanges.shared.load() }
     }
 
@@ -708,11 +734,12 @@ struct PinnedValue: View {
     let target: ValueTarget
 
     @State private var frozen: ValueScale?
+    @State private var kept: ValueScale?
     @State private var lastX: CGFloat?
 
     var body: some View {
         let value = studio.valueBinding(target)
-        let scale = frozen ?? studio.scale(for: target, value: value.wrappedValue)
+        let scale = frozen ?? ValueScale.steady(kept, studio.scale(for: target, value: value.wrappedValue), value.wrappedValue)
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Image(systemName: "pin.fill").font(.caption).foregroundStyle(.orange)
@@ -727,6 +754,7 @@ struct PinnedValue: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
             .stroke(frozen == nil ? Color.clear : Color.accentColor, lineWidth: 2))
+        .onChange(of: scale, initial: true) { _, s in kept = s }
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .gesture(DragGesture(minimumDistance: 4).onChanged { g in
             if frozen == nil { frozen = scale }

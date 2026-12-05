@@ -49,8 +49,8 @@ final class Studio {
     @ObservationIgnored private var previewing = false
     @ObservationIgnored private var peekNext: FractalScene?
 
-    /// The value a finger is changing right now: the panels fade and the
-    /// picture shows only its name and number.
+    /// The value a finger is changing right now (the panels stay where
+    /// they are: the control under the finger must not move or fade).
     struct Adjusting {
         var title: LocalizedStringKey
         var value: String

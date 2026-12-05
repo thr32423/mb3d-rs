@@ -159,7 +159,6 @@ struct ContentView: View {
                             .frame(maxWidth: 620)
                             .padding(.horizontal, 10)
                             .padding(.bottom, wide || open ? 10 : 76)
-                            .opacity(studio.adjusting == nil ? 1 : 0.02)
                     }
                 }
                 .padding(.trailing, wide && open ? panelWidth + rail : 0)
@@ -202,8 +201,6 @@ struct ContentView: View {
                     }
                 }
                 .padding(10)
-                .opacity(studio.adjusting == nil ? 1 : 0.02)
-                .animation(.easeOut(duration: 0.15), value: studio.adjusting == nil)
                 if studio.selected != nil {
                     HStack(alignment: .top, spacing: 10) {
                         viewControls
@@ -215,13 +212,11 @@ struct ContentView: View {
                     }
                     .padding(10)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .opacity(studio.adjusting == nil ? 1 : 0.02)
                     if studio.before != nil, !studio.editingOnPicture, wide || studio.panel == nil {
                         CompareButton(studio: studio)
                             .padding(.leading, 12)
                             .padding(.bottom, wide ? 14 : 84)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
-                            .opacity(studio.adjusting == nil ? 1 : 0.02)
                     }
                     Group {
                         if let t = studio.onPicture, studio.isValid(t) {
@@ -247,12 +242,6 @@ struct ContentView: View {
                 .accessibilityLabel("Picture only")
                 .padding(10)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-            }
-            if let a = studio.adjusting {
-                AdjustingView(adjusting: a)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                    .padding(.top, 12)
-                    .allowsHitTesting(false)
             }
             if studio.showHelp {
                 GesturesCard { studio.showHelp = false }
@@ -450,28 +439,6 @@ struct ContentView: View {
     }
 }
 
-/// The value a finger is changing, alone over the picture.
-struct AdjustingView: View {
-    let adjusting: Studio.Adjusting
-
-    var body: some View {
-        VStack(spacing: 8) {
-            HStack {
-                Text(adjusting.title)
-                Spacer()
-                Text(adjusting.value).monospacedDigit()
-            }
-            .font(.headline)
-            if let f = adjusting.fraction {
-                ProgressView(value: min(max(f, 0), 1))
-            }
-        }
-        .padding(14)
-        .frame(width: 280)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-    }
-}
-
 /// The picture's gestures, shown with the first scene and from the
 /// question mark on the picture.
 struct GesturesCard: View {
@@ -595,7 +562,7 @@ struct PictureView: View {
                         .allowsHitTesting(false)
                 }
             }
-            if let line = line, studio.adjusting == nil, !studio.pictureOnly {
+            if let line = line, !studio.pictureOnly {
                 // (a tap: what the scene is)
                 Button { showDetails = true } label: {
                     Text(line)

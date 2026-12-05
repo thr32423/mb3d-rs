@@ -51,6 +51,7 @@ pub mod cone;
 pub mod curves;
 pub mod custom;
 pub mod deao;
+pub mod density_flame;
 pub mod denoise;
 pub mod detail;
 pub mod droste;
@@ -63,6 +64,7 @@ pub mod experimental;
 // Intel Open Image Denoise is a C library: its calls are unsafe by Rust's definition
 #[allow(unsafe_code)]
 pub mod oidn;
+pub mod orbit_flame;
 pub mod dof;
 pub mod exr;
 pub mod finish;

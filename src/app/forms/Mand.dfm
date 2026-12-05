@@ -3359,7 +3359,7 @@ object Mand3DForm: TMand3DForm
           object SpeedButton25: TSpeedButton
             Left = 2
             Top = 4
-            Width = 50
+            Width = 42
             Height = 30
             Hint = '@MB:ConvertManyM3PFilesToM3I'
             Caption = 'm3p->m3i'
@@ -3369,9 +3369,9 @@ object Mand3DForm: TMand3DForm
             OnClick = SpeedButton25Click
           end
           object SpeedButton24: TSpeedButton
-            Left = 114
+            Left = 92
             Top = 4
-            Width = 60
+            Width = 48
             Height = 30
             Hint = '@MB:ExportACubeAsAStack'
             Caption = '@MB:Voxelstack'
@@ -3380,9 +3380,9 @@ object Mand3DForm: TMand3DForm
             OnClick = SpeedButton24Click
           end
           object SpeedButton27: TSpeedButton
-            Left = 54
+            Left = 46
             Top = 4
-            Width = 58
+            Width = 44
             Height = 30
             Hint = '@MB:GenerateBigImagesByTiling'
             Caption = '@MB:BigRender'
@@ -3391,9 +3391,9 @@ object Mand3DForm: TMand3DForm
             OnClick = SpeedButton27Click
           end
           object SpeedButton28: TSpeedButton
-            Left = 176
+            Left = 142
             Top = 4
-            Width = 34
+            Width = 28
             Height = 30
             Hint = '@MB:MonteCarloRendering'
             Caption = 'M.C.'
@@ -3402,15 +3402,26 @@ object Mand3DForm: TMand3DForm
             OnClick = SpeedButton28Click
           end
           object SwarmBtn: TSpeedButton
-            Left = 212
+            Left = 172
             Top = 4
-            Width = 40
+            Width = 32
             Height = 30
             Hint = '@MB:ShareRenderingBetweenYourComputersThrough'
             Caption = '@MB:Swarm'
             ParentShowHint = False
             ShowHint = True
             OnClick = SwarmBtnClick
+          end
+          object FlameBtn: TSpeedButton
+            Left = 206
+            Top = 4
+            Width = 48
+            Height = 30
+            Hint = 'Experimental luminous orbit and dIFS surface-density rendering'
+            Caption = 'Flame'
+            ParentShowHint = False
+            ShowHint = True
+            OnClick = FlameBtnClick
           end
         end
         object TabSheet13: TTabSheet

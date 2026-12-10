@@ -5,6 +5,15 @@ Every release of mb3d-rs, newest first, with the time it was published
 description and code; the downloads of a release are on its page. Back to
 the [README](../README.md).
 
+## [v0.3.28](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.28) · 10 Dec 2026, 17:28 UTC
+
+| Commit | What it does |
+|---|---|
+| [`45009c9`](https://github.com/thr32423/mb3d-rs/commit/45009c9f7145123a5b8517c9cd99d31688243cd6) | Version number and release notes of this release |
+| [`969e7c0`](https://github.com/thr32423/mb3d-rs/commit/969e7c000f5c67646e7c64fac49264e0c09d6002) | Formula builder code: negative numbers in brackets (x * (-1.7), as Pascal compilers want them after an operator) and only the helper variables in use declared, the round counter only for timed steps |
+| [`794d4c3`](https://github.com/thr32423/mb3d-rs/commit/794d4c30bda102b4bcf19abcaa39f6b8133030e6) | Formula builder: a JIT formula put together from steps (box fold, sphere fold, mirror, kaleidoscope, rotate, scale, shift, add C, Mandelbulb power, Menger step) with sliders, on/off and "every N rounds from round K" per step, values pinned as named parameters, a preview drawn on the CPU a moment after each change, start-from examples, and Use in slot 1 / Save / Open as code; opened from the Formula window's JIT menu, which also reopens a formula the builder made |
+| [`7028b02`](https://github.com/thr32423/mb3d-rs/commit/7028b029c4b44f26f1501e844e7b71a2e4a1aeae) | README: Updates for v0.3.27 |
+
 ## [v0.3.27](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.27) · 10 Dec 2026, 06:49 UTC
 
 | Commit | What it does |

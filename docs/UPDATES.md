@@ -5,6 +5,14 @@ Every release of mb3d-rs, newest first, with the time it was published
 description and code; the downloads of a release are on its page. Back to
 the [README](../README.md).
 
+## [v0.3.27](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.27) · 10 Dec 2026, 06:49 UTC
+
+| Commit | What it does |
+|---|---|
+| [`9ac4e3d`](https://github.com/thr32423/mb3d-rs/commit/9ac4e3d596752ccde9b42d6031ab67f5619e52e3) | Version number and release notes of this release |
+| [`145726a`](https://github.com/thr32423/mb3d-rs/commit/145726aca564e62654e47a4b7aecf97a081f88a3) | The viewing scale 1:N is kept in the parameter file (bImageScale, byte 189, as MB3D): opening an .m3p/.m3i or pasted parameters sets the main window's scale from it, saving writes the window's scale; files that store none keep the window's (issue 40) |
+| [`4f41e94`](https://github.com/thr32423/mb3d-rs/commit/4f41e94fc5e7692aaf5ec22418f4ef9475181aef) | README: Updates for v0.3.26 |
+
 ## [v0.3.26](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.26) · 9 Dec 2026, 07:36 UTC
 
 | Commit | What it does |

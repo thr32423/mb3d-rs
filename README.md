@@ -7,7 +7,7 @@
 <!-- languages:end -->
 
 <!-- latest:start -->
-**Latest release: [v0.3.26](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.26)** (9 Dec 2026, 07:36 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
+**Latest release: [v0.3.27](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.27)** (10 Dec 2026, 06:49 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
 <!-- latest:end -->
 
 mb3d-rs is [Mandelbulb3D](https://github.com/thargor6/mb3d) (MB3D), the
@@ -1566,6 +1566,14 @@ Each commit links to its full description and code on GitHub; the downloads
 of a release are on its page. Times are in UTC.
 
 <!-- updates:start -->
+### [v0.3.27](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.27) · 10 Dec 2026, 06:49 UTC
+
+| Commit | What it does |
+|---|---|
+| [`9ac4e3d`](https://github.com/thr32423/mb3d-rs/commit/9ac4e3d596752ccde9b42d6031ab67f5619e52e3) | Version number and release notes of this release |
+| [`145726a`](https://github.com/thr32423/mb3d-rs/commit/145726aca564e62654e47a4b7aecf97a081f88a3) | The viewing scale 1:N is kept in the parameter file (bImageScale, byte 189, as MB3D): opening an .m3p/.m3i or pasted parameters sets the main window's scale from it, saving writes the window's scale; files that store none keep the window's (issue 40) |
+| [`4f41e94`](https://github.com/thr32423/mb3d-rs/commit/4f41e94fc5e7692aaf5ec22418f4ef9475181aef) | README: Updates for v0.3.26 |
+
 ### [v0.3.26](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.26) · 9 Dec 2026, 07:36 UTC
 
 | Commit | What it does |
@@ -1601,15 +1609,7 @@ of a release are on its page. Times are in UTC.
 | [`4bc0b33`](https://github.com/thr32423/mb3d-rs/commit/4bc0b3388ea0c1506ee57f028b28d3efd8308ce5) | Add native orbit flame renderer |
 | [`dcbf003`](https://github.com/thr32423/mb3d-rs/commit/dcbf003370614d50350b971b7a8d9bc24ee67b7b) | README: Updates for v0.3.24 |
 
-### [v0.3.24](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.24) · 7 Dec 2026, 20:03 UTC
-
-| Commit | What it does |
-|---|---|
-| [`19d643d`](https://github.com/thr32423/mb3d-rs/commit/19d643db407c09be1e5fa368bc58bb308399349b) | Version number and release notes of this release |
-| [`1151bc2`](https://github.com/thr32423/mb3d-rs/commit/1151bc263a100bc9531ac172b253e92df6ebe1cd) | picture panel keeps the picture in sight (issue 40): fixed height with the picture on top and the controls scrolling under it; 900 px and wider (Claude's expanded pane) the picture beside the fields in smaller type; Full screen button where the app offers it. Tested in Claude's desktop app on Windows (VM) |
-| [`562fb47`](https://github.com/thr32423/mb3d-rs/commit/562fb47999e0408d67961a4aedbf6c609150b4da) | README: Updates for v0.3.23 |
-
-All 137 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
+All 138 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
 <!-- updates:end -->
 
 ## For developers

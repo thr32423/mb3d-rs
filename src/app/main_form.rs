@@ -837,6 +837,8 @@ pub fn make_header(app: &mut Mb3d, ui: &mut Ui) {
     sc.fov_y = ptf(&t(ui, "Edit14"));
     sc.cut_pos = [ptf(&t(ui, "Edit23")), ptf(&t(ui, "Edit24")), ptf(&t(ui, "Edit22"))];
     sc.cut_options = ui.checked(F, "CheckBox4") as u8 | (ui.checked(F, "CheckBox5") as u8) << 1 | (ui.checked(F, "CheckBox6") as u8) << 2;
+    // bImageScale := ImageScale (Mand.pas:1470), saved with the file
+    sc.image_scale = app.main.image_scale.clamp(1, 10) as u8;
     sc.ground = ui.checked(F, "GroundCBx").then(|| crate::scene::Ground {
         axis: ui.item_index(F, "GroundAxisCB").clamp(0, 2) as u8,
         pos: ptf(&t(ui, "GroundPosEdit")),
@@ -2404,6 +2406,16 @@ fn paras_changed(app: &mut Mb3d, ui: &mut Ui) {
     ui.set_caption(F, "Label6", &tr("@MB:PressCalculate3DToRender"));
 }
 
+/// A file just opened: its viewing scale 1:N becomes the window's
+/// (`ImageScale := bImageScale`, Mand.pas:1341 and :3319); a scene that
+/// stores none keeps the window's.
+pub fn scale_from_file(app: &mut Mb3d, ui: &mut Ui) {
+    let s = app.scene.image_scale;
+    if s > 0 {
+        update_scale(app, ui, s as i32);
+    }
+}
+
 pub fn update_scale(app: &mut Mb3d, ui: &mut Ui, scale: i32) {
     app.main.image_scale = scale.clamp(1, 10);
     ui.set_caption(F, "SpeedButton35", &format!("1:{}", app.main.image_scale));
@@ -3452,6 +3464,7 @@ fn image_mouse_up(app: &mut Mb3d, ui: &mut Ui, ev: &Ev) {
 fn text_pars_load_success(app: &mut Mb3d, ui: &mut Ui) {
     app.main.intern_aspect = app.scene.width as f64 / app.scene.height.max(1) as f64;
     app.scene_to_forms(ui);
+    scale_from_file(app, ui);
     all_presets_up(ui);
     app.message(ui, &tr("@MB:ParametersLoadedPressCalculate3DTo"));
     show_image(app, ui);

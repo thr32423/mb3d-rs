@@ -476,6 +476,11 @@ pub struct Scene {
     pub cut_options: u8,
     /// Positions of the cutting planes (`dCutX`, `dCutY`, `dCutZ`)
     pub cut_pos: [f64; 3],
+    /// The viewing scale 1:N the file was saved with (`bImageScale`, byte
+    /// 189); only the picture's display size in the main window, not the
+    /// calculation. 0 = not stored (text scenes, imports): the program's
+    /// scale stays
+    pub image_scale: u8,
     /// A ground plane or water surface (not in MB3D): None = none
     pub ground: Option<Ground>,
     /// A layer of volumetric clouds (not in MB3D): None = none
@@ -677,6 +682,7 @@ impl Default for Scene {
             inside: InsideMode::Outside,
             cut_options: 0,
             cut_pos: [0.0; 3],
+            image_scale: 0,
             ground: None,
             clouds: None,
             finish: None,

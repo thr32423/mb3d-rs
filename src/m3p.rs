@@ -691,6 +691,11 @@ pub fn parse(data: &[u8]) -> Result<M3pFile, String> {
     // cutting planes: bCutOption bits 0..2, dCutX/Y/Z
     s.cut_options = r.u8(176) & 7;
     s.cut_pos = [r.f64(346), r.f64(354), r.f64(362)];
+    // the viewing scale 1:N (bImageScale; Mand.pas:1341 clamps it to 1..10)
+    s.image_scale = match r.u8(189) {
+        0 => 0,
+        v => v.min(10),
+    };
     // depth of field: bCalcDOFtype bit0 auto, bits 1..2 passes - 1, bit3 forward
     let dt = r.u8(181);
     s.dof = if dt & 1 != 0 {
@@ -1274,6 +1279,7 @@ pub fn write(sc: &Scene) -> Vec<u8> {
         pf32(&mut d, 410, f.z_sharp2);
     }
     d[176] = sc.cut_options & 7;
+    d[189] = sc.image_scale.clamp(1, 10); // bImageScale
     for k in 0..3 {
         pf64(&mut d, 346 + 8 * k, sc.cut_pos[k]);
     }
@@ -1922,5 +1928,34 @@ mod background_option_tests {
             let back = Scene::parse(&text).unwrap().lighting;
             assert_eq!((back.bg_smooth, back.bg_geographic, back.bg_fit_borders), want);
         }
+    }
+}
+
+#[cfg(test)]
+mod image_scale_tests {
+    use super::*;
+
+    /// The viewing scale 1:N (bImageScale, byte 189) is read and written,
+    /// also through MB3D's text parameters; a file that stores none
+    /// (byte 0) leaves it to the program; MB3D's range 1..10 holds.
+    #[test]
+    fn viewing_scale_round_trip() {
+        for s in 1..=10u8 {
+            let mut sc = Scene::preset("Integer Power").unwrap();
+            sc.image_scale = s;
+            let raw = write(&sc);
+            assert_eq!(raw[189], s);
+            assert_eq!(parse(&raw).unwrap().scene.image_scale, s);
+            let text = raw_to_text(&raw, "scale");
+            let (raw2, _) = raw_from_text(&text).unwrap();
+            assert_eq!(parse(&raw2).unwrap().scene.image_scale, s);
+        }
+        let mut raw = write(&Scene::preset("Integer Power").unwrap());
+        // a scene that never had one is saved as 1:1, as MB3D's files are
+        assert_eq!(raw[189], 1);
+        raw[189] = 0;
+        assert_eq!(parse(&raw).unwrap().scene.image_scale, 0);
+        raw[189] = 200;
+        assert_eq!(parse(&raw).unwrap().scene.image_scale, 10);
     }
 }

@@ -198,6 +198,7 @@ impl Mb3d {
         self.eng.clear();
         main_form::history_kept(self);
         self.scene_to_forms(ui);
+        main_form::scale_from_file(self, ui);
         scene_log::opened(self, path);
         main_form::set_caption(self, ui);
         for n in self.notes.clone() {

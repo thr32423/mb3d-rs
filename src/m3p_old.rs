@@ -319,7 +319,7 @@ pub(crate) fn convert_header_from_old_paras(p: &mut [u8], addon: &mut [u8]) -> R
         convert_from_old_light_paras(&mut p[l..], 148);
         pf32(p, 181, 1.0); // sBBmulBulb
         pf32(p, 185, 2.0); // sBBRbulb
-        p[189] = 1; // bImageScale := ImageScale (the program's setting)
+        p[189] = 0; // bImageScale := ImageScale: 0 keeps the program's setting
         if p[163] == 0 {
             let v = (gi32(p, tb(6)) - 53) / 3 + 53;
             pi32(p, tb(6), v);

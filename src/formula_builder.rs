@@ -298,9 +298,6 @@ impl Chain {
     pub fn code(&self) -> String {
         let names = self.param_names();
         let mut c = String::new();
-        c.push_str("procedure MyFormula(var x, y, z, w: Double; PIteration3D: TPIteration3D);\n");
-        c.push_str("var\n  r, r2, m, t, u, a, seg, th, ph: Double;\n  n: Integer;\nbegin\n");
-        c.push_str("  n := PIteration3D^.ItResultI + 1;  // the round\n");
         // the pinned values: named parameters, with their slider notes
         for (s, names) in self.steps.iter().zip(&names) {
             for (i, n) in names.iter().enumerate() {
@@ -317,6 +314,9 @@ impl Chain {
             let v = |i: usize| -> String {
                 match &names[i] {
                     Some(n) => n.clone(),
+                    // a negative number in brackets: `x * (-1.7)`, as
+                    // Pascal compilers want it after an operator
+                    None if s.values[i] < 0.0 => format!("({})", num(s.values[i])),
                     None => num(s.values[i]),
                 }
             };
@@ -340,7 +340,25 @@ impl Chain {
             }
         }
         c.push_str("end;\n");
-        c
+        // the declarations of the helper variables the steps use (only those)
+        let words: std::collections::HashSet<&str> = c.split(|ch: char| !(ch.is_ascii_alphanumeric() || ch == '_')).collect();
+        let vars: Vec<&str> = ["r", "r2", "m", "t", "u", "a", "seg", "th", "ph"].into_iter().filter(|v| words.contains(v)).collect();
+        let round = words.contains("n");
+        let mut head = String::from("procedure MyFormula(var x, y, z, w: Double; PIteration3D: TPIteration3D);\n");
+        if !vars.is_empty() || round {
+            head.push_str("var\n");
+            if !vars.is_empty() {
+                let _ = writeln!(head, "  {}: Double;", vars.join(", "));
+            }
+            if round {
+                head.push_str("  n: Integer;\n");
+            }
+        }
+        head.push_str("begin\n");
+        if round {
+            head.push_str("  n := PIteration3D^.ItResultI + 1;  // the round\n");
+        }
+        head + &c
     }
 
     /// The whole formula file (`.m3f`): options, named parameters, the code,
@@ -545,6 +563,22 @@ fn step_code(kind: Kind, v: &dyn Fn(usize) -> String, used: &dyn Fn(usize) -> bo
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Negative numbers in brackets, and only the helper variables in use
+    /// declared (the code also suits the original MB3D's compiler).
+    #[test]
+    fn code_is_tidy() {
+        let mut c = Chain { steps: vec![Step::new(Kind::BoxFold), Step::new(Kind::Scale), Step::new(Kind::AddC)] };
+        c.steps[1].set(0, -1.7);
+        let code = c.code();
+        assert!(code.contains("x := x * (-1.7);"), "{code}");
+        assert!(!code.contains("var\n") && !code.contains("ItResultI"), "{code}");
+        c.steps.insert(1, Step::new(Kind::SphereFold));
+        c.steps[2].every = 2;
+        let code = c.code();
+        assert!(code.contains("var\n  r2, m: Double;\n  n: Integer;\n"), "{code}");
+        crate::m3f::M3f::parse("JIT_Tidy", &c.m3f_text()).unwrap();
+    }
 
     fn all_steps() -> Chain {
         let mut steps: Vec<Step> = Kind::ALL.iter().map(|&k| Step::new(k)).collect();

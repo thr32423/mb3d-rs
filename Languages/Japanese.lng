@@ -141,6 +141,10 @@ Add=追加
 ;Add
 AddANewKeyframeInBetween=間に新しいキーフレームを追加します。
 ;Add a new keyframe in between
+AddAStep=ステップを追加
+;Add a step
+AddAStepToSeeA=ステップを追加すると画像が表示されます。
+;Add a step to see a picture.
 AddNamedConstantValue=名前付き定数値を追加
 ;Add named constant value
 AddNamedParam=名前付きパラメータを追加
@@ -157,10 +161,14 @@ AddOptionValue=オプション値を追加
 ;Add option value
 AddTheKeyframes=キーフレームを追加
 ;Add the keyframes
+AddTheStartingPoint=開始点を追加
+;Add the starting point
 AddToBackgroundDepthNotBlend=背景の深度に加算 (ブレンドしない)
 ;Add to background depth (not blend)
 AddonFormula=アドオン数式
 ;Addon formula
+AddsThePointYouStartedFrom=開始した点（"C"）を加えます。これがないと、ほとんどの数式は単純な形になります。
+;Adds the point you started from (the "C"). Without it most formulas give plain shapes.
 AdjustRoughlyThenClickForFine=大まかに調整した後、クリックして微調整します。
 ;Adjust roughly then click for fine adjustment.
 AdjustSlidersToFitTheHistograms=ヒストグラムの両端に合わせてスライダーを調整します。
@@ -199,6 +207,8 @@ AlsoMakeAVideoAVI=動画 (AVI) も作成
 ;Also make a video (AVI)
 Alternate=交互
 ;Alternate
+AmazingBox=Amazing Box
+;Amazing Box
 Amb=Amb
 ;Amb
 Ambient=環境光
@@ -225,6 +235,8 @@ AmbientTopColorLeftclickToChange=アンビエントの上部の色です。左�
 ;Ambient top color, leftclick to change color,\nrightclick to insert the depth colors.
 Amount=量:
 ;Amount:
+Amount2=量
+;Amount
 AnAIAssistantOnThisComputer=このコンピュータ上の AI アシスタントが Mandelbulb 3D を使えます: 普段の言葉や音声で頼むと、画像の説明、変更、レンダリング、バリエーションの作成、最後に作業したもののレンダリングを行います。Mandelbulb 3D はオフラインのままです: アシスタントのアプリがこのコンピュータ上で起動します。
 ;An AI assistant on this computer can use Mandelbulb 3D: ask it in plain words, or by voice, to describe, change and render your pictures, to make variations or to render what you worked on last. Mandelbulb 3D stays offline: the assistant's app starts it on this computer.
 AnInterpolationHybridTheInterpolateTab=補間ハイブリッド (数式ウィンドウの「補間」タブ) は 2 つのフラクタル数式を段階的に混ぜ合わせます。dIFS 数式は混ぜ合わせられません。その場合は「交互」か「DEcombinate」を使ってください。
@@ -305,6 +317,12 @@ Around=中心:
 ;Around:
 AroundTheMiddleAnObject=中心の周り（物体）
 ;Around the middle (an object)
+AroundXDegrees=X 軸周り（度）
+;Around X (degrees)
+AroundYDegrees=Y 軸周り（度）
+;Around Y (degrees)
+AroundZDegrees=Z 軸周り（度）
+;Around Z (degrees)
 Artist=作者:
 ;Artist:
 AsFullBackgroundSphere=全天球の背景として:
@@ -427,8 +445,12 @@ BorderSize=境界サイズ:
 ;Border size:
 Box=Box
 ;Box
+BoxFold=ボックス折りたたみ
+;Box fold
 BoxSharpGoodAAGaussBit=Box: シャープ、良好なAA\nGauss: 少しぼやけるが、非常に良好なAA
 ;Box: sharp, good AA\nGauss: bit blurry, very good AA
+BoxSize=ボックスの大きさ
+;Box size
 BringOverFromTheFolder=フォルダー「{}」のコピーから設定とファイルを引き継ぎますか？\n\n設定はコピーされ、あなたが作ったものはすべてこのコピーに移動します。古いコピーはファイルなしで引き続き起動できます。そのフォルダーは後で削除できます。
 ;Bring over your settings and files from the copy in the folder "{}"?\n\nYour settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.
 BringThemOver=引き継ぐ
@@ -769,6 +791,8 @@ Compile=コンパイル
 ;Compile
 CompileTheCodeF9=コードをコンパイルします <F9>
 ;Compile the code <F9>
+CompiledSSteps=コンパイル済み: {} ステップ
+;Compiled: {} steps
 CompilingSucceeded=コンパイルに成功しました
 ;Compiling succeeded
 Computer=コンピュータ
@@ -1153,6 +1177,8 @@ DoubleClickToChangeTheNavi=ダブルクリックでナビモードを切り替�
 ;Double click to change the navi mode
 DoubleTheImagesizeAutomatically=画像サイズを自動的に2倍に
 ;Double the imagesize automatically
+Down=下へ
+;Down
 DownScaling=縮小\n率:
 ;Down-\nscaling:
 DownscaleBoth=両方を縮小
@@ -1161,6 +1187,8 @@ DownscaleDiffuseKeepReflections=拡散を縮小し、反射は維持
 ;Downscale diffuse, keep reflections
 DownscaleSpecular=スペキュラを縮小
 ;Downscale specular
+Drawing=描画中...
+;Drawing...
 DrawsTheSceneAsGlowingLight=シーンを固体の表面ではなく、光る光として描画します (実験的)
 ;Draws the scene as glowing light instead of a solid surface (experimental)
 DrawsTheSceneAsGlowingLight2=シーンを固体の表面ではなく、光る点の集まりとして描画します。「軌道の軌跡」は数式の各軌道がたどる点 (3D の Buddhabrot) を描き、「dIFS 発光シェル」は dIFS 形状のまわりに光る点の殻を描きます。「自動」はシーンに合う方を選びます。
@@ -1221,6 +1249,8 @@ ElapsedTimeS=経過時間: {} 秒
 ;Elapsed time: {} s
 EmissionLightLower=発光の光
 ;emission light
+Empty=空
+;Empty
 Enable=有効
 ;Enable
 EnableGeneratingZBufferThisMode=Z-bufferの生成を有効にします。このモードは追加データを必要とするため旧バージョンと互換性がなく、この設定のMCファイルは保存/復元できません。Z-bufferを保存するには通常の画像を保存してください。Z-bufferも自動的に保存されます。
@@ -1259,6 +1289,8 @@ EulerAngles=オイラー角:
 ;Euler angles:
 EveryNewPictureOfTheMain=メインウィンドウの新しい画像がすべてフィルタされます (保存される画像も同様)。
 ;Every new picture of the main window is filtered (the saved one too).
+EverySRoundsFromRoundS={} 回ごと、{} 回目から
+;every {} rounds from round {}
 Everything=すべて
 ;Everything
 Example0=サンプル: {0}
@@ -1411,6 +1443,10 @@ Folder2=フォルダー:
 ;Folder:
 FolderOfTheLanguageFiles=言語ファイルのフォルダ:
 ;Folder of the language files:
+FoldsSpaceBackIntoABox=空間をボックスの中へ折り返します: ボックスからはみ出た部分は鏡映されて戻ります。
+;Folds space back into a box: anything sticking out past the box is mirrored back in.
+FoldsSpaceIntoEqualWedgesAround=万華鏡のように、垂直軸の周りで空間を等しいくさび形に折りたたみます。
+;Folds space into equal wedges around the vertical axis, like a kaleidoscope.
 FollowTheNewest=最新を追う
 ;Follow the newest
 ForFractionalExponentsOrExponentsMaxInt=\s\s小数の指数、または |指数| > MaxInt の場合、底は > 0 でなければなりません。 }
@@ -1425,6 +1461,10 @@ Formula12=数式1
 ;Formula1
 FormulaBook=数式ブック
 ;Formula book
+FormulaBuilder=数式ビルダー
+;Formula builder
+FormulaBuilder2=数式ビルダー...
+;Formula builder...
 FormulaCombinationsInThisBatchThat=このバッチでグラフィックカードにとって新しい数式の組み合わせ（そのシェーダーを先にコンパイルします。各10〜30秒。その間はCPUが計算し、メモリが足りない間はコンパイルが待機します）：
 ;Formula combinations in this batch that are new to the graphics card (their shaders compile first, 10 to 30 s each; the CPU calculates meanwhile, and a compile waits while memory is short):
 FormulaEditor=数式エディター
@@ -1869,6 +1909,8 @@ IniDirs=Ini フォルダー
 ;Ini Dirs
 InnerRadius=内側の半径:
 ;Inner radius:
+InnerRadius2=内側の半径
+;Inner radius
 Input=入力
 ;Input
 InputTheHeightDivisor=高さの除数を入力してください:
@@ -1997,6 +2039,8 @@ JuliaOn=Julia オン
 ;Julia On
 JuliaValuesXYZ=Julia値 (x,y,z):
 ;Julia values (x,y,z):
+KaleidoscopeFold=万華鏡折りたたみ
+;Kaleidoscope fold
 Keep=残す %
 ;Keep %
 KeepAspect=縦横比を維持
@@ -2261,10 +2305,16 @@ MakeTheTopBottomGradientOf=アンビエントと背景の色の上下グラデ�
 ;Make the top-bottom gradient of the ambient and background colors\nrelative to the objects coordinate system.\nUse it in animations to fix the lights to the scenery.
 MakeThreeVariationsOfItAnd=そのバリエーションを 3 つ作って、どれが一番いいか教えて。
 ;Make three variations of it and tell me which one you like best.
+MakesEverythingBiggerEachRoundAround=毎回すべてを大きくします。2 から 3 くらいで細かく鋭いディテールになります。
+;Makes everything bigger each round. Around 2 to 3 gives fine, sharp detail.
 MakesReflectionsALittleDiffuseValue=反射を少し拡散させます。値の範囲は0から2.5です
 ;Makes reflections a little diffuse, value range from 0 to 2.5
 MakingTheVideo=動画を作成しています...
 ;Making the video...
+Mandelbulb=Mandelbulb
+;Mandelbulb
+MandelbulbPower=Mandelbulb べき乗
+;Mandelbulb power
 MandelbulberSettingsFract=Mandelbulber 設定 (*.fract)
 ;Mandelbulber settings (*.fract)
 ManyValuesChangeOneAtA=値が多い: 一つずつ変え、気に入ったものは履歴ウィンドウで残してください。
@@ -2345,6 +2395,10 @@ MemNeeded=必要メモリ:
 ;Mem needed:
 Memory=メモリ
 ;Memory
+MengerSponge=Menger スポンジ
+;Menger sponge
+MengerStep=Menger ステップ
+;Menger step
 Mesh=メッシュ
 ;mesh
 MeshObj=メッシュ (*.obj)
@@ -2395,6 +2449,10 @@ MinValueReturnsTheSmallestSignedValue={ MinValue: データ配列の中で最小
 ;{ MinValue: Returns the smallest signed value in the data array (MIN) }
 MinimalDistance=最小距離:
 ;Minimal distance:
+Mirror=鏡映
+;Mirror
+MirrorsTheNegativeSideOfEach=各軸の負の側を正の側へ鏡映します: 対称な形になります。
+;Mirrors the negative side of each axis onto the positive one: symmetric shapes.
 Misc=その他:
 ;Misc:
 MiscellaneousRoutines={ その他のルーチン }
@@ -2449,6 +2507,8 @@ MoveRight=右へ移動します。
 ;Move right
 MoveUp=上へ移動します。
 ;Move up
+MovesSpaceByAFixedAmount=毎回、空間を一定量だけ移動します。
+;Moves space by a fixed amount each round.
 MultiplierForTheLastLengthIncrease=「最後の長さの増加」オプションの倍率です。\n高いべき乗では値を下げ、スケールの小さい式では値を上げてください。
 ;Multiplier for the 'Last length increase' option.\nDecrease the value on high powers, increase on formulas with low scales.
 MultipliesTheFirstStepwidthWithA=最初のステップ幅に乱数を掛けて、\nオーバーステップのアーティファクトをノイズ状にします。  \nダイナミックフォグのバンディングも軽減します。\s
@@ -2709,6 +2769,8 @@ OfUnitsDone={} / {} ユニット完了
 ;{} of {} units done
 Off=オフ
 ;Off
+Off2=(オフ)
+;(off)
 OffLeftImageIsOnThe=オフ: 平行法用に左の画像が左側。オン: 交差法用に右の画像が左側。
 ;Off: left image is on the left for parallel viewing. On: right image is on the left for cross-eyed viewing.
 OffSmallestFile=オフ（最小のファイル）
@@ -2725,6 +2787,8 @@ On=オン
 ;On
 OnInsertingANewKeyframe=新しいキーフレームの挿入時:
 ;On inserting a new keyframe:
+OneRoundOfTheFormulaTop=数式の 1 回分、上から下へ
+;One round of the formula, top to bottom
 Only1FocuspointMadeFromAverage=焦点は1つのみ。Zsharp1+2の平均から作られます!
 ;Only 1 focuspoint, made from average of Zsharp1+2!
 OnlyAPictureIsKeptAs=画像として保持されるのは通常の画像だけです (モンテカルロレンダリング、ボクセルやメッシュの書き出しは対象外)。
@@ -2759,6 +2823,8 @@ OpenAVoxelProject=ボクセルプロジェクトを開きます
 ;Open a voxel project
 OpenAnAnimationParameterFile=アニメーションパラメータファイルを開きます。
 ;Open an animation parameter file
+OpenAsCode=コードとして開く
+;Open as code
 OpenCloseAdjustmentPanel=調整パネルを開閉します。
 ;open/close adjustment panel
 OpenCloseBatchPanel=バッチパネルを開く/閉じる
@@ -2843,6 +2909,8 @@ OtherFiles=その他のファイル
 ;Other files
 OuterRadius=外側の半径:
 ;Outer radius:
+OuterRadius2=外側の半径
+;Outer radius
 OutputFile=出力ファイル:
 ;Output file:
 OutputFolder=出力フォルダ:
@@ -2953,6 +3021,10 @@ Pictures=画像
 ;pictures
 PicturesAndFilesTheAssistantMakes=アシスタントが作った画像とファイルは {} に保存され、何も削除されません。4K より大きい画像はあなたの同意があったときだけ作られ、計算は 10 分で止まります。アシスタントの操作はすべてログに残ります。
 ;Pictures and files the assistant makes go into {}; nothing is deleted. Pictures larger than 4K are made only after you agreed, and a calculation stops after 10 minutes. Everything it does is in the log.
+PinToTheFormulaWindow=数式ウィンドウに固定
+;Pin to the Formula window
+PinnedValuesBecomeNamedParametersOf=固定した値は数式の名前付きパラメータになります（数式ウィンドウに表示され、アニメーションで変えられます）。手書きのコードでは  // Name slider[min, default, max]  のような注記だけでパラメータになります。
+;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=ピクセル。大きいほど細部が残り、ファイルも大きくなります
 ;pixels; larger keeps more detail and makes a larger file
 PleaseChooseAnOutputFile=出力ファイルを選んでください。
@@ -3001,6 +3073,8 @@ PostText=投稿テキスト:
 ;Post text:
 Postprocess=ポストプロセス
 ;Postprocess
+Power=べき乗
+;Power
 PowerRaiseBaseToAnyPower={ Power: 底を任意の数で累乗します。
 ;{ Power: Raise base to any power.
 Prefs=環境設定
@@ -3315,6 +3389,10 @@ RoughImage=粗い画像
 ;rough image
 Roughness=粗さ
 ;Roughness
+RoundSFromRound=回ごと、開始:
+;round(s), from round
+RoundsPerPointIterations=1 点あたりの回数 (反復回数):
+;Rounds per point (iterations):
 RoundsTheEdgesSmallValuesKeep=角を丸めます。小さい値は形を保ち、大きい値は溶かします
 ;rounds the edges; small values keep the shape, large ones melt it
 RoutAngleOfXY=X, Y の Rout 角
@@ -3335,6 +3413,8 @@ Running0=実行中: {0} ...
 ;Running: {0} ...
 RunningTheNoiseDoctor=ノイズドクターを実行中 ...
 ;Running the noise doctor ...
+RunsEvery=実行間隔
+;Runs every
 SLeft=残り {} 秒
 ;{} s left
 SSAO15=SSAO15
@@ -3381,6 +3461,8 @@ SaveCompleteM3I=完全な M3I を保存します
 ;Save complete M3I
 SaveExit=保存して終了
 ;Save + exit
+SaveFormula=数式を保存
+;Save formula
 SaveFullLightAndColorParameter=ライトと色の全パラメータを保存します。
 ;Save full light and color parameter
 SaveImageParameters=画像 + パラメーターを保存します
@@ -3457,6 +3539,8 @@ SavingSucceeded=保存に成功しました
 ;Saving succeeded
 Scale=スケール:
 ;Scale:
+Scale2=スケール
+;Scale
 ScaleClipRadiusDoFAndTheDE=ClipRadius (DoF) と DE stop の値をスケールして、\n詳細レベルと色を維持します。
 ;Scale ClipRadius (DoF) and the DE stop value\nto keep the detail level and colors.
 ScaleDEstopToKeepColorDetail=DEstopをスケールして色と詳細度を保つ
@@ -3549,6 +3633,8 @@ SetsAutomaticallyTheCorrespondendingLightFunctio=シャドウを計算すると�
 ;Sets automatically the correspondending light function to cosine,\nwhen the shadow is calculated.\nThe cosine and the quadratic cosine function works well with the shadow.
 SettingTheVisualTheme=ビジュアルテーマの設定
 ;Setting the Visual Theme
+Settings=設定
+;Settings
 ShadersCompiling=シェーダーをコンパイル中
 ;shaders compiling
 ShadowsAndAO=シャドウと AO
@@ -3575,6 +3661,8 @@ Sharp=シャープ:
 ;sharp:
 SharpenFactorOfTheSavedOutput=保存する出力画像のシャープ化係数です。\n1:2 と 1:3 の縮小でのみ働きます!\n0: シャープ化なし ... 3: 最大のシャープ化
 ;Sharpen factor of the saved output image,\nworks only with downscales of 1:2 and 1:3 !\n0: no sharpening ... 3: maximum sharpening
+Shift=移動
+;Shift
 ShiftFormulasTo5APosition=数式 {}～5 を 1 つ右へずらす
 ;Shift formulas {} to 5 a position to the right
 ShiftFormulasTo6APosition=数式 {}～6 を 1 つ左へずらす
@@ -3675,6 +3763,8 @@ SpecularPowerFunction=鏡面反射の指数関数です。
 ;Specular power function
 SpeedOfTheDistanceAFrame=速度 (距離の % / フレーム):
 ;Speed (% of the distance a frame):
+SphereFold=球面折りたたみ
+;Sphere fold
 SphericalCoords=球面座標
 ;Spherical coords
 SpinningAroundTheLineOfSight=視線の周りに回転 (ロール)
@@ -3691,6 +3781,8 @@ StartBatchRendering=バッチレンダリング開始
 ;Start batch rendering
 StartFrom=開始位置
 ;Start from
+StartFrom2=開始位置:
+;Start from:
 StartFromAnExampleOpenOne=サンプルから始める: 開いて、値を少しずつ変えてください。
 ;Start from an example: open one and change the values a little at a time.
 StartIndex=開始インデックス:
@@ -3931,6 +4023,8 @@ TheFormulaBookEveryFormulaIn=数式ブック: すべての数式を言葉で、�
 ;The formula book: every formula in words, with a picture, its values explained and example files
 TheFormulaNameShouldStartWith=ASM ベースの数式と区別するため、数式名は「JIT」で始めてください
 ;The formula name should start with "JIT" in order to distinguish those formulas from the ASM-based formulas
+TheFormulaSWasSavedIn=数式 {} を {} に保存しました。
+;The formula {} was saved in {}.
 TheFourthCoordinateThisStartsIt=第 4 座標: これで 0 から離れた位置から始めます。4D 回転がそれを回します
 ;the fourth coordinate: this starts it away from 0; the 4D rotation turns it
 TheFractalIsInNoneOf=フラクタルがどのビューにも写っていません。
@@ -3967,8 +4061,12 @@ TheMainPassCanMarchWith=メインパスはとても細かいレイステップ�
 ;The main pass can march with a very fine ray step while the shadows, the occlusion and the reflections keep a normal one: the fine step then costs time only where it shows. Kept with the parameters.
 TheMainWindowSView=メインウィンドウの視点
 ;The main window's view
+TheMandelbulbStepTurnsAndStretches=Mandelbulb ステップ: べき乗で空間を回転させ引き伸ばします。
+;The Mandelbulb step: turns and stretches space by a power.
 TheMapOptionsCalculatesXY=マップオプションは球面マップ用に特定のベクトルから\nx,y 座標を計算します。これにより、通常はスムーズ反復回数に\n基づく 1 番目の色選択も変わります。\nこのオプションの変更結果を確認するには、画像を\n再計算する必要があります。
 ;The map options calculates x,y coordinates from the specific\nvector for spherical maps, this changes also the first color choice\nthat is usually based on smooth iterations.\nYou have to recalculate the image to see the result of this\noptions changes.
+TheMengerSpongeStepCutsSquare=Menger スポンジステップ: 四角い穴を何度も切り抜きます。
+;The Menger sponge step: cuts square holes, again and again.
 TheMiddleOfTheView=画面の中央
 ;The middle of the view
 TheMonteCarloWindowIsRendering=モンテカルロウィンドウがレンダリング中です。先に停止してください。
@@ -4175,6 +4273,10 @@ Turned=回転:
 ;Turned:
 TurnsOfTheSpiralPerStep=縮小一段あたりの螺旋の回転数。0 は同心円の複製、1 はエッシャーの螺旋、2 はより急な螺旋、負の値は逆向き
 ;Turns of the spiral per shrink step: 0 concentric copies, 1 Escher's spiral, 2 a steeper one, negative the other way round
+TurnsSpaceALittleEveryRound=毎回、空間を少しずつ回転させます: らせんとねじれ。
+;Turns space a little every round: spirals and twists.
+TurnsSpaceInsideOutNearThe=中心付近で空間を裏返します: 中心に近い点が外側へ押し出されます。
+;Turns space inside out near the centre: points close in are pushed outwards.
 Turntable=ターンテーブル
 ;Turntable
 TweakOfParametersBy={} のパラメータをアレンジ
@@ -4217,6 +4319,8 @@ UntilTheViewShowsOnlySky=画面が空だけ、またはフラクタルだけに�
 ;Until the view shows only sky or only fractal (at most 2 minutes)
 Untitled=無題
 ;untitled
+Up=上へ
+;Up
 UpOneLevel=1つ上へ
 ;Up one level
 UpTo=まで:
@@ -4233,6 +4337,8 @@ UseAmbientShadowsFromOriginalM3I=元のM3Iファイルの環境光シャドウ�
 ;Use ambient shadows from original M3I file
 UseDefaultOrientation=既定の向きを使う
 ;Use default orientation
+UseInFormulaSlot1=数式スロット 1 で使う
+;Use in formula slot 1
 UseInTheFormulasWindow=数式ウィンドウで使う
 ;Use in the Formulas window
 UseItInAnimationsToFix=アニメーションでライトをシーンに固定するために使います。
@@ -4337,6 +4443,8 @@ Waves=波:
 ;Waves:
 WavesOnThePlaneTheirHeight=平面の波: フラクタル単位での高さと長さ (高さ 0: 平らな面)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+Wedges=くさびの数
+;Wedges
 Weight=重み
 ;Weight
 WeightColon=重み:
@@ -4377,6 +4485,8 @@ WithHS=HS あり
 ;with HS
 WithThe360PanoramaCameraA=360 パノラマ カメラでは: VR 用のステレオパノラマ。両目を上下に並べ (左目が上)、どの方向でも奥行きが正しくなります
 ;With the 360 Panorama camera: a stereo panorama for VR, both eyes one above the other (left on top), the depth right in every direction
+WithThePreviewSView=プレビューの視点で
+;with the preview's view
 WithZBuffer=Zバッファ付き
 ;With ZBuffer
 Wrap1=wrap1
@@ -4393,6 +4503,8 @@ Written0=書き出しました: {0}
 ;Written: {0}
 WrittenTranslateTheTextsRightOf=書き出しました: {}\n「=」の右のテキストをテキストエディタで翻訳してから「再読み込み」を押してください。
 ;Written: {}\nTranslate the texts right of the "=" with a text editor, then press Reload.
+X=X
+;X
 XAngle=X角度:
 ;X angle:
 XMid=X 中心:
@@ -4409,6 +4521,8 @@ Xpos=X位置
 ;Xpos
 Xrot=X回転
 ;Xrot
+Y=Y
+;Y
 YAngle=Y角度:
 ;Y angle:
 YMid=Y 中心:
@@ -4447,6 +4561,8 @@ Ypos=Y位置
 ;Ypos
 Yrot=Y回転
 ;Yrot
+Z=Z
+;Z
 Z1Sharp=Z1 焦点:
 ;Z1 sharp:
 Z2Sharp=Z2 焦点:

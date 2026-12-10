@@ -141,6 +141,10 @@ Add=新增
 ;Add
 AddANewKeyframeInBetween=在中間加入新的關鍵影格
 ;Add a new keyframe in between
+AddAStep=新增步驟
+;Add a step
+AddAStepToSeeA=新增一個步驟即可看到圖像。
+;Add a step to see a picture.
 AddNamedConstantValue=新增具名常數值
 ;Add named constant value
 AddNamedParam=新增具名參數
@@ -157,10 +161,14 @@ AddOptionValue=新增選項值
 ;Add option value
 AddTheKeyframes=加入關鍵影格
 ;Add the keyframes
+AddTheStartingPoint=新增起始點
+;Add the starting point
 AddToBackgroundDepthNotBlend=加到背景深度（非混合）
 ;Add to background depth (not blend)
 AddonFormula=附加公式
 ;Addon formula
+AddsThePointYouStartedFrom=加入你開始時的點（「C」）。沒有它，大多數公式只會得到簡單的形狀。
+;Adds the point you started from (the "C"). Without it most formulas give plain shapes.
 AdjustRoughlyThenClickForFine=先粗略調整，再點擊進行微調。
 ;Adjust roughly then click for fine adjustment.
 AdjustSlidersToFitTheHistograms=調整滑桿以符合直方圖的端點
@@ -199,6 +207,8 @@ AlsoMakeAVideoAVI=同時製作影片 (AVI)
 ;Also make a video (AVI)
 Alternate=交替
 ;Alternate
+AmazingBox=Amazing Box
+;Amazing Box
 Amb=環境
 ;Amb
 Ambient=環境光
@@ -225,6 +235,8 @@ AmbientTopColorLeftclickToChange=環境頂部色彩，左鍵更改色彩，\n右
 ;Ambient top color, leftclick to change color,\nrightclick to insert the depth colors.
 Amount=強度：
 ;Amount:
+Amount2=強度
+;Amount
 AnAIAssistantOnThisComputer=這台電腦上的 AI 助理可以使用 Mandelbulb 3D：用一般的話或語音請它描述、修改及渲染您的圖片、製作變化版本，或渲染您上次處理的內容。Mandelbulb 3D 保持離線：由助理的應用程式在這台電腦上啟動它。
 ;An AI assistant on this computer can use Mandelbulb 3D: ask it in plain words, or by voice, to describe, change and render your pictures, to make variations or to render what you worked on last. Mandelbulb 3D stays offline: the assistant's app starts it on this computer.
 AnInterpolationHybridTheInterpolateTab=插值混合（公式視窗的「插值」分頁）會將兩個碎形公式逐步融合；dIFS 公式無法融合。請對它們使用「交替」或「DEcombinate」。
@@ -305,6 +317,12 @@ Around=繞：
 ;Around:
 AroundTheMiddleAnObject=環繞中心（物體）
 ;Around the middle (an object)
+AroundXDegrees=繞 X（度）
+;Around X (degrees)
+AroundYDegrees=繞 Y（度）
+;Around Y (degrees)
+AroundZDegrees=繞 Z（度）
+;Around Z (degrees)
 Artist=作者：
 ;Artist:
 AsFullBackgroundSphere=作為完整背景球面：
@@ -427,8 +445,12 @@ BorderSize=邊界大小：
 ;Border size:
 Box=方框
 ;Box
+BoxFold=方框摺疊
+;Box fold
 BoxSharpGoodAAGaussBit=Box：銳利，AA 良好\nGauss：略為模糊，AA 極佳
 ;Box: sharp, good AA\nGauss: bit blurry, very good AA
+BoxSize=方框大小
+;Box size
 BringOverFromTheFolder=要從資料夾「{}」中的副本移轉您的設定和檔案嗎？\n\n您的設定會被複製，您製作的一切會移到這個副本中。舊副本仍可啟動，只是沒有您的檔案；之後可以刪除它的資料夾。
 ;Bring over your settings and files from the copy in the folder "{}"?\n\nYour settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.
 BringThemOver=移轉過來
@@ -769,6 +791,8 @@ Compile=編譯
 ;Compile
 CompileTheCodeF9=編譯程式碼 <F9>
 ;Compile the code <F9>
+CompiledSSteps=已編譯：{} 個步驟
+;Compiled: {} steps
 CompilingSucceeded=編譯成功
 ;Compiling succeeded
 Computer=電腦
@@ -1153,6 +1177,8 @@ DoubleClickToChangeTheNavi=雙擊以切換導覽模式
 ;Double click to change the navi mode
 DoubleTheImagesizeAutomatically=自動將影像尺寸加倍
 ;Double the imagesize automatically
+Down=下移
+;Down
 DownScaling=縮小\n比例：
 ;Down-\nscaling:
 DownscaleBoth=兩者都縮小
@@ -1161,6 +1187,8 @@ DownscaleDiffuseKeepReflections=縮小漫射，保留反射
 ;Downscale diffuse, keep reflections
 DownscaleSpecular=縮小鏡面反射
 ;Downscale specular
+Drawing=正在繪製...
+;Drawing...
 DrawsTheSceneAsGlowingLight=將場景繪製為發光的光線，而不是實體表面（實驗性）
 ;Draws the scene as glowing light instead of a solid surface (experimental)
 DrawsTheSceneAsGlowingLight2=將場景繪製為發光的光點，而不是實體表面。軌道軌跡繪製公式每條軌道經過的點（3D Buddhabrot）；dIFS 發光外殼在 dIFS 形狀周圍繪製由發光點組成的外殼。「自動」會選擇適合場景的一種。
@@ -1221,6 +1249,8 @@ ElapsedTimeS=已用時間：{} 秒
 ;Elapsed time: {} s
 EmissionLightLower=發光照明
 ;emission light
+Empty=空
+;Empty
 Enable=啟用
 ;Enable
 EnableGeneratingZBufferThisMode=啟用產生 Z-buffer。此模式需要額外資料，與舊版不相容，因此使用此設定的 MC 檔案無法儲存／還原。要儲存 Z-buffer，只需儲存一般影像，Z-buffer 便會自動一併儲存。
@@ -1259,6 +1289,8 @@ EulerAngles=歐拉角：
 ;Euler angles:
 EveryNewPictureOfTheMain=主視窗的每張新圖片都會經過濾波（儲存的圖片也是）。
 ;Every new picture of the main window is filtered (the saved one too).
+EverySRoundsFromRoundS=每 {} 輪，從第 {} 輪起
+;every {} rounds from round {}
 Everything=全部
 ;Everything
 Example0=範例：{0}
@@ -1411,6 +1443,10 @@ Folder2=資料夾：
 ;Folder:
 FolderOfTheLanguageFiles=語言檔案的資料夾：
 ;Folder of the language files:
+FoldsSpaceBackIntoABox=把空間摺回一個方框內：超出方框的部分都會被鏡射摺回。
+;Folds space back into a box: anything sticking out past the box is mirrored back in.
+FoldsSpaceIntoEqualWedgesAround=像萬花筒一樣，繞垂直軸把空間摺成相等的楔形。
+;Folds space into equal wedges around the vertical axis, like a kaleidoscope.
 FollowTheNewest=跟隨最新
 ;Follow the newest
 ForFractionalExponentsOrExponentsMaxInt=\s\s若指數為分數，或 |指數| > MaxInt，底數必須 > 0。 }
@@ -1425,6 +1461,10 @@ Formula12=公式1
 ;Formula1
 FormulaBook=公式手冊
 ;Formula book
+FormulaBuilder=公式建構器
+;Formula builder
+FormulaBuilder2=公式建構器...
+;Formula builder...
 FormulaCombinationsInThisBatchThat=此批次中對顯示卡而言新的公式組合（先編譯其著色器，每個 10 到 30 秒；期間由 CPU 計算，記憶體不足時編譯會等待）：
 ;Formula combinations in this batch that are new to the graphics card (their shaders compile first, 10 to 30 s each; the CPU calculates meanwhile, and a compile waits while memory is short):
 FormulaEditor=公式編輯器
@@ -1869,6 +1909,8 @@ IniDirs=Ini 目錄
 ;Ini Dirs
 InnerRadius=內半徑:
 ;Inner radius:
+InnerRadius2=內半徑
+;Inner radius
 Input=輸入
 ;Input
 InputTheHeightDivisor=輸入高度除數：
@@ -1997,6 +2039,8 @@ JuliaOn=Julia 開
 ;Julia On
 JuliaValuesXYZ=Julia 值 (x,y,z)：
 ;Julia values (x,y,z):
+KaleidoscopeFold=萬花筒摺疊
+;Kaleidoscope fold
 Keep=保留 %
 ;Keep %
 KeepAspect=保持長寬比
@@ -2261,10 +2305,16 @@ MakeTheTopBottomGradientOf=使環境與背景色彩的上下漸層\n相對於物
 ;Make the top-bottom gradient of the ambient and background colors\nrelative to the objects coordinate system.\nUse it in animations to fix the lights to the scenery.
 MakeThreeVariationsOfItAnd=製作三個變化版本，並告訴我你最喜歡哪一個。
 ;Make three variations of it and tell me which one you like best.
+MakesEverythingBiggerEachRoundAround=每一輪都把一切放大。約 2 到 3 可得到精細、銳利的細節。
+;Makes everything bigger each round. Around 2 to 3 gives fine, sharp detail.
 MakesReflectionsALittleDiffuseValue=使反射略帶漫射，數值範圍 0 到 2.5
 ;Makes reflections a little diffuse, value range from 0 to 2.5
 MakingTheVideo=正在製作影片...
 ;Making the video...
+Mandelbulb=Mandelbulb
+;Mandelbulb
+MandelbulbPower=Mandelbulb 冪次
+;Mandelbulb power
 MandelbulberSettingsFract=Mandelbulber 設定 (*.fract)
 ;Mandelbulber settings (*.fract)
 ManyValuesChangeOneAtA=參數很多：一次只改一個，喜歡的結果用歷史視窗保留。
@@ -2345,6 +2395,10 @@ MemNeeded=所需記憶體：
 ;Mem needed:
 Memory=記憶體
 ;Memory
+MengerSponge=Menger 海綿
+;Menger sponge
+MengerStep=Menger 步驟
+;Menger step
 Mesh=網格
 ;mesh
 MeshObj=網格 (*.obj)
@@ -2395,6 +2449,10 @@ MinValueReturnsTheSmallestSignedValue={ MinValue：傳回資料陣列中最小�
 ;{ MinValue: Returns the smallest signed value in the data array (MIN) }
 MinimalDistance=最小距離：
 ;Minimal distance:
+Mirror=鏡射
+;Mirror
+MirrorsTheNegativeSideOfEach=把每個軸的負半邊鏡射到正半邊：得到對稱的形狀。
+;Mirrors the negative side of each axis onto the positive one: symmetric shapes.
 Misc=其他：
 ;Misc:
 MiscellaneousRoutines={ 其他函式 }
@@ -2449,6 +2507,8 @@ MoveRight=向右移動
 ;Move right
 MoveUp=向上移動
 ;Move up
+MovesSpaceByAFixedAmount=每一輪把空間移動固定的距離。
+;Moves space by a fixed amount each round.
 MultiplierForTheLastLengthIncrease=「最後長度增量」選項的倍率。\n高次冪時請降低此值，低縮放比例的公式則提高。
 ;Multiplier for the 'Last length increase' option.\nDecrease the value on high powers, increase on formulas with low scales.
 MultipliesTheFirstStepwidthWithA=將第一步的步寬乘上一個隨機數，\n讓過步的瑕疵呈現為雜訊感。  \n也能減少動態霧的色帶。\s
@@ -2709,6 +2769,8 @@ OfUnitsDone=已完成 {} / {} 個單位
 ;{} of {} units done
 Off=關
 ;Off
+Off2=（關）
+;(off)
 OffLeftImageIsOnThe=關：左影像在左側，供平行觀看。開：右影像在左側，供交叉眼觀看。
 ;Off: left image is on the left for parallel viewing. On: right image is on the left for cross-eyed viewing.
 OffSmallestFile=關閉（檔案最小）
@@ -2725,6 +2787,8 @@ On=開
 ;On
 OnInsertingANewKeyframe=插入新關鍵影格時：
 ;On inserting a new keyframe:
+OneRoundOfTheFormulaTop=公式的一輪，由上到下
+;One round of the formula, top to bottom
 Only1FocuspointMadeFromAverage=只有 1 個焦點，取 Zsharp1+2 的平均值！
 ;Only 1 focuspoint, made from average of Zsharp1+2!
 OnlyAPictureIsKeptAs=只有圖片會保留為影像（蒙地卡羅渲染、體素或網格匯出則不會）。
@@ -2759,6 +2823,8 @@ OpenAVoxelProject=開啟體素專案
 ;Open a voxel project
 OpenAnAnimationParameterFile=開啟動畫參數檔
 ;Open an animation parameter file
+OpenAsCode=以程式碼開啟
+;Open as code
 OpenCloseAdjustmentPanel=開啟／關閉調整面板
 ;open/close adjustment panel
 OpenCloseBatchPanel=開啟／關閉批次面板
@@ -2843,6 +2909,8 @@ OtherFiles=其他檔案
 ;Other files
 OuterRadius=外半徑:
 ;Outer radius:
+OuterRadius2=外半徑
+;Outer radius
 OutputFile=輸出檔案：
 ;Output file:
 OutputFolder=輸出資料夾：
@@ -2953,6 +3021,10 @@ Pictures=張圖片
 ;pictures
 PicturesAndFilesTheAssistantMakes=助理產生的圖片與檔案會存到 {}；不會刪除任何內容。大於 4K 的圖片只有在您同意後才會產生，計算會在 10 分鐘後停止。助理所做的一切都會寫入記錄。
 ;Pictures and files the assistant makes go into {}; nothing is deleted. Pictures larger than 4K are made only after you agreed, and a calculation stops after 10 minutes. Everything it does is in the log.
+PinToTheFormulaWindow=釘選到公式視窗
+;Pin to the Formula window
+PinnedValuesBecomeNamedParametersOf=釘選的值會成為公式的具名參數（公式視窗會顯示它們，動畫可以改變它們）。在手寫程式碼中，像  // Name slider[min, default, max]  這樣的註解會自動建立該參數。
+;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=像素；越大保留的細節越多，檔案也越大
 ;pixels; larger keeps more detail and makes a larger file
 PleaseChooseAnOutputFile=請選擇輸出檔案。
@@ -3001,6 +3073,8 @@ PostText=貼文文字：
 ;Post text:
 Postprocess=後製處理
 ;Postprocess
+Power=冪次
+;Power
 PowerRaiseBaseToAnyPower={ Power：將底數提升至任意次方。
 ;{ Power: Raise base to any power.
 Prefs=偏好設定
@@ -3315,6 +3389,10 @@ RoughImage=粗略影像
 ;rough image
 Roughness=粗糙度
 ;Roughness
+RoundSFromRound=輪，起始輪
+;round(s), from round
+RoundsPerPointIterations=每點輪數（迭代次數）：
+;Rounds per point (iterations):
 RoundsTheEdgesSmallValuesKeep=使邊緣圓潤；小值保持形狀，大值使其融化
 ;rounds the edges; small values keep the shape, large ones melt it
 RoutAngleOfXY=X, Y 的 Rout 角
@@ -3335,6 +3413,8 @@ Running0=執行中：{0} ...
 ;Running: {0} ...
 RunningTheNoiseDoctor=雜訊醫生執行中 ...
 ;Running the noise doctor ...
+RunsEvery=執行間隔
+;Runs every
 SLeft=剩 {} 秒
 ;{} s left
 SSAO15=SSAO15
@@ -3381,6 +3461,8 @@ SaveCompleteM3I=儲存完整的 M3I
 ;Save complete M3I
 SaveExit=儲存並離開
 ;Save + exit
+SaveFormula=儲存公式
+;Save formula
 SaveFullLightAndColorParameter=儲存完整的光照與色彩參數
 ;Save full light and color parameter
 SaveImageParameters=儲存影像 + 參數
@@ -3457,6 +3539,8 @@ SavingSucceeded=儲存成功
 ;Saving succeeded
 Scale=縮放：
 ;Scale:
+Scale2=縮放
+;Scale
 ScaleClipRadiusDoFAndTheDE=同時縮放 ClipRadius（景深）與 DE stop 值，\n以保持細節層次與色彩。
 ;Scale ClipRadius (DoF) and the DE stop value\nto keep the detail level and colors.
 ScaleDEstopToKeepColorDetail=縮放 DEstop 以維持顏色 && 細節層級
@@ -3549,6 +3633,8 @@ SetsAutomaticallyTheCorrespondendingLightFunctio=計算陰影時，自動將對�
 ;Sets automatically the correspondending light function to cosine,\nwhen the shadow is calculated.\nThe cosine and the quadratic cosine function works well with the shadow.
 SettingTheVisualTheme=設定視覺主題
 ;Setting the Visual Theme
+Settings=設定
+;Settings
 ShadersCompiling=正在編譯著色器
 ;shaders compiling
 ShadowsAndAO=陰影與 AO
@@ -3575,6 +3661,8 @@ Sharp=銳利：
 ;sharp:
 SharpenFactorOfTheSavedOutput=儲存輸出影像的銳化係數，\n僅在 1:2 與 1:3 縮小時有效！\n0：不銳化 ... 3：最大銳化
 ;Sharpen factor of the saved output image,\nworks only with downscales of 1:2 and 1:3 !\n0: no sharpening ... 3: maximum sharpening
+Shift=平移
+;Shift
 ShiftFormulasTo5APosition=將公式 {} 至 5 向右移一個位置
 ;Shift formulas {} to 5 a position to the right
 ShiftFormulasTo6APosition=將公式 {} 至 6 向左移一個位置
@@ -3675,6 +3763,8 @@ SpecularPowerFunction=高光次方函數
 ;Specular power function
 SpeedOfTheDistanceAFrame=速度（每影格距離的 %）：
 ;Speed (% of the distance a frame):
+SphereFold=球面摺疊
+;Sphere fold
 SphericalCoords=球座標
 ;Spherical coords
 SpinningAroundTheLineOfSight=繞視線旋轉（翻滾）
@@ -3691,6 +3781,8 @@ StartBatchRendering=開始批次渲染
 ;Start batch rendering
 StartFrom=起點
 ;Start from
+StartFrom2=起點：
+;Start from:
 StartFromAnExampleOpenOne=從範例開始：開啟一個，一點一點地改參數。
 ;Start from an example: open one and change the values a little at a time.
 StartIndex=起始索引：
@@ -3931,6 +4023,8 @@ TheFormulaBookEveryFormulaIn=公式手冊：用文字介紹每個公式，附圖
 ;The formula book: every formula in words, with a picture, its values explained and example files
 TheFormulaNameShouldStartWith=公式名稱應以「JIT」開頭，以便與 ASM 公式區分
 ;The formula name should start with "JIT" in order to distinguish those formulas from the ASM-based formulas
+TheFormulaSWasSavedIn=公式 {} 已儲存至 {}。
+;The formula {} was saved in {}.
 TheFourthCoordinateThisStartsIt=第四座標：這讓它從偏離 0 的位置開始；4D 旋轉會轉動它
 ;the fourth coordinate: this starts it away from 0; the 4D rotation turns it
 TheFractalIsInNoneOf=碎形不在任何一個視圖中。
@@ -3967,8 +4061,12 @@ TheMainPassCanMarchWith=主通道可以用極細的光線步長行進，而陰�
 ;The main pass can march with a very fine ray step while the shadows, the occlusion and the reflections keep a normal one: the fine step then costs time only where it shows. Kept with the parameters.
 TheMainWindowSView=主視窗的視角
 ;The main window's view
+TheMandelbulbStepTurnsAndStretches=Mandelbulb 步驟：依冪次旋轉並拉伸空間。
+;The Mandelbulb step: turns and stretches space by a power.
 TheMapOptionsCalculatesXY=貼圖選項會從特定向量計算球面貼圖的 x,y 座標，\n這也會改變通常以平滑迭代為基礎的\n第一色彩選擇。\n您必須重新計算影像才能看到\n這些選項更改的結果。
 ;The map options calculates x,y coordinates from the specific\nvector for spherical maps, this changes also the first color choice\nthat is usually based on smooth iterations.\nYou have to recalculate the image to see the result of this\noptions changes.
+TheMengerSpongeStepCutsSquare=Menger 海綿步驟：一次又一次地挖出方孔。
+;The Menger sponge step: cuts square holes, again and again.
 TheMiddleOfTheView=畫面中心
 ;The middle of the view
 TheMonteCarloWindowIsRendering=蒙地卡羅視窗正在渲染：請先停止。
@@ -4175,6 +4273,10 @@ Turned=旋轉：
 ;Turned:
 TurnsOfTheSpiralPerStep=每一級縮小對應的螺旋圈數：0 為同心複製，1 為艾雪螺旋，2 更陡，負值反向
 ;Turns of the spiral per shrink step: 0 concentric copies, 1 Escher's spiral, 2 a steeper one, negative the other way round
+TurnsSpaceALittleEveryRound=每一輪把空間轉動一點：形成螺旋與扭曲。
+;Turns space a little every round: spirals and twists.
+TurnsSpaceInsideOutNearThe=在中心附近把空間內外翻轉：靠近中心的點被推向外側。
+;Turns space inside out near the centre: points close in are pushed outwards.
 Turntable=轉盤
 ;Turntable
 TweakOfParametersBy=改編自 {} 的參數
@@ -4217,6 +4319,8 @@ UntilTheViewShowsOnlySky=直到畫面中只有天空或只有碎形（最多 2 �
 ;Until the view shows only sky or only fractal (at most 2 minutes)
 Untitled=未命名
 ;untitled
+Up=上移
+;Up
 UpOneLevel=上一層
 ;Up one level
 UpTo=至：
@@ -4233,6 +4337,8 @@ UseAmbientShadowsFromOriginalM3I=使用原始 M3I 檔案的環境陰影
 ;Use ambient shadows from original M3I file
 UseDefaultOrientation=使用預設方向
 ;Use default orientation
+UseInFormulaSlot1=用於公式插槽 1
+;Use in formula slot 1
 UseInTheFormulasWindow=在公式視窗中使用
 ;Use in the Formulas window
 UseItInAnimationsToFix=在動畫中使用，將燈光固定於場景。
@@ -4337,6 +4443,8 @@ Waves=波浪：
 ;Waves:
 WavesOnThePlaneTheirHeight=平面上的波浪：以碎形單位表示的高度和長度（高度 0：平坦的平面）
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+Wedges=楔形數
+;Wedges
 Weight=權重
 ;Weight
 WeightColon=權重：
@@ -4377,6 +4485,8 @@ WithHS=含 HS
 ;with HS
 WithThe360PanoramaCameraA=使用 360 全景相機時：用於 VR 的立體全景，兩隻眼睛上下排列 (左眼在上)，各個方向的深度都正確
 ;With the 360 Panorama camera: a stereo panorama for VR, both eyes one above the other (left on top), the depth right in every direction
+WithThePreviewSView=使用預覽的視角
+;with the preview's view
 WithZBuffer=含 Z-buffer
 ;With ZBuffer
 Wrap1=wrap1
@@ -4393,6 +4503,8 @@ Written0=已寫出：{0}
 ;Written: {0}
 WrittenTranslateTheTextsRightOf=已寫入：{}\n請用文字編輯器翻譯「=」右側的文字，然後按「重新載入」。
 ;Written: {}\nTranslate the texts right of the "=" with a text editor, then press Reload.
+X=X
+;X
 XAngle=X 角度：
 ;X angle:
 XMid=X 中點：
@@ -4409,6 +4521,8 @@ Xpos=X 位置
 ;Xpos
 Xrot=X 旋轉
 ;Xrot
+Y=Y
+;Y
 YAngle=Y 角度：
 ;Y angle:
 YMid=Y 中點：
@@ -4447,6 +4561,8 @@ Ypos=Y 位置
 ;Ypos
 Yrot=Y 旋轉
 ;Yrot
+Z=Z
+;Z
 Z1Sharp=Z1 清晰：
 ;Z1 sharp:
 Z2Sharp=Z2 清晰：

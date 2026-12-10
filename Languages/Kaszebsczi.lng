@@ -140,6 +140,10 @@ Add=Dodôj
 ;Add
 AddANewKeyframeInBetween=Dodôj nową kluczową klatkã westrzódkù
 ;Add a new keyframe in between
+AddAStep=Dodôj krok
+;Add a step
+AddAStepToSeeA=Dodôj krok, żebë òbaczëc òbrôz.
+;Add a step to see a picture.
 AddNamedConstantValue=Dodôj nazwóną wôrtnotã kònstantë
 ;Add named constant value
 AddNamedParam=Dodôj nazwóny parameter
@@ -156,10 +160,14 @@ AddOptionValue=Dodôj wôrtnotã òpcji
 ;Add option value
 AddTheKeyframes=Dodôj kluczowé klatczi
 ;Add the keyframes
+AddTheStartingPoint=Dodôj zôczątkòwi pùnkt
+;Add the starting point
 AddToBackgroundDepthNotBlend=Dodôj do głãbi spòdla (nie mieszôj)
 ;Add to background depth (not blend)
 AddonFormula=Dodatkòwô fòrmùła
 ;Addon formula
+AddsThePointYouStartedFrom=Dodôwô pùnkt, òd jaczégò sã zaczãło ("C"). Bez niegò wikszosc fòrmùłów dôwô prosté sztôłtë.
+;Adds the point you started from (the "C"). Without it most formulas give plain shapes.
 AdjustRoughlyThenClickForFine=Nastôw z grëbsza, pòtemù klikni dlô dokładnégò nastawieniô.
 ;Adjust roughly then click for fine adjustment.
 AdjustSlidersToFitTheHistograms=Dopasuj suwôczi do kùńców histogramu
@@ -198,6 +206,8 @@ AlsoMakeAVideoAVI=Zrobi téż wideò (AVI)
 ;Also make a video (AVI)
 Alternate=Na przemión
 ;Alternate
+AmazingBox=Amazing Box
+;Amazing Box
 Amb=Òkòl.
 ;Amb
 Ambient=Òkòlny
@@ -224,6 +234,8 @@ AmbientTopColorLeftclickToChange=Górnô farwa òkòlégò widu, lewé kliknieni
 ;Ambient top color, leftclick to change color,\nrightclick to insert the depth colors.
 Amount=Wielosc:
 ;Amount:
+Amount2=Wielosc
+;Amount
 AnAIAssistantOnThisComputer=Asystent AI na tim kòmpùtrze mòże brëkòwac Mandelbulb 3D: pòprosë gò prostima słowama abò głosã, żebë òpisôł, zmienił i wërenderowôł twòje òbrôzczi, zrobił warianté abò wërenderowôł to, nad czim të òstatno robił. Mandelbulb 3D òstôwô offline: aplikacjô asystenta zrëszô gò na tim kòmpùtrze.
 ;An AI assistant on this computer can use Mandelbulb 3D: ask it in plain words, or by voice, to describe, change and render your pictures, to make variations or to render what you worked on last. Mandelbulb 3D stays offline: the assistant's app starts it on this computer.
 AnInterpolationHybridTheInterpolateTab=Interpòlacjowô hibrida (karta "Interpòlacjô" w òknie fòrmùłów) mieszô dwie fòrmùłë fraktala krok pò kroku; fòrmùłów dIFS nie dô sã mieszac. Ùżij dlô nich "Na przemión" abò "DEcombinate".
@@ -304,6 +316,12 @@ Around=Wkół:
 ;Around:
 AroundTheMiddleAnObject=Wkół westrzódka (òbiekt)
 ;Around the middle (an object)
+AroundXDegrees=Wkół X (gradë)
+;Around X (degrees)
+AroundYDegrees=Wkół Y (gradë)
+;Around Y (degrees)
+AroundZDegrees=Wkół Z (gradë)
+;Around Z (degrees)
 Artist=Artista:
 ;Artist:
 AsFullBackgroundSphere=Jakno fùl kùla spòdla:
@@ -426,8 +444,12 @@ BorderSize=Wiôlgòsc krézu:
 ;Border size:
 Box=Box
 ;Box
+BoxFold=Składanié pùdła
+;Box fold
 BoxSharpGoodAAGaussBit=Box: òstri, dobri AA\nGauss: përznã rozmazóny, baro dobri AA
 ;Box: sharp, good AA\nGauss: bit blurry, very good AA
+BoxSize=Miara pùdła
+;Box size
 BringOverFromTheFolder=Przeniesc ùstôwë ë lopczi z kòpii w katalogù „{}”?\n\nÙstôwë są skòpiérowóné, a wszëtkò, co jes zrobił, je przeniosłé do ti kòpii. Stôrô kòpiô dali sã zrëszô, le bez twòjich lopków; ji katalog mòżesz pózni rëmnąc.
 ;Bring over your settings and files from the copy in the folder "{}"?\n\nYour settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.
 BringThemOver=Przeniesë je
@@ -768,6 +790,8 @@ Compile=Kòmpilëj
 ;Compile
 CompileTheCodeF9=Kòmpiluje kòd <F9>
 ;Compile the code <F9>
+CompiledSSteps=Skòmpilowóné: {} krokòw
+;Compiled: {} steps
 CompilingSucceeded=Kòmpilacjô ùdała sã
 ;Compiling succeeded
 Computer=Kòmpùtr
@@ -1152,6 +1176,8 @@ DoubleClickToChangeTheNavi=Dwójné kliknienié zmieniwô trib nawi
 ;Double click to change the navi mode
 DoubleTheImagesizeAutomatically=Pòdwòjôj wiôlgòsc òbrôzka aùtomatno
 ;Double the imagesize automatically
+Down=W dół
+;Down
 DownScaling=Pòmniész-\nenié:
 ;Down-\nscaling:
 DownscaleBoth=Zmniészë òbie
@@ -1160,6 +1186,8 @@ DownscaleDiffuseKeepReflections=Zmniészë rozproszoné, òstawi òdbicô
 ;Downscale diffuse, keep reflections
 DownscaleSpecular=Zmniészë òdbłësk
 ;Downscale specular
+Drawing=Rësowanié...
+;Drawing...
 DrawsTheSceneAsGlowingLight=Rësëje scenã jakno swiécące swiatło place stałi pòwierzchnie (eksperimentalno)
 ;Draws the scene as glowing light instead of a solid surface (experimental)
 DrawsTheSceneAsGlowingLight2=Rësëje scenã jakno swiécący pùnktë swiatła place stałi pòwierzchnie. Stegnë òrbitów rësëją pùnktë, chtërne òdwiedzô kòżdô òrbita wzoru (3D Buddhabrot); swiécącô skòrãpa dIFS rësëje skòrãpã ze swiécącëch pùnktów òkòlo dIFS-formë. Aùto wëbiérô to, co pasëje do scenë.
@@ -1220,6 +1248,8 @@ ElapsedTimeS=Minãłi czas: {} s
 ;Elapsed time: {} s
 EmissionLightLower=swiatło emisji
 ;emission light
+Empty=Pùsti
+;Empty
 Enable=Włączë
 ;Enable
 EnableGeneratingZBufferThisMode=Włączô generowanié Z-bufora. Nen trib wëmôgô dodôwnëch pòdôwków, co gò robi niezgódnym z wczasniészima wersjama, tej lopczi MC z tim nastawã nie mògą bëc zapisóné/wczëtóné. Żebë zapisac Z-bufor, sygnie zapisac zwëczajny òbrôzk, Z-bufor je tej zapisywóny aùtomaticzno.
@@ -1258,6 +1288,8 @@ EulerAngles=Nórtë Eulera:
 ;Euler angles:
 EveryNewPictureOfTheMain=Kòżdi nowi òbrôzk głównégò òkna je filtrowóny (zapisóny téż).
 ;Every new picture of the main window is filtered (the saved one too).
+EverySRoundsFromRoundS=co {} rundë òd rundë {}
+;every {} rounds from round {}
 Everything=Wszëtkò
 ;Everything
 Example0=Przikłôd: {0}
@@ -1410,6 +1442,10 @@ Folder2=Katalog:
 ;Folder:
 FolderOfTheLanguageFiles=Katalog lopków jãzëka:
 ;Folder of the language files:
+FoldsSpaceBackIntoABox=Składô rum nazôd do pùdła: wszëtkò, co wëstôwô za pùdło, je òdbijóné nazôd.
+;Folds space back into a box: anything sticking out past the box is mirrored back in.
+FoldsSpaceIntoEqualWedgesAround=Składô rum w równé klinë wkół pionowi òsë, jak kalejdoskòp.
+;Folds space into equal wedges around the vertical axis, like a kaleidoscope.
 FollowTheNewest=Sledzë nônowszé
 ;Follow the newest
 ForFractionalExponentsOrExponentsMaxInt=\s\sDlô ùłómkòwëch wëkładników abò |wëkładnik| > MaxInt spòdlé mùszi bëc > 0. }
@@ -1424,6 +1460,10 @@ Formula12=Fòrmùła1
 ;Formula1
 FormulaBook=Knéga wzorów
 ;Formula book
+FormulaBuilder=Bùdowórz fòrmùłów
+;Formula builder
+FormulaBuilder2=Bùdowórz fòrmùłów...
+;Formula builder...
 FormulaCombinationsInThisBatchThat=Kòmbinacje fòrmùłów w ti partii nowé dlô grawicznégò kartë (jich shaderë są nôprzód kòmpilowóné, pò 10 do 30 s; w tim czasu rechùje procesor, a kòmpilacjô żdaje, czej felëje pamiãcë):
 ;Formula combinations in this batch that are new to the graphics card (their shaders compile first, 10 to 30 s each; the CPU calculates meanwhile, and a compile waits while memory is short):
 FormulaEditor=Editora fòrmùłów
@@ -1868,6 +1908,8 @@ IniDirs=Katalodżi
 ;Ini Dirs
 InnerRadius=Bënowi promiéń:
 ;Inner radius:
+InnerRadius2=Bënowi promiéń
+;Inner radius
 Input=Wpisënk
 ;Input
 InputTheHeightDivisor=Wpiszë dzelnik wësokòscë:
@@ -1996,6 +2038,8 @@ JuliaOn=Julia wł.
 ;Julia On
 JuliaValuesXYZ=Wôrtnotë Julia (x,y,z):
 ;Julia values (x,y,z):
+KaleidoscopeFold=Kalejdoskòpòwé składanié
+;Kaleidoscope fold
 Keep=Zachòwôj %
 ;Keep %
 KeepAspect=trzëmôj propòrcje
@@ -2260,10 +2304,16 @@ MakeTheTopBottomGradientOf=Robi gradient góra-dół farwów òkòlégò widu ë
 ;Make the top-bottom gradient of the ambient and background colors\nrelative to the objects coordinate system.\nUse it in animations to fix the lights to the scenery.
 MakeThreeVariationsOfItAnd=Zrobi z niegò trzë warianté i pòwiédz mie, chtëren ce sã nôbarżi widzy.
 ;Make three variations of it and tell me which one you like best.
+MakesEverythingBiggerEachRoundAround=Robi wszëtkò wiôldżé w kòżdi rundze. Kòle 2 do 3 dôwô drobné, òstré detale.
+;Makes everything bigger each round. Around 2 to 3 gives fine, sharp detail.
 MakesReflectionsALittleDiffuseValue=Robi òdbicô përznã rozpròszoné, wôrtnotë òd 0 do 2.5
 ;Makes reflections a little diffuse, value range from 0 to 2.5
 MakingTheVideo=Ùsôdzanié wideò...
 ;Making the video...
+Mandelbulb=Mandelbulb
+;Mandelbulb
+MandelbulbPower=Pòtãga Mandelbulb
+;Mandelbulb power
 MandelbulberSettingsFract=Nastôwë Mandelbulbera (*.fract)
 ;Mandelbulber settings (*.fract)
 ManyValuesChangeOneAtA=Wiele wôrtnotów: zmieniwôj pò jedny i zachòwùj to, co cë sã widzy, w òknie Historiô.
@@ -2344,6 +2394,10 @@ MemNeeded=Pòtrzébnô pamiãc:
 ;Mem needed:
 Memory=Pamiãc
 ;Memory
+MengerSponge=Gãbka Mengera
+;Menger sponge
+MengerStep=Krok Mengera
+;Menger step
 Mesh=séc
 ;mesh
 MeshObj=Séc (*.obj)
@@ -2394,6 +2448,10 @@ MinValueReturnsTheSmallestSignedValue={ MinValue: Zwrôcô nômniészą wôrtnot
 ;{ MinValue: Returns the smallest signed value in the data array (MIN) }
 MinimalDistance=Minimalnô òdległosc:
 ;Minimal distance:
+Mirror=Òdbicé
+;Mirror
+MirrorsTheNegativeSideOfEach=Òdbijô ùjemną stronã kòżdi òsë na dodatną: symetriczné sztôłtë.
+;Mirrors the negative side of each axis onto the positive one: symmetric shapes.
 Misc=Jiné:
 ;Misc:
 MiscellaneousRoutines={ Rozmajité procedurë }
@@ -2448,6 +2506,8 @@ MoveRight=Przesuni w prawò
 ;Move right
 MoveUp=Przesuni w górã
 ;Move up
+MovesSpaceByAFixedAmount=Przesuwô rum ò stałą wielosc w kòżdi rundze.
+;Moves space by a fixed amount each round.
 MultiplierForTheLastLengthIncrease=Mnożnik dlô òpcji 'Òstatny przërost dłëgòscë'.\nZmniészë wôrtnotã przë wësoczich pòtãgach, zwikszë przë fòrmùłach z môłima skalama.
 ;Multiplier for the 'Last length increase' option.\nDecrease the value on high powers, increase on formulas with low scales.
 MultipliesTheFirstStepwidthWithA=Mnożi szérzã pierszégò krokù przez przëtrôfkòwą lëczbã,\nżebë artefaktë przekroczeniô wëzdrzałë jak szëm.  \nZmniésziwô téż pasowanié w dinamiczny dôce.\s
@@ -2708,6 +2768,8 @@ OfUnitsDone={} z {} jednostków gòtowé
 ;{} of {} units done
 Off=Wëł.
 ;Off
+Off2=(wëł.)
+;(off)
 OffLeftImageIsOnThe=Wëł.: lewi òbrôzk je z lewi starnë dlô równoległégò zdrzeniô. Wł.: prawi òbrôzk je z lewi starnë dlô zdrzeniô na krziż.
 ;Off: left image is on the left for parallel viewing. On: right image is on the left for cross-eyed viewing.
 OffSmallestFile=Wëłączoné (nômniészi lopk)
@@ -2724,6 +2786,8 @@ On=Wł.
 ;On
 OnInsertingANewKeyframe=Przë wstôwianim nowi kluczowi klatczi:
 ;On inserting a new keyframe:
+OneRoundOfTheFormulaTop=Jedna runda fòrmùłë, òd górë do dołu
+;One round of the formula, top to bottom
 Only1FocuspointMadeFromAverage=Le 1 pónkt òstrotë, zrobiony ze strzédny Zsharp1+2!
 ;Only 1 focuspoint, made from average of Zsharp1+2!
 OnlyAPictureIsKeptAs=Leno òbrôzk je zachòwiwóny jakno lopk òbrôzka (nie render Monte Carlo ani ekspòrt wòkselów abò sécë).
@@ -2758,6 +2822,8 @@ OpenAVoxelProject=Òtemkni projekt wòkselów
 ;Open a voxel project
 OpenAnAnimationParameterFile=Òtemkni lopk parametrów animacje
 ;Open an animation parameter file
+OpenAsCode=Òtemkni jakno kòd
+;Open as code
 OpenCloseAdjustmentPanel=òtemkni/zamkni panel dopasowaniô
 ;open/close adjustment panel
 OpenCloseBatchPanel=òtemkni/zamkni panel rzeszowégò renderowaniô
@@ -2842,6 +2908,8 @@ OtherFiles=Jiné lopczi
 ;Other files
 OuterRadius=Bùtnowi promiéń:
 ;Outer radius:
+OuterRadius2=Bùtnowi promiéń
+;Outer radius
 OutputFile=Lopk wińdzeniô:
 ;Output file:
 OutputFolder=Katalog docelowi:
@@ -2952,6 +3020,10 @@ Pictures=òbrôzków
 ;pictures
 PicturesAndFilesTheAssistantMakes=Òbrôzczi ë lopczi, jaczé robi asystent, trôfiają do {}; nic nie je rëmóné. Òbrôzczi wikszé jak 4K są robioné le pò Twòjim przëzwòlenim, a rechòwanié sã zatrzimùje pò 10 minutach. Wszëtkò, co òn robi, je w dzénnikù.
 ;Pictures and files the assistant makes go into {}; nothing is deleted. Pictures larger than 4K are made only after you agreed, and a calculation stops after 10 minutes. Everything it does is in the log.
+PinToTheFormulaWindow=Przëpni do òkna fòrmùłów
+;Pin to the Formula window
+PinnedValuesBecomeNamedParametersOf=Przëpiãté wôrtnotë stôwają sã mionowónyma parametrama fòrmùłë (òkno fòrmùłów je pòkazywô, animacje mògą je zmieniac). W rãczno pisónym kòdze notka jak  // Name slider[min, default, max]  sama robi parametr.
+;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=pikselów; wikszi trzimô wicy detalów ë dôwô wikszi lopk
 ;pixels; larger keeps more detail and makes a larger file
 PleaseChooseAnOutputFile=Wëbierzë lopk wińdzeniô.
@@ -3000,6 +3072,8 @@ PostText=Tekst wpisu:
 ;Post text:
 Postprocess=Òbróbka
 ;Postprocess
+Power=Pòtãga
+;Power
 PowerRaiseBaseToAnyPower={ Power: Pòdnôszô spòdlé do równo jaczi pòtãdżi.
 ;{ Power: Raise base to any power.
 Prefs=Nastawë
@@ -3314,6 +3388,10 @@ RoughImage=zgrëbny òbrôzk
 ;rough image
 Roughness=Chropòwatosc
 ;Roughness
+RoundSFromRound=rund(ë), òd rundë
+;round(s), from round
+RoundsPerPointIterations=Rundë na pùnkt (iteracje):
+;Rounds per point (iterations):
 RoundsTheEdgesSmallValuesKeep=zaòkrãglô kantë; môłé wôrtnotë zachòwùją sztôłt, wiôldżé gò roztôpiają
 ;rounds the edges; small values keep the shape, large ones melt it
 RoutAngleOfXY=Nórt Rout X, Y
@@ -3334,6 +3412,8 @@ Running0=Dzeje sã: {0} ...
 ;Running: {0} ...
 RunningTheNoiseDoctor=Doktór szumù robi ...
 ;Running the noise doctor ...
+RunsEvery=Dzejô co
+;Runs every
 SLeft=òstało {} s
 ;{} s left
 SSAO15=SSAO15
@@ -3380,6 +3460,8 @@ SaveCompleteM3I=Zapiszë fùl M3I
 ;Save complete M3I
 SaveExit=Zapiszë + wińdzë
 ;Save + exit
+SaveFormula=Zapiszë fòrmùłã
+;Save formula
 SaveFullLightAndColorParameter=Zapiszë fùl parametrë widu ë farwów
 ;Save full light and color parameter
 SaveImageParameters=Zapiszë òbrôzk + parametrë
@@ -3456,6 +3538,8 @@ SavingSucceeded=Zapisanié ùdało sã
 ;Saving succeeded
 Scale=Skala:
 ;Scale:
+Scale2=Skala
+;Scale
 ScaleClipRadiusDoFAndTheDE=Skalëje ClipRadius (DoF) i wôrtnotã DE stop,\nżebë ùtrzëmac stãpiéń detalów i farwë.
 ;Scale ClipRadius (DoF) and the DE stop value\nto keep the detail level and colors.
 ScaleDEstopToKeepColorDetail=Skalëj DEstop, żebë ùtrzëmac farwã && pòzóm detalów
@@ -3548,6 +3632,8 @@ SetsAutomaticallyTheCorrespondendingLightFunctio=Aùtomatno nastôwiô òdpòwie
 ;Sets automatically the correspondending light function to cosine,\nwhen the shadow is calculated.\nThe cosine and the quadratic cosine function works well with the shadow.
 SettingTheVisualTheme=Nastôw wëzdrzatkù
 ;Setting the Visual Theme
+Settings=Nastôw
+;Settings
 ShadersCompiling=kòmpilacjô shaderów
 ;shaders compiling
 ShadowsAndAO=cénie ë AO
@@ -3574,6 +3660,8 @@ Sharp=òstrosc:
 ;sharp:
 SharpenFactorOfTheSavedOutput=Wskôzownik òstrzeniô zapisónégò òbrôzka wińdzeniô,\ndzejô le przë zmniészeniu 1:2 i 1:3 !\n0: bez òstrzeniô ... 3: maksymalné òstrzenié
 ;Sharpen factor of the saved output image,\nworks only with downscales of 1:2 and 1:3 !\n0: no sharpening ... 3: maximum sharpening
+Shift=Przesënienié
+;Shift
 ShiftFormulasTo5APosition=Przesënie fòrmùłë {} do 5 ò jedno môl w prawò
 ;Shift formulas {} to 5 a position to the right
 ShiftFormulasTo6APosition=Przesënie fòrmùłë {} do 6 ò jedno môl w lewò
@@ -3674,6 +3762,8 @@ SpecularPowerFunction=Fùnkcja spekùlarny mòcë
 ;Specular power function
 SpeedOfTheDistanceAFrame=Chùtkòsc (% òdległoscë na klatkã):
 ;Speed (% of the distance a frame):
+SphereFold=Składanié sferë
+;Sphere fold
 SphericalCoords=Kùlowé kòòrdinatë
 ;Spherical coords
 SpinningAroundTheLineOfSight=Òbrót wkół òsë widzeniô (przechilenié)
@@ -3690,6 +3780,8 @@ StartBatchRendering=Zacznij serijné renderowanié
 ;Start batch rendering
 StartFrom=Zaczni òd
 ;Start from
+StartFrom2=Zaczni òd:
+;Start from:
 StartFromAnExampleOpenOne=Zacznij òd przikładu: òtemkni gò i zmieniwôj wôrtnotë pò kąsku.
 ;Start from an example: open one and change the values a little at a time.
 StartIndex=Pòczątkòwi indeks:
@@ -3930,6 +4022,8 @@ TheFormulaBookEveryFormulaIn=Knéga wzorów: kòżdi wzór słowama, z òbrôzk�
 ;The formula book: every formula in words, with a picture, its values explained and example files
 TheFormulaNameShouldStartWith=Miono fòrmùłë pòwinno sã zaczënac òd "JIT", bë òdrozniwac te fòrmùłë òd fòrmùłów na spòdlim ASM
 ;The formula name should start with "JIT" in order to distinguish those formulas from the ASM-based formulas
+TheFormulaSWasSavedIn=Fòrmùła {} òsta zapisónô w {}.
+;The formula {} was saved in {}.
 TheFourthCoordinateThisStartsIt=czwiôrtô kòòrdinata: to ùstôwiô ji zôczątk bùten 0; òbrót 4D jã òbrôcô
 ;the fourth coordinate: this starts it away from 0; the 4D rotation turns it
 TheFractalIsInNoneOf=Fraktala nie je w żódnym z widoków.
@@ -3966,8 +4060,12 @@ TheMainPassCanMarchWith=Przédny przebiég mòże jic baro drobnym krokã parmie
 ;The main pass can march with a very fine ray step while the shadows, the occlusion and the reflections keep a normal one: the fine step then costs time only where it shows. Kept with the parameters.
 TheMainWindowSView=Wëzdrzatk przédnégò òkna
 ;The main window's view
+TheMandelbulbStepTurnsAndStretches=Krok Mandelbulb: òbrôcô ë rozcygô rum pòtãgą.
+;The Mandelbulb step: turns and stretches space by a power.
 TheMapOptionsCalculatesXY=Òpcje mapë rechùją kòòrdinatë x,y z òsoblëwégò\nwektora dlô sfericznëch mapów, to zmieniwô téż pierszi wëbiér farwë,\njaczi zwëczajno òpiérô sã na głôdczich iteracjach.\nŻebë widzec wënik zmianów tëch òpcjów,\nnót je òbrôzk wërechòwac znowa.
 ;The map options calculates x,y coordinates from the specific\nvector for spherical maps, this changes also the first color choice\nthat is usually based on smooth iterations.\nYou have to recalculate the image to see the result of this\noptions changes.
+TheMengerSpongeStepCutsSquare=Krok gãbczi Mengera: wëcynô kwadratowé dzurë, rôz za razã.
+;The Menger sponge step: cuts square holes, again and again.
 TheMiddleOfTheView=Westrzódk pòzdrzatkù
 ;The middle of the view
 TheMonteCarloWindowIsRendering=Òkno Monte Carlo renderëje: nôprzód je zatrzëmôj.
@@ -4174,6 +4272,10 @@ Turned=Òbrócony:
 ;Turned:
 TurnsOfTheSpiralPerStep=Òbrotë spiralë na jeden krok pòmniészeniô: 0 wespółstrzódkòwé kòpie, 1 spirala Eschera, 2 barżi stromô, ùjemné w drëgą stronã
 ;Turns of the spiral per shrink step: 0 concentric copies, 1 Escher's spiral, 2 a steeper one, negative the other way round
+TurnsSpaceALittleEveryRound=Òbrôcô rum pò trochu w kòżdi rundze: spiralë ë skrãtë.
+;Turns space a little every round: spirals and twists.
+TurnsSpaceInsideOutNearThe=Wëwrôcô rum na lewą stronã kòle westrzódka: pùnktë blëzno westrzódka są wëpichóné na bùten.
+;Turns space inside out near the centre: points close in are pushed outwards.
 Turntable=Òbrotnica
 ;Turntable
 TweakOfParametersBy=Przeróbka parametrów òd {}
@@ -4216,6 +4318,8 @@ UntilTheViewShowsOnlySky=Jaż pòzdrzatk wëkôże le niebò abò le fraktal (n�
 ;Until the view shows only sky or only fractal (at most 2 minutes)
 Untitled=bez titla
 ;untitled
+Up=W górã
+;Up
 UpOneLevel=Katalog wëżi
 ;Up one level
 UpTo=do:
@@ -4232,6 +4336,8 @@ UseAmbientShadowsFromOriginalM3I=Brëkùj cénie òtoczeniô z òriginalnégò l
 ;Use ambient shadows from original M3I file
 UseDefaultOrientation=Brëkùj domëslną òrientacjã
 ;Use default orientation
+UseInFormulaSlot1=Ùżij w slotu fòrmùłë 1
+;Use in formula slot 1
 UseInTheFormulasWindow=Brëkùj w òknie Wzorë
 ;Use in the Formulas window
 UseItInAnimationsToFix=Brëkùj tegò w animacjach, żebë przëwiązac widë do scenerii.
@@ -4336,6 +4442,8 @@ Waves=Fale:
 ;Waves:
 WavesOnThePlaneTheirHeight=Fale na płaszczëznie: jich wiżawa ë długòsc w jednotkach fraktala (wiżawa 0: płaskô płaszczëzna)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+Wedges=Klinë
+;Wedges
 Weight=Wôga
 ;Weight
 WeightColon=Wôga:
@@ -4376,6 +4484,8 @@ WithHS=z HS
 ;with HS
 WithThe360PanoramaCameraA=Z kamerą Panorama 360: panorama stereo dlô VR, òbadwa òczë jedno nad drëdżim (lewé na górze), głãbizna pòprawnô w kòżdim kierënkù
 ;With the 360 Panorama camera: a stereo panorama for VR, both eyes one above the other (left on top), the depth right in every direction
+WithThePreviewSView=z widokã pòdzérkù
+;with the preview's view
 WithZBuffer=Z Z-buforã
 ;With ZBuffer
 Wrap1=wrap1
@@ -4392,6 +4502,8 @@ Written0=Zapisóné: {0}
 ;Written: {0}
 WrittenTranslateTheTextsRightOf=Zapisóné: {}\nPrzełożë tekstë z prawa òd "=" edytorã tekstu, a tej wcësni Wczëtôj znowa.
 ;Written: {}\nTranslate the texts right of the "=" with a text editor, then press Reload.
+X=X
+;X
 XAngle=Nórt X:
 ;X angle:
 XMid=X strzódk:
@@ -4408,6 +4520,8 @@ Xpos=Pòz. X
 ;Xpos
 Xrot=Òbr. X
 ;Xrot
+Y=Y
+;Y
 YAngle=Nórt Y:
 ;Y angle:
 YMid=Y strzódk:
@@ -4446,6 +4560,8 @@ Ypos=Pòz. Y
 ;Ypos
 Yrot=Òbr. Y
 ;Yrot
+Z=Z
+;Z
 Z1Sharp=Z1 òstré:
 ;Z1 sharp:
 Z2Sharp=Z2 òstré:

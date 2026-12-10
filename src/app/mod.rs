@@ -46,6 +46,7 @@ pub mod steps_form;
 pub mod bench_form;
 pub mod texture_form;
 pub mod droste_form;
+pub mod builder_form;
 pub mod remote;
 pub mod scene_log;
 pub mod util;
@@ -59,7 +60,7 @@ use std::path::PathBuf;
 pub const FORMS: &[&str] = &[
     "Mand", "FormulaGUI", "LightAdjust", "PostProcessForm", "Navigator", "Animation", "AniPreviewWindow", "AniProcess",
     "BatchForm", "BRInfoWindow", "ColorOptionForm", "ColorPick", "FormulaParser", "IniDirsForm", "MapSequencesGUI",
-    "MonteCarloForm", "MutaGenGUI", "ParamValueEditGUI", "Swarm", "TextBox", "Tiling", "Unfinished", "History", "Log", "Share", "FormulaBook", "Steps", "Benchmark", "TextureExport", "Droste", "AiConnect", "Experimental", "GlowPoints", "AnimTemplates", "Splat", "uMapCalcWindow", "VisualThemesGUI",
+    "MonteCarloForm", "MutaGenGUI", "ParamValueEditGUI", "Swarm", "TextBox", "Tiling", "Unfinished", "History", "Log", "Share", "FormulaBook", "Steps", "Benchmark", "TextureExport", "Droste", "FormulaBuilder", "AiConnect", "Experimental", "GlowPoints", "AnimTemplates", "Splat", "uMapCalcWindow", "VisualThemesGUI",
     "VoxelExport", "ZBuf16BitGenUI", "Curves", "BulbTracer2UI", "HeightMapGenUI", "JITFormulaEditGUI", "MeshPreviewUI", "LanguageGUI", "HotkeysGUI",
 ];
 
@@ -99,6 +100,7 @@ pub struct Mb3d {
     pub bench: bench_form::State,
     pub texture: texture_form::State,
     pub droste: droste_form::State,
+    pub builder: builder_form::State,
     pub remote: remote::State,
     pub scene_log: scene_log::State,
     pub voxel: voxel_form::State,
@@ -308,6 +310,7 @@ impl App for Mb3d {
             "BenchFrm" => bench_form::event(self, ui, e),
             "TextureFrm" => texture_form::event(self, ui, e),
             "DrosteFrm" => droste_form::event(self, ui, e),
+            "FormulaBuilderFrm" => builder_form::event(self, ui, e),
             "AiConnectFrm" => ai_form::event(self, ui, e),
             "ExperimentalFrm" => experimental_form::event(self, ui, e),
             "AnimTemplatesFrm" => anim_templates_form::event(self, ui, e),
@@ -369,6 +372,7 @@ impl App for Mb3d {
         steps_form::idle(self, ui);
         bench_form::idle(self, ui);
         droste_form::idle(self, ui);
+        builder_form::idle(self, ui);
         remote::idle(self, ui);
         scene_log::idle(self, ui);
         history_form::idle(self, ui);
@@ -526,6 +530,7 @@ pub fn build(args: &[String]) -> Result<Option<(Ui, Mb3d)>, String> {
         bench: Default::default(),
         texture: Default::default(),
         droste: Default::default(),
+        builder: Default::default(),
         remote: Default::default(),
         scene_log: Default::default(),
         voxel: voxel_form::State::default(),

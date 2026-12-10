@@ -188,11 +188,13 @@ pub struct State {
     /// the value dialog is open for: kind, index (None = add)
     pending: Option<(Kind, Option<usize>)>,
     saving_and_exit: bool,
+    /// a formula to show instead of a new one (the formula builder's code)
+    given: Option<JitFormula>,
 }
 
 impl Default for State {
     fn default() -> Self {
-        State { f: JitFormula::new_formula(), edit_name: None, editing: false, pending: None, saving_and_exit: false }
+        State { f: JitFormula::new_formula(), edit_name: None, editing: false, pending: None, saving_and_exit: false, given: None }
     }
 }
 
@@ -261,6 +263,18 @@ fn formula_dir(app: &Mb3d) -> PathBuf {
     app.ini.dir(super::ini::DIR_FORMULAS)
 }
 
+/// Opens the editor with a formula's text that is not saved yet (the
+/// formula builder's "Open as code").
+pub fn open_text(app: &mut Mb3d, ui: &mut Ui, name: &str, text: &str) {
+    match JitFormula::parse(name, text) {
+        Ok(f) => {
+            app.jit.given = Some(f);
+            open(app, ui, None);
+        }
+        Err(e) => ui.show_message(&e),
+    }
+}
+
 /// Opens the editor for a new formula or the formula `name` (`forms_jit_open`).
 pub fn open(app: &mut Mb3d, ui: &mut Ui, name: Option<String>) {
     app.jit.editing = name.is_some();
@@ -273,6 +287,7 @@ fn init(app: &mut Mb3d, ui: &mut Ui) {
     ui.set_active_page(F, "MainPageControl", "CodeSheet");
     ui.cm(F, "PreprocessedCodeSheet").tab_visible = false;
     let r = match app.jit.edit_name.clone() {
+        _ if app.jit.given.is_some() => Ok(app.jit.given.take().unwrap_or_else(JitFormula::new_formula)),
         Some(n) => {
             let p = formula_dir(app).join(format!("{n}.m3f"));
             let p = if p.exists() { p } else { crate::formulas::custom_path(&n).unwrap_or(p) };
@@ -299,9 +314,28 @@ fn take_fields(app: &mut Mb3d, ui: &Ui) {
     app.jit.f.description = ui.text(F, "DescriptionEdit");
 }
 
+/// The slider notes of the code (`// Name slider[min, default, max]`,
+/// `formula_builder::slider_notes`) become named parameters, unless the
+/// formula has one of that name already.
+fn params_from_notes(app: &mut Mb3d, ui: &mut Ui) {
+    let f = &mut app.jit.f;
+    let mut added = false;
+    for (name, _, default, _) in crate::formula_builder::slider_notes(&f.code) {
+        let taken = f.params.iter().chain(&f.consts).chain(&f.options).any(|p| p.name.eq_ignore_ascii_case(&name));
+        if !taken {
+            f.params.push(Pair { name, ty: Datatype::Double, value: default });
+            added = true;
+        }
+    }
+    if added {
+        populate(app, ui, Kind::Param);
+    }
+}
+
 /// `Compile`: the formula as the program would load it.
 fn compile(app: &mut Mb3d, ui: &mut Ui) -> bool {
     take_fields(app, ui);
+    params_from_notes(app, ui);
     let f = &app.jit.f;
     match crate::m3f::M3f::parse(&f.name, &f.to_text()) {
         Ok(_) => {
@@ -318,6 +352,7 @@ fn compile(app: &mut Mb3d, ui: &mut Ui) -> bool {
 /// `SaveCode` (asks before overwriting).
 fn save_code(app: &mut Mb3d, ui: &mut Ui) {
     take_fields(app, ui);
+    params_from_notes(app, ui);
     if !app.jit.f.name.starts_with("JIT") {
         ui.show_message(&tr("@MB:TheFormulaNameShouldStartWith"));
         app.jit.saving_and_exit = false;

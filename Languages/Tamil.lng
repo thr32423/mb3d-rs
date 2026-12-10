@@ -141,6 +141,10 @@ Add=சேர்
 ;Add
 AddANewKeyframeInBetween=இடையில் ஒரு புதிய முக்கிய பிரேமைச் சேர்
 ;Add a new keyframe in between
+AddAStep=படியைச் சேர்
+;Add a step
+AddAStepToSeeA=படத்தைக் காண ஒரு படியைச் சேர்க்கவும்.
+;Add a step to see a picture.
 AddNamedConstantValue=பெயரிடப்பட்ட மாறிலி மதிப்பைச் சேர்
 ;Add named constant value
 AddNamedParam=பெயரிடப்பட்ட அளவுருவைச் சேர்
@@ -157,10 +161,14 @@ AddOptionValue=விருப்ப மதிப்பைச் சேர்
 ;Add option value
 AddTheKeyframes=முக்கிய பிரேம்களைச் சேர்
 ;Add the keyframes
+AddTheStartingPoint=தொடக்கப் புள்ளியைச் சேர்
+;Add the starting point
 AddToBackgroundDepthNotBlend=பின்னணி ஆழத்தில் சேர் (கலக்காமல்)
 ;Add to background depth (not blend)
 AddonFormula=துணைச் சூத்திரம்
 ;Addon formula
+AddsThePointYouStartedFrom=நீங்கள் தொடங்கிய புள்ளியை ("C") சேர்க்கிறது. அது இல்லாமல் பெரும்பாலான சூத்திரங்கள் எளிய வடிவங்களைத் தருகின்றன.
+;Adds the point you started from (the "C"). Without it most formulas give plain shapes.
 AdjustRoughlyThenClickForFine=முதலில் தோராயமாகச் சரிசெய்து, பின் நுணுக்கச் சரிசெய்தலுக்குக் கிளிக் செய்யவும்.
 ;Adjust roughly then click for fine adjustment.
 AdjustSlidersToFitTheHistograms=ஹிஸ்டோகிராம் முனைகளுக்கு ஏற்ப ஸ்லைடர்களைச் சரிசெய்யவும்
@@ -199,6 +207,8 @@ AlsoMakeAVideoAVI=ஒரு வீடியோவையும் உருவா
 ;Also make a video (AVI)
 Alternate=மாறி மாறி
 ;Alternate
+AmazingBox=Amazing Box
+;Amazing Box
 Amb=Amb
 ;Amb
 Ambient=சூழல்
@@ -225,6 +235,8 @@ AmbientTopColorLeftclickToChange=சூழல் மேல் நிறம், �
 ;Ambient top color, leftclick to change color,\nrightclick to insert the depth colors.
 Amount=அளவு:
 ;Amount:
+Amount2=அளவு
+;Amount
 AnAIAssistantOnThisComputer=இந்தக் கணினியில் உள்ள ஒரு AI உதவியாளர் Mandelbulb 3D ஐப் பயன்படுத்தலாம்: உங்கள் படங்களை விவரிக்க, மாற்ற, ரெண்டர் செய்ய, மாறுபாடுகளை உருவாக்க அல்லது கடைசியாக வேலை செய்ததை ரெண்டர் செய்ய எளிய வார்த்தைகளில் அல்லது குரலில் கேளுங்கள். Mandelbulb 3D ஆஃப்லைனிலேயே இருக்கும்: உதவியாளரின் செயலி இந்தக் கணினியில் அதைத் தொடங்குகிறது.
 ;An AI assistant on this computer can use Mandelbulb 3D: ask it in plain words, or by voice, to describe, change and render your pictures, to make variations or to render what you worked on last. Mandelbulb 3D stays offline: the assistant's app starts it on this computer.
 AnInterpolationHybridTheInterpolateTab=இடைச்செருகல் கலப்பினம் (சூத்திரச் சாளரத்தின் "Interpolate" தாவல்) இரண்டு பின்னல் சூத்திரங்களைப் படிப்படியாகக் கலக்கும்; dIFS சூத்திரங்களைக் கலக்க முடியாது. அவற்றுக்கு "Alternate" அல்லது "DEcombinate" பயன்படுத்தவும்.
@@ -305,6 +317,12 @@ Around=சுற்றி:
 ;Around:
 AroundTheMiddleAnObject=நடுவைச் சுற்றி (ஒரு பொருள்)
 ;Around the middle (an object)
+AroundXDegrees=X ஐச் சுற்றி (டிகிரி)
+;Around X (degrees)
+AroundYDegrees=Y ஐச் சுற்றி (டிகிரி)
+;Around Y (degrees)
+AroundZDegrees=Z ஐச் சுற்றி (டிகிரி)
+;Around Z (degrees)
 Artist=கலைஞர்:
 ;Artist:
 AsFullBackgroundSphere=முழுப் பின்னணிக் கோளமாக:
@@ -427,8 +445,12 @@ BorderSize=விளிம்பு அளவு:
 ;Border size:
 Box=பெட்டி
 ;Box
+BoxFold=பெட்டி மடிப்பு
+;Box fold
 BoxSharpGoodAAGaussBit=Box: கூர்மை, நல்ல AA\nGauss: சற்று மங்கல், மிக நல்ல AA
 ;Box: sharp, good AA\nGauss: bit blurry, very good AA
+BoxSize=பெட்டி அளவு
+;Box size
 BringOverFromTheFolder="{}" கோப்புறையில் உள்ள நகலிலிருந்து உங்கள் அமைப்புகளையும் கோப்புகளையும் கொண்டு வரவா?\n\nஉங்கள் அமைப்புகள் நகலெடுக்கப்படும், நீங்கள் உருவாக்கிய அனைத்தும் இந்த நகலுக்கு நகர்த்தப்படும். பழைய நகல் உங்கள் கோப்புகள் இல்லாமல் தொடர்ந்து இயங்கும்; அதன் கோப்புறையை பின்னர் நீக்கலாம்.
 ;Bring over your settings and files from the copy in the folder "{}"?\n\nYour settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.
 BringThemOver=இங்கே கொண்டு வா
@@ -769,6 +791,8 @@ Compile=தொகு
 ;Compile
 CompileTheCodeF9=குறியீட்டைத் தொகு <F9>
 ;Compile the code <F9>
+CompiledSSteps=தொகுக்கப்பட்டது: {} படிகள்
+;Compiled: {} steps
 CompilingSucceeded=தொகுத்தல் வெற்றி
 ;Compiling succeeded
 Computer=கணினி
@@ -1153,6 +1177,8 @@ DoubleClickToChangeTheNavi=நேவி முறையை மாற்ற இ�
 ;Double click to change the navi mode
 DoubleTheImagesizeAutomatically=படஅளவைத் தானாக இரட்டிப்பாக்கு
 ;Double the imagesize automatically
+Down=கீழே
+;Down
 DownScaling=கீழ்-\nஅளவீடு:
 ;Down-\nscaling:
 DownscaleBoth=இரண்டையும் கீழ்அளவிடு
@@ -1161,6 +1187,8 @@ DownscaleDiffuseKeepReflections=பரவலைக் கீழ்அளவி�
 ;Downscale diffuse, keep reflections
 DownscaleSpecular=specular ஐக் கீழ்அளவிடு
 ;Downscale specular
+Drawing=வரைகிறது...
+;Drawing...
 DrawsTheSceneAsGlowingLight=காட்சியை திடமான மேற்பரப்பாக அல்லாமல் ஒளிரும் ஒளியாக வரைகிறது (சோதனை முயற்சி)
 ;Draws the scene as glowing light instead of a solid surface (experimental)
 DrawsTheSceneAsGlowingLight2=காட்சியை திடமான மேற்பரப்பாக அல்லாமல் ஒளிரும் ஒளிப் புள்ளிகளாக வரைகிறது. சுற்றுப்பாதைத் தடங்கள் ஃபார்முலாவின் ஒவ்வொரு சுற்றுப்பாதையும் செல்லும் புள்ளிகளை வரையும் (3D Buddhabrot); dIFS ஒளிரும் ஓடு dIFS வடிவத்தைச் சுற்றி ஒளிரும் புள்ளிகளாலான ஓட்டை வரையும். தானியங்கு காட்சிக்குப் பொருந்துவதைத் தேர்ந்தெடுக்கும்.
@@ -1221,6 +1249,8 @@ ElapsedTimeS=கழிந்த நேரம்: {} வி
 ;Elapsed time: {} s
 EmissionLightLower=உமிழ்வு ஒளி
 ;emission light
+Empty=காலி
+;Empty
 Enable=இயக்கு
 ;Enable
 EnableGeneratingZBufferThisMode=z-buffer உருவாக்கத்தை இயக்கு. இந்த முறைக்குக் கூடுதல் தரவு தேவை, அது முந்தைய பதிப்புகளுடன் பொருந்தாது, எனவே இந்த அமைப்புடன் MC கோப்புகளைச் சேமிக்க/மீட்க முடியாது. z-buffer ஐச் சேமிக்க சாதாரணப் படத்தைச் சேமிக்கவும், z-buffer தானாகச் சேமிக்கப்படும்.
@@ -1259,6 +1289,8 @@ EulerAngles=ஆய்லர் கோணங்கள்:
 ;Euler angles:
 EveryNewPictureOfTheMain=முதன்மைச் சாளரத்தின் ஒவ்வொரு புதிய படமும் வடிகட்டப்படும் (சேமித்ததும்).
 ;Every new picture of the main window is filtered (the saved one too).
+EverySRoundsFromRoundS=ஒவ்வொரு {} சுற்றுகளுக்கும், சுற்று {} முதல்
+;every {} rounds from round {}
 Everything=அனைத்தும்
 ;Everything
 Example0=எடுத்துக்காட்டு: {0}
@@ -1411,6 +1443,10 @@ Folder2=கோப்புறை:
 ;Folder:
 FolderOfTheLanguageFiles=மொழிக் கோப்புகளின் கோப்புறை:
 ;Folder of the language files:
+FoldsSpaceBackIntoABox=வெளியை ஒரு பெட்டிக்குள் மடிக்கிறது: பெட்டிக்கு வெளியே நீட்டிக்கொண்டிருப்பவை உள்ளே பிரதிபலிக்கப்படுகின்றன.
+;Folds space back into a box: anything sticking out past the box is mirrored back in.
+FoldsSpaceIntoEqualWedgesAround=செங்குத்து அச்சைச் சுற்றி வெளியைச் சம ஆப்புகளாக மடிக்கிறது, கலைடோஸ்கோப் போல.
+;Folds space into equal wedges around the vertical axis, like a kaleidoscope.
 FollowTheNewest=புதியதைப் பின்தொடர்
 ;Follow the newest
 ForFractionalExponentsOrExponentsMaxInt=\s\sபின்ன அடுக்குகளுக்கு, அல்லது |அடுக்குகள்| > MaxInt எனில், அடி > 0 ஆக இருக்க வேண்டும். }
@@ -1425,6 +1461,10 @@ Formula12=சூத்திரம்1
 ;Formula1
 FormulaBook=சூத்திர நூல்
 ;Formula book
+FormulaBuilder=சூத்திரக் கட்டமைப்பான்
+;Formula builder
+FormulaBuilder2=சூத்திரக் கட்டமைப்பான்...
+;Formula builder...
 FormulaCombinationsInThisBatchThat=இந்தத் தொகுதியில் கிராபிக்ஸ் கார்டுக்குப் புதிய சூத்திர இணைப்புகள் (அவற்றின் ஷேடர்கள் முதலில் தொகுக்கப்படும், ஒவ்வொன்றும் 10 முதல் 30 வி; இதற்கிடையில் CPU கணக்கிடுகிறது, நினைவகம் குறையும்போது தொகுப்பு காத்திருக்கும்):
 ;Formula combinations in this batch that are new to the graphics card (their shaders compile first, 10 to 30 s each; the CPU calculates meanwhile, and a compile waits while memory is short):
 FormulaEditor=சூத்திரத் திருத்தி
@@ -1869,6 +1909,8 @@ IniDirs=Ini கோப்பகங்கள்
 ;Ini Dirs
 InnerRadius=உள் ஆரம்:
 ;Inner radius:
+InnerRadius2=உள் ஆரம்
+;Inner radius
 Input=உள்ளீடு
 ;Input
 InputTheHeightDivisor=உயர வகுத்தியை உள்ளிடு:
@@ -1997,6 +2039,8 @@ JuliaOn=ஜூலியா இயக்கு
 ;Julia On
 JuliaValuesXYZ=ஜூலியா மதிப்புகள் (x,y,z):
 ;Julia values (x,y,z):
+KaleidoscopeFold=கலைடோஸ்கோப் மடிப்பு
+;Kaleidoscope fold
 Keep=வைத்திரு %
 ;Keep %
 KeepAspect=விகிதத்தைக் காத்திரு
@@ -2261,10 +2305,16 @@ MakeTheTopBottomGradientOf=சூழல் மற்றும் பின்ன
 ;Make the top-bottom gradient of the ambient and background colors\nrelative to the objects coordinate system.\nUse it in animations to fix the lights to the scenery.
 MakeThreeVariationsOfItAnd=அதன் மூன்று மாறுபாடுகளைச் செய்து எது மிகவும் பிடித்தது என்று சொல்.
 ;Make three variations of it and tell me which one you like best.
+MakesEverythingBiggerEachRoundAround=ஒவ்வொரு சுற்றிலும் எல்லாவற்றையும் பெரிதாக்குகிறது. ஏறத்தாழ 2 முதல் 3 வரை நுண்ணிய, கூர்மையான விவரத்தைத் தருகிறது.
+;Makes everything bigger each round. Around 2 to 3 gives fine, sharp detail.
 MakesReflectionsALittleDiffuseValue=பிரதிபலிப்புகளைச் சிறிது பரவலாக்குகிறது, மதிப்பு வரம்பு 0 முதல் 2.5
 ;Makes reflections a little diffuse, value range from 0 to 2.5
 MakingTheVideo=வீடியோ உருவாக்கப்படுகிறது...
 ;Making the video...
+Mandelbulb=Mandelbulb
+;Mandelbulb
+MandelbulbPower=Mandelbulb அடுக்கு
+;Mandelbulb power
 MandelbulberSettingsFract=Mandelbulber அமைப்புகள் (*.fract)
 ;Mandelbulber settings (*.fract)
 ManyValuesChangeOneAtA=பல மதிப்புகள்: ஒரு நேரத்தில் ஒன்றை மாற்றவும், பிடித்ததை வரலாற்றுச் சாளரத்தில் வைத்திருக்கவும்.
@@ -2345,6 +2395,10 @@ MemNeeded=தேவையான நினைவகம்:
 ;Mem needed:
 Memory=நினைவகம்
 ;Memory
+MengerSponge=Menger கடற்பஞ்சு
+;Menger sponge
+MengerStep=Menger படி
+;Menger step
 Mesh=mesh
 ;mesh
 MeshObj=Mesh (*.obj)
@@ -2395,6 +2449,10 @@ MinValueReturnsTheSmallestSignedValue={ MinValue: தரவு வரிசை�
 ;{ MinValue: Returns the smallest signed value in the data array (MIN) }
 MinimalDistance=குறைந்தபட்சத் தூரம்:
 ;Minimal distance:
+Mirror=கண்ணாடி
+;Mirror
+MirrorsTheNegativeSideOfEach=ஒவ்வொரு அச்சின் எதிர்மறைப் பக்கத்தையும் நேர்மறைப் பக்கத்தில் பிரதிபலிக்கிறது: சமச்சீர் வடிவங்கள்.
+;Mirrors the negative side of each axis onto the positive one: symmetric shapes.
 Misc=இதர:
 ;Misc:
 MiscellaneousRoutines={ இதர நடைமுறைகள் }
@@ -2449,6 +2507,8 @@ MoveRight=வலது நகர்த்து
 ;Move right
 MoveUp=மேலே நகர்த்து
 ;Move up
+MovesSpaceByAFixedAmount=ஒவ்வொரு சுற்றிலும் வெளியை ஒரு நிலையான அளவு நகர்த்துகிறது.
+;Moves space by a fixed amount each round.
 MultiplierForTheLastLengthIncrease='Last length increase' விருப்பத்திற்கான பெருக்கி.\nஅதிக அடுக்குகளில் மதிப்பைக் குறைக்கவும், குறைந்த அளவுகளின் சூத்திரங்களில் அதிகரிக்கவும்.
 ;Multiplier for the 'Last length increase' option.\nDecrease the value on high powers, increase on formulas with low scales.
 MultipliesTheFirstStepwidthWithA=மிகை படியெடுப்புப் பிழைகளுக்கு இரைச்சல் தோற்றம் தர முதல் படி அகலத்தை\nஒரு சீரற்ற எண்ணால் பெருக்குகிறது.  \nஇயங்கு மூடுபனியில் பட்டையாதலையும் குறைக்கிறது.\s
@@ -2709,6 +2769,8 @@ OfUnitsDone={} / {} அலகுகள் முடிந்தன
 ;{} of {} units done
 Off=அணை
 ;Off
+Off2=(அணை)
+;(off)
 OffLeftImageIsOnThe=அணை: இணைப் பார்வைக்கு இடது படம் இடதில். இயக்கு: குறுக்குப் பார்வைக்கு வலது படம் இடதில்.
 ;Off: left image is on the left for parallel viewing. On: right image is on the left for cross-eyed viewing.
 OffSmallestFile=அணை (சிறிய கோப்பு)
@@ -2725,6 +2787,8 @@ On=இயக்கு
 ;On
 OnInsertingANewKeyframe=புதிய முக்கிய பிரேமைச் செருகும்போது:
 ;On inserting a new keyframe:
+OneRoundOfTheFormulaTop=சூத்திரத்தின் ஒரு சுற்று, மேலிருந்து கீழாக
+;One round of the formula, top to bottom
 Only1FocuspointMadeFromAverage=ஒரே ஒரு குவியப் புள்ளி, Zsharp1+2 இன் சராசரியிலிருந்து!
 ;Only 1 focuspoint, made from average of Zsharp1+2!
 OnlyAPictureIsKeptAs=படம் மட்டுமே படமாக வைக்கப்படும் (மான்டே கார்லோ ரெண்டர், voxel அல்லது mesh ஏற்றுமதி அல்ல).
@@ -2759,6 +2823,8 @@ OpenAVoxelProject=ஒரு voxel திட்டத்தைத் திற
 ;Open a voxel project
 OpenAnAnimationParameterFile=ஒரு அனிமேஷன் அளவுருக் கோப்பைத் திற
 ;Open an animation parameter file
+OpenAsCode=குறியீடாகத் திற
+;Open as code
 OpenCloseAdjustmentPanel=சரிசெய்தல் பலகத்தைத் திற/மூடு
 ;open/close adjustment panel
 OpenCloseBatchPanel=தொகுதிப் பலகத்தைத் திற/மூடு
@@ -2843,6 +2909,8 @@ OtherFiles=பிற கோப்புகள்
 ;Other files
 OuterRadius=வெளி ஆரம்:
 ;Outer radius:
+OuterRadius2=வெளி ஆரம்
+;Outer radius
 OutputFile=வெளியீட்டுக் கோப்பு:
 ;Output file:
 OutputFolder=வெளியீட்டுக் கோப்புறை:
@@ -2953,6 +3021,10 @@ Pictures=படங்கள்
 ;pictures
 PicturesAndFilesTheAssistantMakes=உதவியாளர் உருவாக்கும் படங்களும் கோப்புகளும் {} இல் போகும்; எதுவும் நீக்கப்படாது. 4K ஐ விடப் பெரிய படங்கள் நீங்கள் ஒப்புக்கொண்ட பின்னரே உருவாக்கப்படும், கணக்கீடு 10 நிமிடங்களுக்குப் பின் நிற்கும். அது செய்யும் அனைத்தும் பதிவில் உள்ளது.
 ;Pictures and files the assistant makes go into {}; nothing is deleted. Pictures larger than 4K are made only after you agreed, and a calculation stops after 10 minutes. Everything it does is in the log.
+PinToTheFormulaWindow=சூத்திரச் சாளரத்தில் பொருத்து
+;Pin to the Formula window
+PinnedValuesBecomeNamedParametersOf=பொருத்திய மதிப்புகள் சூத்திரத்தின் பெயரிடப்பட்ட அளவுருக்களாகின்றன (சூத்திரச் சாளரம் அவற்றைக் காட்டுகிறது, அசைவூட்டங்கள் அவற்றை மாற்றலாம்). கையால் எழுதிய குறியீட்டில்  // Name slider[min, default, max]  போன்ற குறிப்பு தானாகவே அளவுருவை உருவாக்குகிறது.
+;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=பிக்சல்கள்; பெரியது அதிக விவரங்களை வைத்துப் பெரிய கோப்பை உருவாக்கும்
 ;pixels; larger keeps more detail and makes a larger file
 PleaseChooseAnOutputFile=ஒரு வெளியீட்டுக் கோப்பைத் தேர்ந்தெடுங்கள்.
@@ -3001,6 +3073,8 @@ PostText=பதிவு உரை:
 ;Post text:
 Postprocess=பின்செயலாக்கம்
 ;Postprocess
+Power=அடுக்கு
+;Power
 PowerRaiseBaseToAnyPower={ Power: அடியை எந்த அடுக்கிற்கும் உயர்த்து.
 ;{ Power: Raise base to any power.
 Prefs=விருப்பத்தேர்வுகள்
@@ -3315,6 +3389,10 @@ RoughImage=கரடுமுரடான படம்
 ;rough image
 Roughness=கரடுமுரடுத்தன்மை
 ;Roughness
+RoundSFromRound=சுற்று(கள்), தொடக்கச் சுற்று
+;round(s), from round
+RoundsPerPointIterations=புள்ளிக்கு சுற்றுகள் (தொடர்மடக்குகள்):
+;Rounds per point (iterations):
 RoundsTheEdgesSmallValuesKeep=விளிம்புகளை வட்டமாக்கும்; சிறிய மதிப்புகள் வடிவத்தை வைத்திருக்கும், பெரியவை உருக்கும்
 ;rounds the edges; small values keep the shape, large ones melt it
 RoutAngleOfXY=X, Y இன் Rout கோணம்
@@ -3335,6 +3413,8 @@ Running0=இயங்குகிறது: {0} ...
 ;Running: {0} ...
 RunningTheNoiseDoctor=இரைச்சல் மருத்துவர் இயங்குகிறார் ...
 ;Running the noise doctor ...
+RunsEvery=இயங்கும் ஒவ்வொரு
+;Runs every
 SLeft={} வி மீதம்
 ;{} s left
 SSAO15=SSAO15
@@ -3381,6 +3461,8 @@ SaveCompleteM3I=முழு M3I ஐச் சேமி
 ;Save complete M3I
 SaveExit=சேமி + வெளியேறு
 ;Save + exit
+SaveFormula=சூத்திரத்தைச் சேமி
+;Save formula
 SaveFullLightAndColorParameter=முழு ஒளி மற்றும் நிற அளவுருவைச் சேமி
 ;Save full light and color parameter
 SaveImageParameters=படம் + அளவுருக்களைச் சேமி
@@ -3457,6 +3539,8 @@ SavingSucceeded=சேமிப்பு வெற்றி
 ;Saving succeeded
 Scale=அளவு:
 ;Scale:
+Scale2=அளவு
+;Scale
 ScaleClipRadiusDoFAndTheDE=விவர நிலையையும் நிறங்களையும் வைத்திருக்க ClipRadius (DoF) மற்றும்\nDE stop மதிப்பை அளவிடு.
 ;Scale ClipRadius (DoF) and the DE stop value\nto keep the detail level and colors.
 ScaleDEstopToKeepColorDetail=நிறம் && விவர நிலையை வைத்திருக்க DEstop ஐ அளவிடு
@@ -3549,6 +3633,8 @@ SetsAutomaticallyTheCorrespondendingLightFunctio=நிழல் கணக்க
 ;Sets automatically the correspondending light function to cosine,\nwhen the shadow is calculated.\nThe cosine and the quadratic cosine function works well with the shadow.
 SettingTheVisualTheme=காட்சித் தீம் அமைத்தல்
 ;Setting the Visual Theme
+Settings=அமைப்புகள்
+;Settings
 ShadersCompiling=ஷேடர்கள் தொகுக்கப்படுகின்றன
 ;shaders compiling
 ShadowsAndAO=நிழல்களும் AO யும்
@@ -3575,6 +3661,8 @@ Sharp=கூர்மை:
 ;sharp:
 SharpenFactorOfTheSavedOutput=சேமித்த வெளியீட்டுப் படத்தின் கூர்மைக் காரணி,\n1:2 மற்றும் 1:3 கீழ்அளவீடுகளில் மட்டும் வேலை செய்யும்!\n0: கூர்மையாக்கம் இல்லை ... 3: அதிகபட்சக் கூர்மையாக்கம்
 ;Sharpen factor of the saved output image,\nworks only with downscales of 1:2 and 1:3 !\n0: no sharpening ... 3: maximum sharpening
+Shift=நகர்த்தல்
+;Shift
 ShiftFormulasTo5APosition=சூத்திரங்கள் {} முதல் 5 வரை ஒரு இடம் வலதுக்கு நகர்த்து
 ;Shift formulas {} to 5 a position to the right
 ShiftFormulasTo6APosition=சூத்திரங்கள் {} முதல் 6 வரை ஒரு இடம் இடதுக்கு நகர்த்து
@@ -3675,6 +3763,8 @@ SpecularPowerFunction=Specular அடுக்குச் சார்பு
 ;Specular power function
 SpeedOfTheDistanceAFrame=வேகம் (பிரேமுக்கு தூரத்தின் %):
 ;Speed (% of the distance a frame):
+SphereFold=கோள மடிப்பு
+;Sphere fold
 SphericalCoords=கோள ஆயத்தொலைவுகள்
 ;Spherical coords
 SpinningAroundTheLineOfSight=பார்வைக் கோட்டைச் சுற்றிச் சுழலுதல் (roll)
@@ -3691,6 +3781,8 @@ StartBatchRendering=தொகுதி ரெண்டரைத் தொடங�
 ;Start batch rendering
 StartFrom=இதிலிருந்து தொடங்கு
 ;Start from
+StartFrom2=தொடக்கம்:
+;Start from:
 StartFromAnExampleOpenOne=எடுத்துக்காட்டிலிருந்து தொடங்கவும்: ஒன்றைத் திறந்து மதிப்புகளைக் கொஞ்சம் கொஞ்சமாக மாற்றவும்.
 ;Start from an example: open one and change the values a little at a time.
 StartIndex=தொடக்கக் குறியீடு:
@@ -3931,6 +4023,8 @@ TheFormulaBookEveryFormulaIn=சூத்திர நூல்: ஒவ்வொ
 ;The formula book: every formula in words, with a picture, its values explained and example files
 TheFormulaNameShouldStartWith=ASM அடிப்படையிலான சூத்திரங்களிலிருந்து வேறுபடுத்தச் சூத்திரப் பெயர் "JIT" உடன் தொடங்க வேண்டும்
 ;The formula name should start with "JIT" in order to distinguish those formulas from the ASM-based formulas
+TheFormulaSWasSavedIn=சூத்திரம் {} {} இல் சேமிக்கப்பட்டது.
+;The formula {} was saved in {}.
 TheFourthCoordinateThisStartsIt=நான்காவது ஆயம்: இது அதை 0 இலிருந்து விலகித் தொடங்கும்; 4D சுழற்சி அதைத் திருப்பும்
 ;the fourth coordinate: this starts it away from 0; the 4D rotation turns it
 TheFractalIsInNoneOf=ஃபிராக்டல் எந்தப் பார்வையிலும் இல்லை.
@@ -3967,8 +4061,12 @@ TheMainPassCanMarchWith=முதன்மைக் கடவு மிக ந�
 ;The main pass can march with a very fine ray step while the shadows, the occlusion and the reflections keep a normal one: the fine step then costs time only where it shows. Kept with the parameters.
 TheMainWindowSView=முதன்மைச் சாளரத்தின் பார்வை
 ;The main window's view
+TheMandelbulbStepTurnsAndStretches=Mandelbulb படி: வெளியை ஒரு அடுக்கால் சுழற்றி நீட்டுகிறது.
+;The Mandelbulb step: turns and stretches space by a power.
 TheMapOptionsCalculatesXY=வரைபட விருப்பங்கள் கோள வரைபடங்களுக்குக் குறிப்பிட்ட திசையனிலிருந்து\nx,y ஆயத்தொலைவுகளைக் கணக்கிடுகின்றன, இது வழக்கமாக மென்மையான தொடர்மடக்குகளை\nஅடிப்படையாகக் கொண்ட முதல் நிறத் தேர்வையும் மாற்றும்.\nஇந்த விருப்ப மாற்றங்களின் முடிவைப் பார்க்கப் படத்தை\nமீண்டும் கணக்கிட வேண்டும்.
 ;The map options calculates x,y coordinates from the specific\nvector for spherical maps, this changes also the first color choice\nthat is usually based on smooth iterations.\nYou have to recalculate the image to see the result of this\noptions changes.
+TheMengerSpongeStepCutsSquare=Menger கடற்பஞ்சுப் படி: மீண்டும் மீண்டும் சதுரத் துளைகளை வெட்டுகிறது.
+;The Menger sponge step: cuts square holes, again and again.
 TheMiddleOfTheView=பார்வையின் நடு
 ;The middle of the view
 TheMonteCarloWindowIsRendering=மான்டே கார்லோ சாளரம் ரெண்டர் செய்கிறது: முதலில் நிறுத்துங்கள்.
@@ -4175,6 +4273,10 @@ Turned=திருப்பப்பட்டது:
 ;Turned:
 TurnsOfTheSpiralPerStep=ஒரு சுருக்கப் படிக்கு சுருளின் சுற்றுகள்: 0 ஒரே மையப் படிகள், 1 எஷரின் சுருள், 2 செங்குத்தானது, எதிர்மறை எதிர்த் திசை
 ;Turns of the spiral per shrink step: 0 concentric copies, 1 Escher's spiral, 2 a steeper one, negative the other way round
+TurnsSpaceALittleEveryRound=ஒவ்வொரு சுற்றிலும் வெளியைச் சற்றுச் சுழற்றுகிறது: சுருள்களும் முறுக்குகளும்.
+;Turns space a little every round: spirals and twists.
+TurnsSpaceInsideOutNearThe=மையத்தின் அருகே வெளியை உள்ளே வெளியாகப் புரட்டுகிறது: அருகிலுள்ள புள்ளிகள் வெளிப்புறம் தள்ளப்படுகின்றன.
+;Turns space inside out near the centre: points close in are pushed outwards.
 Turntable=சுழல் மேசை
 ;Turntable
 TweakOfParametersBy={} இன் அளவுருக்களின் மாற்றம்
@@ -4217,6 +4319,8 @@ UntilTheViewShowsOnlySky=பார்வை வானத்தை மட்ட�
 ;Until the view shows only sky or only fractal (at most 2 minutes)
 Untitled=பெயரிடப்படாதது
 ;untitled
+Up=மேலே
+;Up
 UpOneLevel=ஒரு நிலை மேலே
 ;Up one level
 UpTo=வரை:
@@ -4233,6 +4337,8 @@ UseAmbientShadowsFromOriginalM3I=அசல் M3I கோப்பிலிரு
 ;Use ambient shadows from original M3I file
 UseDefaultOrientation=இயல்புநிலை நோக்குநிலையைப் பயன்படுத்து
 ;Use default orientation
+UseInFormulaSlot1=சூத்திர இடம் 1 இல் பயன்படுத்து
+;Use in formula slot 1
 UseInTheFormulasWindow=சூத்திரங்கள் சாளரத்தில் பயன்படுத்து
 ;Use in the Formulas window
 UseItInAnimationsToFix=அனிமேஷன்களில் ஒளிகளைக் காட்சியுடன் நிலைநிறுத்தப் பயன்படுத்தவும்.
@@ -4337,6 +4443,8 @@ Waves=அலைகள்:
 ;Waves:
 WavesOnThePlaneTheirHeight=தளத்தில் அலைகள்: அவற்றின் உயரமும் நீளமும் ஃபிராக்டல் அலகுகளில் (உயரம் 0: தட்டையான தளம்)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+Wedges=ஆப்புகள்
+;Wedges
 Weight=எடை
 ;Weight
 WeightColon=எடை:
@@ -4377,6 +4485,8 @@ WithHS=HS உடன்
 ;with HS
 WithThe360PanoramaCameraA=360 பனோரமா கேமராவுடன்: VR க்கான ஸ்டீரியோ பனோரமா, இரு கண்களும் ஒன்றின் மேல் ஒன்றாக (இடது மேலே), எல்லாத் திசைகளிலும் சரியான ஆழம்
 ;With the 360 Panorama camera: a stereo panorama for VR, both eyes one above the other (left on top), the depth right in every direction
+WithThePreviewSView=முன்னோட்டத்தின் பார்வையுடன்
+;with the preview's view
 WithZBuffer=ZBuffer உடன்
 ;With ZBuffer
 Wrap1=wrap1
@@ -4393,6 +4503,8 @@ Written0=எழுதப்பட்டது: {0}
 ;Written: {0}
 WrittenTranslateTheTextsRightOf=எழுதப்பட்டது: {}\n"=" இன் வலப்புறம் உள்ள உரைகளை உரைத் திருத்தியால் மொழிபெயர்த்து, பின் Reload ஐ அழுத்துங்கள்.
 ;Written: {}\nTranslate the texts right of the "=" with a text editor, then press Reload.
+X=X
+;X
 XAngle=X கோணம்:
 ;X angle:
 XMid=X நடு:
@@ -4409,6 +4521,8 @@ Xpos=Xpos
 ;Xpos
 Xrot=Xrot
 ;Xrot
+Y=Y
+;Y
 YAngle=Y கோணம்:
 ;Y angle:
 YMid=Y நடு:
@@ -4447,6 +4561,8 @@ Ypos=Ypos
 ;Ypos
 Yrot=Yrot
 ;Yrot
+Z=Z
+;Z
 Z1Sharp=Z1 கூர்மை:
 ;Z1 sharp:
 Z2Sharp=Z2 கூர்மை:

@@ -141,6 +141,10 @@ Add=추가
 ;Add
 AddANewKeyframeInBetween=사이에 새 키프레임을 추가합니다
 ;Add a new keyframe in between
+AddAStep=단계 추가
+;Add a step
+AddAStepToSeeA=단계를 추가하면 그림이 보입니다.
+;Add a step to see a picture.
 AddNamedConstantValue=이름 있는 상수 값 추가
 ;Add named constant value
 AddNamedParam=이름 있는 매개변수 추가
@@ -157,10 +161,14 @@ AddOptionValue=옵션 값 추가
 ;Add option value
 AddTheKeyframes=키프레임 추가
 ;Add the keyframes
+AddTheStartingPoint=시작점 추가
+;Add the starting point
 AddToBackgroundDepthNotBlend=배경 깊이에 더하기 (혼합 아님)
 ;Add to background depth (not blend)
 AddonFormula=애드온 포뮬러
 ;Addon formula
+AddsThePointYouStartedFrom=시작한 점("C")을 더합니다. 이것이 없으면 대부분의 수식은 단순한 모양이 됩니다.
+;Adds the point you started from (the "C"). Without it most formulas give plain shapes.
 AdjustRoughlyThenClickForFine=대략 조정한 뒤 클릭하면 정밀 조정합니다.
 ;Adjust roughly then click for fine adjustment.
 AdjustSlidersToFitTheHistograms=히스토그램의 양 끝에 맞게 슬라이더를 조정합니다
@@ -199,6 +207,8 @@ AlsoMakeAVideoAVI=비디오(AVI)도 만들기
 ;Also make a video (AVI)
 Alternate=교대
 ;Alternate
+AmazingBox=Amazing Box
+;Amazing Box
 Amb=Amb
 ;Amb
 Ambient=주변광
@@ -225,6 +235,8 @@ AmbientTopColorLeftclickToChange=앰비언트 위쪽 색상입니다. 왼쪽 클
 ;Ambient top color, leftclick to change color,\nrightclick to insert the depth colors.
 Amount=양:
 ;Amount:
+Amount2=양
+;Amount
 AnAIAssistantOnThisComputer=이 컴퓨터의 AI 어시스턴트가 Mandelbulb 3D를 사용할 수 있습니다: 평소의 말이나 음성으로 이미지를 설명하고, 바꾸고, 렌더링하거나, 변형을 만들거나, 마지막으로 작업한 것을 렌더링하도록 요청하십시오. Mandelbulb 3D는 오프라인 상태로 유지됩니다: 어시스턴트의 앱이 이 컴퓨터에서 Mandelbulb 3D를 시작합니다.
 ;An AI assistant on this computer can use Mandelbulb 3D: ask it in plain words, or by voice, to describe, change and render your pictures, to make variations or to render what you worked on last. Mandelbulb 3D stays offline: the assistant's app starts it on this computer.
 AnInterpolationHybridTheInterpolateTab=보간 하이브리드(공식 창의 "보간" 탭)는 두 프랙탈 공식을 단계별로 섞습니다. dIFS 공식은 섞을 수 없으니 "교대"나 "DEcombinate"를 사용하십시오.
@@ -305,6 +317,12 @@ Around=중심:
 ;Around:
 AroundTheMiddleAnObject=중심 주위(물체)
 ;Around the middle (an object)
+AroundXDegrees=X축 기준 (도)
+;Around X (degrees)
+AroundYDegrees=Y축 기준 (도)
+;Around Y (degrees)
+AroundZDegrees=Z축 기준 (도)
+;Around Z (degrees)
 Artist=작가:
 ;Artist:
 AsFullBackgroundSphere=전체 배경 구로:
@@ -427,8 +445,12 @@ BorderSize=테두리 크기:
 ;Border size:
 Box=Box
 ;Box
+BoxFold=상자 접기
+;Box fold
 BoxSharpGoodAAGaussBit=Box: 선명함, 양호한 AA\nGauss: 약간 흐림, 매우 좋은 AA
 ;Box: sharp, good AA\nGauss: bit blurry, very good AA
+BoxSize=상자 크기
+;Box size
 BringOverFromTheFolder="{}" 폴더의 사본에서 설정과 파일을 가져올까요?\n\n설정은 복사되고, 만든 것은 모두 이 사본으로 옮겨집니다. 이전 사본은 파일 없이 계속 실행됩니다. 그 폴더는 나중에 지워도 됩니다.
 ;Bring over your settings and files from the copy in the folder "{}"?\n\nYour settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.
 BringThemOver=가져오기
@@ -769,6 +791,8 @@ Compile=컴파일
 ;Compile
 CompileTheCodeF9=코드를 컴파일합니다 <F9>
 ;Compile the code <F9>
+CompiledSSteps=컴파일됨: {}단계
+;Compiled: {} steps
 CompilingSucceeded=컴파일 성공
 ;Compiling succeeded
 Computer=컴퓨터
@@ -1153,6 +1177,8 @@ DoubleClickToChangeTheNavi=더블 클릭으로 내비 모드 변경
 ;Double click to change the navi mode
 DoubleTheImagesizeAutomatically=이미지 크기를 자동으로 2배로
 ;Double the imagesize automatically
+Down=아래로
+;Down
 DownScaling=다운\n스케일링:
 ;Down-\nscaling:
 DownscaleBoth=둘 다 줄이기
@@ -1161,6 +1187,8 @@ DownscaleDiffuseKeepReflections=디퓨즈 줄이기, 반사 유지
 ;Downscale diffuse, keep reflections
 DownscaleSpecular=스페큘러 줄이기
 ;Downscale specular
+Drawing=그리는 중...
+;Drawing...
 DrawsTheSceneAsGlowingLight=장면을 단단한 표면 대신 빛나는 빛으로 그립니다 (실험적)
 ;Draws the scene as glowing light instead of a solid surface (experimental)
 DrawsTheSceneAsGlowingLight2=장면을 단단한 표면 대신 빛나는 점들로 그립니다. 궤도 자취는 포뮬러의 각 궤도가 지나는 점(3D Buddhabrot)을 그리고, dIFS 빛나는 껍질은 dIFS 모양 둘레에 빛나는 점으로 된 껍질을 그립니다. 자동은 장면에 맞는 쪽을 고릅니다.
@@ -1221,6 +1249,8 @@ ElapsedTimeS=경과 시간: {}초
 ;Elapsed time: {} s
 EmissionLightLower=발광 조명
 ;emission light
+Empty=비어 있음
+;Empty
 Enable=사용
 ;Enable
 EnableGeneratingZBufferThisMode=Z 버퍼 생성을 켭니다. 이 모드는 추가 데이터가 필요하여 이전 버전과 호환되지 않으므로, 이 설정이 켜진 MC 파일은 저장/복원할 수 없습니다. Z 버퍼를 저장하려면 일반 이미지를 저장하기만 하면 Z 버퍼도 자동으로 함께 저장됩니다.
@@ -1259,6 +1289,8 @@ EulerAngles=오일러 각:
 ;Euler angles:
 EveryNewPictureOfTheMain=메인 창의 새 이미지마다 필터가 적용됩니다(저장되는 이미지에도 적용).
 ;Every new picture of the main window is filtered (the saved one too).
+EverySRoundsFromRoundS={}회마다, {}회째부터
+;every {} rounds from round {}
 Everything=전체
 ;Everything
 Example0=예제: {0}
@@ -1411,6 +1443,10 @@ Folder2=폴더:
 ;Folder:
 FolderOfTheLanguageFiles=언어 파일 폴더:
 ;Folder of the language files:
+FoldsSpaceBackIntoABox=공간을 상자 안으로 되접습니다: 상자 밖으로 튀어나온 부분은 거울처럼 안으로 돌아옵니다.
+;Folds space back into a box: anything sticking out past the box is mirrored back in.
+FoldsSpaceIntoEqualWedgesAround=만화경처럼 수직축을 중심으로 공간을 같은 쐐기 모양으로 접습니다.
+;Folds space into equal wedges around the vertical axis, like a kaleidoscope.
 FollowTheNewest=최신 항목 따라가기
 ;Follow the newest
 ForFractionalExponentsOrExponentsMaxInt=\s\s분수 지수이거나 |지수| > MaxInt이면 밑은 > 0이어야 합니다. }
@@ -1425,6 +1461,10 @@ Formula12=공식1
 ;Formula1
 FormulaBook=수식 책
 ;Formula book
+FormulaBuilder=수식 빌더
+;Formula builder
+FormulaBuilder2=수식 빌더...
+;Formula builder...
 FormulaCombinationsInThisBatchThat=이 일괄 작업에서 그래픽 카드에 새로운 수식 조합 (셰이더를 먼저 컴파일합니다. 각각 10~30초, 그동안 CPU가 계산하며 메모리가 부족하면 컴파일이 기다립니다):
 ;Formula combinations in this batch that are new to the graphics card (their shaders compile first, 10 to 30 s each; the CPU calculates meanwhile, and a compile waits while memory is short):
 FormulaEditor=포뮬러 편집기
@@ -1869,6 +1909,8 @@ IniDirs=Ini 폴더
 ;Ini Dirs
 InnerRadius=안쪽 반지름:
 ;Inner radius:
+InnerRadius2=안쪽 반지름
+;Inner radius
 Input=입력
 ;Input
 InputTheHeightDivisor=높이 제수를 입력하십시오:
@@ -1997,6 +2039,8 @@ JuliaOn=Julia 켜짐
 ;Julia On
 JuliaValuesXYZ=Julia 값 (x,y,z):
 ;Julia values (x,y,z):
+KaleidoscopeFold=만화경 접기
+;Kaleidoscope fold
 Keep=유지 %
 ;Keep %
 KeepAspect=비율 유지
@@ -2261,10 +2305,16 @@ MakeTheTopBottomGradientOf=앰비언트와 배경 색상의 위-아래 그라데
 ;Make the top-bottom gradient of the ambient and background colors\nrelative to the objects coordinate system.\nUse it in animations to fix the lights to the scenery.
 MakeThreeVariationsOfItAnd=그 이미지의 변형을 세 개 만들고 어느 것이 가장 좋은지 알려 주세요.
 ;Make three variations of it and tell me which one you like best.
+MakesEverythingBiggerEachRoundAround=매 회 모든 것을 크게 만듭니다. 2에서 3 정도면 섬세하고 선명한 디테일이 나옵니다.
+;Makes everything bigger each round. Around 2 to 3 gives fine, sharp detail.
 MakesReflectionsALittleDiffuseValue=반사를 약간 흐릿하게 만듭니다. 값 범위는 0에서 2.5까지입니다
 ;Makes reflections a little diffuse, value range from 0 to 2.5
 MakingTheVideo=동영상 만드는 중...
 ;Making the video...
+Mandelbulb=Mandelbulb
+;Mandelbulb
+MandelbulbPower=Mandelbulb 거듭제곱
+;Mandelbulb power
 MandelbulberSettingsFract=Mandelbulber 설정 (*.fract)
 ;Mandelbulber settings (*.fract)
 ManyValuesChangeOneAtA=값이 많음: 하나씩 바꾸고, 마음에 드는 것은 기록 창으로 남겨 두세요.
@@ -2345,6 +2395,10 @@ MemNeeded=필요 메모리:
 ;Mem needed:
 Memory=메모리
 ;Memory
+MengerSponge=Menger 스펀지
+;Menger sponge
+MengerStep=Menger 단계
+;Menger step
 Mesh=메시
 ;mesh
 MeshObj=메시 (*.obj)
@@ -2395,6 +2449,10 @@ MinValueReturnsTheSmallestSignedValue={ MinValue: 데이터 배열에서 가장 
 ;{ MinValue: Returns the smallest signed value in the data array (MIN) }
 MinimalDistance=최소 거리:
 ;Minimal distance:
+Mirror=거울
+;Mirror
+MirrorsTheNegativeSideOfEach=각 축의 음수 쪽을 양수 쪽으로 거울처럼 뒤집습니다: 대칭 모양이 됩니다.
+;Mirrors the negative side of each axis onto the positive one: symmetric shapes.
 Misc=기타:
 ;Misc:
 MiscellaneousRoutines={ 기타 루틴 }
@@ -2449,6 +2507,8 @@ MoveRight=오른쪽으로 이동합니다.
 ;Move right
 MoveUp=위로 이동합니다.
 ;Move up
+MovesSpaceByAFixedAmount=매 회 공간을 일정한 양만큼 옮깁니다.
+;Moves space by a fixed amount each round.
 MultiplierForTheLastLengthIncrease='마지막 길이 증가' 옵션의 배율입니다.\n거듭제곱이 높으면 값을 줄이고, 스케일이 작은 공식에서는 값을 높이십시오.
 ;Multiplier for the 'Last length increase' option.\nDecrease the value on high powers, increase on formulas with low scales.
 MultipliesTheFirstStepwidthWithA=첫 스텝 폭에 난수를 곱해서\n오버스테핑 결함을 노이즈처럼 보이게 합니다.  \n동적 안개의 밴딩도 줄여 줍니다.\s
@@ -2709,6 +2769,8 @@ OfUnitsDone={}/{} 단위 완료
 ;{} of {} units done
 Off=끔
 ;Off
+Off2=(끔)
+;(off)
 OffLeftImageIsOnThe=꺼짐: 평행시용으로 왼쪽 이미지가 왼쪽에 놓입니다. 켜짐: 교차시용으로 오른쪽 이미지가 왼쪽에 놓입니다.
 ;Off: left image is on the left for parallel viewing. On: right image is on the left for cross-eyed viewing.
 OffSmallestFile=끄기(가장 작은 파일)
@@ -2725,6 +2787,8 @@ On=켜기
 ;On
 OnInsertingANewKeyframe=새 키프레임 삽입 시:
 ;On inserting a new keyframe:
+OneRoundOfTheFormulaTop=수식 1회분, 위에서 아래로
+;One round of the formula, top to bottom
 Only1FocuspointMadeFromAverage=초점은 1개만, Zsharp1+2의 평균으로 만들어집니다!
 ;Only 1 focuspoint, made from average of Zsharp1+2!
 OnlyAPictureIsKeptAs=이미지로 보관되는 것은 그림뿐입니다(몬테카를로 렌더링, 복셀 또는 메시 내보내기는 제외).
@@ -2759,6 +2823,8 @@ OpenAVoxelProject=복셀 프로젝트를 엽니다
 ;Open a voxel project
 OpenAnAnimationParameterFile=애니메이션 매개변수 파일을 엽니다
 ;Open an animation parameter file
+OpenAsCode=코드로 열기
+;Open as code
 OpenCloseAdjustmentPanel=조정 패널을 열거나 닫습니다
 ;open/close adjustment panel
 OpenCloseBatchPanel=일괄 처리 패널을 열거나 닫습니다
@@ -2843,6 +2909,8 @@ OtherFiles=기타 파일
 ;Other files
 OuterRadius=바깥 반지름:
 ;Outer radius:
+OuterRadius2=바깥 반지름
+;Outer radius
 OutputFile=출력 파일:
 ;Output file:
 OutputFolder=출력 폴더:
@@ -2953,6 +3021,10 @@ Pictures=이미지
 ;pictures
 PicturesAndFilesTheAssistantMakes=어시스턴트가 만든 이미지와 파일은 {}에 저장되며, 아무것도 삭제되지 않습니다. 4K보다 큰 이미지는 동의한 경우에만 만들어지고, 계산은 10분 후에 멈춥니다. 어시스턴트가 하는 모든 작업은 로그에 남습니다.
 ;Pictures and files the assistant makes go into {}; nothing is deleted. Pictures larger than 4K are made only after you agreed, and a calculation stops after 10 minutes. Everything it does is in the log.
+PinToTheFormulaWindow=수식 창에 고정
+;Pin to the Formula window
+PinnedValuesBecomeNamedParametersOf=고정한 값은 수식의 이름 있는 파라미터가 됩니다(수식 창에 표시되고 애니메이션으로 바꿀 수 있습니다). 직접 쓴 코드에서는  // Name slider[min, default, max]  같은 메모만으로 파라미터가 만들어집니다.
+;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=픽셀. 클수록 세부가 더 남고 파일이 커집니다
 ;pixels; larger keeps more detail and makes a larger file
 PleaseChooseAnOutputFile=출력 파일을 선택하십시오.
@@ -3001,6 +3073,8 @@ PostText=게시물 텍스트:
 ;Post text:
 Postprocess=후처리
 ;Postprocess
+Power=거듭제곱
+;Power
 PowerRaiseBaseToAnyPower={ Power: 밑을 임의의 지수로 거듭제곱합니다.
 ;{ Power: Raise base to any power.
 Prefs=환경 설정
@@ -3315,6 +3389,10 @@ RoughImage=대략적인 이미지
 ;rough image
 Roughness=거칠기
 ;Roughness
+RoundSFromRound=회마다, 시작 회차
+;round(s), from round
+RoundsPerPointIterations=점당 회수 (반복 횟수):
+;Rounds per point (iterations):
 RoundsTheEdgesSmallValuesKeep=모서리를 둥글게 합니다. 작은 값은 형태를 지키고 큰 값은 녹입니다
 ;rounds the edges; small values keep the shape, large ones melt it
 RoutAngleOfXY=X, Y의 Rout 각도
@@ -3335,6 +3413,8 @@ Running0=실행 중: {0} ...
 ;Running: {0} ...
 RunningTheNoiseDoctor=노이즈 닥터 실행 중 ...
 ;Running the noise doctor ...
+RunsEvery=실행 간격
+;Runs every
 SLeft={}초 남음
 ;{} s left
 SSAO15=SSAO15
@@ -3381,6 +3461,8 @@ SaveCompleteM3I=전체 M3I를 저장합니다
 ;Save complete M3I
 SaveExit=저장 + 종료
 ;Save + exit
+SaveFormula=수식 저장
+;Save formula
 SaveFullLightAndColorParameter=전체 조명 및 색상 매개변수를 저장합니다
 ;Save full light and color parameter
 SaveImageParameters=이미지 + 매개변수를 저장합니다
@@ -3457,6 +3539,8 @@ SavingSucceeded=저장 성공
 ;Saving succeeded
 Scale=배율:
 ;Scale:
+Scale2=배율
+;Scale
 ScaleClipRadiusDoFAndTheDE=세부 수준과 색상을 유지하기 위해\nClipRadius(DoF)와 DE stop 값의 크기를 조정합니다.
 ;Scale ClipRadius (DoF) and the DE stop value\nto keep the detail level and colors.
 ScaleDEstopToKeepColorDetail=색상 && 디테일 유지를 위해 DEstop 조정
@@ -3549,6 +3633,8 @@ SetsAutomaticallyTheCorrespondendingLightFunctio=섀도우를 계산할 때 해�
 ;Sets automatically the correspondending light function to cosine,\nwhen the shadow is calculated.\nThe cosine and the quadratic cosine function works well with the shadow.
 SettingTheVisualTheme=시각 테마 설정
 ;Setting the Visual Theme
+Settings=설정
+;Settings
 ShadersCompiling=셰이더 컴파일 중
 ;shaders compiling
 ShadowsAndAO=그림자 및 AO
@@ -3575,6 +3661,8 @@ Sharp=선명도:
 ;sharp:
 SharpenFactorOfTheSavedOutput=저장되는 출력 이미지의 선명화 계수입니다.\n1:2 및 1:3 축소에서만 작동합니다!\n0: 선명화 없음 ... 3: 최대 선명화
 ;Sharpen factor of the saved output image,\nworks only with downscales of 1:2 and 1:3 !\n0: no sharpening ... 3: maximum sharpening
+Shift=이동
+;Shift
 ShiftFormulasTo5APosition=공식 {}~5를 오른쪽으로 한 칸 이동
 ;Shift formulas {} to 5 a position to the right
 ShiftFormulasTo6APosition=공식 {}~6을 왼쪽으로 한 칸 이동
@@ -3675,6 +3763,8 @@ SpecularPowerFunction=반사 광택(specular) 지수 함수
 ;Specular power function
 SpeedOfTheDistanceAFrame=속도 (프레임당 거리의 %):
 ;Speed (% of the distance a frame):
+SphereFold=구 접기
+;Sphere fold
 SphericalCoords=구면 좌표
 ;Spherical coords
 SpinningAroundTheLineOfSight=시선 축 주위로 회전 (롤)
@@ -3691,6 +3781,8 @@ StartBatchRendering=일괄 렌더링 시작
 ;Start batch rendering
 StartFrom=시작 위치
 ;Start from
+StartFrom2=시작 위치:
+;Start from:
 StartFromAnExampleOpenOne=예제에서 시작: 하나를 열고 값을 조금씩 바꿔 보세요.
 ;Start from an example: open one and change the values a little at a time.
 StartIndex=시작 인덱스:
@@ -3931,6 +4023,8 @@ TheFormulaBookEveryFormulaIn=수식 책: 모든 수식을 말로, 그림과 값 
 ;The formula book: every formula in words, with a picture, its values explained and example files
 TheFormulaNameShouldStartWith=JIT 공식을 ASM 기반 공식과 구별하기 위해 공식 이름은 "JIT"로 시작해야 합니다
 ;The formula name should start with "JIT" in order to distinguish those formulas from the ASM-based formulas
+TheFormulaSWasSavedIn=수식 {}을(를) {}에 저장했습니다.
+;The formula {} was saved in {}.
 TheFourthCoordinateThisStartsIt=네 번째 좌표: 이것으로 0에서 떨어진 곳에서 시작합니다. 4D 회전이 이를 돌립니다
 ;the fourth coordinate: this starts it away from 0; the 4D rotation turns it
 TheFractalIsInNoneOf=프랙탈이 어떤 뷰에도 없습니다.
@@ -3967,8 +4061,12 @@ TheMainPassCanMarchWith=메인 패스는 아주 미세한 광선 단계로 진�
 ;The main pass can march with a very fine ray step while the shadows, the occlusion and the reflections keep a normal one: the fine step then costs time only where it shows. Kept with the parameters.
 TheMainWindowSView=메인 창의 시점
 ;The main window's view
+TheMandelbulbStepTurnsAndStretches=Mandelbulb 단계: 거듭제곱으로 공간을 회전하고 늘입니다.
+;The Mandelbulb step: turns and stretches space by a power.
 TheMapOptionsCalculatesXY=맵 옵션은 구면 맵을 위해 지정 벡터에서 x, y 좌표를\n계산하며, 보통 부드러운 반복 횟수에 기반하는 첫 번째 색상 선택도\n바꿉니다.\n이 옵션을 변경한 결과를 보려면 이미지를\n다시 계산해야 합니다.
 ;The map options calculates x,y coordinates from the specific\nvector for spherical maps, this changes also the first color choice\nthat is usually based on smooth iterations.\nYou have to recalculate the image to see the result of this\noptions changes.
+TheMengerSpongeStepCutsSquare=Menger 스펀지 단계: 네모난 구멍을 거듭 뚫습니다.
+;The Menger sponge step: cuts square holes, again and again.
 TheMiddleOfTheView=화면 가운데
 ;The middle of the view
 TheMonteCarloWindowIsRendering=몬테카를로 창이 렌더링 중입니다. 먼저 중지하십시오.
@@ -4175,6 +4273,10 @@ Turned=회전:
 ;Turned:
 TurnsOfTheSpiralPerStep=축소 한 단계당 나선의 회전 수. 0은 동심원 복제, 1은 에셔의 나선, 2는 더 가파른 나선, 음수는 반대 방향
 ;Turns of the spiral per shrink step: 0 concentric copies, 1 Escher's spiral, 2 a steeper one, negative the other way round
+TurnsSpaceALittleEveryRound=매 회 공간을 조금씩 돌립니다: 나선과 비틀림.
+;Turns space a little every round: spirals and twists.
+TurnsSpaceInsideOutNearThe=중심 근처에서 공간을 뒤집습니다: 중심 가까운 점이 바깥으로 밀려납니다.
+;Turns space inside out near the centre: points close in are pushed outwards.
 Turntable=턴테이블
 ;Turntable
 TweakOfParametersBy={}의 파라미터를 수정
@@ -4217,6 +4319,8 @@ UntilTheViewShowsOnlySky=화면에 하늘만 또는 프랙탈만 보일 때까�
 ;Until the view shows only sky or only fractal (at most 2 minutes)
 Untitled=제목 없음
 ;untitled
+Up=위로
+;Up
 UpOneLevel=상위 폴더로
 ;Up one level
 UpTo=까지:
@@ -4233,6 +4337,8 @@ UseAmbientShadowsFromOriginalM3I=원본 M3I 파일의 주변광 그림자 사용
 ;Use ambient shadows from original M3I file
 UseDefaultOrientation=기본 방향 사용
 ;Use default orientation
+UseInFormulaSlot1=수식 슬롯 1에 사용
+;Use in formula slot 1
 UseInTheFormulasWindow=수식 창에서 사용
 ;Use in the Formulas window
 UseItInAnimationsToFix=애니메이션에서 조명을 장면에 고정하려면 사용하십시오.
@@ -4337,6 +4443,8 @@ Waves=물결:
 ;Waves:
 WavesOnThePlaneTheirHeight=평면의 물결: 프랙탈 단위의 높이와 길이 (높이 0: 평평한 면)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+Wedges=쐐기 수
+;Wedges
 Weight=가중치
 ;Weight
 WeightColon=가중치:
@@ -4377,6 +4485,8 @@ WithHS=HS 포함
 ;with HS
 WithThe360PanoramaCameraA=360 파노라마 카메라에서는: VR용 스테레오 파노라마, 두 눈을 위아래로 (왼쪽 눈이 위), 모든 방향에서 깊이가 정확합니다
 ;With the 360 Panorama camera: a stereo panorama for VR, both eyes one above the other (left on top), the depth right in every direction
+WithThePreviewSView=미리보기 시점으로
+;with the preview's view
 WithZBuffer=Z 버퍼 포함
 ;With ZBuffer
 Wrap1=wrap1
@@ -4393,6 +4503,8 @@ Written0=작성됨: {0}
 ;Written: {0}
 WrittenTranslateTheTextsRightOf=저장됨: {}\n"=" 오른쪽의 텍스트를 텍스트 편집기로 번역한 뒤 다시 불러오기를 누르십시오.
 ;Written: {}\nTranslate the texts right of the "=" with a text editor, then press Reload.
+X=X
+;X
 XAngle=X 각도:
 ;X angle:
 XMid=X 중심:
@@ -4409,6 +4521,8 @@ Xpos=X위치
 ;Xpos
 Xrot=X회전
 ;Xrot
+Y=Y
+;Y
 YAngle=Y 각도:
 ;Y angle:
 YMid=Y 중심:
@@ -4447,6 +4561,8 @@ Ypos=Y위치
 ;Ypos
 Yrot=Y회전
 ;Yrot
+Z=Z
+;Z
 Z1Sharp=Z1 선명:
 ;Z1 sharp:
 Z2Sharp=Z2 선명:

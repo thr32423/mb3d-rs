@@ -141,6 +141,10 @@ Add=شامل کریں
 ;Add
 AddANewKeyframeInBetween=درمیان میں نیا کی فریم شامل کریں
 ;Add a new keyframe in between
+AddAStep=قدم شامل کریں
+;Add a step
+AddAStepToSeeA=تصویر دیکھنے کے لیے ایک قدم شامل کریں۔
+;Add a step to see a picture.
 AddNamedConstantValue=نام والی مستقل قدر شامل کریں
 ;Add named constant value
 AddNamedParam=نام والا پیرامیٹر شامل کریں
@@ -157,10 +161,14 @@ AddOptionValue=اختیار کی قدر شامل کریں
 ;Add option value
 AddTheKeyframes=کی فریمز شامل کریں
 ;Add the keyframes
+AddTheStartingPoint=نقطۂ آغاز شامل کریں
+;Add the starting point
 AddToBackgroundDepthNotBlend=پس منظر کی گہرائی میں شامل کریں (ملائیں نہیں)
 ;Add to background depth (not blend)
 AddonFormula=اضافی فارمولا
 ;Addon formula
+AddsThePointYouStartedFrom=وہ نقطہ شامل کرتا ہے جہاں سے آپ نے آغاز کیا ("C")۔ اس کے بغیر زیادہ تر فارمولے سادہ شکلیں دیتے ہیں۔
+;Adds the point you started from (the "C"). Without it most formulas give plain shapes.
 AdjustRoughlyThenClickForFine=پہلے موٹا موٹا سیٹ کریں، پھر باریک ترتیب کے لیے کلک کریں۔
 ;Adjust roughly then click for fine adjustment.
 AdjustSlidersToFitTheHistograms=سلائیڈرز کو ہسٹوگرام کے سروں کے مطابق کریں
@@ -199,6 +207,8 @@ AlsoMakeAVideoAVI=ویڈیو بھی بنائیں (AVI)
 ;Also make a video (AVI)
 Alternate=متبادل
 ;Alternate
+AmazingBox=Amazing Box
+;Amazing Box
 Amb=Amb
 ;Amb
 Ambient=ایمبیئنٹ
@@ -225,6 +235,8 @@ AmbientTopColorLeftclickToChange=ایمبیئنٹ اوپری رنگ، رنگ ب�
 ;Ambient top color, leftclick to change color,\nrightclick to insert the depth colors.
 Amount=مقدار:
 ;Amount:
+Amount2=مقدار
+;Amount
 AnAIAssistantOnThisComputer=اس کمپیوٹر پر AI اسسٹنٹ Mandelbulb 3D استعمال کر سکتا ہے: سادہ الفاظ میں یا آواز سے کہیں کہ وہ آپ کی تصاویر بیان کرے، بدلے اور رینڈر کرے، مختلف شکلیں بنائے یا جس پر آپ نے آخری بار کام کیا اسے رینڈر کرے۔ Mandelbulb 3D آف لائن رہتا ہے: اسسٹنٹ کی ایپ اسے اسی کمپیوٹر پر شروع کرتی ہے۔
 ;An AI assistant on this computer can use Mandelbulb 3D: ask it in plain words, or by voice, to describe, change and render your pictures, to make variations or to render what you worked on last. Mandelbulb 3D stays offline: the assistant's app starts it on this computer.
 AnInterpolationHybridTheInterpolateTab=انٹرپولیشن ہائبرڈ (فارمولا ونڈو کا "انٹرپولیٹ" ٹیب) دو فریکٹل فارمولوں کو قدم بہ قدم ملاتا ہے؛ dIFS فارمولے ملائے نہیں جا سکتے۔ ان کے لیے "متبادل" یا "DE امتزاج" استعمال کریں۔
@@ -305,6 +317,12 @@ Around=گرد:
 ;Around:
 AroundTheMiddleAnObject=مرکز کے گرد (ایک چیز)
 ;Around the middle (an object)
+AroundXDegrees=X کے گرد (درجے)
+;Around X (degrees)
+AroundYDegrees=Y کے گرد (درجے)
+;Around Y (degrees)
+AroundZDegrees=Z کے گرد (درجے)
+;Around Z (degrees)
 Artist=فنکار:
 ;Artist:
 AsFullBackgroundSphere=مکمل پس منظر کرّے کے طور پر:
@@ -427,8 +445,12 @@ BorderSize=کنارے کا سائز:
 ;Border size:
 Box=Box
 ;Box
+BoxFold=باکس فولڈ
+;Box fold
 BoxSharpGoodAAGaussBit=Box: تیز، اچھا AA\nGauss: کچھ دھندلا، بہت اچھا AA
 ;Box: sharp, good AA\nGauss: bit blurry, very good AA
+BoxSize=باکس کا سائز
+;Box size
 BringOverFromTheFolder=فولڈر "{}" والی کاپی سے اپنی ترتیبات اور فائلیں لے آئیں؟\n\nآپ کی ترتیبات کاپی ہو جاتی ہیں، اور جو کچھ آپ نے بنایا وہ اس کاپی میں منتقل ہو جاتا ہے۔ پرانی کاپی پھر بھی چلتی ہے، آپ کی فائلوں کے بغیر؛ اس کا فولڈر آپ بعد میں حذف کر سکتے ہیں۔
 ;Bring over your settings and files from the copy in the folder "{}"?\n\nYour settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.
 BringThemOver=یہاں لے آئیں
@@ -769,6 +791,8 @@ Compile=کمپائل
 ;Compile
 CompileTheCodeF9=کوڈ کمپائل کریں <F9>
 ;Compile the code <F9>
+CompiledSSteps=کمپائل شدہ: {} قدم
+;Compiled: {} steps
 CompilingSucceeded=کمپائلنگ کامیاب
 ;Compiling succeeded
 Computer=کمپیوٹر
@@ -1153,6 +1177,8 @@ DoubleClickToChangeTheNavi=نیویگیٹر موڈ بدلنے کے لیے ڈبل
 ;Double click to change the navi mode
 DoubleTheImagesizeAutomatically=تصویر کا سائز خودکار دگنا کریں
 ;Double the imagesize automatically
+Down=نیچے
+;Down
 DownScaling=چھوٹا\nکرنا:
 ;Down-\nscaling:
 DownscaleBoth=دونوں چھوٹے کریں
@@ -1161,6 +1187,8 @@ DownscaleDiffuseKeepReflections=ڈفیوز چھوٹا کریں، عکس رکھی
 ;Downscale diffuse, keep reflections
 DownscaleSpecular=اسپیکولر چھوٹا کریں
 ;Downscale specular
+Drawing=بنایا جا رہا ہے...
+;Drawing...
 DrawsTheSceneAsGlowingLight=منظر کو ٹھوس سطح کی بجائے دمکتی روشنی کے طور پر بناتا ہے (تجرباتی)
 ;Draws the scene as glowing light instead of a solid surface (experimental)
 DrawsTheSceneAsGlowingLight2=منظر کو ٹھوس سطح کی بجائے روشنی کے دمکتے نقطوں کے طور پر بناتا ہے۔ مدار کے نشان فارمولے کے ہر مدار کے نقطے بناتا ہے (3D Buddhabrot)؛ dIFS دمکتا خول dIFS شکل کے گرد دمکتے نقطوں کا خول بناتا ہے۔ خودکار منظر کے مطابق مناسب کا انتخاب کرتا ہے۔
@@ -1221,6 +1249,8 @@ ElapsedTimeS=گزرا وقت: {} s
 ;Elapsed time: {} s
 EmissionLightLower=اخراج کی روشنی
 ;emission light
+Empty=خالی
+;Empty
 Enable=فعال
 ;Enable
 EnableGeneratingZBufferThisMode=z-buffer بنانا فعال کریں۔ اس موڈ کو اضافی ڈیٹا درکار ہے جو اسے پچھلے ورژنز سے غیر مطابق بناتا ہے، اس لیے اس ترتیب والی MC فائلیں محفوظ/بحال نہیں ہو سکتیں۔ z-buffer محفوظ کرنے کے لیے بس عام تصویر محفوظ کریں، z-buffer پھر خودکار طور پر ساتھ محفوظ ہو جاتا ہے۔
@@ -1259,6 +1289,8 @@ EulerAngles=Euler زاویے:
 ;Euler angles:
 EveryNewPictureOfTheMain=مرکزی ونڈو کی ہر نئی تصویر فلٹر ہوتی ہے (محفوظ شدہ بھی)۔
 ;Every new picture of the main window is filtered (the saved one too).
+EverySRoundsFromRoundS=ہر {} تکرار بعد، تکرار {} سے
+;every {} rounds from round {}
 Everything=سب کچھ
 ;Everything
 Example0=مثال: {0}
@@ -1411,6 +1443,10 @@ Folder2=فولڈر:
 ;Folder:
 FolderOfTheLanguageFiles=زبان کی فائلوں کا فولڈر:
 ;Folder of the language files:
+FoldsSpaceBackIntoABox=فضا کو واپس ایک باکس میں موڑتا ہے: باکس سے باہر نکلنے والی ہر چیز اندر کی طرف منعکس ہو جاتی ہے۔
+;Folds space back into a box: anything sticking out past the box is mirrored back in.
+FoldsSpaceIntoEqualWedgesAround=فضا کو عمودی محور کے گرد برابر قاشوں میں موڑتا ہے، کیلائیڈوسکوپ کی طرح۔
+;Folds space into equal wedges around the vertical axis, like a kaleidoscope.
 FollowTheNewest=تازہ ترین کے ساتھ چلیں
 ;Follow the newest
 ForFractionalExponentsOrExponentsMaxInt=\s\sکسری قوت نما، یا |قوت نما| > MaxInt کے لیے، اساس > 0 ہونی چاہیے۔ }
@@ -1425,6 +1461,10 @@ Formula12=فارمولا1
 ;Formula1
 FormulaBook=فارمولا کتاب
 ;Formula book
+FormulaBuilder=فارمولا ساز
+;Formula builder
+FormulaBuilder2=فارمولا ساز...
+;Formula builder...
 FormulaCombinationsInThisBatchThat=اس بیچ میں گرافکس کارڈ کے لیے نئے فارمولا امتزاج (پہلے ان کے شیڈر کمپائل ہوتے ہیں، ہر ایک 10 سے 30 سیکنڈ؛ اس دوران CPU حساب کرتا ہے، اور میموری کم ہونے تک کمپائل انتظار کرتا ہے):
 ;Formula combinations in this batch that are new to the graphics card (their shaders compile first, 10 to 30 s each; the CPU calculates meanwhile, and a compile waits while memory is short):
 FormulaEditor=فارمولا ایڈیٹر
@@ -1869,6 +1909,8 @@ IniDirs=Ini Dirs
 ;Ini Dirs
 InnerRadius=اندرونی رداس:
 ;Inner radius:
+InnerRadius2=اندرونی رداس
+;Inner radius
 Input=ان پٹ
 ;Input
 InputTheHeightDivisor=اونچائی کا مقسوم علیہ درج کریں:
@@ -1997,6 +2039,8 @@ JuliaOn=جولیا چالو
 ;Julia On
 JuliaValuesXYZ=جولیا قدریں (x,y,z):
 ;Julia values (x,y,z):
+KaleidoscopeFold=کیلائیڈوسکوپ فولڈ
+;Kaleidoscope fold
 Keep=رکھیں %
 ;Keep %
 KeepAspect=تناسب برقرار
@@ -2261,10 +2305,16 @@ MakeTheTopBottomGradientOf=ایمبیئنٹ اور پس منظر رنگوں کا
 ;Make the top-bottom gradient of the ambient and background colors\nrelative to the objects coordinate system.\nUse it in animations to fix the lights to the scenery.
 MakeThreeVariationsOfItAnd=اس کی تین مختلف شکلیں بنائیں اور بتائیں کہ آپ کو کون سی سب سے اچھی لگی۔
 ;Make three variations of it and tell me which one you like best.
+MakesEverythingBiggerEachRoundAround=ہر تکرار میں ہر چیز کو بڑا کرتا ہے۔ تقریباً 2 سے 3 باریک اور تیز تفصیل دیتا ہے۔
+;Makes everything bigger each round. Around 2 to 3 gives fine, sharp detail.
 MakesReflectionsALittleDiffuseValue=عکس کو کچھ ڈفیوز بناتا ہے، قدر کی حد 0 سے 2.5
 ;Makes reflections a little diffuse, value range from 0 to 2.5
 MakingTheVideo=ویڈیو بن رہی ہے...
 ;Making the video...
+Mandelbulb=Mandelbulb
+;Mandelbulb
+MandelbulbPower=Mandelbulb کی طاقت
+;Mandelbulb power
 MandelbulberSettingsFract=Mandelbulber ترتیبات (*.fract)
 ;Mandelbulber settings (*.fract)
 ManyValuesChangeOneAtA=بہت سی قدریں: ایک وقت میں ایک بدلیں اور جو پسند آئے اسے ہسٹری ونڈو سے محفوظ رکھیں۔
@@ -2345,6 +2395,10 @@ MemNeeded=درکار میموری:
 ;Mem needed:
 Memory=میموری
 ;Memory
+MengerSponge=Menger اسپنج
+;Menger sponge
+MengerStep=Menger قدم
+;Menger step
 Mesh=میش
 ;mesh
 MeshObj=میش (*.obj)
@@ -2395,6 +2449,10 @@ MinValueReturnsTheSmallestSignedValue={ MinValue: ڈیٹا ارے میں سب س
 ;{ MinValue: Returns the smallest signed value in the data array (MIN) }
 MinimalDistance=کم از کم فاصلہ:
 ;Minimal distance:
+Mirror=آئینہ
+;Mirror
+MirrorsTheNegativeSideOfEach=ہر محور کی منفی جانب کو مثبت جانب پر منعکس کرتا ہے: متناظر شکلیں۔
+;Mirrors the negative side of each axis onto the positive one: symmetric shapes.
 Misc=متفرق:
 ;Misc:
 MiscellaneousRoutines={ متفرق روٹینز }
@@ -2449,6 +2507,8 @@ MoveRight=دائیں لے جائیں
 ;Move right
 MoveUp=اوپر لے جائیں
 ;Move up
+MovesSpaceByAFixedAmount=ہر تکرار میں فضا کو ایک مقررہ مقدار سے سرکاتا ہے۔
+;Moves space by a fixed amount each round.
 MultiplierForTheLastLengthIncrease='آخری لمبائی اضافہ' اختیار کا ضرب کار۔\nزیادہ قوتوں پر قدر کم کریں، چھوٹے پیمانے والے فارمولوں پر بڑھائیں۔
 ;Multiplier for the 'Last length increase' option.\nDecrease the value on high powers, increase on formulas with low scales.
 MultipliesTheFirstStepwidthWithA=پہلے قدم کی چوڑائی کو ایک بے ترتیب عدد سے ضرب دیتا ہے\nتاکہ حد سے آگے بڑھنے کے نقائص شور جیسے لگیں۔  \nمتحرک دھند میں پٹیاں بھی کم کرتا ہے۔\s
@@ -2709,6 +2769,8 @@ OfUnitsDone={} از {} اکائیاں مکمل
 ;{} of {} units done
 Off=بند
 ;Off
+Off2=(بند)
+;(off)
 OffLeftImageIsOnThe=بند: متوازی دیکھنے کے لیے بائیں تصویر بائیں طرف ہے۔ چالو: کراس آئیڈ دیکھنے کے لیے دائیں تصویر بائیں طرف ہے۔
 ;Off: left image is on the left for parallel viewing. On: right image is on the left for cross-eyed viewing.
 OffSmallestFile=بند (سب سے چھوٹی فائل)
@@ -2725,6 +2787,8 @@ On=چالو
 ;On
 OnInsertingANewKeyframe=نیا کی فریم ڈالنے پر:
 ;On inserting a new keyframe:
+OneRoundOfTheFormulaTop=فارمولے کی ایک تکرار، اوپر سے نیچے
+;One round of the formula, top to bottom
 Only1FocuspointMadeFromAverage=صرف 1 فوکس پوائنٹ، Zsharp1+2 کے اوسط سے بنا!
 ;Only 1 focuspoint, made from average of Zsharp1+2!
 OnlyAPictureIsKeptAs=صرف تصویر کو تصویر کے طور پر رکھا جاتا ہے (Monte Carlo رینڈر، ووکسل یا میش برآمد نہیں)۔
@@ -2759,6 +2823,8 @@ OpenAVoxelProject=ووکسل پروجیکٹ کھولیں
 ;Open a voxel project
 OpenAnAnimationParameterFile=اینیمیشن پیرامیٹر فائل کھولیں
 ;Open an animation parameter file
+OpenAsCode=کوڈ کے طور پر کھولیں
+;Open as code
 OpenCloseAdjustmentPanel=ترتیبات پینل کھولیں/بند کریں
 ;open/close adjustment panel
 OpenCloseBatchPanel=بیچ پینل کھولیں/بند کریں
@@ -2843,6 +2909,8 @@ OtherFiles=دوسری فائلیں
 ;Other files
 OuterRadius=بیرونی رداس:
 ;Outer radius:
+OuterRadius2=بیرونی رداس
+;Outer radius
 OutputFile=آؤٹ پٹ فائل:
 ;Output file:
 OutputFolder=آؤٹ پٹ فولڈر:
@@ -2953,6 +3021,10 @@ Pictures=تصاویر
 ;pictures
 PicturesAndFilesTheAssistantMakes=اسسٹنٹ کی بنائی ہوئی تصاویر اور فائلیں {} میں جاتی ہیں؛ کچھ حذف نہیں ہوتا۔ 4K سے بڑی تصاویر صرف آپ کی رضامندی کے بعد بنتی ہیں، اور حساب 10 منٹ بعد رک جاتا ہے۔ اس کا ہر کام لاگ میں درج ہے۔
 ;Pictures and files the assistant makes go into {}; nothing is deleted. Pictures larger than 4K are made only after you agreed, and a calculation stops after 10 minutes. Everything it does is in the log.
+PinToTheFormulaWindow=فارمولا ونڈو میں پن کریں
+;Pin to the Formula window
+PinnedValuesBecomeNamedParametersOf=پن کی گئی قدریں فارمولے کے نام والے پیرامیٹر بن جاتی ہیں (فارمولا ونڈو انہیں دکھاتی ہے، اینیمیشن انہیں بدل سکتی ہیں)۔ ہاتھ سے لکھے کوڈ میں  // Name slider[min, default, max]  جیسا نوٹ خود ہی پیرامیٹر بنا دیتا ہے۔
+;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=پکسل؛ بڑا ہونے پر زیادہ تفصیل رہتی ہے اور فائل بڑی ہوتی ہے
 ;pixels; larger keeps more detail and makes a larger file
 PleaseChooseAnOutputFile=براہ کرم آؤٹ پٹ فائل منتخب کریں۔
@@ -3001,6 +3073,8 @@ PostText=پوسٹ کا متن:
 ;Post text:
 Postprocess=پوسٹ پروسیس
 ;Postprocess
+Power=طاقت
+;Power
 PowerRaiseBaseToAnyPower={ Power: اساس کو کسی بھی قوت تک بڑھائیں۔
 ;{ Power: Raise base to any power.
 Prefs=ترجیحات
@@ -3315,6 +3389,10 @@ RoughImage=کچی تصویر
 ;rough image
 Roughness=کھردرا پن
 ;Roughness
+RoundSFromRound=تکرار، شروع تکرار
+;round(s), from round
+RoundsPerPointIterations=فی نقطہ تکرارات:
+;Rounds per point (iterations):
 RoundsTheEdgesSmallValuesKeep=کناروں کو گول کرتا ہے؛ چھوٹی قدریں شکل رکھتی ہیں، بڑی اسے پگھلا دیتی ہیں
 ;rounds the edges; small values keep the shape, large ones melt it
 RoutAngleOfXY=X, Y کا گردشی زاویہ
@@ -3335,6 +3413,8 @@ Running0=جاری: {0} ...
 ;Running: {0} ...
 RunningTheNoiseDoctor=شور ڈاکٹر چل رہا ہے ...
 ;Running the noise doctor ...
+RunsEvery=چلتا ہے ہر
+;Runs every
 SLeft={} s باقی
 ;{} s left
 SSAO15=SSAO15
@@ -3381,6 +3461,8 @@ SaveCompleteM3I=مکمل M3I محفوظ کریں
 ;Save complete M3I
 SaveExit=محفوظ + باہر نکلیں
 ;Save + exit
+SaveFormula=فارمولا محفوظ کریں
+;Save formula
 SaveFullLightAndColorParameter=مکمل روشنی اور رنگ پیرامیٹر محفوظ کریں
 ;Save full light and color parameter
 SaveImageParameters=تصویر + پیرامیٹرز محفوظ کریں
@@ -3457,6 +3539,8 @@ SavingSucceeded=محفوظ کرنا کامیاب
 ;Saving succeeded
 Scale=پیمانہ:
 ;Scale:
+Scale2=پیمانہ
+;Scale
 ScaleClipRadiusDoFAndTheDE=تفصیل کی سطح اور رنگ برقرار رکھنے کے لیے ClipRadius (DoF)\nاور DE stop قدر کا پیمانہ بدلیں۔
 ;Scale ClipRadius (DoF) and the DE stop value\nto keep the detail level and colors.
 ScaleDEstopToKeepColorDetail=رنگ && تفصیل کی سطح برقرار رکھنے کے لیے DEstop کا پیمانہ بدلیں
@@ -3549,6 +3633,8 @@ SetsAutomaticallyTheCorrespondendingLightFunctio=سایہ حساب ہونے پر
 ;Sets automatically the correspondending light function to cosine,\nwhen the shadow is calculated.\nThe cosine and the quadratic cosine function works well with the shadow.
 SettingTheVisualTheme=بصری تھیم کی ترتیب
 ;Setting the Visual Theme
+Settings=ترتیبات
+;Settings
 ShadersCompiling=شیڈرز کمپائل ہو رہے ہیں
 ;shaders compiling
 ShadowsAndAO=سائے اور AO
@@ -3575,6 +3661,8 @@ Sharp=واضح:
 ;sharp:
 SharpenFactorOfTheSavedOutput=محفوظ آؤٹ پٹ تصویر کا تیزی کا عنصر،\nصرف 1:2 اور 1:3 چھوٹا کرنے پر کام کرتا ہے!\n0: کوئی تیزی نہیں ... 3: زیادہ سے زیادہ تیزی
 ;Sharpen factor of the saved output image,\nworks only with downscales of 1:2 and 1:3 !\n0: no sharpening ... 3: maximum sharpening
+Shift=سرکاؤ
+;Shift
 ShiftFormulasTo5APosition=فارمولے {} سے 5 تک ایک جگہ دائیں سرکائیں
 ;Shift formulas {} to 5 a position to the right
 ShiftFormulasTo6APosition=فارمولے {} سے 6 تک ایک جگہ بائیں سرکائیں
@@ -3675,6 +3763,8 @@ SpecularPowerFunction=اسپیکولر قوت فنکشن
 ;Specular power function
 SpeedOfTheDistanceAFrame=رفتار (فاصلے کا % فی فریم):
 ;Speed (% of the distance a frame):
+SphereFold=کرہ فولڈ
+;Sphere fold
 SphericalCoords=کروی کوآرڈینیٹس
 ;Spherical coords
 SpinningAroundTheLineOfSight=نظر کی لکیر کے گرد گھومنا (رول)
@@ -3691,6 +3781,8 @@ StartBatchRendering=بیچ رینڈرنگ شروع کریں
 ;Start batch rendering
 StartFrom=یہاں سے شروع کریں
 ;Start from
+StartFrom2=آغاز:
+;Start from:
 StartFromAnExampleOpenOne=کسی مثال سے شروع کریں: اسے کھولیں اور قدریں تھوڑی تھوڑی بدلیں۔
 ;Start from an example: open one and change the values a little at a time.
 StartIndex=ابتدائی نمبر:
@@ -3931,6 +4023,8 @@ TheFormulaBookEveryFormulaIn=فارمولا کتاب: ہر فارمولا لفظ
 ;The formula book: every formula in words, with a picture, its values explained and example files
 TheFormulaNameShouldStartWith=فارمولے کا نام "JIT" سے شروع ہونا چاہیے تاکہ ان فارمولوں کو ASM پر مبنی فارمولوں سے الگ پہچانا جا سکے
 ;The formula name should start with "JIT" in order to distinguish those formulas from the ASM-based formulas
+TheFormulaSWasSavedIn=فارمولا {} کو {} میں محفوظ کیا گیا۔
+;The formula {} was saved in {}.
 TheFourthCoordinateThisStartsIt=چوتھا محدد: یہ اسے 0 سے دور سے شروع کرتا ہے؛ 4D گردش اسے گھماتی ہے
 ;the fourth coordinate: this starts it away from 0; the 4D rotation turns it
 TheFractalIsInNoneOf=فریکٹل کسی بھی منظر میں نہیں ہے۔
@@ -3967,8 +4061,12 @@ TheMainPassCanMarchWith=مرکزی پاس بہت باریک شعاعی قدم س
 ;The main pass can march with a very fine ray step while the shadows, the occlusion and the reflections keep a normal one: the fine step then costs time only where it shows. Kept with the parameters.
 TheMainWindowSView=مرکزی ونڈو کا منظر
 ;The main window's view
+TheMandelbulbStepTurnsAndStretches=Mandelbulb قدم: فضا کو ایک طاقت سے گھماتا اور کھینچتا ہے۔
+;The Mandelbulb step: turns and stretches space by a power.
 TheMapOptionsCalculatesXY=نقشہ اختیارات کروی نقشوں کے لیے مخصوص ویکٹر سے x,y کوآرڈینیٹس\nحساب کرتے ہیں، اس سے پہلا رنگ انتخاب بھی بدلتا ہے\nجو عموماً ہموار تکرار پر مبنی ہوتا ہے۔\nان اختیارات کی تبدیلی کا نتیجہ دیکھنے کے لیے تصویر کا\nدوبارہ حساب کرنا ہو گا۔
 ;The map options calculates x,y coordinates from the specific\nvector for spherical maps, this changes also the first color choice\nthat is usually based on smooth iterations.\nYou have to recalculate the image to see the result of this\noptions changes.
+TheMengerSpongeStepCutsSquare=Menger اسپنج قدم: بار بار مربع سوراخ کاٹتا ہے۔
+;The Menger sponge step: cuts square holes, again and again.
 TheMiddleOfTheView=منظر کا وسط
 ;The middle of the view
 TheMonteCarloWindowIsRendering=Monte Carlo ونڈو رینڈر کر رہی ہے: پہلے اسے روکیں۔
@@ -4175,6 +4273,10 @@ Turned=گھمایا:
 ;Turned:
 TurnsOfTheSpiralPerStep=ہر تصغیری قدم پر مرغولے کے چکر: 0 ہم مرکز نقلیں، 1 ایشر کا مرغولہ، 2 زیادہ تیز، منفی الٹی سمت
 ;Turns of the spiral per shrink step: 0 concentric copies, 1 Escher's spiral, 2 a steeper one, negative the other way round
+TurnsSpaceALittleEveryRound=ہر تکرار میں فضا کو تھوڑا گھماتا ہے: چکر اور بل۔
+;Turns space a little every round: spirals and twists.
+TurnsSpaceInsideOutNearThe=مرکز کے قریب فضا کو الٹ دیتا ہے: قریب کے نقطے باہر کی طرف دھکیلے جاتے ہیں۔
+;Turns space inside out near the centre: points close in are pushed outwards.
 Turntable=پورا چکر
 ;Turntable
 TweakOfParametersBy={} کے پیرامیٹرز میں ترمیم
@@ -4217,6 +4319,8 @@ UntilTheViewShowsOnlySky=جب تک منظر میں صرف آسمان یا صرف
 ;Until the view shows only sky or only fractal (at most 2 minutes)
 Untitled=بے نام
 ;untitled
+Up=اوپر
+;Up
 UpOneLevel=ایک درجہ اوپر
 ;Up one level
 UpTo=تک:
@@ -4233,6 +4337,8 @@ UseAmbientShadowsFromOriginalM3I=اصل M3I فائل سے ایمبیئنٹ سا�
 ;Use ambient shadows from original M3I file
 UseDefaultOrientation=طے شدہ رخ استعمال کریں
 ;Use default orientation
+UseInFormulaSlot1=فارمولا سلاٹ 1 میں استعمال کریں
+;Use in formula slot 1
 UseInTheFormulasWindow=فارمولا ونڈو میں استعمال کریں
 ;Use in the Formulas window
 UseItInAnimationsToFix=اینیمیشنز میں روشنیوں کو منظر کے ساتھ جمانے کے لیے استعمال کریں۔
@@ -4337,6 +4443,8 @@ Waves=لہریں:
 ;Waves:
 WavesOnThePlaneTheirHeight=سطح پر لہریں: ان کی اونچائی اور لمبائی فریکٹل اکائیوں میں (اونچائی 0: ہموار سطح)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+Wedges=قاشیں
+;Wedges
 Weight=وزن
 ;Weight
 WeightColon=وزن:
@@ -4377,6 +4485,8 @@ WithHS=HS کے ساتھ
 ;with HS
 WithThe360PanoramaCameraA=360 پینوراما کیمرے کے ساتھ: VR کے لیے اسٹیریو پینوراما، دونوں آنکھیں ایک دوسرے کے اوپر (بائیں اوپر)، گہرائی ہر سمت میں درست
 ;With the 360 Panorama camera: a stereo panorama for VR, both eyes one above the other (left on top), the depth right in every direction
+WithThePreviewSView=پیش منظر کے زاویے کے ساتھ
+;with the preview's view
 WithZBuffer=ZBuffer کے ساتھ
 ;With ZBuffer
 Wrap1=wrap1
@@ -4393,6 +4503,8 @@ Written0=لکھا گیا: {0}
 ;Written: {0}
 WrittenTranslateTheTextsRightOf=لکھا گیا: {}\n"=" کے دائیں متن کو ٹیکسٹ ایڈیٹر سے ترجمہ کریں، پھر "دوبارہ لوڈ" دبائیں۔
 ;Written: {}\nTranslate the texts right of the "=" with a text editor, then press Reload.
+X=X
+;X
 XAngle=X زاویہ:
 ;X angle:
 XMid=X mid:
@@ -4409,6 +4521,8 @@ Xpos=Xpos
 ;Xpos
 Xrot=Xrot
 ;Xrot
+Y=Y
+;Y
 YAngle=Y زاویہ:
 ;Y angle:
 YMid=Y mid:
@@ -4447,6 +4561,8 @@ Ypos=Ypos
 ;Ypos
 Yrot=Yrot
 ;Yrot
+Z=Z
+;Z
 Z1Sharp=Z1 واضح:
 ;Z1 sharp:
 Z2Sharp=Z2 واضح:

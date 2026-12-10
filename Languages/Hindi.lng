@@ -141,6 +141,10 @@ Add=जोड़ें
 ;Add
 AddANewKeyframeInBetween=बीच में एक नया कीफ़्रेम जोड़ें
 ;Add a new keyframe in between
+AddAStep=चरण जोड़ें
+;Add a step
+AddAStepToSeeA=चित्र देखने के लिए एक चरण जोड़ें।
+;Add a step to see a picture.
 AddNamedConstantValue=नामित स्थिर मान जोड़ें
 ;Add named constant value
 AddNamedParam=नामित पैरामीटर जोड़ें
@@ -157,10 +161,14 @@ AddOptionValue=विकल्प मान जोड़ें
 ;Add option value
 AddTheKeyframes=की-फ़्रेम जोड़ें
 ;Add the keyframes
+AddTheStartingPoint=आरंभ बिंदु जोड़ें
+;Add the starting point
 AddToBackgroundDepthNotBlend=पृष्ठभूमि गहराई में जोड़ें (मिलाएँ नहीं)
 ;Add to background depth (not blend)
 AddonFormula=ऐड-ऑन फ़ॉर्मूला
 ;Addon formula
+AddsThePointYouStartedFrom=वह बिंदु जोड़ता है जहाँ से आपने शुरू किया था ("C")। इसके बिना अधिकांश फ़ॉर्मूले सादे आकार देते हैं।
+;Adds the point you started from (the "C"). Without it most formulas give plain shapes.
 AdjustRoughlyThenClickForFine=पहले मोटे तौर पर समायोजित करें, फिर बारीक समायोजन के लिए क्लिक करें।
 ;Adjust roughly then click for fine adjustment.
 AdjustSlidersToFitTheHistograms=स्लाइडरों को हिस्टोग्राम के अंतिम बिंदुओं के अनुसार समायोजित करें
@@ -199,6 +207,8 @@ AlsoMakeAVideoAVI=वीडियो भी बनाएँ (AVI)
 ;Also make a video (AVI)
 Alternate=बारी-बारी
 ;Alternate
+AmazingBox=Amazing Box
+;Amazing Box
 Amb=परि.
 ;Amb
 Ambient=परिवेश
@@ -225,6 +235,8 @@ AmbientTopColorLeftclickToChange=परिवेश का ऊपरी रं�
 ;Ambient top color, leftclick to change color,\nrightclick to insert the depth colors.
 Amount=मात्रा:
 ;Amount:
+Amount2=मात्रा
+;Amount
 AnAIAssistantOnThisComputer=इस कंप्यूटर पर एक AI सहायक Mandelbulb 3D का उपयोग कर सकता है: उससे सरल शब्दों में या बोलकर कहें कि वह आपके चित्रों का वर्णन करे, उन्हें बदले और रेंडर करे, विविधताएँ बनाए या आपका पिछला काम रेंडर करे। Mandelbulb 3D ऑफ़लाइन रहता है: सहायक का ऐप इसे इसी कंप्यूटर पर शुरू करता है।
 ;An AI assistant on this computer can use Mandelbulb 3D: ask it in plain words, or by voice, to describe, change and render your pictures, to make variations or to render what you worked on last. Mandelbulb 3D stays offline: the assistant's app starts it on this computer.
 AnInterpolationHybridTheInterpolateTab=इंटरपोलेशन हाइब्रिड (फ़ॉर्मूला विंडो का "इंटरपोलेट" टैब) दो फ़्रैक्टल फ़ॉर्मूलों को क़दम-दर-क़दम मिलाता है; dIFS फ़ॉर्मूले मिलाए नहीं जा सकते। उनके लिए "बारी-बारी" या "DE संयोजन" का उपयोग करें।
@@ -305,6 +317,12 @@ Around=किसके चारों ओर:
 ;Around:
 AroundTheMiddleAnObject=केंद्र के चारों ओर (एक वस्तु)
 ;Around the middle (an object)
+AroundXDegrees=X के चारों ओर (डिग्री)
+;Around X (degrees)
+AroundYDegrees=Y के चारों ओर (डिग्री)
+;Around Y (degrees)
+AroundZDegrees=Z के चारों ओर (डिग्री)
+;Around Z (degrees)
 Artist=कलाकार:
 ;Artist:
 AsFullBackgroundSphere=पूर्ण पृष्ठभूमि गोले के रूप में:
@@ -427,8 +445,12 @@ BorderSize=सीमा आकार:
 ;Border size:
 Box=बॉक्स
 ;Box
+BoxFold=बॉक्स फ़ोल्ड
+;Box fold
 BoxSharpGoodAAGaussBit=Box: तीखा, अच्छा AA\nGauss: थोड़ा धुंधला, बहुत अच्छा AA
 ;Box: sharp, good AA\nGauss: bit blurry, very good AA
+BoxSize=बॉक्स का आकार
+;Box size
 BringOverFromTheFolder=फ़ोल्डर "{}" वाली कॉपी से अपनी सेटिंग्स और फ़ाइलें ले आएँ?\n\nआपकी सेटिंग्स कॉपी हो जाती हैं, और आपने जो कुछ बनाया है वह इस कॉपी में आ जाता है। पुरानी कॉपी फिर भी चलती है, आपकी फ़ाइलों के बिना; उसका फ़ोल्डर आप बाद में मिटा सकते हैं।
 ;Bring over your settings and files from the copy in the folder "{}"?\n\nYour settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.
 BringThemOver=यहाँ ले आएँ
@@ -769,6 +791,8 @@ Compile=कंपाइल करें
 ;Compile
 CompileTheCodeF9=कोड कंपाइल करें <F9>
 ;Compile the code <F9>
+CompiledSSteps=कंपाइल हुआ: {} चरण
+;Compiled: {} steps
 CompilingSucceeded=कंपाइल सफल रहा
 ;Compiling succeeded
 Computer=कंप्यूटर
@@ -1153,6 +1177,8 @@ DoubleClickToChangeTheNavi=नेविगेटर मोड बदलने �
 ;Double click to change the navi mode
 DoubleTheImagesizeAutomatically=छवि आकार स्वतः दोगुना करें
 ;Double the imagesize automatically
+Down=नीचे
+;Down
 DownScaling=आकार\nघटाना:
 ;Down-\nscaling:
 DownscaleBoth=दोनों घटाएँ
@@ -1161,6 +1187,8 @@ DownscaleDiffuseKeepReflections=डिफ़्यूज़ घटाएँ, प
 ;Downscale diffuse, keep reflections
 DownscaleSpecular=स्पेक्युलर घटाएँ
 ;Downscale specular
+Drawing=बन रहा है...
+;Drawing...
 DrawsTheSceneAsGlowingLight=दृश्य को ठोस सतह की जगह दमकती रोशनी के रूप में बनाता है (प्रायोगिक)
 ;Draws the scene as glowing light instead of a solid surface (experimental)
 DrawsTheSceneAsGlowingLight2=दृश्य को ठोस सतह की जगह चमकते प्रकाश-बिंदुओं के रूप में बनाता है। ऑर्बिट पथ फ़ॉर्मूले की हर ऑर्बिट के बिंदु बनाता है (3D Buddhabrot); dIFS चमकता खोल dIFS आकार के चारों ओर चमकते बिंदुओं का खोल बनाता है। ऑटो दृश्य के लिए उचित विकल्प चुनता है।
@@ -1221,6 +1249,8 @@ ElapsedTimeS=बीता समय: {} s
 ;Elapsed time: {} s
 EmissionLightLower=उत्सर्जन की रोशनी
 ;emission light
+Empty=खाली
+;Empty
 Enable=सक्षम करें
 ;Enable
 EnableGeneratingZBufferThisMode=Z-बफ़र बनाना चालू करें। इस मोड को अतिरिक्त डेटा चाहिए जो इसे पिछले संस्करणों के साथ असंगत बनाता है, इसलिए इस सेटिंग वाली MC फ़ाइलें सहेजी/पुनर्स्थापित नहीं की जा सकतीं। Z-बफ़र सहेजने के लिए बस सामान्य छवि सहेजें, Z-बफ़र तब अपने आप सहेज लिया जाता है।
@@ -1259,6 +1289,8 @@ EulerAngles=यूलर कोण:
 ;Euler angles:
 EveryNewPictureOfTheMain=मुख्य विंडो का हर नया चित्र फ़िल्टर होता है (सहेजा गया भी)।
 ;Every new picture of the main window is filtered (the saved one too).
+EverySRoundsFromRoundS=हर {} चक्र में, चक्र {} से
+;every {} rounds from round {}
 Everything=सब कुछ
 ;Everything
 Example0=उदाहरण: {0}
@@ -1411,6 +1443,10 @@ Folder2=फ़ोल्डर:
 ;Folder:
 FolderOfTheLanguageFiles=भाषा फ़ाइलों का फ़ोल्डर:
 ;Folder of the language files:
+FoldsSpaceBackIntoABox=स्थान को वापस एक बॉक्स में मोड़ता है: बॉक्स से बाहर निकलने वाली हर चीज़ भीतर की ओर प्रतिबिंबित होती है।
+;Folds space back into a box: anything sticking out past the box is mirrored back in.
+FoldsSpaceIntoEqualWedgesAround=स्थान को ऊर्ध्वाधर अक्ष के चारों ओर बराबर फाँकों में मोड़ता है, बहुरूपदर्शी की तरह।
+;Folds space into equal wedges around the vertical axis, like a kaleidoscope.
 FollowTheNewest=नवीनतम का अनुसरण करें
 ;Follow the newest
 ForFractionalExponentsOrExponentsMaxInt=\s\sभिन्नात्मक घातांक या |घातांक| > MaxInt के लिए आधार > 0 होना चाहिए। }
@@ -1425,6 +1461,10 @@ Formula12=फ़ॉर्मूला1
 ;Formula1
 FormulaBook=सूत्र पुस्तिका
 ;Formula book
+FormulaBuilder=फ़ॉर्मूला बिल्डर
+;Formula builder
+FormulaBuilder2=फ़ॉर्मूला बिल्डर...
+;Formula builder...
 FormulaCombinationsInThisBatchThat=इस बैच में ग्राफ़िक्स कार्ड के लिए नए फ़ॉर्मूला संयोजन (पहले उनके शेडर कंपाइल होते हैं, हर एक 10 से 30 सेकंड; इस बीच CPU गणना करता है, और मेमोरी कम होने पर कंपाइल रुककर इंतज़ार करता है):
 ;Formula combinations in this batch that are new to the graphics card (their shaders compile first, 10 to 30 s each; the CPU calculates meanwhile, and a compile waits while memory is short):
 FormulaEditor=फ़ॉर्मूला संपादक
@@ -1869,6 +1909,8 @@ IniDirs=Ini फ़ोल्डर
 ;Ini Dirs
 InnerRadius=भीतरी त्रिज्या:
 ;Inner radius:
+InnerRadius2=भीतरी त्रिज्या
+;Inner radius
 Input=इनपुट
 ;Input
 InputTheHeightDivisor=ऊँचाई भाजक दर्ज करें:
@@ -1997,6 +2039,8 @@ JuliaOn=Julia चालू
 ;Julia On
 JuliaValuesXYZ=Julia मान (x,y,z):
 ;Julia values (x,y,z):
+KaleidoscopeFold=बहुरूपदर्शी फ़ोल्ड
+;Kaleidoscope fold
 Keep=रखें %
 ;Keep %
 KeepAspect=अनुपात रखें
@@ -2261,10 +2305,16 @@ MakeTheTopBottomGradientOf=परिवेश और पृष्ठभूमि
 ;Make the top-bottom gradient of the ambient and background colors\nrelative to the objects coordinate system.\nUse it in animations to fix the lights to the scenery.
 MakeThreeVariationsOfItAnd=इसकी तीन विविधताएँ बनाओ और बताओ कि तुम्हें कौन-सी सबसे अच्छी लगी।
 ;Make three variations of it and tell me which one you like best.
+MakesEverythingBiggerEachRoundAround=हर चक्र में सब कुछ बड़ा करता है। लगभग 2 से 3 बारीक, तीखा विवरण देता है।
+;Makes everything bigger each round. Around 2 to 3 gives fine, sharp detail.
 MakesReflectionsALittleDiffuseValue=परावर्तनों को थोड़ा विसरित बनाता है, मान सीमा 0 से 2.5
 ;Makes reflections a little diffuse, value range from 0 to 2.5
 MakingTheVideo=वीडियो बन रहा है...
 ;Making the video...
+Mandelbulb=Mandelbulb
+;Mandelbulb
+MandelbulbPower=Mandelbulb घात
+;Mandelbulb power
 MandelbulberSettingsFract=Mandelbulber सेटिंग्स (*.fract)
 ;Mandelbulber settings (*.fract)
 ManyValuesChangeOneAtA=बहुत से मान: एक बार में एक बदलें और जो पसंद आए उसे इतिहास विंडो से सँभालें।
@@ -2345,6 +2395,10 @@ MemNeeded=आवश्यक मेमोरी:
 ;Mem needed:
 Memory=मेमोरी
 ;Memory
+MengerSponge=Menger स्पंज
+;Menger sponge
+MengerStep=Menger चरण
+;Menger step
 Mesh=मेश
 ;mesh
 MeshObj=मेश (*.obj)
@@ -2395,6 +2449,10 @@ MinValueReturnsTheSmallestSignedValue={ MinValue: डेटा ऐरे का 
 ;{ MinValue: Returns the smallest signed value in the data array (MIN) }
 MinimalDistance=न्यूनतम दूरी:
 ;Minimal distance:
+Mirror=दर्पण
+;Mirror
+MirrorsTheNegativeSideOfEach=हर अक्ष की ऋणात्मक ओर को धनात्मक ओर पर प्रतिबिंबित करता है: सममित आकार।
+;Mirrors the negative side of each axis onto the positive one: symmetric shapes.
 Misc=विविध:
 ;Misc:
 MiscellaneousRoutines={ विविध रूटीन }
@@ -2449,6 +2507,8 @@ MoveRight=दाएँ ले जाएँ
 ;Move right
 MoveUp=ऊपर ले जाएँ
 ;Move up
+MovesSpaceByAFixedAmount=हर चक्र में स्थान को एक निश्चित मात्रा से खिसकाता है।
+;Moves space by a fixed amount each round.
 MultiplierForTheLastLengthIncrease='अंतिम लंबाई वृद्धि' विकल्प के लिए गुणक।\nउच्च पावर पर मान घटाएँ, कम स्केल वाले फ़ॉर्मूलों पर बढ़ाएँ।
 ;Multiplier for the 'Last length increase' option.\nDecrease the value on high powers, increase on formulas with low scales.
 MultipliesTheFirstStepwidthWithA=ओवरस्टेपिंग दोषों को शोर जैसा रूप देने के लिए\nपहली चरण-चौड़ाई को एक यादृच्छिक संख्या से गुणा करता है।\nडायनामिक कोहरे में बैंडिंग भी कम करता है।\s
@@ -2709,6 +2769,8 @@ OfUnitsDone={} / {} इकाइयाँ पूर्ण
 ;{} of {} units done
 Off=बंद
 ;Off
+Off2=(बंद)
+;(off)
 OffLeftImageIsOnThe=बंद: समानांतर देखने के लिए बाईं छवि बाईं ओर। चालू: क्रॉस-आई देखने के लिए दाईं छवि बाईं ओर।
 ;Off: left image is on the left for parallel viewing. On: right image is on the left for cross-eyed viewing.
 OffSmallestFile=बंद (सबसे छोटी फ़ाइल)
@@ -2725,6 +2787,8 @@ On=चालू
 ;On
 OnInsertingANewKeyframe=नया कीफ़्रेम डालने पर:
 ;On inserting a new keyframe:
+OneRoundOfTheFormulaTop=फ़ॉर्मूले का एक चक्र, ऊपर से नीचे
+;One round of the formula, top to bottom
 Only1FocuspointMadeFromAverage=केवल 1 फ़ोकस बिंदु, Zsharp1+2 के औसत से बना!
 ;Only 1 focuspoint, made from average of Zsharp1+2!
 OnlyAPictureIsKeptAs=केवल चित्र को ही छवि के रूप में रखा जाता है (Monte Carlo रेंडर, वॉक्सेल या मेश निर्यात नहीं)।
@@ -2759,6 +2823,8 @@ OpenAVoxelProject=वॉक्सेल प्रोजेक्ट खोले
 ;Open a voxel project
 OpenAnAnimationParameterFile=एनिमेशन पैरामीटर फ़ाइल खोलें
 ;Open an animation parameter file
+OpenAsCode=कोड के रूप में खोलें
+;Open as code
 OpenCloseAdjustmentPanel=समायोजन पैनल खोलें/बंद करें
 ;open/close adjustment panel
 OpenCloseBatchPanel=बैच पैनल खोलें/बंद करें
@@ -2843,6 +2909,8 @@ OtherFiles=अन्य फ़ाइलें
 ;Other files
 OuterRadius=बाहरी त्रिज्या:
 ;Outer radius:
+OuterRadius2=बाहरी त्रिज्या
+;Outer radius
 OutputFile=आउटपुट फ़ाइल:
 ;Output file:
 OutputFolder=आउटपुट फ़ोल्डर:
@@ -2953,6 +3021,10 @@ Pictures=चित्र
 ;pictures
 PicturesAndFilesTheAssistantMakes=सहायक जो चित्र और फ़ाइलें बनाता है, वे {} में जाती हैं; कुछ भी हटाया नहीं जाता। 4K से बड़े चित्र आपकी सहमति के बाद ही बनते हैं, और कोई गणना 10 मिनट बाद रुक जाती है। वह जो कुछ करता है, सब लॉग में है।
 ;Pictures and files the assistant makes go into {}; nothing is deleted. Pictures larger than 4K are made only after you agreed, and a calculation stops after 10 minutes. Everything it does is in the log.
+PinToTheFormulaWindow=फ़ॉर्मूला विंडो में पिन करें
+;Pin to the Formula window
+PinnedValuesBecomeNamedParametersOf=पिन किए गए मान फ़ॉर्मूले के नामित पैरामीटर बन जाते हैं (फ़ॉर्मूला विंडो उन्हें दिखाती है, एनिमेशन उन्हें बदल सकते हैं)। हाथ से लिखे कोड में  // Name slider[min, default, max]  जैसी टिप्पणी अपने आप पैरामीटर बना देती है।
+;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=पिक्सेल; बड़ा होने पर ज़्यादा विवरण रहता है और फ़ाइल बड़ी होती है
 ;pixels; larger keeps more detail and makes a larger file
 PleaseChooseAnOutputFile=कृपया एक आउटपुट फ़ाइल चुनें।
@@ -3001,6 +3073,8 @@ PostText=पोस्ट टेक्स्ट:
 ;Post text:
 Postprocess=पोस्ट प्रोसेस
 ;Postprocess
+Power=घात
+;Power
 PowerRaiseBaseToAnyPower={ Power: आधार को किसी भी घात तक बढ़ाएँ।
 ;{ Power: Raise base to any power.
 Prefs=वरीयताएँ
@@ -3315,6 +3389,10 @@ RoughImage=कच्ची छवि
 ;rough image
 Roughness=खुरदरापन
 ;Roughness
+RoundSFromRound=चक्र, चक्र से शुरू
+;round(s), from round
+RoundsPerPointIterations=प्रति बिंदु चक्र (पुनरावृत्तियाँ):
+;Rounds per point (iterations):
 RoundsTheEdgesSmallValuesKeep=किनारों को गोल करता है; छोटे मान आकार रखते हैं, बड़े उसे पिघला देते हैं
 ;rounds the edges; small values keep the shape, large ones melt it
 RoutAngleOfXY=X, Y का Rout कोण
@@ -3335,6 +3413,8 @@ Running0=चल रहा है: {0} ...
 ;Running: {0} ...
 RunningTheNoiseDoctor=शोर डॉक्टर चल रहा है ...
 ;Running the noise doctor ...
+RunsEvery=चलता है हर
+;Runs every
 SLeft={} से. शेष
 ;{} s left
 SSAO15=SSAO15
@@ -3381,6 +3461,8 @@ SaveCompleteM3I=पूर्ण M3I सहेजें
 ;Save complete M3I
 SaveExit=सहेजें + बाहर
 ;Save + exit
+SaveFormula=फ़ॉर्मूला सहेजें
+;Save formula
 SaveFullLightAndColorParameter=पूरे प्रकाश और रंग पैरामीटर सहेजें
 ;Save full light and color parameter
 SaveImageParameters=छवि + पैरामीटर सहेजें
@@ -3457,6 +3539,8 @@ SavingSucceeded=सफलतापूर्वक सहेजा गया
 ;Saving succeeded
 Scale=स्केल:
 ;Scale:
+Scale2=स्केल
+;Scale
 ScaleClipRadiusDoFAndTheDE=विवरण स्तर और रंग बनाए रखने के लिए ClipRadius (DoF)\nऔर DE stop मान को स्केल करें।
 ;Scale ClipRadius (DoF) and the DE stop value\nto keep the detail level and colors.
 ScaleDEstopToKeepColorDetail=रंग && विवरण स्तर बनाए रखने हेतु DEstop स्केल करें
@@ -3549,6 +3633,8 @@ SetsAutomaticallyTheCorrespondendingLightFunctio=छाया की गणन�
 ;Sets automatically the correspondending light function to cosine,\nwhen the shadow is calculated.\nThe cosine and the quadratic cosine function works well with the shadow.
 SettingTheVisualTheme=विज़ुअल थीम सेट करना
 ;Setting the Visual Theme
+Settings=सेटिंग्स
+;Settings
 ShadersCompiling=शेडर कंपाइल हो रहे हैं
 ;shaders compiling
 ShadowsAndAO=छायाएँ और AO
@@ -3575,6 +3661,8 @@ Sharp=तीक्ष्ण:
 ;sharp:
 SharpenFactorOfTheSavedOutput=सहेजी गई आउटपुट छवि का शार्पनिंग गुणांक,\nकेवल 1:2 और 1:3 डाउनस्केल के साथ काम करता है!\n0: कोई शार्पनिंग नहीं ... 3: अधिकतम शार्पनिंग
 ;Sharpen factor of the saved output image,\nworks only with downscales of 1:2 and 1:3 !\n0: no sharpening ... 3: maximum sharpening
+Shift=खिसकाव
+;Shift
 ShiftFormulasTo5APosition=फ़ॉर्मूले {} से 5 तक एक स्थान दाईं ओर खिसकाएँ
 ;Shift formulas {} to 5 a position to the right
 ShiftFormulasTo6APosition=फ़ॉर्मूले {} से 6 तक एक स्थान बाईं ओर खिसकाएँ
@@ -3675,6 +3763,8 @@ SpecularPowerFunction=स्पेक्युलर पावर फ़ंक�
 ;Specular power function
 SpeedOfTheDistanceAFrame=गति (दूरी का % प्रति फ़्रेम):
 ;Speed (% of the distance a frame):
+SphereFold=गोला फ़ोल्ड
+;Sphere fold
 SphericalCoords=गोलीय निर्देशांक
 ;Spherical coords
 SpinningAroundTheLineOfSight=दृष्टि-रेखा के चारों ओर घूमना (रोल)
@@ -3691,6 +3781,8 @@ StartBatchRendering=बैच रेंडरिंग शुरू करें
 ;Start batch rendering
 StartFrom=यहाँ से शुरू करें
 ;Start from
+StartFrom2=शुरुआत:
+;Start from:
 StartFromAnExampleOpenOne=किसी उदाहरण से शुरू करें: उसे खोलें और मान थोड़ा-थोड़ा बदलें।
 ;Start from an example: open one and change the values a little at a time.
 StartIndex=आरंभ सूचकांक:
@@ -3931,6 +4023,8 @@ TheFormulaBookEveryFormulaIn=सूत्र पुस्तिका: हर �
 ;The formula book: every formula in words, with a picture, its values explained and example files
 TheFormulaNameShouldStartWith=फ़ॉर्मूले का नाम "JIT" से शुरू होना चाहिए, ताकि इन फ़ॉर्मूलों को ASM-आधारित फ़ॉर्मूलों से अलग पहचाना जा सके
 ;The formula name should start with "JIT" in order to distinguish those formulas from the ASM-based formulas
+TheFormulaSWasSavedIn=फ़ॉर्मूला {} को {} में सहेजा गया।
+;The formula {} was saved in {}.
 TheFourthCoordinateThisStartsIt=चौथा निर्देशांक: यह उसे 0 से दूर से शुरू करता है; 4D घुमाव उसे घुमाता है
 ;the fourth coordinate: this starts it away from 0; the 4D rotation turns it
 TheFractalIsInNoneOf=फ्रैक्टल किसी भी दृश्य में नहीं है।
@@ -3967,8 +4061,12 @@ TheMainPassCanMarchWith=मुख्य पास बहुत महीन क�
 ;The main pass can march with a very fine ray step while the shadows, the occlusion and the reflections keep a normal one: the fine step then costs time only where it shows. Kept with the parameters.
 TheMainWindowSView=मुख्य विंडो का दृश्य
 ;The main window's view
+TheMandelbulbStepTurnsAndStretches=Mandelbulb चरण: स्थान को एक घात से घुमाता और खींचता है।
+;The Mandelbulb step: turns and stretches space by a power.
 TheMapOptionsCalculatesXY=मैप विकल्प गोलाकार मैप के लिए विशिष्ट वेक्टर से x,y निर्देशांक\nगणना करते हैं, इससे पहला रंग चयन भी बदलता है\nजो सामान्यतः स्मूद पुनरावृत्तियों पर आधारित होता है।\nइन विकल्पों के बदलाव का परिणाम देखने के लिए\nछवि की फिर से गणना करनी होगी।
 ;The map options calculates x,y coordinates from the specific\nvector for spherical maps, this changes also the first color choice\nthat is usually based on smooth iterations.\nYou have to recalculate the image to see the result of this\noptions changes.
+TheMengerSpongeStepCutsSquare=Menger स्पंज चरण: बार-बार चौकोर छेद काटता है।
+;The Menger sponge step: cuts square holes, again and again.
 TheMiddleOfTheView=दृश्य का मध्य
 ;The middle of the view
 TheMonteCarloWindowIsRendering=Monte Carlo विंडो रेंडर कर रही है: पहले उसे रोकें।
@@ -4175,6 +4273,10 @@ Turned=घुमाया:
 ;Turned:
 TurnsOfTheSpiralPerStep=प्रति सिकुड़न चरण सर्पिल के चक्कर: 0 समकेंद्री प्रतियाँ, 1 एशर का सर्पिल, 2 और तीखा, ऋणात्मक उलटी दिशा में
 ;Turns of the spiral per shrink step: 0 concentric copies, 1 Escher's spiral, 2 a steeper one, negative the other way round
+TurnsSpaceALittleEveryRound=हर चक्र में स्थान को थोड़ा घुमाता है: सर्पिल और मरोड़।
+;Turns space a little every round: spirals and twists.
+TurnsSpaceInsideOutNearThe=केंद्र के पास स्थान को अंदर से बाहर पलटता है: पास के बिंदु बाहर की ओर धकेले जाते हैं।
+;Turns space inside out near the centre: points close in are pushed outwards.
 Turntable=पूरा चक्कर
 ;Turntable
 TweakOfParametersBy={} के पैरामीटरों में बदलाव
@@ -4217,6 +4319,8 @@ UntilTheViewShowsOnlySky=जब तक दृश्य में केवल �
 ;Until the view shows only sky or only fractal (at most 2 minutes)
 Untitled=शीर्षकहीन
 ;untitled
+Up=ऊपर
+;Up
 UpOneLevel=एक स्तर ऊपर
 ;Up one level
 UpTo=तक:
@@ -4233,6 +4337,8 @@ UseAmbientShadowsFromOriginalM3I=मूल M3I फ़ाइल की परि�
 ;Use ambient shadows from original M3I file
 UseDefaultOrientation=डिफ़ॉल्ट दिशा उपयोग करें
 ;Use default orientation
+UseInFormulaSlot1=फ़ॉर्मूला स्लॉट 1 में उपयोग करें
+;Use in formula slot 1
 UseInTheFormulasWindow=सूत्र विंडो में उपयोग करें
 ;Use in the Formulas window
 UseItInAnimationsToFix=एनिमेशन में प्रकाशों को दृश्य से जोड़े रखने के लिए इसका उपयोग करें।
@@ -4337,6 +4443,8 @@ Waves=लहरें:
 ;Waves:
 WavesOnThePlaneTheirHeight=तल पर लहरें: फ़्रैक्टल इकाइयों में उनकी ऊँचाई और लंबाई (ऊँचाई 0: समतल तल)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+Wedges=फाँकें
+;Wedges
 Weight=भार
 ;Weight
 WeightColon=भार:
@@ -4377,6 +4485,8 @@ WithHS=HS के साथ
 ;with HS
 WithThe360PanoramaCameraA=360 पैनोरमा कैमरे के साथ: VR के लिए स्टीरियो पैनोरमा, दोनों आँखें एक के ऊपर एक (बाईं ऊपर), गहराई हर दिशा में सही
 ;With the 360 Panorama camera: a stereo panorama for VR, both eyes one above the other (left on top), the depth right in every direction
+WithThePreviewSView=पूर्वावलोकन के दृश्य के साथ
+;with the preview's view
 WithZBuffer=ZBuffer के साथ
 ;With ZBuffer
 Wrap1=wrap1
@@ -4393,6 +4503,8 @@ Written0=लिखा गया: {0}
 ;Written: {0}
 WrittenTranslateTheTextsRightOf=लिखा गया: {}\n"=" के दाईं ओर के पाठों का किसी टेक्स्ट एडिटर में अनुवाद करें, फिर Reload दबाएँ।
 ;Written: {}\nTranslate the texts right of the "=" with a text editor, then press Reload.
+X=X
+;X
 XAngle=X कोण:
 ;X angle:
 XMid=X मध्य:
@@ -4409,6 +4521,8 @@ Xpos=Xpos
 ;Xpos
 Xrot=Xrot
 ;Xrot
+Y=Y
+;Y
 YAngle=Y कोण:
 ;Y angle:
 YMid=Y मध्य:
@@ -4447,6 +4561,8 @@ Ypos=Ypos
 ;Ypos
 Yrot=Yrot
 ;Yrot
+Z=Z
+;Z
 Z1Sharp=Z1 तीक्ष्ण:
 ;Z1 sharp:
 Z2Sharp=Z2 तीक्ष्ण:

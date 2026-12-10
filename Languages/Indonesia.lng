@@ -140,6 +140,10 @@ Add=Tambah
 ;Add
 AddANewKeyframeInBetween=Tambahkan keyframe baru di antaranya
 ;Add a new keyframe in between
+AddAStep=Tambah langkah
+;Add a step
+AddAStepToSeeA=Tambahkan langkah untuk melihat gambar.
+;Add a step to see a picture.
 AddNamedConstantValue=Tambah nilai konstanta bernama
 ;Add named constant value
 AddNamedParam=Tambah param bernama
@@ -156,10 +160,14 @@ AddOptionValue=Tambah nilai opsi
 ;Add option value
 AddTheKeyframes=Tambahkan keyframe
 ;Add the keyframes
+AddTheStartingPoint=Tambah titik awal
+;Add the starting point
 AddToBackgroundDepthNotBlend=Tambah ke kedalaman latar (bukan campur)
 ;Add to background depth (not blend)
 AddonFormula=Formula tambahan
 ;Addon formula
+AddsThePointYouStartedFrom=Menambahkan titik awal Anda ("C"). Tanpanya sebagian besar formula hanya memberi bentuk polos.
+;Adds the point you started from (the "C"). Without it most formulas give plain shapes.
 AdjustRoughlyThenClickForFine=Atur secara kasar lalu klik untuk penyesuaian halus.
 ;Adjust roughly then click for fine adjustment.
 AdjustSlidersToFitTheHistograms=Atur slider agar sesuai dengan ujung histogram
@@ -198,6 +206,8 @@ AlsoMakeAVideoAVI=Buat juga video (AVI)
 ;Also make a video (AVI)
 Alternate=Alternatif
 ;Alternate
+AmazingBox=Amazing Box
+;Amazing Box
 Amb=Amb
 ;Amb
 Ambient=Ambien
@@ -224,6 +234,8 @@ AmbientTopColorLeftclickToChange=Warna ambien atas, klik kiri untuk mengubah war
 ;Ambient top color, leftclick to change color,\nrightclick to insert the depth colors.
 Amount=Jumlah:
 ;Amount:
+Amount2=Jumlah
+;Amount
 AnAIAssistantOnThisComputer=Asisten AI di komputer ini dapat menggunakan Mandelbulb 3D: mintalah dengan kata-kata biasa, atau dengan suara, untuk mendeskripsikan, mengubah, dan merender gambar Anda, membuat variasi, atau merender apa yang terakhir Anda kerjakan. Mandelbulb 3D tetap offline: aplikasi asisten menjalankannya di komputer ini.
 ;An AI assistant on this computer can use Mandelbulb 3D: ask it in plain words, or by voice, to describe, change and render your pictures, to make variations or to render what you worked on last. Mandelbulb 3D stays offline: the assistant's app starts it on this computer.
 AnInterpolationHybridTheInterpolateTab=Hybrid interpolasi (tab "Interpolasi" di jendela Formula) memadukan dua formula fraktal langkah demi langkah; formula dIFS tidak bisa dipadukan. Untuk formula itu gunakan "Alternatif" atau "DEcombinate".
@@ -304,6 +316,12 @@ Around=Mengelilingi:
 ;Around:
 AroundTheMiddleAnObject=Mengelilingi titik tengah (sebuah objek)
 ;Around the middle (an object)
+AroundXDegrees=Sekitar X (derajat)
+;Around X (degrees)
+AroundYDegrees=Sekitar Y (derajat)
+;Around Y (degrees)
+AroundZDegrees=Sekitar Z (derajat)
+;Around Z (degrees)
 Artist=Seniman:
 ;Artist:
 AsFullBackgroundSphere=Sebagai bola latar penuh:
@@ -426,8 +444,12 @@ BorderSize=Ukuran tepi:
 ;Border size:
 Box=Box
 ;Box
+BoxFold=Lipatan kotak
+;Box fold
 BoxSharpGoodAAGaussBit=Box: tajam, AA bagus\nGauss: agak buram, AA sangat bagus
 ;Box: sharp, good AA\nGauss: bit blurry, very good AA
+BoxSize=Ukuran kotak
+;Box size
 BringOverFromTheFolder=Bawa pengaturan dan berkas Anda dari salinan di folder "{}"?\n\nPengaturan Anda disalin, dan semua yang Anda buat dipindahkan ke salinan ini. Salinan lama tetap bisa dijalankan, tanpa berkas Anda; foldernya bisa Anda hapus nanti.
 ;Bring over your settings and files from the copy in the folder "{}"?\n\nYour settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.
 BringThemOver=Bawa ke sini
@@ -768,6 +790,8 @@ Compile=Kompilasi
 ;Compile
 CompileTheCodeF9=Kompilasi kode <F9>
 ;Compile the code <F9>
+CompiledSSteps=Dikompilasi: {} langkah
+;Compiled: {} steps
 CompilingSucceeded=Kompilasi berhasil
 ;Compiling succeeded
 Computer=Komputer
@@ -1152,6 +1176,8 @@ DoubleClickToChangeTheNavi=Klik ganda untuk mengubah mode navi
 ;Double click to change the navi mode
 DoubleTheImagesizeAutomatically=Gandakan ukuran gambar otomatis
 ;Double the imagesize automatically
+Down=Turun
+;Down
 DownScaling=Perkecil-\nan:
 ;Down-\nscaling:
 DownscaleBoth=Perkecil keduanya
@@ -1160,6 +1186,8 @@ DownscaleDiffuseKeepReflections=Perkecil difus, pertahankan refleksi
 ;Downscale diffuse, keep reflections
 DownscaleSpecular=Perkecil spekular
 ;Downscale specular
+Drawing=Menggambar...
+;Drawing...
 DrawsTheSceneAsGlowingLight=Menggambar adegan sebagai cahaya berpendar, bukan permukaan padat (eksperimental)
 ;Draws the scene as glowing light instead of a solid surface (experimental)
 DrawsTheSceneAsGlowingLight2=Menggambar adegan sebagai titik-titik cahaya berpendar, bukan permukaan padat. Jejak orbit menggambar titik-titik yang dikunjungi setiap orbit formula (Buddhabrot 3D); cangkang berpendar dIFS menggambar cangkang titik berpendar di sekitar bentuk dIFS. Otomatis memilih yang cocok untuk adegan.
@@ -1220,6 +1248,8 @@ ElapsedTimeS=Waktu berlalu: {} d
 ;Elapsed time: {} s
 EmissionLightLower=cahaya emisi
 ;emission light
+Empty=Kosong
+;Empty
 Enable=Aktifkan
 ;Enable
 EnableGeneratingZBufferThisMode=Aktifkan pembuatan z-buffer. Mode ini memerlukan data tambahan sehingga tidak kompatibel dengan versi sebelumnya, jadi file MC dengan pengaturan ini tidak dapat disimpan/dipulihkan. Untuk menyimpan z-buffer cukup simpan gambar normal, z-buffer akan otomatis ikut disimpan.
@@ -1258,6 +1288,8 @@ EulerAngles=Sudut Euler:
 ;Euler angles:
 EveryNewPictureOfTheMain=Setiap gambar baru di jendela utama difilter (yang disimpan juga).
 ;Every new picture of the main window is filtered (the saved one too).
+EverySRoundsFromRoundS=setiap {} putaran dari putaran {}
+;every {} rounds from round {}
 Everything=Semuanya
 ;Everything
 Example0=Contoh: {0}
@@ -1410,6 +1442,10 @@ Folder2=Folder:
 ;Folder:
 FolderOfTheLanguageFiles=Folder file bahasa:
 ;Folder of the language files:
+FoldsSpaceBackIntoABox=Melipat ruang kembali ke dalam kotak: apa pun yang mencuat keluar kotak dicerminkan kembali ke dalam.
+;Folds space back into a box: anything sticking out past the box is mirrored back in.
+FoldsSpaceIntoEqualWedgesAround=Melipat ruang menjadi irisan sama besar di sekitar sumbu vertikal, seperti kaleidoskop.
+;Folds space into equal wedges around the vertical axis, like a kaleidoscope.
 FollowTheNewest=Ikuti yang terbaru
 ;Follow the newest
 ForFractionalExponentsOrExponentsMaxInt=\s\sUntuk eksponen pecahan, atau |eksponen| > MaxInt, basis harus > 0. }
@@ -1424,6 +1460,10 @@ Formula12=Formula1
 ;Formula1
 FormulaBook=Buku rumus
 ;Formula book
+FormulaBuilder=Penyusun formula
+;Formula builder
+FormulaBuilder2=Penyusun formula...
+;Formula builder...
 FormulaCombinationsInThisBatchThat=Kombinasi rumus dalam batch ini yang baru bagi kartu grafis (shader-nya dikompilasi lebih dulu, masing-masing 10 sampai 30 detik; CPU menghitung sementara itu, dan kompilasi menunggu selama memori kurang):
 ;Formula combinations in this batch that are new to the graphics card (their shaders compile first, 10 to 30 s each; the CPU calculates meanwhile, and a compile waits while memory is short):
 FormulaEditor=Editor formula
@@ -1868,6 +1908,8 @@ IniDirs=Ini Dirs
 ;Ini Dirs
 InnerRadius=Jari-jari dalam:
 ;Inner radius:
+InnerRadius2=Jari-jari dalam
+;Inner radius
 Input=Masukan
 ;Input
 InputTheHeightDivisor=Masukkan pembagi tinggi:
@@ -1996,6 +2038,8 @@ JuliaOn=Julia Aktif
 ;Julia On
 JuliaValuesXYZ=Nilai Julia (x,y,z):
 ;Julia values (x,y,z):
+KaleidoscopeFold=Lipatan kaleidoskop
+;Kaleidoscope fold
 Keep=Simpan %
 ;Keep %
 KeepAspect=jaga aspek
@@ -2260,10 +2304,16 @@ MakeTheTopBottomGradientOf=Buat gradien atas-bawah warna ambien dan latar\nrelat
 ;Make the top-bottom gradient of the ambient and background colors\nrelative to the objects coordinate system.\nUse it in animations to fix the lights to the scenery.
 MakeThreeVariationsOfItAnd=Buat tiga variasinya dan beri tahu saya mana yang paling Anda sukai.
 ;Make three variations of it and tell me which one you like best.
+MakesEverythingBiggerEachRoundAround=Memperbesar semuanya di setiap putaran. Sekitar 2 sampai 3 memberi detail halus dan tajam.
+;Makes everything bigger each round. Around 2 to 3 gives fine, sharp detail.
 MakesReflectionsALittleDiffuseValue=Membuat refleksi sedikit difus, rentang nilai 0 sampai 2.5
 ;Makes reflections a little diffuse, value range from 0 to 2.5
 MakingTheVideo=Membuat video...
 ;Making the video...
+Mandelbulb=Mandelbulb
+;Mandelbulb
+MandelbulbPower=Pangkat Mandelbulb
+;Mandelbulb power
 MandelbulberSettingsFract=Pengaturan Mandelbulber (*.fract)
 ;Mandelbulber settings (*.fract)
 ManyValuesChangeOneAtA=Banyak nilai: ubah satu per satu dan simpan yang kamu suka dengan jendela Riwayat.
@@ -2344,6 +2394,10 @@ MemNeeded=Memori perlu:
 ;Mem needed:
 Memory=Memori
 ;Memory
+MengerSponge=Spons Menger
+;Menger sponge
+MengerStep=Langkah Menger
+;Menger step
 Mesh=mesh
 ;mesh
 MeshObj=Mesh (*.obj)
@@ -2394,6 +2448,10 @@ MinValueReturnsTheSmallestSignedValue={ MinValue: Mengembalikan nilai bertanda t
 ;{ MinValue: Returns the smallest signed value in the data array (MIN) }
 MinimalDistance=Jarak minimal:
 ;Minimal distance:
+Mirror=Cermin
+;Mirror
+MirrorsTheNegativeSideOfEach=Mencerminkan sisi negatif setiap sumbu ke sisi positif: bentuk simetris.
+;Mirrors the negative side of each axis onto the positive one: symmetric shapes.
 Misc=Lain-lain:
 ;Misc:
 MiscellaneousRoutines={ Rutin Lain-lain }
@@ -2448,6 +2506,8 @@ MoveRight=Geser ke kanan
 ;Move right
 MoveUp=Geser ke atas
 ;Move up
+MovesSpaceByAFixedAmount=Menggeser ruang sejauh nilai tetap di setiap putaran.
+;Moves space by a fixed amount each round.
 MultiplierForTheLastLengthIncrease=Pengali untuk opsi 'Kenaikan panjang terakhir'.\nTurunkan nilainya pada pangkat tinggi, naikkan pada formula dengan skala rendah.
 ;Multiplier for the 'Last length increase' option.\nDecrease the value on high powers, increase on formulas with low scales.
 MultipliesTheFirstStepwidthWithA=Mengalikan lebar langkah pertama dengan angka acak\nagar artefak overstepping tampak seperti derau.  \nJuga mengurangi banding pada kabut dinamis.\s
@@ -2708,6 +2768,8 @@ OfUnitsDone={} dari {} unit selesai
 ;{} of {} units done
 Off=Mati
 ;Off
+Off2=(mati)
+;(off)
 OffLeftImageIsOnThe=Mati: gambar kiri di sebelah kiri untuk tampilan paralel. Aktif: gambar kanan di sebelah kiri untuk tampilan cross-eyed.
 ;Off: left image is on the left for parallel viewing. On: right image is on the left for cross-eyed viewing.
 OffSmallestFile=Mati (file terkecil)
@@ -2724,6 +2786,8 @@ On=Aktif
 ;On
 OnInsertingANewKeyframe=Saat menyisipkan keyframe baru:
 ;On inserting a new keyframe:
+OneRoundOfTheFormulaTop=Satu putaran formula, dari atas ke bawah
+;One round of the formula, top to bottom
 Only1FocuspointMadeFromAverage=Hanya 1 titik fokus, dari rata-rata Zsharp1+2!
 ;Only 1 focuspoint, made from average of Zsharp1+2!
 OnlyAPictureIsKeptAs=Hanya gambar yang disimpan sebagai gambar (bukan render Monte Carlo, ekspor voxel atau mesh).
@@ -2758,6 +2822,8 @@ OpenAVoxelProject=Buka proyek voxel
 ;Open a voxel project
 OpenAnAnimationParameterFile=Buka file parameter animasi
 ;Open an animation parameter file
+OpenAsCode=Buka sebagai kode
+;Open as code
 OpenCloseAdjustmentPanel=buka/tutup panel penyesuaian
 ;open/close adjustment panel
 OpenCloseBatchPanel=buka/tutup panel batch
@@ -2842,6 +2908,8 @@ OtherFiles=File lain
 ;Other files
 OuterRadius=Jari-jari luar:
 ;Outer radius:
+OuterRadius2=Jari-jari luar
+;Outer radius
 OutputFile=File keluaran:
 ;Output file:
 OutputFolder=Folder keluaran:
@@ -2952,6 +3020,10 @@ Pictures=gambar
 ;pictures
 PicturesAndFilesTheAssistantMakes=Gambar dan file yang dibuat asisten masuk ke {}; tidak ada yang dihapus. Gambar lebih besar dari 4K hanya dibuat setelah Anda setuju, dan perhitungan berhenti setelah 10 menit. Semua yang dilakukannya ada di log.
 ;Pictures and files the assistant makes go into {}; nothing is deleted. Pictures larger than 4K are made only after you agreed, and a calculation stops after 10 minutes. Everything it does is in the log.
+PinToTheFormulaWindow=Sematkan ke jendela Formula
+;Pin to the Formula window
+PinnedValuesBecomeNamedParametersOf=Nilai yang disematkan menjadi parameter bernama dari formula (jendela Formula menampilkannya, animasi dapat mengubahnya). Dalam kode tulisan tangan, catatan seperti  // Name slider[min, default, max]  membuat parameter itu dengan sendirinya.
+;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=piksel; lebih besar menyimpan lebih banyak detail dan membuat file lebih besar
 ;pixels; larger keeps more detail and makes a larger file
 PleaseChooseAnOutputFile=Pilih file keluaran.
@@ -3000,6 +3072,8 @@ PostText=Teks postingan:
 ;Post text:
 Postprocess=Pascaproses
 ;Postprocess
+Power=Pangkat
+;Power
 PowerRaiseBaseToAnyPower={ Power: Pangkatkan basis dengan pangkat apa pun.
 ;{ Power: Raise base to any power.
 Prefs=Prefs
@@ -3314,6 +3388,10 @@ RoughImage=gambar kasar
 ;rough image
 Roughness=Kekasaran
 ;Roughness
+RoundSFromRound=putaran, dari putaran
+;round(s), from round
+RoundsPerPointIterations=Putaran per titik (iterasi):
+;Rounds per point (iterations):
 RoundsTheEdgesSmallValuesKeep=membulatkan tepi; nilai kecil menjaga bentuk, nilai besar melelehkannya
 ;rounds the edges; small values keep the shape, large ones melt it
 RoutAngleOfXY=Sudut rout X, Y
@@ -3334,6 +3412,8 @@ Running0=Berjalan: {0} ...
 ;Running: {0} ...
 RunningTheNoiseDoctor=Dokter derau sedang bekerja ...
 ;Running the noise doctor ...
+RunsEvery=Berjalan setiap
+;Runs every
 SLeft={} d lagi
 ;{} s left
 SSAO15=SSAO15
@@ -3380,6 +3460,8 @@ SaveCompleteM3I=Simpan M3I lengkap
 ;Save complete M3I
 SaveExit=Simpan + keluar
 ;Save + exit
+SaveFormula=Simpan formula
+;Save formula
 SaveFullLightAndColorParameter=Simpan parameter cahaya dan warna lengkap
 ;Save full light and color parameter
 SaveImageParameters=Simpan gambar + parameter
@@ -3456,6 +3538,8 @@ SavingSucceeded=Berhasil disimpan
 ;Saving succeeded
 Scale=Skala:
 ;Scale:
+Scale2=Skala
+;Scale
 ScaleClipRadiusDoFAndTheDE=Skalakan ClipRadius (DoF) dan nilai DE stop\nuntuk mempertahankan tingkat detail dan warna.
 ;Scale ClipRadius (DoF) and the DE stop value\nto keep the detail level and colors.
 ScaleDEstopToKeepColorDetail=Skalakan DEstop agar warna && tingkat detail tetap
@@ -3548,6 +3632,8 @@ SetsAutomaticallyTheCorrespondendingLightFunctio=Mengatur fungsi cahaya yang ber
 ;Sets automatically the correspondending light function to cosine,\nwhen the shadow is calculated.\nThe cosine and the quadratic cosine function works well with the shadow.
 SettingTheVisualTheme=Pengaturan Tema Visual
 ;Setting the Visual Theme
+Settings=Pengaturan
+;Settings
 ShadersCompiling=shader dikompilasi
 ;shaders compiling
 ShadowsAndAO=bayangan dan AO
@@ -3574,6 +3660,8 @@ Sharp=tajam:
 ;sharp:
 SharpenFactorOfTheSavedOutput=Faktor penajaman gambar keluaran yang disimpan,\nhanya berfungsi dengan pengecilan 1:2 dan 1:3 !\n0: tanpa penajaman ... 3: penajaman maksimum
 ;Sharpen factor of the saved output image,\nworks only with downscales of 1:2 and 1:3 !\n0: no sharpening ... 3: maximum sharpening
+Shift=Geser
+;Shift
 ShiftFormulasTo5APosition=Geser formula {} sampai 5 satu posisi ke kanan
 ;Shift formulas {} to 5 a position to the right
 ShiftFormulasTo6APosition=Geser formula {} sampai 6 satu posisi ke kiri
@@ -3674,6 +3762,8 @@ SpecularPowerFunction=Fungsi pangkat spekular
 ;Specular power function
 SpeedOfTheDistanceAFrame=Kecepatan (% jarak per frame):
 ;Speed (% of the distance a frame):
+SphereFold=Lipatan bola
+;Sphere fold
 SphericalCoords=Koord. sferis
 ;Spherical coords
 SpinningAroundTheLineOfSight=Berputar pada garis pandang (roll)
@@ -3690,6 +3780,8 @@ StartBatchRendering=Mulai render batch
 ;Start batch rendering
 StartFrom=Mulai dari
 ;Start from
+StartFrom2=Mulai dari:
+;Start from:
 StartFromAnExampleOpenOne=Mulai dari contoh: buka satu dan ubah nilainya sedikit demi sedikit.
 ;Start from an example: open one and change the values a little at a time.
 StartIndex=Indeks awal:
@@ -3930,6 +4022,8 @@ TheFormulaBookEveryFormulaIn=Buku rumus: setiap rumus dalam kata-kata, dengan ga
 ;The formula book: every formula in words, with a picture, its values explained and example files
 TheFormulaNameShouldStartWith=Nama formula sebaiknya diawali "JIT" untuk membedakan formula tersebut dari formula berbasis ASM
 ;The formula name should start with "JIT" in order to distinguish those formulas from the ASM-based formulas
+TheFormulaSWasSavedIn=Formula {} disimpan di {}.
+;The formula {} was saved in {}.
 TheFourthCoordinateThisStartsIt=koordinat keempat: ini memulainya menjauh dari 0; rotasi 4D memutarnya
 ;the fourth coordinate: this starts it away from 0; the 4D rotation turns it
 TheFractalIsInNoneOf=Fraktal tidak ada di tampilan mana pun.
@@ -3966,8 +4060,12 @@ TheMainPassCanMarchWith=Tahap utama bisa melangkah sangat halus sementara bayang
 ;The main pass can march with a very fine ray step while the shadows, the occlusion and the reflections keep a normal one: the fine step then costs time only where it shows. Kept with the parameters.
 TheMainWindowSView=Tampilan jendela utama
 ;The main window's view
+TheMandelbulbStepTurnsAndStretches=Langkah Mandelbulb: memutar dan meregangkan ruang dengan sebuah pangkat.
+;The Mandelbulb step: turns and stretches space by a power.
 TheMapOptionsCalculatesXY=Opsi peta menghitung koordinat x,y dari vektor\ntertentu untuk peta sferis, ini juga mengubah pilihan warna pertama\nyang biasanya berdasarkan iterasi halus.\nAnda harus menghitung ulang gambar untuk melihat hasil perubahan\nopsi ini.
 ;The map options calculates x,y coordinates from the specific\nvector for spherical maps, this changes also the first color choice\nthat is usually based on smooth iterations.\nYou have to recalculate the image to see the result of this\noptions changes.
+TheMengerSpongeStepCutsSquare=Langkah spons Menger: memotong lubang persegi, berulang-ulang.
+;The Menger sponge step: cuts square holes, again and again.
 TheMiddleOfTheView=Tengah tampilan
 ;The middle of the view
 TheMonteCarloWindowIsRendering=Jendela Monte Carlo sedang merender: hentikan terlebih dahulu.
@@ -4174,6 +4272,10 @@ Turned=Diputar:
 ;Turned:
 TurnsOfTheSpiralPerStep=Putaran spiral per langkah pengecilan: 0 salinan sepusat, 1 spiral Escher, 2 yang lebih curam, negatif arah sebaliknya
 ;Turns of the spiral per shrink step: 0 concentric copies, 1 Escher's spiral, 2 a steeper one, negative the other way round
+TurnsSpaceALittleEveryRound=Memutar ruang sedikit di setiap putaran: spiral dan pilinan.
+;Turns space a little every round: spirals and twists.
+TurnsSpaceInsideOutNearThe=Membalik ruang luar-dalam di dekat pusat: titik yang dekat pusat didorong keluar.
+;Turns space inside out near the centre: points close in are pushed outwards.
 Turntable=Putaran
 ;Turntable
 TweakOfParametersBy=Olahan parameter dari {}
@@ -4216,6 +4318,8 @@ UntilTheViewShowsOnlySky=Sampai tampilan hanya menunjukkan langit atau hanya fra
 ;Until the view shows only sky or only fractal (at most 2 minutes)
 Untitled=tanpa judul
 ;untitled
+Up=Naik
+;Up
 UpOneLevel=Naik satu tingkat
 ;Up one level
 UpTo=sampai:
@@ -4232,6 +4336,8 @@ UseAmbientShadowsFromOriginalM3I=Gunakan bayangan ambien dari file M3I asli
 ;Use ambient shadows from original M3I file
 UseDefaultOrientation=Gunakan orientasi bawaan
 ;Use default orientation
+UseInFormulaSlot1=Pakai di slot formula 1
+;Use in formula slot 1
 UseInTheFormulasWindow=Gunakan di jendela Rumus
 ;Use in the Formulas window
 UseItInAnimationsToFix=Gunakan dalam animasi untuk menambatkan cahaya pada pemandangan.
@@ -4336,6 +4442,8 @@ Waves=Ombak:
 ;Waves:
 WavesOnThePlaneTheirHeight=Ombak pada bidang: tinggi dan panjangnya dalam satuan fraktal (tinggi 0: bidang datar)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+Wedges=Irisan
+;Wedges
 Weight=Bobot
 ;Weight
 WeightColon=Bobot:
@@ -4376,6 +4484,8 @@ WithHS=dengan HS
 ;with HS
 WithThe360PanoramaCameraA=Dengan kamera Panorama 360: panorama stereo untuk VR, kedua mata bertumpuk (kiri di atas), kedalamannya benar ke segala arah
 ;With the 360 Panorama camera: a stereo panorama for VR, both eyes one above the other (left on top), the depth right in every direction
+WithThePreviewSView=dengan tampilan pratinjau
+;with the preview's view
 WithZBuffer=Dengan ZBuffer
 ;With ZBuffer
 Wrap1=wrap1
@@ -4392,6 +4502,8 @@ Written0=Ditulis: {0}
 ;Written: {0}
 WrittenTranslateTheTextsRightOf=Ditulis: {}\nTerjemahkan teks di kanan "=" dengan editor teks, lalu tekan Muat ulang.
 ;Written: {}\nTranslate the texts right of the "=" with a text editor, then press Reload.
+X=X
+;X
 XAngle=Sudut X:
 ;X angle:
 XMid=X tengah:
@@ -4408,6 +4520,8 @@ Xpos=Xpos
 ;Xpos
 Xrot=Xrot
 ;Xrot
+Y=Y
+;Y
 YAngle=Sudut Y:
 ;Y angle:
 YMid=Y tengah:
@@ -4446,6 +4560,8 @@ Ypos=Ypos
 ;Ypos
 Yrot=Yrot
 ;Yrot
+Z=Z
+;Z
 Z1Sharp=Z1 tajam:
 ;Z1 sharp:
 Z2Sharp=Z2 tajam:

@@ -11,6 +11,7 @@ pub const ALL: &[(&str, &str)] = &[
     ("ColorPick", include_str!("forms/ColorPick.dfm")),
     ("Curves", include_str!("forms/Curves.dfm")),
     ("Droste", include_str!("forms/Droste.dfm")),
+    ("FormulaBuilder", include_str!("forms/FormulaBuilder.dfm")),
     ("FormulaGUI", include_str!("forms/FormulaGUI.dfm")),
     ("FormulaParser", include_str!("forms/FormulaParser.dfm")),
     ("HeightMapGenUI", include_str!("forms/HeightMapGenUI.dfm")),

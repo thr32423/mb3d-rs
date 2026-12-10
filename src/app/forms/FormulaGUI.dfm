@@ -1797,5 +1797,9 @@ object FormulaGUIForm: TFormulaGUIForm
       Caption = '@MB:NewJITCompiledFormula'
       OnClick = NewJITFormulaItmClick
     end
+    object FormulaBuilderItm: TMenuItem
+      Caption = '@MB:FormulaBuilder2'
+      OnClick = FormulaBuilderItmClick
+    end
   end
 end

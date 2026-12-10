@@ -141,6 +141,10 @@ Add=إضافة
 ;Add
 AddANewKeyframeInBetween=إضافة إطار مفتاحي جديد بينهما
 ;Add a new keyframe in between
+AddAStep=إضافة خطوة
+;Add a step
+AddAStepToSeeA=أضف خطوة لترى صورة.
+;Add a step to see a picture.
 AddNamedConstantValue=إضافة قيمة ثابتة مسماة
 ;Add named constant value
 AddNamedParam=إضافة معامل مسمى
@@ -157,10 +161,14 @@ AddOptionValue=إضافة قيمة خيار
 ;Add option value
 AddTheKeyframes=إضافة الإطارات المفتاحية
 ;Add the keyframes
+AddTheStartingPoint=إضافة نقطة البداية
+;Add the starting point
 AddToBackgroundDepthNotBlend=إضافة إلى عمق الخلفية (لا مزج)
 ;Add to background depth (not blend)
 AddonFormula=صيغة إضافية
 ;Addon formula
+AddsThePointYouStartedFrom=يضيف النقطة التي بدأت منها ("C"). بدونها تعطي معظم الصيغ أشكالًا بسيطة.
+;Adds the point you started from (the "C"). Without it most formulas give plain shapes.
 AdjustRoughlyThenClickForFine=اضبط تقريبيًا ثم انقر للضبط الدقيق.
 ;Adjust roughly then click for fine adjustment.
 AdjustSlidersToFitTheHistograms=ضبط المنزلقات لتطابق طرفي المدرجات التكرارية
@@ -199,6 +207,8 @@ AlsoMakeAVideoAVI=صنع فيديو أيضًا (AVI)
 ;Also make a video (AVI)
 Alternate=بديل
 ;Alternate
+AmazingBox=Amazing Box
+;Amazing Box
 Amb=محيط
 ;Amb
 Ambient=المحيط
@@ -225,6 +235,8 @@ AmbientTopColorLeftclickToChange=لون المحيط العلوي، انقر ب�
 ;Ambient top color, leftclick to change color,\nrightclick to insert the depth colors.
 Amount=المقدار:
 ;Amount:
+Amount2=المقدار
+;Amount
 AnAIAssistantOnThisComputer=يستطيع مساعد ذكاء اصطناعي على هذا الحاسوب استخدام Mandelbulb 3D: اطلب منه بكلمات بسيطة، أو بالصوت، أن يصف صورك ويغيّرها ويصيّرها، أو أن يصنع تنويعات منها، أو أن يصيّر آخر ما عملت عليه. يبقى Mandelbulb 3D دون اتصال بالإنترنت: تطبيق المساعد يشغّله على هذا الحاسوب.
 ;An AI assistant on this computer can use Mandelbulb 3D: ask it in plain words, or by voice, to describe, change and render your pictures, to make variations or to render what you worked on last. Mandelbulb 3D stays offline: the assistant's app starts it on this computer.
 AnInterpolationHybridTheInterpolateTab=الهجين بالاستيفاء (تبويب "استيفاء" في نافذة الصيغ) يمزج صيغتين كسيريتين خطوة بخطوة؛ لا يمكن مزج صيغ dIFS. استخدم لها "بديل" أو "دمج DE".
@@ -305,6 +317,12 @@ Around=حول:
 ;Around:
 AroundTheMiddleAnObject=حول المركز (جسم)
 ;Around the middle (an object)
+AroundXDegrees=حول X (درجات)
+;Around X (degrees)
+AroundYDegrees=حول Y (درجات)
+;Around Y (degrees)
+AroundZDegrees=حول Z (درجات)
+;Around Z (degrees)
 Artist=الفنان:
 ;Artist:
 AsFullBackgroundSphere=كرةً خلفية كاملة:
@@ -427,8 +445,12 @@ BorderSize=حجم الحد:
 ;Border size:
 Box=Box
 ;Box
+BoxFold=طيّ صندوقي
+;Box fold
 BoxSharpGoodAAGaussBit=Box: حاد، AA جيد\nGauss: ضبابي قليلًا، AA جيد جدًّا
 ;Box: sharp, good AA\nGauss: bit blurry, very good AA
+BoxSize=حجم الصندوق
+;Box size
 BringOverFromTheFolder=هل تريد نقل إعداداتك وملفاتك من النسخة الموجودة في المجلد "{}"؟\n\nتُنسخ إعداداتك، ويُنقل كل ما صنعته إلى هذه النسخة. تظل النسخة القديمة تعمل، لكن من دون ملفاتك؛ ويمكنك حذف مجلدها لاحقًا.
 ;Bring over your settings and files from the copy in the folder "{}"?\n\nYour settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.
 BringThemOver=انقلها إلى هنا
@@ -769,6 +791,8 @@ Compile=ترجمة
 ;Compile
 CompileTheCodeF9=ترجمة الشيفرة <F9>
 ;Compile the code <F9>
+CompiledSSteps=مُترجَمة: {} خطوات
+;Compiled: {} steps
 CompilingSucceeded=نجحت الترجمة
 ;Compiling succeeded
 Computer=الحاسوب
@@ -1153,6 +1177,8 @@ DoubleClickToChangeTheNavi=نقر مزدوج لتغيير وضع المستكش�
 ;Double click to change the navi mode
 DoubleTheImagesizeAutomatically=مضاعفة حجم الصورة تلقائيًا
 ;Double the imagesize automatically
+Down=لأسفل
+;Down
 DownScaling=تصغير\nالحجم:
 ;Down-\nscaling:
 DownscaleBoth=تصغير الاثنين
@@ -1161,6 +1187,8 @@ DownscaleDiffuseKeepReflections=تصغير الانتشاري، والإبقاء
 ;Downscale diffuse, keep reflections
 DownscaleSpecular=تصغير اللمعان
 ;Downscale specular
+Drawing=جارٍ الرسم...
+;Drawing...
 DrawsTheSceneAsGlowingLight=يرسم المشهد كضوء متوهج بدلًا من سطح صلب (تجريبي)
 ;Draws the scene as glowing light instead of a solid surface (experimental)
 DrawsTheSceneAsGlowingLight2=يرسم المشهد كنقاط ضوء متوهجة بدلًا من سطح صلب. «آثار المدار» يرسم النقاط التي يمر بها كل مدار للصيغة (Buddhabrot ثلاثي الأبعاد)؛ و«غلاف dIFS المتوهج» يرسم غلافًا من النقاط المتوهجة حول شكل dIFS. «تلقائي» يختار الأنسب للمشهد.
@@ -1221,6 +1249,8 @@ ElapsedTimeS=الوقت المنقضي: {} ث
 ;Elapsed time: {} s
 EmissionLightLower=ضوء الانبعاث
 ;emission light
+Empty=فارغ
+;Empty
 Enable=تمكين
 ;Enable
 EnableGeneratingZBufferThisMode=تمكين توليد مخزن Z. يحتاج هذا الوضع إلى بيانات إضافية تجعله غير متوافق مع الإصدارات السابقة، لذا لا يمكن حفظ ملفات MC بهذا الإعداد أو استعادتها. لحفظ مخزن Z احفظ الصورة العادية فحسب، فيُحفظ مخزن Z تلقائيًا معها.
@@ -1259,6 +1289,8 @@ EulerAngles=زوايا أويلر:
 ;Euler angles:
 EveryNewPictureOfTheMain=كل صورة جديدة في النافذة الرئيسية تُرشَّح (والمحفوظة أيضًا).
 ;Every new picture of the main window is filtered (the saved one too).
+EverySRoundsFromRoundS=كل {} تكرارات بدءًا من التكرار {}
+;every {} rounds from round {}
 Everything=كل شيء
 ;Everything
 Example0=مثال: {0}
@@ -1411,6 +1443,10 @@ Folder2=المجلد:
 ;Folder:
 FolderOfTheLanguageFiles=مجلد ملفات اللغة:
 ;Folder of the language files:
+FoldsSpaceBackIntoABox=يطوي الفضاء داخل صندوق: كل ما يبرز خارج الصندوق يُعكس إلى الداخل.
+;Folds space back into a box: anything sticking out past the box is mirrored back in.
+FoldsSpaceIntoEqualWedgesAround=يطوي الفضاء إلى أسافين متساوية حول المحور الرأسي، مثل المشكال.
+;Folds space into equal wedges around the vertical axis, like a kaleidoscope.
 FollowTheNewest=متابعة الأحدث
 ;Follow the newest
 ForFractionalExponentsOrExponentsMaxInt=\s\sللأسس الكسرية، أو |الأسس| > MaxInt، يجب أن يكون الأساس > 0. }
@@ -1425,6 +1461,10 @@ Formula12=الصيغة1
 ;Formula1
 FormulaBook=كتاب الصيغ
 ;Formula book
+FormulaBuilder=منشئ الصيغ
+;Formula builder
+FormulaBuilder2=منشئ الصيغ...
+;Formula builder...
 FormulaCombinationsInThisBatchThat=تركيبات الصيغ في هذه الدفعة الجديدة على بطاقة الرسوميات (تُترجم مظلّلاتها أولًا، من 10 إلى 30 ثانية لكل منها؛ يحسب المعالج في أثناء ذلك، وتنتظر الترجمة ما دامت الذاكرة غير كافية):
 ;Formula combinations in this batch that are new to the graphics card (their shaders compile first, 10 to 30 s each; the CPU calculates meanwhile, and a compile waits while memory is short):
 FormulaEditor=محرر الصيغ
@@ -1869,6 +1909,8 @@ IniDirs=مجلدات Ini
 ;Ini Dirs
 InnerRadius=نصف القطر الداخلي:
 ;Inner radius:
+InnerRadius2=نصف القطر الداخلي
+;Inner radius
 Input=الإدخال
 ;Input
 InputTheHeightDivisor=أدخل قاسم الارتفاع:
@@ -1997,6 +2039,8 @@ JuliaOn=جوليا مفعّل
 ;Julia On
 JuliaValuesXYZ=قيم جوليا (x,y,z):
 ;Julia values (x,y,z):
+KaleidoscopeFold=طيّ المشكال
+;Kaleidoscope fold
 Keep=الإبقاء %
 ;Keep %
 KeepAspect=حفظ النسبة
@@ -2261,10 +2305,16 @@ MakeTheTopBottomGradientOf=جعل التدرج من الأعلى إلى الأس
 ;Make the top-bottom gradient of the ambient and background colors\nrelative to the objects coordinate system.\nUse it in animations to fix the lights to the scenery.
 MakeThreeVariationsOfItAnd=اصنع منها ثلاثة تنويعات وأخبرني أيها أفضل.
 ;Make three variations of it and tell me which one you like best.
+MakesEverythingBiggerEachRoundAround=يكبّر كل شيء في كل تكرار. القيم بين 2 و3 تقريبًا تعطي تفاصيل دقيقة وحادة.
+;Makes everything bigger each round. Around 2 to 3 gives fine, sharp detail.
 MakesReflectionsALittleDiffuseValue=يجعل الانعكاسات منتشرة قليلًا، مدى القيمة من 0 إلى 2.5
 ;Makes reflections a little diffuse, value range from 0 to 2.5
 MakingTheVideo=جارٍ صنع الفيديو...
 ;Making the video...
+Mandelbulb=Mandelbulb
+;Mandelbulb
+MandelbulbPower=قوة Mandelbulb
+;Mandelbulb power
 MandelbulberSettingsFract=إعدادات Mandelbulber ‏(*.fract)
 ;Mandelbulber settings (*.fract)
 ManyValuesChangeOneAtA=قيم كثيرة: غيّر واحدة في كل مرة واحتفظ بما يعجبك عبر نافذة السجل.
@@ -2345,6 +2395,10 @@ MemNeeded=الذاكرة المطلوبة:
 ;Mem needed:
 Memory=الذاكرة
 ;Memory
+MengerSponge=إسفنجة Menger
+;Menger sponge
+MengerStep=خطوة Menger
+;Menger step
 Mesh=شبكة
 ;mesh
 MeshObj=شبكة (*.obj)
@@ -2395,6 +2449,10 @@ MinValueReturnsTheSmallestSignedValue={ MinValue: تعيد أصغر قيمة ب�
 ;{ MinValue: Returns the smallest signed value in the data array (MIN) }
 MinimalDistance=أدنى مسافة:
 ;Minimal distance:
+Mirror=مرآة
+;Mirror
+MirrorsTheNegativeSideOfEach=يعكس الجانب السالب من كل محور على الجانب الموجب: أشكال متناظرة.
+;Mirrors the negative side of each axis onto the positive one: symmetric shapes.
 Misc=متفرقات:
 ;Misc:
 MiscellaneousRoutines={ إجراءات متفرقة }
@@ -2449,6 +2507,8 @@ MoveRight=تحريك لليمين
 ;Move right
 MoveUp=تحريك للأعلى
 ;Move up
+MovesSpaceByAFixedAmount=يزيح الفضاء بمقدار ثابت في كل تكرار.
+;Moves space by a fixed amount each round.
 MultiplierForTheLastLengthIncrease=مضاعف لخيار «آخر زيادة في الطول».\nأنقص القيمة مع القوى العالية، وزِدها مع الصيغ ذات المقاييس الصغيرة.
 ;Multiplier for the 'Last length increase' option.\nDecrease the value on high powers, increase on formulas with low scales.
 MultipliesTheFirstStepwidthWithA=يضرب عرض الخطوة الأولى في عدد عشوائي\nليعطي عيوب تجاوز الخطوات مظهرًا مشوشًا.  \nويقلل أيضًا التدرجات الشريطية في الضباب الديناميكي.\s
@@ -2709,6 +2769,8 @@ OfUnitsDone=اكتملت {} من {} وحدات
 ;{} of {} units done
 Off=إيقاف
 ;Off
+Off2=(متوقف)
+;(off)
 OffLeftImageIsOnThe=مطفأ: الصورة اليسرى على اليسار للمشاهدة المتوازية. مفعّل: الصورة اليمنى على اليسار للمشاهدة بالعينين المتقاطعتين.
 ;Off: left image is on the left for parallel viewing. On: right image is on the left for cross-eyed viewing.
 OffSmallestFile=إيقاف (أصغر ملف)
@@ -2725,6 +2787,8 @@ On=تشغيل
 ;On
 OnInsertingANewKeyframe=عند إدراج إطار مفتاحي جديد:
 ;On inserting a new keyframe:
+OneRoundOfTheFormulaTop=تكرار واحد للصيغة، من الأعلى إلى الأسفل
+;One round of the formula, top to bottom
 Only1FocuspointMadeFromAverage=نقطة تركيز واحدة فقط، من متوسط Zsharp1+2!
 ;Only 1 focuspoint, made from average of Zsharp1+2!
 OnlyAPictureIsKeptAs=لا يُحتفظ إلا بصورة في هيئة صورة (لا تصيير Monte Carlo، ولا تصدير فوكسل أو شبكة).
@@ -2759,6 +2823,8 @@ OpenAVoxelProject=فتح مشروع فوكسل
 ;Open a voxel project
 OpenAnAnimationParameterFile=فتح ملف معاملات تحريك
 ;Open an animation parameter file
+OpenAsCode=فتح كشيفرة
+;Open as code
 OpenCloseAdjustmentPanel=فتح/إغلاق لوحة الضبط
 ;open/close adjustment panel
 OpenCloseBatchPanel=فتح/إغلاق لوحة الدفعات
@@ -2843,6 +2909,8 @@ OtherFiles=ملفات أخرى
 ;Other files
 OuterRadius=نصف القطر الخارجي:
 ;Outer radius:
+OuterRadius2=نصف القطر الخارجي
+;Outer radius
 OutputFile=ملف الإخراج:
 ;Output file:
 OutputFolder=مجلد الإخراج:
@@ -2953,6 +3021,10 @@ Pictures=صور
 ;pictures
 PicturesAndFilesTheAssistantMakes=الصور والملفات التي يصنعها المساعد توضع في {}؛ ولا يُحذف شيء. الصور الأكبر من 4K لا تُصنع إلا بعد موافقتك، ويتوقف الحساب بعد 10 دقائق. وكل ما يفعله مدوّن في السجل.
 ;Pictures and files the assistant makes go into {}; nothing is deleted. Pictures larger than 4K are made only after you agreed, and a calculation stops after 10 minutes. Everything it does is in the log.
+PinToTheFormulaWindow=تثبيت في نافذة الصيغة
+;Pin to the Formula window
+PinnedValuesBecomeNamedParametersOf=القيم المثبّتة تصبح معاملات مسمّاة للصيغة (تعرضها نافذة الصيغة، ويمكن للرسوم المتحركة تغييرها). في الشيفرة المكتوبة يدويًا، ملاحظة مثل  // Name slider[min, default, max]  تُنشئ المعامل تلقائيًا.
+;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=بكسل؛ الأكبر يحفظ تفاصيل أكثر ويُنتج ملفًا أكبر
 ;pixels; larger keeps more detail and makes a larger file
 PleaseChooseAnOutputFile=يرجى اختيار ملف إخراج.
@@ -3001,6 +3073,8 @@ PostText=نص المنشور:
 ;Post text:
 Postprocess=معالجة لاحقة
 ;Postprocess
+Power=القوة
+;Power
 PowerRaiseBaseToAnyPower={ Power: رفع الأساس إلى أي قوة.
 ;{ Power: Raise base to any power.
 Prefs=التفضيلات
@@ -3315,6 +3389,10 @@ RoughImage=صورة تقريبية
 ;rough image
 Roughness=الخشونة
 ;Roughness
+RoundSFromRound=تكرار(ات)، بدءًا من التكرار
+;round(s), from round
+RoundsPerPointIterations=تكرارات لكل نقطة (التكرارات):
+;Rounds per point (iterations):
 RoundsTheEdgesSmallValuesKeep=يدوّر الحواف؛ القيم الصغيرة تحفظ الشكل، والكبيرة تُذيبه
 ;rounds the edges; small values keep the shape, large ones melt it
 RoutAngleOfXY=زاوية دوران X، Y
@@ -3335,6 +3413,8 @@ Running0=جارٍ: {0} ...
 ;Running: {0} ...
 RunningTheNoiseDoctor=طبيب الضجيج يعمل ...
 ;Running the noise doctor ...
+RunsEvery=تعمل كل
+;Runs every
 SLeft=بقيت {} ث
 ;{} s left
 SSAO15=SSAO15
@@ -3381,6 +3461,8 @@ SaveCompleteM3I=حفظ M3I كامل
 ;Save complete M3I
 SaveExit=حفظ + خروج
 ;Save + exit
+SaveFormula=حفظ الصيغة
+;Save formula
 SaveFullLightAndColorParameter=حفظ معاملات الإضاءة والألوان الكاملة
 ;Save full light and color parameter
 SaveImageParameters=حفظ الصورة + المعاملات
@@ -3457,6 +3539,8 @@ SavingSucceeded=نجح الحفظ
 ;Saving succeeded
 Scale=المقياس:
 ;Scale:
+Scale2=المقياس
+;Scale
 ScaleClipRadiusDoFAndTheDE=تحجيم ClipRadius (DoF) وقيمة توقف DE\nللحفاظ على مستوى التفاصيل والألوان.
 ;Scale ClipRadius (DoF) and the DE stop value\nto keep the detail level and colors.
 ScaleDEstopToKeepColorDetail=تحجيم DEstop للحفاظ على مستوى الألوان والتفاصيل
@@ -3549,6 +3633,8 @@ SetsAutomaticallyTheCorrespondendingLightFunctio=يضبط تلقائيًا دا�
 ;Sets automatically the correspondending light function to cosine,\nwhen the shadow is calculated.\nThe cosine and the quadratic cosine function works well with the shadow.
 SettingTheVisualTheme=ضبط السمة المرئية
 ;Setting the Visual Theme
+Settings=الإعدادات
+;Settings
 ShadersCompiling=جارٍ ترجمة المظلّلات
 ;shaders compiling
 ShadowsAndAO=الظلال وAO
@@ -3575,6 +3661,8 @@ Sharp=الحدة:
 ;sharp:
 SharpenFactorOfTheSavedOutput=معامل زيادة حدة صورة الإخراج المحفوظة،\nيعمل فقط مع التصغير 1:2 و1:3 !\n0: دون زيادة حدة ... 3: أقصى زيادة حدة
 ;Sharpen factor of the saved output image,\nworks only with downscales of 1:2 and 1:3 !\n0: no sharpening ... 3: maximum sharpening
+Shift=إزاحة
+;Shift
 ShiftFormulasTo5APosition=إزاحة الصيغ {} إلى 5 موضعًا واحدًا إلى اليمين
 ;Shift formulas {} to 5 a position to the right
 ShiftFormulasTo6APosition=إزاحة الصيغ {} إلى 6 موضعًا واحدًا إلى اليسار
@@ -3675,6 +3763,8 @@ SpecularPowerFunction=دالة قوة اللمعان
 ;Specular power function
 SpeedOfTheDistanceAFrame=السرعة (% من المسافة لكل إطار):
 ;Speed (% of the distance a frame):
+SphereFold=طيّ كروي
+;Sphere fold
 SphericalCoords=إحداثيات كروية
 ;Spherical coords
 SpinningAroundTheLineOfSight=الدوران حول خط النظر (دوران)
@@ -3691,6 +3781,8 @@ StartBatchRendering=بدء التصيير الدفعي
 ;Start batch rendering
 StartFrom=البدء من
 ;Start from
+StartFrom2=البدء من:
+;Start from:
 StartFromAnExampleOpenOne=ابدأ من مثال: افتحه وغيّر القيم شيئاً فشيئاً.
 ;Start from an example: open one and change the values a little at a time.
 StartIndex=رقم البداية:
@@ -3931,6 +4023,8 @@ TheFormulaBookEveryFormulaIn=كتاب الصيغ: كل صيغة بالكلمات
 ;The formula book: every formula in words, with a picture, its values explained and example files
 TheFormulaNameShouldStartWith=يجب أن يبدأ اسم الصيغة بـ "JIT" لتمييز هذه الصيغ من الصيغ المبنية على ASM
 ;The formula name should start with "JIT" in order to distinguish those formulas from the ASM-based formulas
+TheFormulaSWasSavedIn=حُفظت الصيغة {} في {}.
+;The formula {} was saved in {}.
 TheFourthCoordinateThisStartsIt=الإحداثي الرابع: هذا يبدأه بعيداً عن 0؛ ودوران 4D يديره
 ;the fourth coordinate: this starts it away from 0; the 4D rotation turns it
 TheFractalIsInNoneOf=الكسيريّة ليست في أيٍّ من المناظر.
@@ -3967,8 +4061,12 @@ TheMainPassCanMarchWith=يمكن للمرحلة الرئيسية أن تسير �
 ;The main pass can march with a very fine ray step while the shadows, the occlusion and the reflections keep a normal one: the fine step then costs time only where it shows. Kept with the parameters.
 TheMainWindowSView=عرض النافذة الرئيسية
 ;The main window's view
+TheMandelbulbStepTurnsAndStretches=خطوة Mandelbulb: تدير الفضاء وتمطّه بقوة.
+;The Mandelbulb step: turns and stretches space by a power.
 TheMapOptionsCalculatesXY=خيارات الخريطة تحسب إحداثيات x,y من المتجه\nالمحدد للخرائط الكروية، وهذا يغير أيضًا الاختيار الأول للون\nالذي يعتمد عادةً على التكرارات الناعمة.\nعليك إعادة حساب الصورة لترى نتيجة تغيير\nهذه الخيارات.
 ;The map options calculates x,y coordinates from the specific\nvector for spherical maps, this changes also the first color choice\nthat is usually based on smooth iterations.\nYou have to recalculate the image to see the result of this\noptions changes.
+TheMengerSpongeStepCutsSquare=خطوة إسفنجة Menger: تقطع ثقوبًا مربعة، مرارًا وتكرارًا.
+;The Menger sponge step: cuts square holes, again and again.
 TheMiddleOfTheView=منتصف المنظر
 ;The middle of the view
 TheMonteCarloWindowIsRendering=نافذة Monte Carlo تصيّر: أوقفها أولًا.
@@ -4175,6 +4273,10 @@ Turned=مُدار:
 ;Turned:
 TurnsOfTheSpiralPerStep=دورات اللولب لكل خطوة تصغير: 0 نسخ متحدة المركز، 1 لولب إيشر، 2 لولب أشد انحدارًا، القيم السالبة بالاتجاه المعاكس
 ;Turns of the spiral per shrink step: 0 concentric copies, 1 Escher's spiral, 2 a steeper one, negative the other way round
+TurnsSpaceALittleEveryRound=يدير الفضاء قليلًا في كل تكرار: لوالب والتواءات.
+;Turns space a little every round: spirals and twists.
+TurnsSpaceInsideOutNearThe=يقلب الفضاء من الداخل إلى الخارج قرب المركز: النقاط القريبة تُدفع إلى الخارج.
+;Turns space inside out near the centre: points close in are pushed outwards.
 Turntable=دوران كامل
 ;Turntable
 TweakOfParametersBy=تعديل على معاملات {}
@@ -4217,6 +4319,8 @@ UntilTheViewShowsOnlySky=حتى لا يُظهر المنظر إلا السماء
 ;Until the view shows only sky or only fractal (at most 2 minutes)
 Untitled=بلا عنوان
 ;untitled
+Up=لأعلى
+;Up
 UpOneLevel=مستوى واحد لأعلى
 ;Up one level
 UpTo=حتى:
@@ -4233,6 +4337,8 @@ UseAmbientShadowsFromOriginalM3I=استخدام الظلال المحيطية م
 ;Use ambient shadows from original M3I file
 UseDefaultOrientation=استخدام الاتجاه الافتراضي
 ;Use default orientation
+UseInFormulaSlot1=استخدام في خانة الصيغة 1
+;Use in formula slot 1
 UseInTheFormulasWindow=استخدام في نافذة الصيغ
 ;Use in the Formulas window
 UseItInAnimationsToFix=استخدمه في التحريكات لتثبيت الأضواء على المشهد.
@@ -4337,6 +4443,8 @@ Waves=الأمواج:
 ;Waves:
 WavesOnThePlaneTheirHeight=أمواج على المستوى: ارتفاعها وطولها بوحدات الكسورية (الارتفاع 0: مستوٍ مسطح)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+Wedges=الأسافين
+;Wedges
 Weight=الوزن
 ;Weight
 WeightColon=الوزن:
@@ -4377,6 +4485,8 @@ WithHS=مع HS
 ;with HS
 WithThe360PanoramaCameraA=مع كاميرا بانوراما 360: بانوراما ستيريو للواقع الافتراضي، العينان إحداهما فوق الأخرى (اليسرى في الأعلى)، والعمق صحيح في كل اتجاه
 ;With the 360 Panorama camera: a stereo panorama for VR, both eyes one above the other (left on top), the depth right in every direction
+WithThePreviewSView=بمنظر المعاينة
+;with the preview's view
 WithZBuffer=مع مخزن Z
 ;With ZBuffer
 Wrap1=wrap1
@@ -4393,6 +4503,8 @@ Written0=كُتب: {0}
 ;Written: {0}
 WrittenTranslateTheTextsRightOf=كُتب: {}\nترجم النصوص يمين "=" بمحرر نصوص، ثم اضغط «إعادة التحميل».
 ;Written: {}\nTranslate the texts right of the "=" with a text editor, then press Reload.
+X=X
+;X
 XAngle=زاوية X:
 ;X angle:
 XMid=منتصف X:
@@ -4409,6 +4521,8 @@ Xpos=موضع X
 ;Xpos
 Xrot=دوران X
 ;Xrot
+Y=Y
+;Y
 YAngle=زاوية Y:
 ;Y angle:
 YMid=منتصف Y:
@@ -4447,6 +4561,8 @@ Ypos=موضع Y
 ;Ypos
 Yrot=دوران Y
 ;Yrot
+Z=Z
+;Z
 Z1Sharp=Z1 حاد:
 ;Z1 sharp:
 Z2Sharp=Z2 حاد:

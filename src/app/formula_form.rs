@@ -10,7 +10,7 @@ use crate::formulas::Formula;
 use crate::scene::{DeCombParams, FormulaEntry, InsideMode};
 use crate::vcl::{DialogResult, Ev, Event, Ui};
 
-const F: &str = "FormulaGUIForm";
+pub const F: &str = "FormulaGUIForm";
 const PID180: f64 = std::f64::consts::PI / 180.0;
 /// the buttons with a formula list (ListBoxEx1..12, ListBoxEx11 = search)
 const LIST_COUNT: usize = 12;
@@ -1228,6 +1228,11 @@ pub fn event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
             ui.popup_menu(F, "JITPopupMenu", "JITFormulaBtn", 0, hgt);
         }
         "NewJITFormulaItmClick" => super::forms_jit_open(app, ui, None),
+        "FormulaBuilderItmClick" => {
+            // the selected formula's steps when the builder made it
+            let n = ui.text(F, "ComboEdit1");
+            super::builder_form::open(app, ui, Some(n.trim()).filter(|n| !n.is_empty()));
+        }
         "EditJITFormulaItmClick" => {
             let n = ui.text(F, "ComboEdit1");
             super::forms_jit_open(app, ui, Some(n));

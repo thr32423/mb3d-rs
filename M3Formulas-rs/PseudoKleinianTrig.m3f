@@ -1,0 +1,75 @@
+[OPTIONS]
+.Version = 9
+.DEoption = 2
+.DEscale = 1
+.ADEscale = 1
+.SIpower = 2
+.RStop = 10
+.Double Abs X = 0
+.Double Abs Y = 0
+.Double Abs Z = 1
+.Double C mul = 0
+.Double Offset X = 0.1033
+.Double Offset Y = 0
+.Double Offset Z = -0.025
+.Double Regulator = 1
+.Double Scale = 1.1111
+.Double Stretch = 0.81
+[SOURCE]
+procedure PseudoKleinianTrig(var x, y, z, w: Double; PIteration3D: TPIteration3D);
+var
+  sx, cx, sy, cy, e, ch, sh, s, k: Double;
+begin
+  if Abs_X <> 0 then x := abs(x);
+  if Abs_Y <> 0 then y := abs(y);
+  if Abs_Z <> 0 then z := abs(z);
+  x := x - Offset_X;
+  y := y - Offset_Y;
+  z := z - Offset_Z;
+  sx := sin(x);
+  cx := cos(x);
+  sy := sin(y);
+  cy := cos(y);
+  e := exp(z);
+  ch := 0.5 * (e + 1 / e);
+  sh := 0.5 * (e - 1 / e);
+  k := Scale;
+  if Regulator <> 0 then k := k / sqrt(1 + sx * sx * sy * sy);
+  { the steepest slope of the map: sqrt(cosh^2 + sinh^2) }
+  s := Stretch * sqrt(ch * ch + sh * sh);
+  if s < 1 then s := 1;
+  x := sx * ch * k + C_mul * PIteration3D^.J1;
+  y := sy * ch * k + C_mul * PIteration3D^.J2;
+  z := cx * cy * sh * k + C_mul * PIteration3D^.J3;
+  w := w * s * abs(k) + abs(C_mul);
+  { still bounded in the round before the last: the point is in the open,
+    not solid. Out of the loop, with the distance |v| / w as it was }
+  if PIteration3D^.ItResultI + 2 >= PIteration3D^.MaxIt then begin
+    x := x * 1e6;
+    y := y * 1e6;
+    z := z * 1e6;
+    w := w * 1e6;
+  end;
+end;
+[END]
+
+Pseudo Kleinian Trig: amoser's complex sine in three dimensions,
+ (sin x cosh z, sin y cosh z, cos x cos y sinh z),
+iterated after a fold and an offset, which gives halls and bubbles like
+the Pseudo Kleinian's. By amoser, knighty and Pupukuusikko, who found its
+distance estimate (fractalforums.org, topic 5591); Mandelbulber has it as
+"Pseudo Kleinian - Trig" by Graeme McLaren (mclarekin).
+
+Abs X, Y, Z: 1 mirrors the coordinate before the offset.
+Offset X, Y, Z: subtracted after the mirrors.
+Scale: the sine times this.
+Stretch: the slope in the distance estimate times this (1 is safe, less is
+ faster and rounder, too little tears the surface).
+Regulator: 1 divides by sqrt(1 + sin(x)^2 sin(y)^2).
+C mul: how much of the point (or the Julia constant) is added each round,
+ 0 as in the original.
+
+Only the distance makes the surface: points that stay bounded to the last
+iteration are open space (halls), not solid.
+
+Written for mb3d-rs from the formulas above. Use 20 to 40 iterations.

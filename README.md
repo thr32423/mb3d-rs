@@ -1681,6 +1681,14 @@ Mandelbulb3D, which this program is a port of, was made by these people:
   [TGlad/FragmentariumExamples](https://github.com/TGlad/FragmentariumExamples);
   this program's version is written in Rust and WGSL from that
   algorithm, with a colour per dome added.
+* **The CrossBulb formula** is the cross product instead of the square of
+  the Mandelbulb, by Eric Zimmermann and Stefan Bruckner: *Reformulating
+  Multiplication for Mandelbrot-like Sets in 3D*, Bridges 2025, pages 373
+  to 380.
+* **The PseudoKleinianTrig formula** is by amoser, knighty and
+  Pupukuusikko ([fractalforums.org](https://fractalforums.org), topic
+  5591); Graeme McLaren (mclarekin) put it into Mandelbulber. Both
+  formulas are written anew for this program, from the mathematics.
 * **The fonts of the languages** are Noto Sans CJK (subsets), Noto Sans
   Devanagari, Noto Sans Tamil and Noto Sans Arabic by the Noto Project
   Authors (SIL Open Font License, `Languages/OFL-*.txt`); Devanagari, Tamil

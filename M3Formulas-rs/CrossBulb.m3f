@@ -1,0 +1,106 @@
+[OPTIONS]
+.Version = 9
+.DEscale = 1
+.SIpower = 2
+.RStop = 8
+.Double Pair = 0
+.Double Scale = 1
+.Double Scheme = 0
+[SOURCE]
+procedure CrossBulb(var x, y, z, w: Double; PIteration3D: TPIteration3D);
+var
+  fx, fy, fz, gx, gy, gz, px, py, pz, rr, t: Double;
+  pr, sc: Integer;
+begin
+  pr := Round(Pair);
+  sc := Round(Scheme);
+  if (sc = 1) and (PIteration3D^.ItResultI > 0) then begin
+    { p x g(c): the product of the round before goes on }
+    fx := x;
+    fy := y;
+    fz := z;
+    px := PIteration3D^.C1;
+    py := PIteration3D^.C2;
+    pz := PIteration3D^.C3;
+  end
+  else begin
+    px := x;
+    py := y;
+    pz := z;
+    if pr = 0 then begin
+      { swirl: the squares of the coordinates }
+      fx := px * px;
+      fy := py * py;
+      fz := pz * pz;
+    end
+    else if pr = 1 then begin
+      { r^2 (-sin 2phi, cos 2phi, 0): the Mandelbrot set in the xy plane }
+      rr := px * px + py * py;
+      if rr > 1e-30 then begin
+        t := (rr + pz * pz) / rr;
+        fx := -2 * px * py * t;
+        fy := (px * px - py * py) * t;
+      end
+      else begin
+        fx := 0;
+        fy := pz * pz;
+      end;
+      fz := 0;
+    end
+    else if pr = 2 then begin
+      fx := px * px * py;
+      fy := py * py;
+      fz := pz * pz;
+    end
+    else begin
+      fx := 1;
+      fy := 1;
+      fz := 1;
+    end;
+  end;
+  if pr = 1 then begin
+    gx := 0;
+    gy := 0;
+    gz := 1;
+  end
+  else if pr = 2 then begin
+    gx := 1;
+    gy := cos(pz);
+    gz := 1;
+  end
+  else begin
+    gx := cos(px);
+    gy := cos(py);
+    gz := cos(pz);
+  end;
+  x := (fy * gz - fz * gy) * Scale;
+  y := (fz * gx - fx * gz) * Scale;
+  z := (fx * gy - fy * gx) * Scale;
+  if sc <> 1 then begin
+    x := x + PIteration3D^.J1;
+    y := y + PIteration3D^.J2;
+    z := z + PIteration3D^.J3;
+  end;
+end;
+[END]
+
+The cross product bulbs of Eric Zimmermann and Stefan Bruckner, University
+of Rostock: "Reformulating Multiplication for Mandelbrot-like Sets in 3D",
+Bridges 2025 Conference Proceedings, pages 373-380. In place of the
+Mandelbulb's multiplication two functions of the point are multiplied as
+vectors (the cross product): p = f(p) x g(p) + c.
+
+Pair: which functions.
+ 0  swirl: f = (x^2, y^2, z^2), g = (cos x, cos y, cos z)
+ 1  the Mandelbrot set in the xy plane, with arcs along z:
+    f = r^2 (-sin 2phi, cos 2phi, 0), g = (0, 0, 1)
+ 2  f = (x^2 y, y^2, z^2), g = (1, cos z, 1); made for the Julia mode,
+    e.g. Julia (-1, 0, 0)
+ 3  f = (1, 1, 1), g = (cos x, cos y, cos z); for Scheme 1
+Scheme: 0 iterates f(p) x g(p) + c (and the Julia mode), 1 starts with
+ f(c) x g(c) and goes on with p x g(c): lattices that fill space (cut them
+ or look at them from inside). Use Scheme 1 alone, not in a hybrid.
+Scale: the product times this, 1 in the paper.
+
+Written for mb3d-rs from the paper's formulas. The distance is estimated
+numerically; lower the raystep multiplier where surfaces look torn.

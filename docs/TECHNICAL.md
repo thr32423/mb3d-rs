@@ -800,7 +800,21 @@ the same (`exact`: the values carry over by their keys, `mandelbox_scale`,
 and a note). Without `hybrid_fractal_enable` only `formula_1` counts; with
 it the enabled slots with `formula_iterations_N` become MB3D's six slots;
 `boolean_operators` makes a DE combination of the first two
-(OR/AND/SUB → min/max/max inverted). What is not carried over (lights,
+(OR/AND/SUB → min/max/max inverted).
+
+Since version 2.35 the file has no `formula_N` and no
+`hybrid_fractal_enable`; a tree of objects says what the scene is made of,
+one `node_NNNN_definition name id,formula,type,enabled,parent;` per object
+(some with a field more; the numbers are counted from the end). `type` 1 is
+a fractal (of the section `[fractal_<formula>]`, where `formula` is now the
+formula's number), 2 a primitive, 10 a hybrid, the group whose fractals
+iterate in turn, 12 and 13 the intersection and the difference of what is
+in them. `tree_layout` goes through it: a hybrid's fractals become the
+slots, with `formula_iterations` of their sections; fractals standing side
+by side become the two parts of a DE combination; an object counts only
+when everything above it is switched on too. Until 0.3.28 such a file
+opened as a plain Mandelbulb. Primitives, transforms and the formulas'
+first and last iteration are left out, with a note. What is not carried over (lights,
 materials, colours, fog, the fractal rotation and constant factor, formulas
 without a counterpart) is listed in the notes, which the GUI shows in the
 message area and the command line prints; a file none of whose formulas
@@ -808,7 +822,8 @@ has a counterpart is refused. `tests/mandelbulber.rs` checks the camera
 (the eye of the imported scene through `splat::eye`, the view direction
 through `splat::start_plane`, the up vector, the field of view), the
 formulas and values, the hybrid slots, the Julia constant and the notes
-against two fixture files in `tests/data`.
+against two fixture files in `tests/data`, and object trees of version
+2.35 written in the test.
 
 ## The Formula book
 

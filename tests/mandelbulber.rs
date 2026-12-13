@@ -96,3 +96,90 @@ fn a_file_of_unknown_formulas_is_refused() {
     let e = import("# Mandelbulber settings file\n[main_parameters]\nformula_1 4;\n").unwrap_err();
     assert!(e.contains("none of the file's formulas"), "{e}");
 }
+
+/// A file of Mandelbulber 2.35: the objects as a tree of nodes.
+fn tree(main: &str, fractals: &str) -> String {
+    format!("# Mandelbulber settings file\n# version 2.35\n# only modified parameters\n[main_parameters]\n{main}\n{fractals}")
+}
+
+fn names(sc: &mb3d::scene::Scene) -> Vec<(String, i32)> {
+    sc.formulas.iter().map(|f| (f.formula.name(), f.iterations)).collect()
+}
+
+#[test]
+fn object_tree_hybrid() {
+    // the order of the group's children decides, not their numbers
+    let im = import(&tree(
+        "node_0001_definition hybrid 1,1,10,0,100;\nnode_0002_definition bulb, 2,2,1,1,2,7;\nnode_0003_definition mandelbox 1,3,1,1,1,3;\n\
+         node_0001_formula_maxiter 12;\nnode_0001_julia_mode true;\nnode_0001_julia_c -1 0,5 0;",
+        "[fractal_1]\nformula 8;\nformula_iterations 2;\nmandelbox_scale -1,5;\n[fractal_2]\nformula 3;\n",
+    ))
+    .unwrap();
+    let sc = &im.scene;
+    assert_eq!(names(sc), [("Amazing Box".to_string(), 2), ("Integer Power".to_string(), 1)]);
+    assert_eq!(option(&sc.formulas[0].formula, "Scale"), -1.5);
+    assert_eq!(sc.iterations, 12);
+    assert!(sc.julia && sc.julia_c == [-1.0, 0.5, 0.0, 0.0], "{:?}", sc.julia_c);
+    assert!(sc.decomb.is_none());
+    assert!(im.notes[0].contains("2 formulas carried over"), "{:?}", im.notes);
+}
+
+#[test]
+fn object_tree_boolean_objects() {
+    // a hybrid of two formulas less a bulb; a switched off object, one in a
+    // switched off group and a primitive do not count
+    let im = import(&tree(
+        "node_0001_definition sub,1,13,0,100,1;\nnode_0002_definition hybrid,2,10,1,101,2;\nnode_0003_definition a,3,1,2,1,3;\nnode_0004_definition b,4,1,2,2,4;\n\
+         node_0005_definition c,5,1,1,3,5;\nnode_0006_definition d,6,1,1,4,6;\nnode_0006_enabled false;\n\
+         node_0007_definition off,7,11,0,102,7;\nnode_0007_enabled false;\nnode_0008_definition e,8,1,7,4,8;\nnode_0009_definition water #1,9,2,0,200,9;",
+        "[fractal_1]\nformula 8;\n[fractal_2]\nformula 3;\n[fractal_3]\nformula 2;\npower 5;\n[fractal_4]\nformula 21;\n",
+    ))
+    .unwrap();
+    let sc = &im.scene;
+    assert_eq!(names(sc).len(), 3, "{:?}", names(sc));
+    let d = sc.decomb.as_ref().unwrap();
+    assert_eq!((d.kind, d.end1, d.start2, d.end2, d.repeat2), (3, 1, 2, 2, 2));
+    assert!(im.notes.iter().any(|n| n.contains("1 primitive object was left out")), "{:?}", im.notes);
+}
+
+#[test]
+fn object_tree_without_a_counterpart_is_refused() {
+    // the first versions of this import showed a Mandelbulb for it
+    let e = import(&tree("node_0002_definition Eiffie Car,2,1,0,1,0;", "[fractal_1]\nformula 277;\n")).unwrap_err();
+    assert!(e.contains("none of the file's formulas"), "{e}");
+    // everything switched off, and a group that is its own parent
+    let e = import(&tree("node_0001_definition a,1,1,0,1,0;\nnode_0001_enabled false;", "")).unwrap_err();
+    assert!(e.contains("no fractal that is switched on"), "{e}");
+    assert!(import(&tree("node_0001_definition a,1,10,1,1,0;\nnode_0002_definition b,2,1,1,1,0;", "")).is_err());
+    // the default formula of the first fractal is a Mandelbulb
+    let im = import(&tree("node_0001_definition mandelbulb 1,1,1,0,1,0;", "")).unwrap();
+    assert_eq!(names(&im.scene), [("Real Power".to_string(), 1)]);
+}
+
+#[test]
+fn pseudo_kleinian_trig_keeps_its_values() {
+    mb3d::formulas::add_formula_dir("M3Formulas-rs".into());
+    let im = import(&tree(
+        "node_0001_definition pseudo_kleinian_trig 1,1,1,0,1,0;\nnode_0001_formula_maxiter 36;",
+        "[fractal_1]\nformula 283;\ntransf_function_enabledAz_false true;\ntransf_offsetA_000 0.2 0 -0.05;\ntransf_scale_1 1.2;\ntransf_scaleF_1 0.7;\n",
+    ))
+    .unwrap();
+    let f = &im.scene.formulas[0].formula;
+    assert_eq!((f.name().as_str(), im.scene.iterations), ("PseudoKleinianTrig", 36));
+    let want = [("Abs X", 0.0), ("Abs Z", 1.0), ("Offset X", 0.2), ("Offset Z", -0.05), ("Scale", 1.2), ("Stretch", 0.7), ("Regulator", 0.0), ("C mul", 0.0)];
+    for (k, v) in want {
+        assert_eq!(option(f, k), v, "{k}");
+    }
+    // a point in the open, whose orbit stays bounded, is not solid: only
+    // the distance makes the surface
+    let mut sc = im.scene;
+    for (k, v) in [("offset X", 0.103333), ("offset Z", -0.025), ("scale", 1.1111), ("stretch", 0.8116), ("regulator", 1.0)] {
+        sc.formulas[0].formula.set_option(k, v).unwrap();
+    }
+    let p = mb3d::calc::CalcParams::new(&sc).unwrap();
+    let mut m = mb3d::calc::Marcher::new(&p, 1);
+    let c = [-1.5165, 3.87216, -0.15757];
+    let de = m.de_at_point(c, false) * p.step_width;
+    assert!((de - 0.3331).abs() < 1e-3, "{de}");
+    assert!(m.iterations_at(c) < sc.iterations);
+}

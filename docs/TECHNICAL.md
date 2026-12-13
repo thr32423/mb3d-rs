@@ -1189,6 +1189,9 @@ is written from the published algorithm only.
   (*Hyperben2 - Ozosphere tweak*, *KentPress - Parameter 3 tweak fogits*,
   *Theli-At - MengerSpheres*, *julia on box*, *Abominog-Ua*, *Dainbramage -
   Nothing left but bones*).
+  The compiled hybrid loop does the addition too; from 0.3.16 to 0.3.28
+  these scenes ran without it and took up to 3.5 times as long on the
+  processor (`tests/julia_jit_cache.rs` compares the two bit by bit).
 
 ## Videos
 

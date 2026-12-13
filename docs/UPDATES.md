@@ -5,6 +5,15 @@ Every release of mb3d-rs, newest first, with the time it was published
 description and code; the downloads of a release are on its page. Back to
 the [README](../README.md).
 
+## [v0.3.29](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.29) · 13 Dec 2026, 18:24 UTC
+
+| Commit | What it does |
+|---|---|
+| [`bf74fbe`](https://github.com/thr32423/mb3d-rs/commit/bf74fbe9851d57af596ef9614f0d5b80738e7cbc) | Version number and release notes of this release |
+| [`d07f98d`](https://github.com/thr32423/mb3d-rs/commit/d07f98d8f9d04c01ba2894cfd14a8c4a2a95148b) | Mandelbulber 2.35 settings files open with their formulas (the object tree that replaced formula_N), not as a plain Mandelbulb. New formulas CrossBulb (Eric Zimmermann and Stefan Bruckner, Bridges 2025) and PseudoKleinianTrig (amoser, knighty, Pupukuusikko; in Mandelbulber by mclarekin) |
+| [`194e26f`](https://github.com/thr32423/mb3d-rs/commit/194e26f6309a685b314b6dcd5d9564ea993d8a2b) | Menger formulas in Julia mode run in the compiled hybrid loop again: it adds the Julia constant itself (since 0.3.16 such scenes ran without it, up to 3.5 times as long on the processor); pictures unchanged |
+| [`5c4220a`](https://github.com/thr32423/mb3d-rs/commit/5c4220a010f89c264c85d533848f69bc81209dfa) | README: Updates for v0.3.28 |
+
 ## [v0.3.28](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.28) · 10 Dec 2026, 17:28 UTC
 
 | Commit | What it does |

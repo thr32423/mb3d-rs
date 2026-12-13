@@ -7,7 +7,7 @@
 <!-- languages:end -->
 
 <!-- latest:start -->
-**Latest release: [v0.3.28](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.28)** (10 Dec 2026, 17:28 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
+**Latest release: [v0.3.29](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.29)** (13 Dec 2026, 18:24 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
 <!-- latest:end -->
 
 mb3d-rs is [Mandelbulb3D](https://github.com/thargor6/mb3d) (MB3D), the
@@ -1566,6 +1566,15 @@ Each commit links to its full description and code on GitHub; the downloads
 of a release are on its page. Times are in UTC.
 
 <!-- updates:start -->
+### [v0.3.29](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.29) · 13 Dec 2026, 18:24 UTC
+
+| Commit | What it does |
+|---|---|
+| [`bf74fbe`](https://github.com/thr32423/mb3d-rs/commit/bf74fbe9851d57af596ef9614f0d5b80738e7cbc) | Version number and release notes of this release |
+| [`d07f98d`](https://github.com/thr32423/mb3d-rs/commit/d07f98d8f9d04c01ba2894cfd14a8c4a2a95148b) | Mandelbulber 2.35 settings files open with their formulas (the object tree that replaced formula_N), not as a plain Mandelbulb. New formulas CrossBulb (Eric Zimmermann and Stefan Bruckner, Bridges 2025) and PseudoKleinianTrig (amoser, knighty, Pupukuusikko; in Mandelbulber by mclarekin) |
+| [`194e26f`](https://github.com/thr32423/mb3d-rs/commit/194e26f6309a685b314b6dcd5d9564ea993d8a2b) | Menger formulas in Julia mode run in the compiled hybrid loop again: it adds the Julia constant itself (since 0.3.16 such scenes ran without it, up to 3.5 times as long on the processor); pictures unchanged |
+| [`5c4220a`](https://github.com/thr32423/mb3d-rs/commit/5c4220a010f89c264c85d533848f69bc81209dfa) | README: Updates for v0.3.28 |
+
 ### [v0.3.28](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.28) · 10 Dec 2026, 17:28 UTC
 
 | Commit | What it does |
@@ -1583,15 +1592,7 @@ of a release are on its page. Times are in UTC.
 | [`145726a`](https://github.com/thr32423/mb3d-rs/commit/145726aca564e62654e47a4b7aecf97a081f88a3) | The viewing scale 1:N is kept in the parameter file (bImageScale, byte 189, as MB3D): opening an .m3p/.m3i or pasted parameters sets the main window's scale from it, saving writes the window's scale; files that store none keep the window's (issue 40) |
 | [`4f41e94`](https://github.com/thr32423/mb3d-rs/commit/4f41e94fc5e7692aaf5ec22418f4ef9475181aef) | README: Updates for v0.3.26 |
 
-### [v0.3.26](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.26) · 9 Dec 2026, 07:36 UTC
-
-| Commit | What it does |
-|---|---|
-| [`a77b67f`](https://github.com/thr32423/mb3d-rs/commit/a77b67ffb5ed0d90518d296d5f1c896ac0f21376) | Version number and release notes of this release |
-| [`d806631`](https://github.com/thr32423/mb3d-rs/commit/d806631d89fcc90096aea31f93b020edf250ddee) | Claude tools use the program's Maps and Formulas folders from the ini (a map number found the shipped map, issue 40); scene guide explains DE combination and mix |
-| [`adf7613`](https://github.com/thr32423/mb3d-rs/commit/adf76137c8a5a0d8a7ee269062e30abd973cf4ce) | README: Updates for v0.3.25 |
-
-All 139 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
+All 140 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
 <!-- updates:end -->
 
 ## For developers

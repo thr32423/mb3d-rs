@@ -583,7 +583,7 @@ fn calculate_rows(
                 // not measured, the post passes go to the card as they
                 // mostly do when it joins)
                 let unmeasured = ck.is_some_and(|s| s.done_count() >= h);
-                let (mut gbuf, n_card, switched, card_secs) = march_mixed(&p, threads, progress, wm, cancel, sink, &flags[0], &probe, ck, true, &finish)?;
+                let (mut gbuf, n_card, switched, card_secs) = march_mixed(sc, &p, threads, progress, wm, cancel, sink, &flags[0], &probe, ck, true, &finish)?;
                 // (the card's rows overflowed single precision and the CPU
                 // calculated them: the passes after the march stay off it)
                 if crate::gpu::rows_overflowed() {
@@ -681,7 +681,7 @@ fn calculate_rows(
             // post passes run on the CPU, as after a march in double)
             if let Ok(flags) = crate::gpu::march_prepare(&p, &PostJob::default()) {
                 ck_tag(ck, "mixed");
-                let (gbuf, n_card, ..) = march_mixed(&p, threads, progress, wm, cancel, sink, &flags[0], &|| None, ck, false, &finish)?;
+                let (gbuf, n_card, ..) = march_mixed(sc, &p, threads, progress, wm, cancel, sink, &flags[0], &|| None, ck, false, &finish)?;
                 if n_card > 0 || ck.is_some_and(|s| s.done_count() == h) {
                     p.gpu_double |= double_after;
                     return finish_calculation(sc, p, gbuf, post, threads, progress, stage, cancel);
@@ -696,7 +696,7 @@ fn calculate_rows(
             // they run on the whole picture)
             let with_post = s.value("rows").as_deref() == Some(card_tag.as_str());
             let none = PostJob::default();
-            if let Some(gbuf) = march_card_rest(&p, if with_post { &job } else { &none }, h, progress, wm, cancel, sink, Some(s), true)? {
+            if let Some(gbuf) = march_card_rest(sc, threads, &p, if with_post { &job } else { &none }, h, progress, wm, cancel, sink, Some(s), true)? {
                 let mut gbuf = gbuf;
                 if with_post {
                     p.gpu_post = Some(job);
@@ -728,7 +728,7 @@ fn calculate_rows(
                 })
             } else {
                 // all the cards of the computer, taking bands of the rows
-                march_card_rest(&p, &job, h, progress, wm, cancel, sink, ck, false)?
+                march_card_rest(sc, threads, &p, &job, h, progress, wm, cancel, sink, ck, false)?
             };
             if let Some(gbuf) = gpu {
                 p.gpu_post = Some(job);
@@ -1121,16 +1121,76 @@ fn probe_limit() -> f64 {
     std::env::var("MB3D_PROBE_LIMIT").ok().and_then(|v| v.parse().ok()).unwrap_or(PROBE_LIMIT)
 }
 
-/// The probe's decisions by scene ([`crate::gpu::scene_key`]).
+/// The probe's decisions by card and scene ([`probe_key`]): double, mixed,
+/// and the difference it found in single precision (None: no result).
 #[cfg(feature = "gpu")]
-static PROBED: std::sync::Mutex<Vec<(u64, bool, bool)>> = std::sync::Mutex::new(Vec::new());
+#[allow(clippy::type_complexity)]
+static PROBED: std::sync::Mutex<Vec<((usize, u64), bool, bool, Option<f64>)>> = std::sync::Mutex::new(Vec::new());
+
+/// The CPU's pixels of the last probe, by its scene: the further cards
+/// compare theirs with the same ones.
+#[cfg(feature = "gpu")]
+#[allow(clippy::type_complexity)]
+static PROBE_CPU: std::sync::Mutex<Option<(u64, std::sync::Arc<Vec<std::sync::OnceLock<SiLight>>>)>> = std::sync::Mutex::new(None);
+
+/// What the probe's decision depends on: the scene as the card marches it
+/// and its lighting.
+#[cfg(feature = "gpu")]
+fn probe_key(sc: &Scene, p: &CalcParams) -> Option<u64> {
+    use std::hash::{Hash, Hasher};
+    let key = crate::gpu::scene_key(p)?;
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    (key, format!("{:?}", effective_lighting(sc))).hash(&mut h);
+    Some(h.finish())
+}
+
+/// How much coarser than the first card a further one may be beside it
+/// (the difference of the probe's results, a share of full scale).
+#[cfg(feature = "gpu")]
+const CARDS_APART: f64 = 0.0025;
+
+/// Whether the further card of this thread stays out of a scene the first
+/// card calculates in single precision: the cards round differently (the
+/// same shader on an RTX 2060 gave *MengerTrees* rougher normals than on
+/// an RTX 5060 Ti), so each one has its own probe ([`double_probe`]); the
+/// rows of a coarse one showed as bands in the picture.  `stop` ends the
+/// probe: the picture does not wait for it.
+#[cfg(feature = "gpu")]
+fn further_card_coarse(sc: &Scene, p: &CalcParams, threads: usize, stop: &(dyn Fn() -> bool + Sync)) -> bool {
+    // a probe's result: None when there was none (the scene is too slow)
+    let found = |card: usize| {
+        let key = (card, probe_key(sc, p)?);
+        PROBED.locked().iter().find(|(k, ..)| *k == key).map(|e| e.3)
+    };
+    // (the first card's had no result: this one's would have none either
+    // and only hold it up, seconds in *Oxnot - Shells*; it joins as it is)
+    if found(0) == Some(None) {
+        return false;
+    }
+    // (no rows left for it, or Stop: no verdict, and no rows either)
+    let Some(d) = probe_verdict(sc, p, threads, false, stop) else { return true };
+    // beside the first card it must also come close to that one: 1.48 % off
+    // next to 0.02 % passes the probe's limit, but the bands show
+    let apart = match (found(0).flatten(), found(crate::gpu::this_card()).flatten()) {
+        (Some(a), Some(b)) => b - a > CARDS_APART,
+        _ => false,
+    };
+    let coarse = !p.gpu_double && (d || apart);
+    if coarse {
+        crate::gpu::mark_coarse(p);
+    }
+    if std::env::var_os("MB3D_CARDS_DEBUG").is_some() {
+        crate::elog!("card {}: {}", crate::gpu::this_card() + 1, if coarse { "too coarse for this scene in single precision, left out" } else { "precise enough" });
+    }
+    coarse
+}
 
 /// Whether the card calculates the scene in double precision although its
 /// zoom allows single: some scenes' fine detail (not deep zooms, mostly
 /// the roughness of smoothed normals) comes out clearly different in
 /// single precision.  A probe marches a sample of pixels on the CPU and
 /// the card (single precision) and compares their colours; its decision
-/// is kept for the scene (its shader, view and lighting).  The probe needs
+/// is kept for the card and the scene (its shader, view and lighting).  The probe needs
 /// the card's single precision march: `compile` waits for it, otherwise
 /// (Auto's CPU start must not wait) there is no probe until it is
 /// compiled.
@@ -1139,18 +1199,19 @@ static PROBED: std::sync::Mutex<Vec<(u64, bool, bool)>> = std::sync::Mutex::new(
 /// MB3D_PROBE_DEBUG: prints the probe's result.
 #[cfg(feature = "gpu")]
 pub fn double_probe(sc: &Scene, p: &CalcParams, threads: usize, compile: bool) -> bool {
+    probe_verdict(sc, p, threads, compile, &|| false).unwrap_or(false)
+}
+
+/// [`double_probe`] that `stop` ends (None then, nothing is kept of it).
+#[cfg(feature = "gpu")]
+fn probe_verdict(sc: &Scene, p: &CalcParams, threads: usize, compile: bool, stop: &(dyn Fn() -> bool + Sync)) -> Option<bool> {
     if p.gpu_double || p.slice_2d != 0 || !crate::gpu::enabled() || std::env::var_os("MB3D_GPU_NOPROBE").is_some() || !crate::gpu::double_possible(p) || crate::gpu::unsupported(p).is_some() {
-        return p.gpu_double;
+        return Some(p.gpu_double);
     }
-    let Some(key) = crate::gpu::scene_key(p) else { return false };
-    let key = {
-        use std::hash::{Hash, Hasher};
-        let mut h = std::collections::hash_map::DefaultHasher::new();
-        (key, format!("{:?}", effective_lighting(sc))).hash(&mut h);
-        h.finish()
-    };
-    if let Some(&(_, d, _)) = PROBED.locked().iter().find(|(k, ..)| *k == key) {
-        return d;
+    let Some(key) = probe_key(sc, p) else { return Some(false) };
+    let key = (crate::gpu::this_card(), key);
+    if let Some(&(_, d, ..)) = PROBED.locked().iter().find(|(k, ..)| *k == key) {
+        return Some(d);
     }
     let ready = if compile {
         match crate::gpu::march_prepare(p, &PostJob::default()) {
@@ -1167,10 +1228,13 @@ pub fn double_probe(sc: &Scene, p: &CalcParams, threads: usize, compile: bool) -
         crate::gpu::march_compiled(p)
     };
     if !ready {
-        return false;
+        return Some(false);
     }
     let t = Instant::now();
-    let f = probe_single(sc, p, threads);
+    let f = probe_pixels(sc, p, threads, stop);
+    if f.is_none() && stop() {
+        return None;
+    }
     let limit = probe_limit();
     let d = f.is_some_and(|f| f.single > limit);
     // (the card's march finished on the CPU is close enough: `finish_row`)
@@ -1192,8 +1256,8 @@ pub fn double_probe(sc: &Scene, p: &CalcParams, threads: usize, compile: bool) -
     if list.len() >= 256 {
         list.remove(0);
     }
-    list.push((key, d, mixed));
-    d
+    list.push((key, d, mixed, f.map(|f| f.single)));
+    Some(d)
 }
 
 /// For a scene [`double_probe`] sent to double precision: whether the
@@ -1216,14 +1280,9 @@ fn mixed_ok(sc: &Scene, p: &CalcParams) -> bool {
     // (the key of the probe's parameters: in single precision)
     let mut ps = p.clone();
     ps.gpu_double = false;
-    let Some(key) = crate::gpu::scene_key(&ps) else { return false };
-    let key = {
-        use std::hash::{Hash, Hasher};
-        let mut h = std::collections::hash_map::DefaultHasher::new();
-        (key, format!("{:?}", effective_lighting(sc))).hash(&mut h);
-        h.finish()
-    };
-    PROBED.locked().iter().find(|(k, ..)| *k == key).is_some_and(|&(_, _, m)| m)
+    let Some(key) = probe_key(sc, &ps) else { return false };
+    let key = (crate::gpu::this_card(), key);
+    PROBED.locked().iter().find(|(k, ..)| *k == key).is_some_and(|&(_, _, m, _)| m)
 }
 
 /// The probe of [`double_probe`]: the mean difference of the colours of a
@@ -1237,6 +1296,12 @@ fn mixed_ok(sc: &Scene, p: &CalcParams) -> bool {
 /// CPU did too few pixels in its time.
 #[cfg(feature = "gpu")]
 pub fn probe_single(sc: &Scene, p: &CalcParams, threads: usize) -> Option<Probe> {
+    probe_pixels(sc, p, threads, &|| false)
+}
+
+/// [`probe_single`] that `stop` ends.
+#[cfg(feature = "gpu")]
+fn probe_pixels(sc: &Scene, p: &CalcParams, threads: usize, stop: &(dyn Fn() -> bool + Sync)) -> Option<Probe> {
     use std::sync::OnceLock;
     let [x0, y0, w, h] = p.rect.map(|v| v.max(0) as usize);
     if w == 0 || h == 0 {
@@ -1259,18 +1324,22 @@ pub fn probe_single(sc: &Scene, p: &CalcParams, threads: usize) -> Option<Probe>
     let step = [7919usize, 7907, 7901].into_iter().find(|s| ns % s != 0).unwrap_or(1) % ns;
     let step = step.max(1);
     let budget = std::time::Duration::from_millis(std::env::var("MB3D_PROBE_MS").ok().and_then(|v| v.parse().ok()).unwrap_or(PROBE_MS));
-    let cpu: Vec<OnceLock<SiLight>> = (0..ns).map(|_| OnceLock::new()).collect();
+    // (another card's probe of this scene did the CPU's pixels)
+    let key = probe_key(sc, p);
+    let had = PROBE_CPU.locked().as_ref().filter(|(k, v)| Some(*k) == key && v.len() == ns).map(|(_, v)| v.clone());
+    let cpu_threads = if had.is_some() { 0 } else { threads.max(1) };
+    let cpu = had.unwrap_or_else(|| std::sync::Arc::new((0..ns).map(|_| OnceLock::new()).collect()));
     let mut card: Vec<(usize, Vec<SiLight>)> = Vec::new();
     let next = AtomicUsize::new(0);
     let t = Instant::now();
     let card_ok = std::thread::scope(|s| {
-        for _ in 0..threads.max(1) {
+        for _ in 0..cpu_threads {
             s.spawn(|| {
                 // the probe does not count in the calculation's statistics
                 crate::calc::statistics_off(true);
                 loop {
                     let i = next.fetch_add(1, Ordering::Relaxed);
-                    if i >= ns || t.elapsed() > budget {
+                    if i >= ns || t.elapsed() > budget || stop() {
                         break;
                     }
                     let j = i * step % ns;
@@ -1283,8 +1352,11 @@ pub fn probe_single(sc: &Scene, p: &CalcParams, threads: usize) -> Option<Probe>
             });
         }
         let card_budget = std::time::Duration::from_millis(PROBE_CARD_MS);
-        crate::gpu::march_sample(p, sxy, sxy, &|| t.elapsed() > card_budget, &mut |y, r| card.push((y, r.to_vec()))).is_ok()
+        crate::gpu::march_sample(p, sxy, sxy, &|| t.elapsed() > card_budget || stop(), &mut |y, r| card.push((y, r.to_vec()))).is_ok()
     });
+    if let (Some(k), true) = (key, cpu_threads > 0 && !stop()) {
+        *PROBE_CPU.locked() = Some((k, cpu.clone()));
+    }
     if !card_ok {
         return None;
     }
@@ -1299,7 +1371,7 @@ pub fn probe_single(sc: &Scene, p: &CalcParams, threads: usize) -> Option<Probe>
     let off = |u: &[u8; 3], v: &[u8; 3]| u.iter().zip(v).map(|(&u, &v)| (u as f64 - v as f64).abs()).sum::<f64>() / (3.0 * 255.0);
     let mut n = [0usize; 6];
     let (mut total, mut diff) = (0usize, 0f64);
-    for (&(y, x), c) in samples.iter().zip(&cpu) {
+    for (&(y, x), c) in samples.iter().zip(cpu.iter()) {
         let (Some(b), Some(a)) = (c.get(), card.iter().find(|(yy, _)| *yy == y).and_then(|(_, r)| r.get(x / sxy))) else { continue };
         total += 1;
         diff += off(&colour(a, x, y), &colour(b, x, y));
@@ -1354,7 +1426,7 @@ pub fn probe_single(sc: &Scene, p: &CalcParams, threads: usize) -> Option<Probe>
         }
     });
     let mut diff_mixed = 0f64;
-    for ((&(y, x), c), f) in samples.iter().zip(&cpu).zip(&fin) {
+    for ((&(y, x), c), f) in samples.iter().zip(cpu.iter()).zip(&fin) {
         if let (Some(b), Some(f)) = (c.get(), f.get()) {
             diff_mixed += off(&colour(f, x, y), &colour(b, x, y));
         }
@@ -1505,6 +1577,7 @@ fn stopped_as_done(r: Result<(), String>, cancel: &(dyn Fn() -> bool + Sync)) ->
 /// (0: it never joined, or its rows were redone on the CPU).
 #[cfg(feature = "gpu")]
 fn march_mixed(
+    sc: &Scene,
     p: &CalcParams,
     threads: usize,
     progress: &(dyn Fn(usize, usize) + Sync),
@@ -1682,6 +1755,10 @@ fn march_mixed(
                     if !compiled_in_time(&flags, &left, cancel) {
                         return;
                     }
+                    // (rows finished on the CPU in double need no probe)
+                    if !finish.load(Ordering::SeqCst) && further_card_coarse(sc, cp, threads, &|| cancel() || !left()) {
+                        return;
+                    }
                     let claimed = Mutex::new(Vec::new());
                     let mine = AtomicUsize::new(0);
                     let r = board.keep_going(cancel, || {
@@ -1831,7 +1908,7 @@ fn march_mixed(
 /// march them.
 #[cfg(feature = "gpu")]
 #[allow(clippy::too_many_arguments)]
-fn march_card_rest(p: &CalcParams, post: &PostJob, h: usize, progress: &(dyn Fn(usize, usize) + Sync), wm: &RowWeights, cancel: &(dyn Fn() -> bool + Sync), sink: Option<RowSink>, ck: Option<&Store>, continued: bool) -> Result<Option<Vec<SiLight>>, String> {
+fn march_card_rest(sc: &Scene, threads: usize, p: &CalcParams, post: &PostJob, h: usize, progress: &(dyn Fn(usize, usize) + Sync), wm: &RowWeights, cancel: &(dyn Fn() -> bool + Sync), sink: Option<RowSink>, ck: Option<&Store>, continued: bool) -> Result<Option<Vec<SiLight>>, String> {
     use std::sync::Mutex;
     let w = p.rect[2].max(1) as usize;
     let (mut gbuf, _) = ck_rows(ck, w, h, sink);
@@ -1894,6 +1971,9 @@ fn march_card_rest(p: &CalcParams, post: &PostJob, h: usize, progress: &(dyn Fn(
                     // (once its pipelines are compiled)
                     let Ok(flags) = crate::gpu::march_prepare(p, post) else { return };
                     if !compiled_in_time(&flags, left, cancel) {
+                        return;
+                    }
+                    if further_card_coarse(sc, p, threads, &|| cancel() || !left()) {
                         return;
                     }
                     let claimed = Mutex::new(Vec::new());

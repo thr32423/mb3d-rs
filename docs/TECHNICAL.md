@@ -389,7 +389,14 @@ card is a worker of its own taking bands from the shared rows
 (`render::Board`: which rows are delivered, which have a second worker;
 once the free rows are gone, an idle card or CPU thread takes the rows a
 card took and has not delivered, the first result counts, and a card whose
-rows all came from others stops, or goes on with rows still open). Ray
+rows all came from others stops, or goes on with rows still open).
+Different cards round single precision differently, so each further card
+has the precision probe of its own before it takes rows (against the same
+CPU pixels as the first card's): one that is too coarse for the scene, or
+clearly coarser than the first card (`CARDS_APART`), is left out of it (`render::further_card_coarse`, `gpu::mark_coarse`). Until
+0.3.29 only the first card was probed, and the rows of a coarse second one
+made a picture differ from run to run (MengerTrees on an RTX 5060 Ti with
+an RTX 2060: up to 9 % of the pixels). Ray
 batches (`gpu::on_cards`) give each further card a slice sized by its
 measured rays per second; the first card takes back a slow card's
 unstarted rays and races its started ones. Animations render a frame per

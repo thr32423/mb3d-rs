@@ -98,14 +98,46 @@ pub fn on_card<R>(i: usize, f: impl FnOnce() -> R) -> R {
     f()
 }
 
+/// The card of [`cards`] this thread calculates on (see [`on_card`]).
+pub fn this_card() -> usize {
+    CARD.with(|c| c.get())
+}
+
+/// The scenes ([`scene_key`]) a further card is too coarse for in single
+/// precision (card, scene): see [`mark_coarse`].
+static COARSE: Mutex<Vec<(usize, u64)>> = Mutex::new(Vec::new());
+
+/// This thread's card is too coarse for `p` in single precision (the first
+/// card need not be: cards round differently); [`extra_cards`] leaves it
+/// out of the scene from now on.
+pub fn mark_coarse(p: &CalcParams) {
+    let Some(key) = scene_key(p) else { return };
+    let k = this_card();
+    let mut l = COARSE.locked();
+    if !l.contains(&(k, key)) {
+        if l.len() >= 256 {
+            l.remove(0);
+        }
+        l.push((k, key));
+    }
+}
+
 /// The cards besides the first that can take part in the calculation of
-/// `p` (not failed, and with doubles when it needs them).
+/// `p` (not failed, with doubles when it needs them, and not found too
+/// coarse for it).
 pub fn extra_cards(p: &CalcParams) -> Vec<usize> {
     if SOLO.with(|c| c.get()) {
         return Vec::new();
     }
     let n = cards().map(|c| c.len()).unwrap_or(0);
-    (1..n.min(64)).filter(|&i| FAILED.load(Ordering::SeqCst) & (1 << i) == 0 && on_card(i, || unsupported(p).is_none())).collect()
+    let mut l: Vec<usize> = (1..n.min(64)).filter(|&i| FAILED.load(Ordering::SeqCst) & (1 << i) == 0 && on_card(i, || unsupported(p).is_none())).collect();
+    if !l.is_empty() && !COARSE.locked().is_empty() {
+        if let Some(key) = scene_key(p) {
+            let c = COARSE.locked();
+            l.retain(|&k| !c.contains(&(k, key)));
+        }
+    }
+    l
 }
 
 /// The tasks per dispatch row of the reflection pass (`R_W` in the shader).

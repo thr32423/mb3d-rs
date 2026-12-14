@@ -25,6 +25,12 @@ pub struct Navigator {
     far: f64,
     /// `de_mul`: eases the distance after a move
     de_mul: f64,
+    /// how far in front of the camera lies what the finger holds
+    /// ([`Navigator::hold`])
+    depth: Option<f64>,
+    /// the distance at the camera when the zoom was last fitted to it, or
+    /// the finger came down
+    fitted: f64,
 }
 
 impl Navigator {
@@ -38,7 +44,7 @@ impl Navigator {
             Some(de) => ((nav.z_end - nav.z_start) / de).clamp(1.0, 10000.0),
             None => 50.0,
         };
-        Navigator { main: main.clone(), nav, far, de_mul: 1.0 }
+        Navigator { main: main.clone(), nav, far, de_mul: 1.0, depth: None, fitted: 0.0 }
     }
 
     /// The distance estimate at the camera (absolute units).
@@ -98,14 +104,86 @@ impl Navigator {
         m
     }
 
+    /// The picture's size (width, height).
+    pub fn size(&self) -> (i32, i32) {
+        (self.nav.width, self.nav.height)
+    }
+
+    /// What a drag holds: the surface point `p` (None: nothing known, the
+    /// distance estimate at the camera is taken for how far away it is).
+    /// [`Navigator::look`] and [`Navigator::slide`] then move the picture
+    /// so that this point stays under the finger.
+    pub fn hold(&mut self, p: Option<[f64; 3]>) {
+        self.depth = p.map(|p| self.seen(p)[2]).filter(|d| *d > 0.0);
+        self.fitted = self.distance();
+    }
+
+    /// A point as the camera sees it: how far to the right, down and in
+    /// front it lies.
+    fn seen(&self, p: [f64; 3]) -> [f64; 3] {
+        let u = unit_rows(&self.nav);
+        let mut v = [0.0; 3];
+        for (row, x) in u.iter().zip(v.iter_mut()) {
+            *x = (0..3).map(|k| (p[k] - self.nav.mid[k]) * row[k]).sum();
+        }
+        v
+    }
+
+    /// How much of the scene the picture's height covers at `depth`: MB3D's
+    /// rays start on a plane (a step width for every pixel) and spread
+    /// from there by the field of view.
+    fn height_at(&self, depth: f64) -> f64 {
+        let sc = &self.nav;
+        let fov = sc.fov_y.clamp(1.0, 120.0) * PID180;
+        sc.step_width() * sc.height as f64 + depth * 2.0 * (fov / 2.0).tan()
+    }
+
+    /// Turns the camera so that what the finger holds follows a drag of
+    /// `(dx, dy)` picture heights (right and down positive).
+    pub fn look(&mut self, dx: f64, dy: f64) {
+        let per_height = match self.depth {
+            // (a lens wider than that sees angles, not a plane; and no
+            // faster than half a turn for the whole height)
+            Some(d) if self.nav.fov_y <= 120.0 => (self.height_at(d) / d).min(std::f64::consts::PI) / PID180,
+            _ => self.nav.fov_y,
+        };
+        self.turn(-dy * per_height, dx * per_height, 0.0);
+    }
+
+    /// Turns the camera to the point `p` and flies half the way to it
+    /// (nothing lies between when `p` is what the picture shows there).
+    pub fn fly_to(&mut self, p: [f64; 3]) {
+        let v = self.seen(p);
+        if v[2] <= 0.0 {
+            return;
+        }
+        self.turn(0.0, -v[0].atan2(v[2]) / PID180, 0.0);
+        let v = self.seen(p);
+        self.turn(v[1].atan2(v[2]) / PID180, 0.0, 0.0);
+        let d = 0.5 * self.seen(p)[2];
+        let sc = &mut self.nav;
+        let u = unit_rows(sc);
+        for k in 0..3 {
+            sc.mid[k] += u[2][k] * d;
+        }
+        sc.z_start += u[2][2] * d;
+        sc.z_end += u[2][2] * d;
+        self.depth = None;
+        self.fit_zoom();
+    }
+
     /// Slides the camera sideways so that what is in front of it follows
     /// a drag of `(dx, dy)` picture heights (right and down positive), as
     /// the Navigator's right-button drag does.
     pub fn slide(&mut self, dx: f64, dy: f64) {
-        let de = self.distance();
+        let per_height = match self.depth {
+            Some(d) => self.height_at(d),
+            None => {
+                let fov = self.nav.fov_y.clamp(15.0, 120.0) * PID180;
+                self.distance() * 2.0 * (fov / 2.0).tan()
+            }
+        };
         let sc = &mut self.nav;
-        let fov = sc.fov_y.clamp(15.0, 120.0) * PID180;
-        let per_height = de * 2.0 * (fov / 2.0).tan();
         let u = unit_rows(sc);
         let zm0 = sc.mid[2];
         for k in 0..3 {
@@ -114,7 +192,13 @@ impl Navigator {
         let dz = sc.mid[2] - zm0;
         sc.z_start += dz;
         sc.z_end += dz;
-        self.fit_zoom();
+        // (a new zoom would pull the picture away from under the finger:
+        // only when the surface comes much nearer)
+        let de = self.distance();
+        if self.depth.is_none() || de < self.fitted * 0.5 {
+            self.fit_zoom();
+            self.fitted = de;
+        }
     }
 
     /// Flies forward (backward for a negative `percent`) by that share of
@@ -164,7 +248,10 @@ impl Navigator {
         }
         let dz = sc.mid[2] - zm0;
         sc.z_end += dz;
+        // (what the finger holds is that much nearer now)
+        self.depth = self.depth.map(|x| x - d).filter(|x| *x > 0.0);
         self.fit_zoom();
+        self.fitted = self.distance();
     }
 
     /// The scene to calculate while the camera moves: `width` × `height`,
@@ -296,6 +383,54 @@ mod tests {
         let along: f64 = (0..3).map(|k| d[k] * fwd[k]).sum();
         let all: f64 = d.iter().map(|x| x * x).sum::<f64>().sqrt();
         assert!(all > 0.0 && along.abs() < all * 1e-9, "moved {all}, of that forward {along}");
+    }
+
+    /// Where (in pixels) a picture shows the point `p`, looked for on every
+    /// second pixel.
+    fn shown_at(f: &crate::api::Fractal, p: [f64; 3]) -> (f64, f64) {
+        let (w, h) = f.size();
+        let mut best = (f64::MAX, 0, 0);
+        for y in (0..h).step_by(2) {
+            for x in (0..w).step_by(2) {
+                if let Some((q, _)) = f.pick(x, y) {
+                    let d: f64 = (0..3).map(|k| (q[k] - p[k]).powi(2)).sum();
+                    if d < best.0 {
+                        best = (d, x, y);
+                    }
+                }
+            }
+        }
+        (best.1 as f64, best.2 as f64)
+    }
+
+    /// What the finger touches stays under it, and a double tap brings the
+    /// place to the middle (both fell short: a look moved the picture a
+    /// quarter of the way).
+    #[test]
+    fn the_picture_follows_the_finger() {
+        for name in ["Integer Power", "Amazing Box"] {
+            let mut f = crate::api::Fractal::preset(name).unwrap();
+            f.resize(120, 120);
+            let start = f.flight().preview(120, 120);
+            let (x, y) = (74usize, 50usize);
+            let p = start.pick(x, y).expect("the object is there").0;
+            let (fx, fy) = ((x as f64 + 0.5) / 120.0, (y as f64 + 0.5) / 120.0);
+            let check = |what: &str, g: &dyn Fn(&mut crate::api::Flight), to: (f64, f64)| {
+                let mut n = f.flight();
+                g(&mut n);
+                let at = shown_at(&n.preview(120, 120), p);
+                assert!((at.0 - to.0).abs() <= 3.0 && (at.1 - to.1).abs() <= 3.0, "{name}, {what}: at {at:?}, not {to:?}");
+            };
+            let to = (x as f64 + 12.0, y as f64 + 6.0);
+            check("look", &|n| { n.touch(fx, fy); n.look(0.1, 0.05) }, to);
+            check("slide", &|n| { n.touch(fx, fy); (0..10).for_each(|_| n.slide(0.01, 0.005)) }, to);
+            check("double tap", &|n| assert!(n.fly_to(fx, fy)), (60.0, 60.0));
+            // (a turn clockwise: what is right of the middle goes down)
+            let r = start.pick(90, 60).unwrap().0;
+            let mut n = f.flight();
+            n.turn(0.0, 0.0, 15.0);
+            assert!(shown_at(&n.preview(120, 120), r).1 > 63.0, "{name}: a positive roll is clockwise");
+        }
     }
 
     #[test]

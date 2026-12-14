@@ -59,6 +59,16 @@ enum FormulaHelp {
         return cache[formula]?[key.lowercased()]
     }
 
+    private static var wholes: [String: Set<String>] = [:]
+
+    /// The setting takes whole numbers only (a power, a switch 0/1).
+    static func isWhole(_ formula: String, _ key: String) -> Bool {
+        if wholes[formula] == nil {
+            wholes[formula] = Set(Engine.wholeSettings(formula).map { $0.lowercased() })
+        }
+        return wholes[formula]?.contains(key.lowercased()) ?? false
+    }
+
     /// The formula's own value of a setting.
     static func defaultValue(_ formula: String, _ key: String) -> Double? {
         Engine.formulaSettings(formula).first { $0.key.lowercased() == key.lowercased() }.flatMap { Double($0.value) }
@@ -76,8 +86,10 @@ struct ValueScale: Equatable {
     /// a nudge of − / +: about a two-hundredth of the stretch, a round
     /// number
     var step: Double
+    /// whole numbers only (the engine would round the others back)
+    var whole = false
 
-    init(value: Double, def: Double?, usual: UsualRange?) {
+    init(value: Double, def: Double?, usual: UsualRange?, whole: Bool = false) {
         var points = [Double]()
         if let def { points.append(def) }
         if let usual { points += [usual.lo, usual.hi] }
@@ -99,7 +111,8 @@ struct ValueScale: Equatable {
         hi = mx + p
         self.usual = usual.map { $0.lo...$0.hi }
         self.def = def
-        step = ValueScale.round((hi - lo) / 200)
+        self.whole = whole
+        step = whole ? 1 : ValueScale.round((hi - lo) / 200)
     }
 
     var span: Double { hi - lo }
@@ -119,6 +132,7 @@ struct ValueScale: Equatable {
 
     /// In steps of the small step, without a binary tail.
     func tidy(_ v: Double) -> Double {
+        if whole { return v.rounded() }
         let q = step / 10
         return Double(String(format: "%.10g", (v / q).rounded() * q)) ?? v
     }
@@ -166,7 +180,8 @@ extension Studio {
 
     func scale(for t: ValueTarget, value: Double) -> ValueScale {
         ValueScale(value: value, def: FormulaHelp.defaultValue(t.formula, t.key),
-                   usual: ValueRanges.shared.usual(t.formula, t.key))
+                   usual: ValueRanges.shared.usual(t.formula, t.key),
+                   whole: FormulaHelp.isWhole(t.formula, t.key))
     }
 
     /// "Formula 2 · Amazing Box"
@@ -244,7 +259,7 @@ struct FormulaValueRow: View {
                 .accessibilityHint("Types the number")
                 .popover(isPresented: $typing) {
                     NumberPad(title: Text(verbatim: target.key), value: value.wrappedValue) { v in
-                        value.wrappedValue = v
+                        value.wrappedValue = scale.whole ? v.rounded() : v
                         studio.commit()
                     }
                     .presentationCompactAdaptation(.popover)
@@ -304,6 +319,9 @@ struct FormulaValueRow: View {
             }
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
+            // (small to large from left to right in every language, as the
+            // finger moves it)
+            .environment(\.layoutDirection, .leftToRight)
         }
         .padding(.vertical, 4)
         .onChange(of: scale, initial: true) { _, s in kept = s }
@@ -322,7 +340,6 @@ struct ValueSlider: View {
     let holding: (Bool) -> Void
 
     @Environment(Studio.self) private var studio: Studio?
-    @State private var held = false
 
     var body: some View {
         GeometryReader { geo in
@@ -342,33 +359,96 @@ struct ValueSlider: View {
                     .frame(width: 26, height: 26).offset(x: x(value) - 13)
             }
             .frame(maxHeight: .infinity)
-            .contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 0).onChanged { g in
-                if !held {
-                    held = true
-                    holding(true)
-                }
-                let v = scale.value(at: (g.location.x - 12) / max(w - 24, 1))
-                if v != value {
-                    value = v
-                    studio?.previewSettings()
-                }
-                studio?.adjusting = Studio.Adjusting(title: LocalizedStringKey(stringLiteral: title),
-                                                     value: ValueScale.text(value), fraction: scale.fraction(value))
-            }.onEnded { _ in
-                held = false
-                studio?.adjusting = nil
-                holding(false)
-            })
+            .overlay(SidewaysDrag(
+                began: { holding(true) },
+                moved: { px in
+                    let v = scale.value(at: Double((px - 12) / max(w - 24, 1)))
+                    if v != value {
+                        value = v
+                        studio?.previewSettings()
+                    }
+                    studio?.adjusting = Studio.Adjusting(title: LocalizedStringKey(stringLiteral: title),
+                                                         value: ValueScale.text(value), fraction: scale.fraction(value))
+                },
+                ended: {
+                    studio?.adjusting = nil
+                    holding(false)
+                }))
         }
         .frame(height: 34)
         .accessibilityElement()
         .accessibilityLabel(Text(verbatim: title))
         .accessibilityValue(ValueScale.text(value))
+        .accessibilityIdentifier("value-slider")
         .accessibilityAdjustableAction { direction in
-            let step = scale.span / 50
+            let step = max(scale.span / 50, scale.step)
             value = scale.tidy(value + (direction == .increment ? step : -step))
             holding(false)
+        }
+    }
+}
+
+/// A finger moving sideways, or a tap, with its place from the left: an up
+/// and down one is left to the list under it, which scrolls (with SwiftUI's
+/// own drag a finger that only scrolled changed the value, and the drag's
+/// end was never told when the list took the finger over).
+struct SidewaysDrag: UIViewRepresentable {
+    let began: () -> Void
+    let moved: (CGFloat) -> Void
+    /// the finger lifted, or the drag was taken away
+    let ended: () -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.backgroundColor = .clear
+        let c = context.coordinator
+        let pan = UIPanGestureRecognizer(target: c, action: #selector(Coordinator.pan(_:)))
+        pan.maximumNumberOfTouches = 1
+        pan.delegate = c
+        view.addGestureRecognizer(pan)
+        view.addGestureRecognizer(UITapGestureRecognizer(target: c, action: #selector(Coordinator.tap(_:))))
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) {
+        context.coordinator.drag = self
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var drag: SidewaysDrag
+
+        init(_ drag: SidewaysDrag) {
+            self.drag = drag
+        }
+
+        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            guard let pan = g as? UIPanGestureRecognizer else { return true }
+            let t = pan.translation(in: pan.view)
+            return abs(t.x) > abs(t.y)
+        }
+
+        @objc func pan(_ g: UIPanGestureRecognizer) {
+            switch g.state {
+            case .began:
+                drag.began()
+                drag.moved(g.location(in: g.view).x)
+            case .changed:
+                drag.moved(g.location(in: g.view).x)
+            case .ended, .cancelled, .failed:
+                drag.ended()
+            default:
+                break
+            }
+        }
+
+        @objc func tap(_ g: UITapGestureRecognizer) {
+            guard g.state == .ended else { return }
+            drag.began()
+            drag.moved(g.location(in: g.view).x)
+            drag.ended()
         }
     }
 }
@@ -409,6 +489,7 @@ struct NumberPad: View {
                     }
                 }
             }
+            .environment(\.layoutDirection, .leftToRight)
             HStack {
                 Button("Cancel", role: .cancel) { dismiss() }
                     .buttonStyle(.bordered).frame(maxWidth: .infinity)
@@ -463,7 +544,12 @@ struct ValueBar: View {
     @State private var frozen: ValueScale?
     @State private var kept: ValueScale?
     @State private var lastX: CGFloat?
+    /// the value under the finger before rounding (rounded at every move, a
+    /// slow fine drag went too far or not far enough)
+    @State private var exact: Double?
     @State private var fine = false
+    /// the buttons get a line of their own on an iPhone
+    @Environment(\.horizontalSizeClass) private var sizeClass
     /// counts the default passed (a tap one feels)
     @State private var crossed = 0
 
@@ -474,7 +560,7 @@ struct ValueBar: View {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(verbatim: studio.place(of: target)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                    Text(verbatim: target.key).font(.headline)
+                    Text(verbatim: target.key).font(.headline).lineLimit(1)
                 }
                 Text(ValueScale.text(value.wrappedValue)).font(.title.weight(.semibold).monospacedDigit())
                     .frame(minWidth: 90, alignment: .leading)
@@ -483,28 +569,16 @@ struct ValueBar: View {
                         .background(Color.orange, in: Capsule()).foregroundStyle(.black)
                 }
                 Spacer(minLength: 0)
-                Group {
-                    Button { nudge(value, -scale.step, scale) } label: { Image(systemName: "chevron.left").frame(width: 24, height: 24) }
-                        .buttonRepeatBehavior(.enabled)
-                        .accessibilityLabel("Less")
-                    Button { nudge(value, scale.step, scale) } label: { Image(systemName: "chevron.right").frame(width: 24, height: 24) }
-                        .buttonRepeatBehavior(.enabled)
-                        .accessibilityLabel("More")
-                    if let def = scale.def {
-                        Button("Default") {
-                            value.wrappedValue = def
-                            studio.commit()
-                        }
-                        .disabled(def == value.wrappedValue)
-                    }
-                }
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
-                Button("Done", action: close)
+                if sizeClass != .compact { buttons(value, scale) }
+                Button(action: close) { Text("Done").lineLimit(1).fixedSize() }
                     .buttonStyle(.borderedProminent)
                     .buttonBorderShape(.capsule)
             }
+            if sizeClass == .compact {
+                HStack(spacing: 10) { buttons(value, scale) }
+            }
             Ruler(scale: scale, value: value.wrappedValue)
+                .environment(\.layoutDirection, .leftToRight)
                 .frame(height: 58)
                 .contentShape(Rectangle())
                 .gesture(drag(value, scale))
@@ -524,6 +598,32 @@ struct ValueBar: View {
         .task { ValueRanges.shared.load() }
     }
 
+    /// A step down, a step up, the default.
+    private func buttons(_ value: Binding<Double>, _ scale: ValueScale) -> some View {
+        Group {
+            HStack(spacing: 10) {
+                Button { nudge(value, -scale.step, scale) } label: { Image(systemName: "minus").frame(width: 24, height: 24) }
+                    .buttonRepeatBehavior(.enabled)
+                    .accessibilityLabel("Less")
+                Button { nudge(value, scale.step, scale) } label: { Image(systemName: "plus").frame(width: 24, height: 24) }
+                    .buttonRepeatBehavior(.enabled)
+                    .accessibilityLabel("More")
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            if let def = scale.def {
+                Button {
+                    value.wrappedValue = def
+                    studio.commit()
+                } label: {
+                    Text("Default").lineLimit(1).fixedSize()
+                }
+                .disabled(def == value.wrappedValue)
+            }
+        }
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.capsule)
+    }
+
     private func nudge(_ value: Binding<Double>, _ d: Double, _ scale: ValueScale) {
         value.wrappedValue = scale.tidy(value.wrappedValue + d)
         studio.commitSoon()
@@ -541,9 +641,10 @@ struct ValueBar: View {
                 // the bar's width is the scale's stretch
                 let width = max(Ruler.width, 1)
                 let old = value.wrappedValue
-                var v = old + Double(x - lastX) / Double(width) * s.span * (fine ? 0.1 : 1)
+                var v = (exact ?? old) + Double(x - lastX) / Double(width) * s.span * (fine ? 0.1 : 1)
                 v = min(max(v, s.lo), s.hi)
-                v = fine ? Double(String(format: "%.10g", (v / (s.step / 10)).rounded() * (s.step / 10))) ?? v : s.tidy(v)
+                exact = v
+                v = fine && !s.whole ? Double(String(format: "%.10g", (v / (s.step / 10)).rounded() * (s.step / 10))) ?? v : s.tidy(v)
                 if v != old {
                     value.wrappedValue = v
                     if let d = s.def, (old - d) * (v - d) < 0 || v == d { crossed += 1 }
@@ -552,6 +653,7 @@ struct ValueBar: View {
             }
             .onEnded { _ in
                 lastX = nil
+                exact = nil
                 fine = false
                 frozen = nil
                 studio.commit()
@@ -577,9 +679,11 @@ struct Ruler: View {
             }
             let major = ValueScale.round(scale.span / 6, nice: true)
             let minor = major / 5
-            var t = (scale.lo / minor).rounded(.up) * minor
-            while t <= scale.hi {
-                let isMajor = abs((t / major).rounded() * major - t) < minor / 2
+            // (counted in ticks: adding them up left 0 as -0.0000000000000001)
+            var n = (scale.lo / minor).rounded(.up)
+            while n * minor <= scale.hi {
+                let t = n * minor
+                let isMajor = n.truncatingRemainder(dividingBy: 5) == 0
                 let px = x(t)
                 ctx.fill(Path(CGRect(x: px - 0.5, y: isMajor ? 4 : 14, width: 1, height: isMajor ? 30 : 14)),
                          with: .color(.secondary))
@@ -587,7 +691,7 @@ struct Ruler: View {
                     ctx.draw(Text(verbatim: ValueScale.text(Double(String(format: "%.10g", t)) ?? t))
                         .font(.caption2).foregroundColor(.secondary), at: CGPoint(x: px, y: 48))
                 }
-                t += minor
+                n += 1
             }
             if let d = scale.def {
                 ctx.fill(Path(roundedRect: CGRect(x: x(d) - 1.5, y: -2, width: 3, height: 42), cornerRadius: 1.5), with: .color(.green))
@@ -657,7 +761,8 @@ struct ValueStrip: View {
         let current = studio.valueBinding(target).wrappedValue
         let mid = centre ?? current
         let scale = studio.scale(for: target, value: mid)
-        let steps = [scale.span / 40, scale.span / 16, scale.span / 6].map { ValueScale.round($0, nice: true) }
+        let steps: [Double] = scale.whole ? [1, 2, 3]
+            : [scale.span / 40, scale.span / 16, scale.span / 6].map { ValueScale.round($0, nice: true) }
         let d = steps[min(stepSize, 2)]
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
@@ -736,6 +841,8 @@ struct PinnedValue: View {
     @State private var frozen: ValueScale?
     @State private var kept: ValueScale?
     @State private var lastX: CGFloat?
+    /// the value under the finger before rounding
+    @State private var exact: Double?
 
     var body: some View {
         let value = studio.valueBinding(target)
@@ -747,6 +854,7 @@ struct PinnedValue: View {
                 Text(ValueScale.text(value.wrappedValue)).font(.title3.weight(.semibold).monospacedDigit())
             }
             ProgressView(value: scale.fraction(value.wrappedValue))
+                .environment(\.layoutDirection, .leftToRight)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
@@ -762,13 +870,16 @@ struct PinnedValue: View {
             defer { lastX = g.location.x }
             guard let lastX else { return }
             // the whole stretch in about 300 points
-            let v = s.tidy(min(max(value.wrappedValue + Double(g.location.x - lastX) / 300.0 * s.span, s.lo), s.hi))
+            let now = min(max((exact ?? value.wrappedValue) + Double(g.location.x - lastX) / 300.0 * s.span, s.lo), s.hi)
+            exact = now
+            let v = s.tidy(now)
             if v != value.wrappedValue {
                 value.wrappedValue = v
                 studio.previewSettings()
             }
         }.onEnded { _ in
             lastX = nil
+            exact = nil
             frozen = nil
             studio.commit()
         })

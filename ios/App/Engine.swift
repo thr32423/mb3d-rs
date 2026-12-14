@@ -155,6 +155,13 @@ enum Engine {
         return String(cString: t).split(separator: "\n").map(String.init)
     }
 
+    /// The names of a formula's settings that take whole numbers only.
+    static func wholeSettings(_ name: String) -> [String] {
+        guard let t = name.withCString({ mb3d_formula_whole_settings($0) }) else { return [] }
+        defer { mb3d_string_free(t) }
+        return String(cString: t).split(separator: "\n").map(String.init)
+    }
+
     /// A formula's settings with their default values, in their order.
     static func formulaSettings(_ name: String) -> [(key: String, value: String)] {
         guard let t = name.withCString({ mb3d_formula_settings($0) }) else { return [] }
@@ -494,6 +501,23 @@ final class Navigator {
     /// A drag of (dx, dy) picture heights.
     func slide(dx: Double, dy: Double) {
         mb3d_navigator_slide(ptr, dx, dy)
+    }
+
+    /// A finger came down at (x, y) of the picture (0 to 1): look and slide
+    /// keep what is there under it.
+    func touch(x: Double, y: Double) {
+        mb3d_navigator_touch(ptr, x, y)
+    }
+
+    /// Looks around by a drag of (dx, dy) picture heights.
+    func look(dx: Double, dy: Double) {
+        mb3d_navigator_look(ptr, dx, dy)
+    }
+
+    /// Turns to what is at (x, y) of the picture (0 to 1) and flies half the
+    /// way to it; false on the background (nothing moves).
+    func flyTo(x: Double, y: Double) -> Bool {
+        mb3d_navigator_fly_to(ptr, x, y) == 0
     }
 
     /// Percent of the distance to the surface, negative backward.

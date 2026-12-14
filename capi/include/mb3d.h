@@ -137,6 +137,14 @@ void mb3d_navigator_free(mb3d_navigator *nav);
 void mb3d_navigator_turn(mb3d_navigator *nav, double pitch, double yaw, double roll);
 /* Slides sideways by a drag of (dx, dy) picture heights. */
 void mb3d_navigator_slide(mb3d_navigator *nav, double dx, double dy);
+/* A finger comes down at (x, y) of the picture, 0 to 1 from its left top
+ * corner: look and slide keep what is there under it. */
+void mb3d_navigator_touch(mb3d_navigator *nav, double x, double y);
+/* Looks around by a drag of (dx, dy) picture heights. */
+void mb3d_navigator_look(mb3d_navigator *nav, double dx, double dy);
+/* Turns to what is at (x, y) of the picture (0 to 1) and flies half the way
+ * to it: 0, or -1 on the background (nothing moves). */
+int mb3d_navigator_fly_to(mb3d_navigator *nav, double x, double y);
 /* Flies forward (backward when negative) by that percentage of the
  * distance to the surface (at most 90). */
 void mb3d_navigator_fly(mb3d_navigator *nav, double percent);
@@ -178,6 +186,9 @@ char *mb3d_formula_value_ranges(const char *folder);
 /* A formula's settings with their defaults as `key = value` lines of a
  * [formula] section; free with mb3d_string_free. */
 char *mb3d_formula_settings(const char *name);
+/* The names of those that take whole numbers only, one a line; free with
+ * mb3d_string_free. */
+char *mb3d_formula_whole_settings(const char *name);
 /* Writes the scene as a Mandelbulb3D parameter file (.m3p); 0 or -1. */
 int mb3d_scene_save_m3p(const mb3d_scene *scene, const char *path);
 /* The parameters as Mandelbulb3D text (Mandelbulb3Dv18{...}) for the

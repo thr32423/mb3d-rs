@@ -398,12 +398,15 @@ final class Studio {
     }
 
     func undo() {
+        // (a change still waiting is the step taken back)
+        if pending != nil { commit() }
         guard let t = history.popLast(), let scene else { return }
         future.append(scene.text)
         restore(t)
     }
 
     func redo() {
+        if pending != nil { commit() }
         guard let t = future.popLast(), let scene else { return }
         history.append(scene.text)
         restore(t)
@@ -493,7 +496,8 @@ final class Studio {
         guard scene != nil else { return }
         do {
             let s = try FractalScene(text: doc.text)
-            remember()
+            // (nothing changed: no step that Undo would seem to ignore)
+            if s.text != scene?.text { remember() }
             take(s)
             render()
         } catch {
@@ -1133,41 +1137,69 @@ final class Studio {
 
     // MARK: the camera
 
+    /// Where the picture lies in a view `size` big (fitted into it).
+    func pictureFrame(in size: CGSize) -> CGRect {
+        guard let (w, h) = scene?.size, w > 0, h > 0 else { return CGRect(origin: .zero, size: size) }
+        let k = min(size.width / Double(w), size.height / Double(h))
+        let s = CGSize(width: Double(w) * k, height: Double(h) * k)
+        return CGRect(x: (size.width - s.width) / 2, y: (size.height - s.height) / 2, width: s.width, height: s.height)
+    }
+
+    /// The first finger of a gesture: a change of the settings still
+    /// waiting is taken over first (it would bring the old view back).
+    func gestureBegan() {
+        if pending != nil { commit() }
+    }
+
+    /// Fingers hold the picture at `point` of a view `size` big: what is
+    /// there stays under them.
+    func touch(_ point: CGPoint, in size: CGSize) {
+        let f = pictureFrame(in: size)
+        guard let navigator, f.width > 0, f.height > 0 else { return }
+        navigator.touch(x: (point.x - f.minX) / f.width, y: (point.y - f.minY) / f.height)
+    }
+
     /// A one-finger drag of (dx, dy) points on a picture `height` points
-    /// high: the camera looks around (as the desktop Navigator's drag).
+    /// high: the camera looks around.
     func look(dx: Double, dy: Double, height: Double) {
         guard let navigator, height > 0 else { return }
-        let k = navigator.fov / height
-        navigator.turn(pitch: -dy * k, yaw: dx * k, roll: 0)
+        navigator.look(dx: dx / height, dy: dy / height)
         moved()
     }
 
-    /// A two-finger drag of (dx, dy) points: the camera slides.
+    /// A two-finger drag of (dx, dy) points on a picture `height` points
+    /// high: the camera slides.
     func slide(dx: Double, dy: Double, height: Double) {
         guard let navigator, height > 0 else { return }
         navigator.slide(dx: dx / height, dy: dy / height)
         moved()
     }
 
-    /// A pinch by `scale` (since the last call): forward when spreading.
-    func pinch(scale: Double) {
-        guard let navigator, scale > 0 else { return }
+    /// A pinch by `scale` (since the last one taken): forward when
+    /// spreading. False for one too small to take yet.
+    @discardableResult
+    func pinch(scale: Double) -> Bool {
+        guard let navigator, scale > 0 else { return false }
         let percent = max(-90, min(90, log(scale) * 120))
-        if abs(percent) < 0.05 { return }
+        // (the engine's smallest step)
+        if abs(percent) < 0.1 { return false }
         navigator.fly(percent: percent)
         moved()
+        return true
     }
 
     /// A two-finger twist by `radians` (since the last call), clockwise
-    /// positive: the camera rolls with it.
+    /// positive: the picture turns with the fingers.
     func twist(radians: Double) {
         guard let navigator else { return }
-        navigator.turn(pitch: 0, yaw: 0, roll: -radians * 180 / .pi)
+        navigator.turn(pitch: 0, yaw: 0, roll: radians * 180 / .pi)
         moved()
     }
 
     /// The fingers left the picture: the full picture of the view.
     func gestureEnded() {
+        // (fingers that moved nothing: the picture stays)
+        guard moving else { return }
         moving = false
         guard let navigator, let scene else { return }
         let (w, h) = scene.size
@@ -1184,15 +1216,18 @@ final class Studio {
     /// A double tap at `point` of a view `size` big: the camera turns to
     /// what is there and flies half the way to it.
     func flyTo(_ point: CGPoint, in size: CGSize) {
+        if pending != nil { commit() }
         guard let navigator, let scene else { return }
         let (w, h) = scene.size
-        let k = min(size.width / Double(w), size.height / Double(h))
-        guard k > 0 else { return }
+        let f = pictureFrame(in: size)
+        guard f.width > 0, f.height > 0 else { return }
         remember()
-        // (as a drag that brings the point to the middle)
-        let d = navigator.fov / (Double(h) * k)
-        navigator.turn(pitch: (point.y - size.height / 2) * d, yaw: -(point.x - size.width / 2) * d, roll: 0)
-        navigator.fly(percent: 50)
+        if !navigator.flyTo(x: (point.x - f.minX) / f.width, y: (point.y - f.minY) / f.height) {
+            // the background: that way, half the distance to the surface
+            let d = navigator.fov / f.height
+            navigator.turn(pitch: (point.y - f.midY) * d, yaw: -(point.x - f.midX) * d, roll: 0)
+            navigator.fly(percent: 50)
+        }
         axes = navigator.axes
         if let s = try? navigator.scene(quick: false, width: w, height: h) {
             self.scene = s
@@ -1213,6 +1248,9 @@ final class Studio {
         if !moving { remember() }
         moving = true
         previewing = false
+        // (a finger held still and then dragged: the picture moves, not the
+        // one from before)
+        comparing = false
         if let navigator { axes = navigator.axes }
         dirty = true
         if job == nil || !jobQuick {

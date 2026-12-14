@@ -892,6 +892,8 @@ struct NumberField: View {
             }
             .buttonStyle(.bordered)
             .buttonBorderShape(.circle)
+            // (a drag to the right is more, in every language)
+            .environment(\.layoutDirection, .leftToRight)
         }
     }
 

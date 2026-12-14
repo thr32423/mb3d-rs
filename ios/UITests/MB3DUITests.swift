@@ -67,13 +67,6 @@ final class MB3DUITests: XCTestCase {
         _ = done.waitForExistence(timeout: timeout)
     }
 
-    /// A number's row (the row reads "title, value"; the pill is at its
-    /// right end).
-    private func number(_ title: String) -> XCUIElement {
-        app.descendants(matching: .any).matching(identifier: "number")
-            .matching(NSPredicate(format: "label BEGINSWITH %@", title + ",")).firstMatch
-    }
-
     private func scrollTo(_ e: XCUIElement, in list: XCUIElement, tries: Int = 8) {
         var n = 0
         while !(e.exists && e.isHittable) && n < tries {
@@ -84,34 +77,53 @@ final class MB3DUITests: XCTestCase {
 
     // MARK: the tests
 
-    /// A number dragged sideways changes, a tap types it.
-    func test1NumberScrub() {
+    /// A formula value's slider (its place: "value-slider", its name the label).
+    private func valueSlider(_ title: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: "value-slider")
+            .matching(NSPredicate(format: "label == %@", title)).firstMatch
+    }
+
+    /// A formula value: dragged along its slider it changes, − and + step
+    /// it, a finger that scrolls the list over it leaves it alone.
+    func test1FormulaValue() {
         open(["-page", "formulas"])
         waitForPicture()
-        let scale = number("scale")
-        XCTAssertTrue(scale.waitForExistence(timeout: 20), "the formula's scale")
+        let list = app.collectionViews.firstMatch
+        let scale = valueSlider("scale")
+        scrollTo(scale, in: list)
+        XCTAssertTrue(scale.exists, "the formula's scale")
         let before = scale.value as? String
-        live(true, "number scrub")
-        // (from the pill at the row's right end, leftwards: smaller)
-        let start = scale.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: 0.5))
-        start.press(forDuration: 0.2, thenDragTo: start.withOffset(CGVector(dx: -220, dy: 0)),
-                    withVelocity: .slow, thenHoldForDuration: 4)
+        live(true, "value slider")
+        scale.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.5))
+            .press(forDuration: 0.1, thenDragTo: scale.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)),
+                   withVelocity: .slow, thenHoldForDuration: 3)
         live(false)
+        sleep(3)
+        let dragged = scale.value as? String
+        XCTAssertNotEqual(before, dragged, "dragging the slider changed it (\(before ?? "?") → \(dragged ?? "?"))")
+        shot("value-dragged")
+        let mid = scale.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5))
+        mid.press(forDuration: 0.05, thenDragTo: mid.withOffset(CGVector(dx: 0, dy: -60)))
         sleep(2)
-        let after = scale.value as? String
-        XCTAssertNotEqual(before, after, "dragging the number changed it (\(before ?? "?") → \(after ?? "?"))")
-        shot("number-scrubbed")
-        scale.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: 0.5)).tap()
-        sleep(1)
-        shot("number-typing")
-        let typing = app.textFields.firstMatch.waitForExistence(timeout: 5)
-        if !typing {
-            let tree = XCTAttachment(string: app.debugDescription)
-            tree.name = "after the tap"
-            tree.lifetime = .keepAlways
-            add(tree)
-        }
-        XCTAssertTrue(typing, "a tap types the number")
+        XCTAssertEqual(dragged, scale.value as? String, "scrolling over the slider left the value alone")
+    }
+
+    /// A whole-number value (the Mandelbulb's power): − takes one away (in
+    /// steps of 0.01 the engine rounded it back, the button did nothing).
+    func test1WholeValue() {
+        app.launchArguments = ["-new", "Integer Power", "-page", "formulas"]
+        app.launch()
+        waitForPicture()
+        let list = app.collectionViews.firstMatch
+        let power = valueSlider("integer power")
+        scrollTo(power, in: list)
+        XCTAssertTrue(power.exists, "the formula's power")
+        XCTAssertEqual(power.value as? String, "8")
+        // (the − is just left of the slider)
+        power.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: -24, dy: 0)).tap()
+        sleep(4)
+        XCTAssertEqual(power.value as? String, "7", "− takes one away")
+        shot("value-whole")
     }
 
     /// While a slider is held the panels fade and its name and value show
@@ -180,6 +192,14 @@ final class MB3DUITests: XCTestCase {
         live(true, "hold to compare")
         mid.press(forDuration: 5)
         live(false)
+        // held still, then dragged: the picture moves (it stayed on the one
+        // from before)
+        // (seen in the frames: the check cannot look while the finger is down)
+        live(true, "held, then dragged")
+        mid.press(forDuration: 1.5, thenDragTo: mid.withOffset(CGVector(dx: -120, dy: 0)), withVelocity: .slow, thenHoldForDuration: 4)
+        live(false)
+        waitForPicture()
+        shot("gesture-held-then-dragged")
         picture.doubleTap()
         sleep(2)
         waitForPicture()

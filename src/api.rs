@@ -137,6 +137,15 @@ pub fn formula_settings(name: &str) -> Result<Vec<(String, f64)>, String> {
     Ok(crate::formulas::lookup(name)?.options())
 }
 
+/// The settings of a formula that take whole numbers only (a power, a
+/// switch 0/1), under their names in [`formula_settings`].
+pub fn formula_whole_settings(name: &str) -> Result<Vec<String>, String> {
+    let f = crate::formulas::lookup(name)?;
+    // (MB3D's option types for whole numbers)
+    let whole = |t: i32| matches!(t, 2 | 10 | 20);
+    Ok(f.options().into_iter().zip(f.option_types()).filter(|(_, t)| whole(*t as i32)).map(|(o, _)| o.0).collect())
+}
+
 /// A fractal scene: formulas, camera, lights, colours, quality.
 #[derive(Clone)]
 pub struct Fractal {
@@ -761,6 +770,40 @@ impl Flight {
     /// Slides sideways by a drag of `(dx, dy)` picture heights.
     pub fn slide(&mut self, dx: f64, dy: f64) {
         self.nav.slide(dx, dy);
+    }
+
+    /// A finger comes down at `(x, y)` of the picture (0 to 1 from its
+    /// left top corner): [`Flight::look`] and [`Flight::slide`] keep what
+    /// is there under it (on the background: what is in the middle).
+    pub fn touch(&mut self, x: f64, y: f64) {
+        let p = self.place(x, y).or_else(|| self.place(0.5, 0.5));
+        self.nav.hold(p);
+    }
+
+    /// Looks around by a drag of `(dx, dy)` picture heights.
+    pub fn look(&mut self, dx: f64, dy: f64) {
+        self.nav.look(dx, dy);
+    }
+
+    /// Turns to what is at `(x, y)` of the picture (0 to 1) and flies half
+    /// the way to it; false on the background (nothing moves).
+    pub fn fly_to(&mut self, x: f64, y: f64) -> bool {
+        let p = self.place(x, y);
+        if let Some(p) = p {
+            self.nav.fly_to(p);
+        }
+        p.is_some()
+    }
+
+    /// The surface point the picture shows at `(x, y)` (0 to 1).
+    fn place(&self, x: f64, y: f64) -> Option<[f64; 3]> {
+        if !(0.0..1.0).contains(&x) || !(0.0..1.0).contains(&y) {
+            return None;
+        }
+        let (w, h) = self.nav.size();
+        let k = 320.0 / w.max(h).max(1) as f64;
+        let (w, h) = ((w as f64 * k).round().max(16.0), (h as f64 * k).round().max(16.0));
+        self.preview(w as usize, h as usize).pick((x * w) as usize, (y * h) as usize).map(|p| p.0)
     }
 
     /// Flies forward (backward when negative) by that percentage of the

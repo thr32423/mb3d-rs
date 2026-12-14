@@ -475,6 +475,40 @@ pub unsafe extern "C" fn mb3d_navigator_slide(nav: *mut Flight, dx: f64, dy: f64
     }
 }
 
+/// A finger comes down at (x, y) of the picture, 0 to 1 from its left top
+/// corner: look and slide keep what is there under it.
+///
+/// # Safety
+/// `nav` is a navigator of this library.
+#[no_mangle]
+pub unsafe extern "C" fn mb3d_navigator_touch(nav: *mut Flight, x: f64, y: f64) {
+    if let Some(f) = flight_mut(nav) {
+        let _ = guard(|| Ok(f.touch(x, y)));
+    }
+}
+
+/// Looks around by a drag of (dx, dy) picture heights.
+///
+/// # Safety
+/// `nav` is a navigator of this library.
+#[no_mangle]
+pub unsafe extern "C" fn mb3d_navigator_look(nav: *mut Flight, dx: f64, dy: f64) {
+    if let Some(f) = flight_mut(nav) {
+        let _ = guard(|| Ok(f.look(dx, dy)));
+    }
+}
+
+/// Turns to what is at (x, y) of the picture (0 to 1) and flies half the
+/// way to it: 0, or -1 on the background (nothing moves).
+///
+/// # Safety
+/// `nav` is a navigator of this library.
+#[no_mangle]
+pub unsafe extern "C" fn mb3d_navigator_fly_to(nav: *mut Flight, x: f64, y: f64) -> c_int {
+    let Some(f) = flight_mut(nav) else { return -1 };
+    guard(|| Ok(f.fly_to(x, y))).map_or(-1, |hit| if hit { 0 } else { -1 })
+}
+
 /// Flies forward (backward when negative) by that percentage of the
 /// distance to the surface.
 ///
@@ -631,6 +665,16 @@ pub unsafe extern "C" fn mb3d_formula_settings(name: *const c_char) -> *mut c_ch
         Ok(v.iter().map(|(k, x)| format!("{k} = {x}\n")).collect::<String>())
     })
     .map_or(std::ptr::null_mut(), owned_text)
+}
+
+/// The names of a formula's settings that take whole numbers only, one a
+/// line; free it with mb3d_string_free.
+///
+/// # Safety
+/// `name` is a zero-terminated text.
+#[no_mangle]
+pub unsafe extern "C" fn mb3d_formula_whole_settings(name: *const c_char) -> *mut c_char {
+    guard(|| Ok(api::formula_whole_settings(text(name, "the name")?)?.join("\n"))).map_or(std::ptr::null_mut(), owned_text)
 }
 
 /// Writes the scene as a Mandelbulb3D parameter file (.m3p) at `path`.

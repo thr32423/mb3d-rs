@@ -51,6 +51,7 @@ struct GestureLayer: UIViewRepresentable {
         wheel.maximumNumberOfTouches = 0
         let hover = UIHoverGestureRecognizer(target: c, action: #selector(Coordinator.hover(_:)))
 
+        c.lookPan = look
         for g in [look, slide, pinch, twist, reset, focus, back, forward, hold, wheel, hover] as [UIGestureRecognizer] {
             g.delegate = c
             view.addGestureRecognizer(g)
@@ -68,6 +69,9 @@ struct GestureLayer: UIViewRepresentable {
         let studio: Studio
         /// recognizers still running (the full picture waits for all)
         private var active = Set<ObjectIdentifier>()
+        /// the one-finger drag, and when a two-finger gesture last ended
+        weak var lookPan: UIPanGestureRecognizer?
+        private var pairEnded = Date.distantPast
 
         init(studio: Studio) {
             self.studio = studio
@@ -79,14 +83,28 @@ struct GestureLayer: UIViewRepresentable {
             !(g is UITapGestureRecognizer || other is UITapGestureRecognizer)
         }
 
+        // (the finger that stays a moment longer after a pinch does not
+        // turn the camera)
+        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            g !== lookPan || (active.isEmpty && Date().timeIntervalSince(pairEnded) > 0.3)
+        }
+
+        /// The height of the picture on the screen: drags are measured in it
+        /// (the view is higher on an upright iPhone or iPad).
+        private func height(_ v: UIView) -> Double {
+            studio.pictureFrame(in: v.bounds.size).height
+        }
+
         private func track(_ g: UIGestureRecognizer) -> Bool {
             switch g.state {
             case .began:
+                if active.isEmpty { studio.gestureBegan() }
                 active.insert(ObjectIdentifier(g))
                 return true
             case .changed:
                 return true
             case .ended, .cancelled, .failed:
+                if g !== lookPan { pairEnded = Date() }
                 if active.remove(ObjectIdentifier(g)) != nil, active.isEmpty {
                     studio.gestureEnded()
                 }
@@ -100,21 +118,24 @@ struct GestureLayer: UIViewRepresentable {
             guard track(g), let v = g.view else { return }
             let t = g.translation(in: v)
             g.setTranslation(.zero, in: v)
-            studio.look(dx: t.x, dy: t.y, height: v.bounds.height)
+            // (a second finger came down: the two of them move the camera)
+            guard active.count == 1, Date().timeIntervalSince(pairEnded) > 0.3 else { return }
+            if g.state == .began { studio.touch(g.location(in: v), in: v.bounds.size) }
+            studio.look(dx: t.x, dy: t.y, height: height(v))
         }
 
         @objc func slide(_ g: UIPanGestureRecognizer) {
             guard track(g), let v = g.view else { return }
             let t = g.translation(in: v)
             g.setTranslation(.zero, in: v)
-            studio.slide(dx: t.x, dy: t.y, height: v.bounds.height)
+            if g.state == .began { studio.touch(g.location(in: v), in: v.bounds.size) }
+            studio.slide(dx: t.x, dy: t.y, height: height(v))
         }
 
         @objc func pinch(_ g: UIPinchGestureRecognizer) {
             guard track(g) else { return }
-            let s = g.scale
-            g.scale = 1
-            studio.pinch(scale: s)
+            // (a slow pinch adds up until it is enough for a step)
+            if studio.pinch(scale: g.scale) { g.scale = 1 }
         }
 
         @objc func twist(_ g: UIRotationGestureRecognizer) {
@@ -155,8 +176,7 @@ struct GestureLayer: UIViewRepresentable {
         @objc func wheel(_ g: UIPanGestureRecognizer) {
             guard track(g), let v = g.view else { return }
             let t = g.translation(in: v)
-            g.setTranslation(.zero, in: v)
-            studio.pinch(scale: exp(-t.y / 300))
+            if studio.pinch(scale: exp(-t.y / 300)) { g.setTranslation(.zero, in: v) }
         }
 
         @objc func hover(_ g: UIHoverGestureRecognizer) {

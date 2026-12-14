@@ -224,8 +224,9 @@ jobs:
       # action on the same simulated iPad; while a test holds a finger down
       # (screens/live-on), a picture of the screen every second
       - name: Touches
+        # (a touch that fails makes the run red: passed over, a control that
+        # does not work went out to the testers; the next step runs anyway)
         if: ${{ !inputs.showcase }}
-        continue-on-error: true
         run: |
           udid=$(xcrun simctl list devices booted | grep -oE '[0-9A-F-]{36}' | head -1)
           screens="$PWD/screens"
@@ -250,7 +251,7 @@ jobs:
       # the same app on a simulated iPhone (the small-screen layout): the
       # picture, settings pages and windows, upright and on its side
       - name: Run on a simulated iPhone
-        if: ${{ !inputs.showcase }}
+        if: ${{ !cancelled() && !inputs.showcase }}
         continue-on-error: true
         run: |
           xcrun simctl shutdown all || true

@@ -260,8 +260,52 @@ pub fn glow_dir(g: &Ground, view: &Vec3, lamps: &[(Vec3, f64)]) -> f64 {
     }
 }
 
+/// The waves' length over the camera's height above the plane that
+/// [`suited_waves`] gives (what Bernd Kronmueller chose by hand for his
+/// water panorama: 0.0015 at 0.0037 above it).
+pub const SUITED_LEN: f64 = 0.4;
+/// The waves' height over their length that [`suited_waves`] gives (a
+/// gentle sea: crests about 1/18 of the length).
+pub const SUITED_HEIGHT: f64 = 0.055;
+
+/// Waves suited to the view of `sc` (its ground plane, or one across z at
+/// 0 if it has none): (height, length) in fractal units, from the
+/// camera's height above the plane, so that the waves near the camera
+/// read as waves whatever the fractal's scale (the units are a scene's
+/// own: 0.0015 in one, 2 in the next).  None if the camera lies on the
+/// plane or the scene has no camera to measure.
+pub fn suited_waves(sc: &crate::scene::Scene) -> Option<(f64, f64)> {
+    let g = sc.ground.unwrap_or_default();
+    let p = crate::calc::CalcParams::new(sc).ok()?;
+    let (cam, _) = crate::calc::pixel_ray(&p, p.width / 2, p.height / 2);
+    let h = (cam[g.axis as usize % 3] - g.pos).abs();
+    if !h.is_finite() || h <= 0.0 {
+        return None;
+    }
+    let len = h * SUITED_LEN;
+    Some((len * SUITED_HEIGHT, len))
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn suited_waves_follow_the_camera_height() {
+        let mut sc = crate::scene::Scene::default();
+        let p = crate::calc::CalcParams::new(&sc).unwrap();
+        let (cam, _) = crate::calc::pixel_ray(&p, p.width / 2, p.height / 2);
+        // planes across z at two heights under the camera
+        let mut at = |h: f64| {
+            sc.ground = Some(super::Ground { axis: 2, pos: cam[2] - h, ..Default::default() });
+            super::suited_waves(&sc).unwrap()
+        };
+        let (h1, l1) = at(0.01);
+        let (h2, l2) = at(1.0);
+        assert!((l1 - 0.004).abs() < 1e-9 && (l2 - 0.4).abs() < 1e-9, "{l1} {l2}");
+        assert!((h1 / l1 - super::SUITED_HEIGHT).abs() < 1e-12 && (h2 / l2 - super::SUITED_HEIGHT).abs() < 1e-12);
+        // a camera on the plane: nothing to measure
+        assert!({ sc.ground = Some(super::Ground { axis: 2, pos: cam[2], ..Default::default() }); super::suited_waves(&sc).is_none() });
+    }
+
     use super::*;
 
     fn water() -> Ground {

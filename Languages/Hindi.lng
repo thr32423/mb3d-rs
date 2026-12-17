@@ -4443,6 +4443,8 @@ Waves=लहरें:
 ;Waves:
 WavesOnThePlaneTheirHeight=तल पर लहरें: फ़्रैक्टल इकाइयों में उनकी ऊँचाई और लंबाई (ऊँचाई 0: समतल तल)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=दृश्य के अनुकूल लहरें: तल के ऊपर कैमरे की ऊँचाई से उनकी लंबाई और ऊँचाई (बाद में अपने मान दे सकते हैं)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=फाँकें
 ;Wedges
 Weight=भार

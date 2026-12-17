@@ -4442,6 +4442,8 @@ Waves=Onde:
 ;Waves:
 WavesOnThePlaneTheirHeight=Onde sul piano: la loro altezza e lunghezza in unità del frattale (altezza 0: un piano liscio)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=Onde adatte alla vista: lunghezza e altezza ricavate dall'altezza della fotocamera sopra il piano (i tuoi valori possono seguire)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=Spicchi
 ;Wedges
 Weight=Peso

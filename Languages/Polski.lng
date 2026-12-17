@@ -4442,6 +4442,8 @@ Waves=Fale:
 ;Waves:
 WavesOnThePlaneTheirHeight=Fale na płaszczyźnie: ich wysokość i długość w jednostkach fraktala (wysokość 0: płaska powierzchnia)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=Fale dopasowane do widoku: ich długość i wysokość z wysokości kamery nad płaszczyzną (potem możesz wpisać własne wartości)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=Kliny
 ;Wedges
 Weight=Waga

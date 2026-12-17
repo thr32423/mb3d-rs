@@ -4442,6 +4442,8 @@ Waves=Wellen:
 ;Waves:
 WavesOnThePlaneTheirHeight=Wellen auf der Ebene: ihre Höhe und ihre Länge in Fraktaleinheiten (Höhe 0: eine flache Ebene)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=Wellen passend zur Ansicht: ihre Länge und Höhe aus der Höhe der Kamera über der Ebene (eigene Werte können folgen)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=Keile
 ;Wedges
 Weight=Gewicht

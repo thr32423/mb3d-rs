@@ -4442,6 +4442,8 @@ Waves=Ombak:
 ;Waves:
 WavesOnThePlaneTheirHeight=Ombak pada bidang: tinggi dan panjangnya dalam satuan fraktal (tinggi 0: bidang datar)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=Ombak yang sesuai dengan tampilan: panjang dan tingginya dari tinggi kamera di atas bidang (nilai Anda sendiri bisa menyusul)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=Irisan
 ;Wedges
 Weight=Bobot

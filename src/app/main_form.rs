@@ -2721,6 +2721,16 @@ pub fn event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
         "CheckBox7Click" | "PageControl1Change" | "GroundChange" => page_control1_change(app, ui),
         "GroundColBtnClick" => ui.pick_color("main:groundcolor", super::util::argb(app.main.ground_color)),
         "GroundWaterColBtnClick" => ui.pick_color("main:groundwatercolor", super::util::argb(app.main.ground_water_color)),
+        "GroundWaveFitBtnClick" => {
+            // waves suited to the view: the plane where the fields put it,
+            // the camera as calculated last
+            let mut sc = app.scene.clone();
+            sc.ground = Some(crate::scene::Ground { axis: ui.item_index(F, "GroundAxisCB").clamp(0, 2) as u8, pos: ptf(&t(ui, "GroundPosEdit")), ..Default::default() });
+            if let Some((h, l)) = crate::water::suited_waves(&sc) {
+                set(ui, "GroundWaveEdit", &fts(round_sig(h, 2)));
+                set(ui, "GroundWaveLenEdit", &fts(round_sig(l, 2)));
+            }
+        }
         "ButtonVolLightClick" => {
             if ui.caption(F, "ButtonVolLight") != tr("@MB:VolumeLightNr") {
                 app.scene.vol_light = Some(crate::vollight::VolLightParams { light: 0, map_size: 0 });
@@ -4201,4 +4211,13 @@ mod tests {
             assert_eq!(parse_stereo_settings(bad), None, "{bad}");
         }
     }
+}
+
+/// `v` rounded to `n` significant digits (values typed by hand look so).
+fn round_sig(v: f64, n: i32) -> f64 {
+    if v == 0.0 || !v.is_finite() {
+        return v;
+    }
+    let k = 10f64.powi(n - 1 - v.abs().log10().floor() as i32);
+    (v * k).round() / k
 }

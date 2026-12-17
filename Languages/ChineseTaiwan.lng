@@ -4443,6 +4443,8 @@ Waves=波浪：
 ;Waves:
 WavesOnThePlaneTheirHeight=平面上的波浪：以碎形單位表示的高度和長度（高度 0：平坦的平面）
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=適合視圖的波浪：依相機在平面上方的高度得出其長度與高度（之後可再填入你自己的值）
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=楔形數
 ;Wedges
 Weight=權重

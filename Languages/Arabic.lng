@@ -4443,6 +4443,8 @@ Waves=الأمواج:
 ;Waves:
 WavesOnThePlaneTheirHeight=أمواج على المستوى: ارتفاعها وطولها بوحدات الكسورية (الارتفاع 0: مستوٍ مسطح)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=أمواج تناسب المنظر: طولها وارتفاعها من ارتفاع الكاميرا فوق المستوى (يمكن ضبط قيمك الخاصة بعد ذلك)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=الأسافين
 ;Wedges
 Weight=الوزن

@@ -4442,6 +4442,8 @@ Waves=Vagues :
 ;Waves:
 WavesOnThePlaneTheirHeight=Vagues sur le plan : leur hauteur et leur longueur en unités de la fractale (hauteur 0 : un plan plat)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=Vagues adaptées à la vue : leur longueur et leur hauteur d'après la hauteur de la caméra au-dessus du plan (vos propres valeurs peuvent suivre)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=Secteurs
 ;Wedges
 Weight=Poids

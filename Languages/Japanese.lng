@@ -4443,6 +4443,8 @@ Waves=波:
 ;Waves:
 WavesOnThePlaneTheirHeight=平面の波: フラクタル単位での高さと長さ (高さ 0: 平らな面)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=ビューに合った波：平面からのカメラの高さから長さと高さを決めます（その後で自分の値を入れられます）
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=くさびの数
 ;Wedges
 Weight=重み

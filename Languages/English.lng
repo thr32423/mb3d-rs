@@ -4442,6 +4442,8 @@ Waves=Waves:
 ;Mand3DForm.Label91.Caption
 WavesOnThePlaneTheirHeight=Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
 ;Mand3DForm.GroundWaveEdit.Hint, Mand3DForm.GroundWaveLenEdit.Hint
+WavesSuitedToTheViewTheir=Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
+;Mand3DForm.GroundWaveFitBtn.Hint
 Wedges=Wedges
 ;the program
 Weight=Weight

@@ -4443,6 +4443,8 @@ Waves=물결:
 ;Waves:
 WavesOnThePlaneTheirHeight=평면의 물결: 프랙탈 단위의 높이와 길이 (높이 0: 평평한 면)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=보기에 맞는 물결: 평면 위 카메라 높이로부터 길이와 높이를 정합니다 (그 뒤에 직접 값을 넣을 수 있습니다)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=쐐기 수
 ;Wedges
 Weight=가중치

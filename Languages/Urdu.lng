@@ -4443,6 +4443,8 @@ Waves=لہریں:
 ;Waves:
 WavesOnThePlaneTheirHeight=سطح پر لہریں: ان کی اونچائی اور لمبائی فریکٹل اکائیوں میں (اونچائی 0: ہموار سطح)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=منظر کے مطابق لہریں: سطح کے اوپر کیمرے کی اونچائی سے ان کی لمبائی اور اونچائی (بعد میں اپنی قدریں دے سکتے ہیں)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=قاشیں
 ;Wedges
 Weight=وزن

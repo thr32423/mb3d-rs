@@ -4443,6 +4443,8 @@ Waves=அலைகள்:
 ;Waves:
 WavesOnThePlaneTheirHeight=தளத்தில் அலைகள்: அவற்றின் உயரமும் நீளமும் ஃபிராக்டல் அலகுகளில் (உயரம் 0: தட்டையான தளம்)
 ;Waves on the plane: their height and their length in fractal units (height 0: a flat plane)
+WavesSuitedToTheViewTheir=காட்சிக்கு ஏற்ற அலைகள்: தளத்திற்கு மேல் கேமராவின் உயரத்திலிருந்து அவற்றின் நீளமும் உயரமும் (பிறகு உங்கள் சொந்த மதிப்புகளை இடலாம்)
+;Waves suited to the view: their length and height from the camera's height above the plane (your own values can follow)
 Wedges=ஆப்புகள்
 ;Wedges
 Weight=எடை

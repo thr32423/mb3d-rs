@@ -1326,7 +1326,7 @@ object Mand3DForm: TMand3DForm
         object GroundWaveEdit: TEdit
           Left = 50
           Top = 197
-          Width = 42
+          Width = 36
           Height = 21
           Hint = '@MB:WavesOnThePlaneTheirHeight'
           Font.Charset = DEFAULT_CHARSET
@@ -1341,9 +1341,9 @@ object Mand3DForm: TMand3DForm
           Text = '0'
         end
         object GroundWaveLenEdit: TEdit
-          Left = 95
+          Left = 87
           Top = 197
-          Width = 42
+          Width = 36
           Height = 21
           Hint = '@MB:WavesOnThePlaneTheirHeight'
           Font.Charset = DEFAULT_CHARSET
@@ -1356,6 +1356,18 @@ object Mand3DForm: TMand3DForm
           ShowHint = True
           TabOrder = 13
           Text = '1'
+        end
+        object GroundWaveFitBtn: TSpeedButton
+          Left = 124
+          Top = 197
+          Width = 13
+          Height = 21
+          Hint = '@MB:WavesSuitedToTheViewTheir'
+          Caption = '~'
+          Flat = False
+          ParentShowHint = False
+          ShowHint = True
+          OnClick = GroundWaveFitBtnClick
         end
         object Label92: TLabel
           Left = 9

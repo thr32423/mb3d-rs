@@ -1929,7 +1929,8 @@ impl LightVals {
             } else {
                 self.calc_colors_alpha(si, idif0)
             };
-            if let Some(d) = &self.diff_map {
+            // (the ground and its water keep their own colour: the map is the fractal's)
+            if let Some(d) = self.diff_map.as_ref().filter(|_| !si.is_ground()) {
                 let pal = idif;
                 idif = self.diff_map_color(d, si, lns, obj_pos, d_rough, cam);
                 if self.yc_comb {

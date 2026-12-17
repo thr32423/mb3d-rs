@@ -1259,7 +1259,8 @@ impl<'a, 'c> Tracer<'a, 'c> {
         if let Some(d) = lv.detail.as_ref().filter(|_| !si.is_ground()) {
             dif = sc3(dif, d.tint(self.pos));
         }
-        if let Some(d) = &lv.diff_map {
+        // (the ground and its water keep their own colour: the map is the fractal's)
+        if let Some(d) = lv.diff_map.as_ref().filter(|_| !si.is_ground()) {
             let st = dif;
             let lns = self.c.cam.to_view(s3(&self.normals));
             let obj = s3(&sub(self.pos, self.c.mid));

@@ -7,7 +7,7 @@
 <!-- languages:end -->
 
 <!-- latest:start -->
-**Latest release: [v0.3.29](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.29)** (13 Dec 2026, 18:24 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
+**Latest release: [v0.3.30](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.30)** (19 Dec 2026, 09:03 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
 <!-- latest:end -->
 
 mb3d-rs is [Mandelbulb3D](https://github.com/thargor6/mb3d) (MB3D), the
@@ -1566,6 +1566,16 @@ Each commit links to its full description and code on GitHub; the downloads
 of a release are on its page. Times are in UTC.
 
 <!-- updates:start -->
+### [v0.3.30](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.30) · 19 Dec 2026, 09:03 UTC
+
+| Commit | What it does |
+|---|---|
+| [`1cc2d3a`](https://github.com/thr32423/mb3d-rs/commit/1cc2d3acec2fd3610595dbe82b9376858f744363) | Version number and release notes of this release |
+| [`3d5d071`](https://github.com/thr32423/mb3d-rs/commit/3d5d0715ad2ab10d1060659e4015d31dd2d2140b) | Waves suited to the view: a small button beside the wave fields (Cutting tab) fills in their length and height from the camera's height above the plane (length 0.4 of it, height 0.055 of the length), so the fractal units of a scene need no guessing (0.0015 in one scene, 2 in the next; Bernd Kronmueller found it hard to find values by hand). The hint in all 18 languages |
+| [`66cad69`](https://github.com/thr32423/mb3d-rs/commit/66cad692444e7c4a5646edac362b34079bd8a878) | The diffuse colour map colours the fractal only, no longer the ground and its water (in the normal renderer and Monte Carlo): the map's pattern lay on the water too, and taking the map away changed the water's colour (Bernd Kronmueller) |
+| [`8f25ea2`](https://github.com/thr32423/mb3d-rs/commit/8f25ea2e0c80c62a0e84927aca866a9d9d6dc521) | Several graphics cards: each further card has the precision probe of its own and stays out of a scene it is too coarse for, or clearly coarser in than the first card (only the first was probed: the second one's rows showed as bands that moved from run to run, up to 9 % of the pixels of MengerTrees); the frames of an animation too, each on its card |
+| [`3bcaaee`](https://github.com/thr32423/mb3d-rs/commit/3bcaaee99579cde4b9f96a20eacc2ba44cb96a67) | README: Updates for v0.3.29 |
+
 ### [v0.3.29](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.29) · 13 Dec 2026, 18:24 UTC
 
 | Commit | What it does |
@@ -1584,15 +1594,7 @@ of a release are on its page. Times are in UTC.
 | [`794d4c3`](https://github.com/thr32423/mb3d-rs/commit/794d4c30bda102b4bcf19abcaa39f6b8133030e6) | Formula builder: a JIT formula put together from steps (box fold, sphere fold, mirror, kaleidoscope, rotate, scale, shift, add C, Mandelbulb power, Menger step) with sliders, on/off and "every N rounds from round K" per step, values pinned as named parameters, a preview drawn on the CPU a moment after each change, start-from examples, and Use in slot 1 / Save / Open as code; opened from the Formula window's JIT menu, which also reopens a formula the builder made |
 | [`7028b02`](https://github.com/thr32423/mb3d-rs/commit/7028b029c4b44f26f1501e844e7b71a2e4a1aeae) | README: Updates for v0.3.27 |
 
-### [v0.3.27](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.27) · 10 Dec 2026, 06:49 UTC
-
-| Commit | What it does |
-|---|---|
-| [`9ac4e3d`](https://github.com/thr32423/mb3d-rs/commit/9ac4e3d596752ccde9b42d6031ab67f5619e52e3) | Version number and release notes of this release |
-| [`145726a`](https://github.com/thr32423/mb3d-rs/commit/145726aca564e62654e47a4b7aecf97a081f88a3) | The viewing scale 1:N is kept in the parameter file (bImageScale, byte 189, as MB3D): opening an .m3p/.m3i or pasted parameters sets the main window's scale from it, saving writes the window's scale; files that store none keep the window's (issue 40) |
-| [`4f41e94`](https://github.com/thr32423/mb3d-rs/commit/4f41e94fc5e7692aaf5ec22418f4ef9475181aef) | README: Updates for v0.3.26 |
-
-All 140 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
+All 141 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
 <!-- updates:end -->
 
 ## For developers

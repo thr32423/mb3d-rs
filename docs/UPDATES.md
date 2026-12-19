@@ -5,6 +5,16 @@ Every release of mb3d-rs, newest first, with the time it was published
 description and code; the downloads of a release are on its page. Back to
 the [README](../README.md).
 
+## [v0.3.30](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.30) · 19 Dec 2026, 09:03 UTC
+
+| Commit | What it does |
+|---|---|
+| [`1cc2d3a`](https://github.com/thr32423/mb3d-rs/commit/1cc2d3acec2fd3610595dbe82b9376858f744363) | Version number and release notes of this release |
+| [`3d5d071`](https://github.com/thr32423/mb3d-rs/commit/3d5d0715ad2ab10d1060659e4015d31dd2d2140b) | Waves suited to the view: a small button beside the wave fields (Cutting tab) fills in their length and height from the camera's height above the plane (length 0.4 of it, height 0.055 of the length), so the fractal units of a scene need no guessing (0.0015 in one scene, 2 in the next; Bernd Kronmueller found it hard to find values by hand). The hint in all 18 languages |
+| [`66cad69`](https://github.com/thr32423/mb3d-rs/commit/66cad692444e7c4a5646edac362b34079bd8a878) | The diffuse colour map colours the fractal only, no longer the ground and its water (in the normal renderer and Monte Carlo): the map's pattern lay on the water too, and taking the map away changed the water's colour (Bernd Kronmueller) |
+| [`8f25ea2`](https://github.com/thr32423/mb3d-rs/commit/8f25ea2e0c80c62a0e84927aca866a9d9d6dc521) | Several graphics cards: each further card has the precision probe of its own and stays out of a scene it is too coarse for, or clearly coarser in than the first card (only the first was probed: the second one's rows showed as bands that moved from run to run, up to 9 % of the pixels of MengerTrees); the frames of an animation too, each on its card |
+| [`3bcaaee`](https://github.com/thr32423/mb3d-rs/commit/3bcaaee99579cde4b9f96a20eacc2ba44cb96a67) | README: Updates for v0.3.29 |
+
 ## [v0.3.29](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.29) · 13 Dec 2026, 18:24 UTC
 
 | Commit | What it does |

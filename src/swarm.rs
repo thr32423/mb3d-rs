@@ -2640,6 +2640,12 @@ mod tests {
         }
         assert!(crate::render::check_memory(crate::render::MemoryUse::most(1000, 1000)).is_ok());
         assert!(crate::render::check_memory(crate::render::MemoryUse::most(10_000_000, 10_000_000)).unwrap_err().contains("needs about"));
+        // (the largest picture a scene may be, in one tile: a computer
+        // with the memory for it has nothing to refuse here)
+        let side = crate::scene::MAX_SIDE as usize;
+        if crate::render::check_memory(crate::render::MemoryUse::most(side, side)).is_ok() {
+            return;
+        }
         let d = temp("toobig");
         let swarm = d.join("swarm");
         let owner = Heart::new(&swarm, "owner");
@@ -2647,7 +2653,7 @@ mod tests {
         s.width = crate::scene::MAX_SIDE;
         s.height = crate::scene::MAX_SIDE;
         let mut settings = BTreeMap::new();
-        for (k, v) in [("cols", "2"), ("rows", "1"), ("units", "2"), ("downscale", "1")] {
+        for (k, v) in [("cols", "1"), ("rows", "1"), ("units", "1"), ("downscale", "1")] {
             settings.insert(k.into(), v.into());
         }
         let job = new_job(&swarm, JobKind::Tiles, "huge", &owner, settings).unwrap();

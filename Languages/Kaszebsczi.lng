@@ -1434,6 +1434,8 @@ FlyingFrameOf=Przelot: klatka {} z {}
 ;Flying: frame {} of {}
 Fo=Fò.{}
 ;Fo.{}
+FogBackground=Mgła, tło
+;Fog, background
 FogOffset=Przesënienié mgłë
 ;Fog offset
 Folder=Katalog
@@ -4659,3 +4661,7 @@ ListView1.Columns.4 = Grafikòwô kôrta
 
 [TilingForm]
 Label24.Caption = òstri:
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

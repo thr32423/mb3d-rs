@@ -1434,6 +1434,8 @@ FlyingFrameOf=Terbang: frame {} dari {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=Kabut, latar
+;Fog, background
 FogOffset=Offset kabut
 ;Fog offset
 Folder=Folder
@@ -4602,3 +4604,7 @@ Zpos=Zpos
 ;Zpos
 Zrot=Zrot
 ;Zrot
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

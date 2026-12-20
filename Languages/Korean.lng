@@ -1435,6 +1435,8 @@ FlyingFrameOf=비행 중: 프레임 {} / {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=안개, 배경
+;Fog, background
 FogOffset=안개 오프셋
 ;Fog offset
 Folder=폴더
@@ -4649,3 +4651,7 @@ Label6.Caption = 반사광
 [MutaGenFrm]
 Label4.Caption = 교환, 추가
 Label11.Caption = 반복 횟수
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

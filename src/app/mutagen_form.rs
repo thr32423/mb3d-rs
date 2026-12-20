@@ -229,6 +229,12 @@ fn config(ui: &Ui) -> MutationConfig {
         julia_strength: p("ModifyJuliaModeStrengthTBar"),
         iterations_weight: p("ModifyIterationCountWeightTBar"),
         iterations_strength: p("ModifyIterationCountStrengthTBar"),
+        colours_weight: p("ModifyColoursWeightTBar"),
+        colours_strength: p("ModifyColoursStrengthTBar"),
+        lights_weight: p("ModifyLightsWeightTBar"),
+        lights_strength: p("ModifyLightsStrengthTBar"),
+        fog_weight: p("ModifyFogWeightTBar"),
+        fog_strength: p("ModifyFogStrengthTBar"),
         ..MutationConfig::default()
     }
 }
@@ -244,6 +250,13 @@ fn init_options(ui: &mut Ui) {
         ("ModifyJuliaModeStrengthTBar", c.julia_strength),
         ("ModifyIterationCountWeightTBar", c.iterations_weight),
         ("ModifyIterationCountStrengthTBar", c.iterations_strength),
+        // (not in MB3D: the looks, off until the user turns them up)
+        ("ModifyColoursWeightTBar", c.colours_weight),
+        ("ModifyColoursStrengthTBar", c.colours_strength),
+        ("ModifyLightsWeightTBar", c.lights_weight),
+        ("ModifyLightsStrengthTBar", c.lights_strength),
+        ("ModifyFogWeightTBar", c.fog_weight),
+        ("ModifyFogStrengthTBar", c.fog_strength),
     ] {
         let t = ui.cm(F, n);
         if t.max < TBAR_SCALE as i64 {
@@ -512,7 +525,7 @@ pub fn event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
             }
         }
         "DisableAllBtnClick" => {
-            for c in ["ModifyFormulaWeightTBar", "ModifyParamsWeightTBar", "ModifyJuliaModeWeightTBar", "ModifyIterationCountWeightTBar"] {
+            for c in ["ModifyFormulaWeightTBar", "ModifyParamsWeightTBar", "ModifyJuliaModeWeightTBar", "ModifyIterationCountWeightTBar", "ModifyColoursWeightTBar", "ModifyLightsWeightTBar", "ModifyFogWeightTBar"] {
                 ui.set_position(F, c, 0);
             }
         }

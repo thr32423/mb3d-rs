@@ -1435,6 +1435,8 @@ FlyingFrameOf=飛行中: フレーム {} / {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=フォグ、背景
+;Fog, background
 FogOffset=フォグオフセット
 ;Fog offset
 Folder=フォルダー
@@ -4649,3 +4651,7 @@ Label11.Caption = 反復回数の
 
 [PostProForm]
 RadioGroup2.Caption = 計算方法
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

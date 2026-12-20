@@ -1435,6 +1435,8 @@ FlyingFrameOf=பறக்கிறது: பிரேம் {} / {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=மூடுபனி, பின்னணி
+;Fog, background
 FogOffset=மூடுபனி ஆஃப்செட்
 ;Fog offset
 Folder=கோப்புறை
@@ -4603,3 +4605,7 @@ Zpos=Zpos
 ;Zpos
 Zrot=Zrot
 ;Zrot
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

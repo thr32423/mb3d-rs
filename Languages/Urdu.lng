@@ -1435,6 +1435,8 @@ FlyingFrameOf=پرواز: فریم {} از {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=دھند، پس منظر
+;Fog, background
 FogOffset=دھند آفسیٹ
 ;Fog offset
 Folder=فولڈر
@@ -4603,3 +4605,7 @@ Zpos=Zpos
 ;Zpos
 Zrot=Zrot
 ;Zrot
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

@@ -601,7 +601,7 @@ CentreX=Centre x:
 CentreY=Centre y:
 ;DrosteFrm.CyLabel.Caption
 Change=Change
-;MutaGenFrm.Label7.Caption, MutaGenFrm.Label11.Caption
+;MutaGenFrm.Label7.Caption, MutaGenFrm.Label11.Caption, MutaGenFrm.Label13.Caption and 2 more
 ChangeParams=Change Params
 ;MutaGenFrm.Label6.Caption
 ChangeTheJuliaValuesWithRadius=Change the julia values with radius, longitude and latitude
@@ -747,7 +747,7 @@ ColCycling=Col cycling
 ColVarOnZ=Col. var. on Z
 ;LightAdjustForm.Label12.Caption
 Color=Color
-;TextureFrm.ColorCheck.Caption; the program
+;MutaGenFrm.Label14.Caption, TextureFrm.ColorCheck.Caption; the program
 ColorAdjustment=Color adjustment
 ;ColorForm.Caption
 ColorEnd=Color end
@@ -1434,6 +1434,8 @@ FlyingFrameOf=Flying: frame {} of {}
 ;the program
 Fo=Fo.{}
 ;the program
+FogBackground=Fog, background
+;MutaGenFrm.Label18.Caption
 FogOffset=Fog offset
 ;LightAdjustForm.Label1.Caption
 Folder=Folder
@@ -2149,7 +2151,7 @@ LightXangle=Light Xangle
 LightYangle=Light Yangle
 ;LightAdjustForm.Label2.Caption
 Lighting=Lighting
-;LightAdjustForm.Caption, Mand3DForm.Button18.Caption
+;LightAdjustForm.Caption, Mand3DForm.Button18.Caption, MutaGenFrm.Label16.Caption
 LightingColon=Lighting:
 ;HotkeysFrm.Label5.Caption, MCForm.Label1.Caption
 Lightmap=Lightmap
@@ -2255,6 +2257,7 @@ M3DVoxelProjectM3v=M3D voxel project (*.m3v)
 M3FFormulaFilesLoad=M3F formula files load:
 ;IniDirForm.Button6.Caption
 M3IDone=M3I done
+;the program
 M3IFailed=M3I not saved
 ;the program
 M3ILightParameter=M3I light parameter:

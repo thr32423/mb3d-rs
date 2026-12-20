@@ -1434,6 +1434,8 @@ FlyingFrameOf=Volo: fotogramma {} di {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=Nebbia, sfondo
+;Fog, background
 FogOffset=Offset nebbia
 ;Fog offset
 Folder=Cartella
@@ -4650,3 +4652,7 @@ Label24.Caption = nitidezza:
 
 [VisualThemesFrm]
 SaveAndExitBtn.Caption = Salva ed esci
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

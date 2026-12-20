@@ -1434,6 +1434,8 @@ FlyingFrameOf=Vliegen: beeld {} van {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=Mist, achtergrond
+;Fog, background
 FogOffset=Mist-offset
 ;Fog offset
 Folder=Map
@@ -4637,3 +4639,7 @@ Label4.Caption = toevoegen
 
 [VisualThemesFrm]
 SaveAndExitBtn.Caption = Opslaan + sluiten
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

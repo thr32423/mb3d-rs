@@ -1435,6 +1435,8 @@ FlyingFrameOf=उड़ान: फ़्रेम {} / {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=कोहरा, पृष्ठभूमि
+;Fog, background
 FogOffset=कोहरा ऑफ़सेट
 ;Fog offset
 Folder=फ़ोल्डर
@@ -4620,3 +4622,7 @@ TrackBar1.Hint = चुने जाने पर, इस स्लाइडर 
 
 [TilingForm]
 Label24.Caption = शार्प:
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

@@ -1434,6 +1434,8 @@ FlyingFrameOf=Survol : image {} sur {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=Brouillard, fond
+;Fog, background
 FogOffset=Décalage brouillard
 ;Fog offset
 Folder=Dossier
@@ -4648,3 +4650,7 @@ Label4.Caption = des formules
 
 [TilingForm]
 Label24.Caption = net :
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

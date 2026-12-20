@@ -1435,6 +1435,8 @@ FlyingFrameOf=الطيران: الإطار {} من {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=الضباب، الخلفية
+;Fog, background
 FogOffset=إزاحة الضباب
 ;Fog offset
 Folder=المجلد
@@ -4603,3 +4605,7 @@ Zpos=موضع Z
 ;Zpos
 Zrot=دوران Z
 ;Zrot
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

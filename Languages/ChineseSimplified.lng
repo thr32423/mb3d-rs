@@ -1435,6 +1435,8 @@ FlyingFrameOf=飞行中：第 {} / {} 帧
 ;Flying: frame {} of {}
 Fo=公式{}
 ;Fo.{}
+FogBackground=雾、背景
+;Fog, background
 FogOffset=雾偏移
 ;Fog offset
 Folder=文件夹
@@ -4638,3 +4640,7 @@ LightSheet.Caption = 光源
 
 [PostProForm]
 RadioGroup2.Caption = 计算方式
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

@@ -23,6 +23,16 @@ pub struct MutationConfig {
     pub julia_strength: f64,
     pub iterations_weight: f64,
     pub iterations_strength: f64,
+    /// not in MB3D (0 by default, as there): the looks of a variation, see
+    /// [`mutate_looks`].  The surface colours,
+    pub colours_weight: f64,
+    pub colours_strength: f64,
+    /// the lights and the ambient light,
+    pub lights_weight: f64,
+    pub lights_strength: f64,
+    /// the fog and the background colours
+    pub fog_weight: f64,
+    pub fog_strength: f64,
     pub probing: bool,
     pub probe_width: usize,
     pub probe_height: usize,
@@ -40,6 +50,12 @@ impl Default for MutationConfig {
             julia_strength: 1.0,
             iterations_weight: 0.5,
             iterations_strength: 1.0,
+            colours_weight: 0.0,
+            colours_strength: 1.0,
+            lights_weight: 0.0,
+            lights_strength: 1.0,
+            fog_weight: 0.0,
+            fog_strength: 1.0,
             probing: true,
             probe_width: 40,
             probe_height: 32,
@@ -448,6 +464,131 @@ pub fn mutate(cfg: &MutationConfig, s: &Scene, rng: &mut Rng) -> Scene {
     r
 }
 
+impl MutationConfig {
+    /// A mutation can change the shape (MB3D's kinds of mutation).
+    fn changes_shape(&self) -> bool {
+        self.formula_weight > 0.0 || self.params_weight > 0.0 || self.julia_weight > 0.0 || self.iterations_weight > 0.0
+    }
+}
+
+/// A colour with its hue turned by `turn` degrees, its saturation
+/// multiplied by `sat` and its brightness by `val` (black and grey keep
+/// having no colour).
+fn recolour(c: [u8; 3], turn: f64, sat: f64, val: f64) -> [u8; 3] {
+    let [r, g, b] = c.map(|v| v as f64 / 255.0);
+    let (max, min) = (r.max(g).max(b), r.min(g).min(b));
+    let d = max - min;
+    let h = if d <= 0.0 {
+        0.0
+    } else if max == r {
+        60.0 * ((g - b) / d).rem_euclid(6.0)
+    } else if max == g {
+        60.0 * ((b - r) / d + 2.0)
+    } else {
+        60.0 * ((r - g) / d + 4.0)
+    };
+    let s = if max <= 0.0 { 0.0 } else { (d / max * sat).clamp(0.0, 1.0) };
+    let v = (max * val).clamp(0.0, 1.0);
+    let h = (h + turn).rem_euclid(360.0) / 60.0;
+    let (c, x) = (v * s, v * s * (1.0 - (h.rem_euclid(2.0) - 1.0).abs()));
+    let (r, g, b) = match h as u32 {
+        0 => (c, x, 0.0),
+        1 => (x, c, 0.0),
+        2 => (0.0, c, x),
+        3 => (0.0, x, c),
+        4 => (x, 0.0, c),
+        _ => (c, 0.0, x),
+    };
+    [r, g, b].map(|u| ((u + v - c) * 255.0).round().clamp(0.0, 255.0) as u8)
+}
+
+/// -1 <= x < 1
+fn spread(rng: &mut Rng) -> f64 {
+    1.0 - 2.0 * rng.f64()
+}
+
+/// The surface colours (not in MB3D): the palette's hues turned together
+/// (up to a third of the colour circle at strength 1) and each a little by
+/// itself, more or less saturated, sometimes the colours passed along the
+/// palette; the interior colours turn with them.
+fn modify_colours(s: &mut Scene, strength: f64, rng: &mut Rng) {
+    let l = &mut s.lighting;
+    let turn = 120.0 * strength * spread(rng);
+    let sat = (0.35 * strength * spread(rng)).exp();
+    for c in l.palette.iter_mut() {
+        let own = turn + 15.0 * strength * spread(rng);
+        c.diffuse = recolour(c.diffuse, own, sat, 1.0);
+        c.specular = recolour(c.specular, own, sat, 1.0);
+    }
+    for c in l.interior.iter_mut() {
+        c.1 = recolour(c.1, turn, sat, 1.0);
+    }
+    if rng.f64() < 0.3 * strength.min(2.0) {
+        // (the positions stay: the colours move along them)
+        let k = 1 + rng.int(l.palette.len() - 1);
+        let cols: Vec<([u8; 3], [u8; 3])> = l.palette.iter().map(|c| (c.diffuse, c.specular)).collect();
+        for (i, c) in l.palette.iter_mut().enumerate() {
+            (c.diffuse, c.specular) = cols[(i + k) % cols.len()];
+        }
+    }
+}
+
+/// The lights (not in MB3D): every light that is on turns (up to about 35
+/// degrees at strength 1; a positional light and a light map stay where
+/// they are), gets brighter or darker and changes its hue a little; the
+/// ambient colours change their hue with them.
+fn modify_lights(s: &mut Scene, strength: f64, rng: &mut Rng) {
+    let l = &mut s.lighting;
+    for light in l.lights.iter_mut().filter(|x| x.on) {
+        if !light.positional && light.map == 0 {
+            light.x_angle += 0.6 * strength * spread(rng);
+            light.y_angle = (light.y_angle + 0.4 * strength * spread(rng)).clamp(-std::f64::consts::FRAC_PI_2, std::f64::consts::FRAC_PI_2);
+        }
+        light.amplitude = (light.amplitude as f64 * (0.3 * strength * spread(rng)).exp()) as f32;
+        light.color = recolour(light.color, 40.0 * strength * spread(rng), 1.0, 1.0);
+    }
+    let turn = 40.0 * strength * spread(rng);
+    l.amb_top = recolour(l.amb_top, turn, 1.0, 1.0);
+    l.amb_bottom = recolour(l.amb_bottom, turn, 1.0, 1.0);
+}
+
+/// The fog and the background (not in MB3D): the background (depth fog)
+/// colours and the dynamic fog's colours turn their hue and get brighter
+/// or darker, the amounts of both fogs go up or down (a dynamic fog that
+/// is off stays off).
+fn modify_fog(s: &mut Scene, strength: f64, rng: &mut Rng) {
+    let l = &mut s.lighting;
+    let (turn, val) = (120.0 * strength * spread(rng), (0.3 * strength * spread(rng)).exp());
+    l.depth_col = recolour(l.depth_col, turn, 1.0, val);
+    l.depth_col2 = recolour(l.depth_col2, turn, 1.0, val);
+    let (turn, val) = (120.0 * strength * spread(rng), (0.3 * strength * spread(rng)).exp());
+    l.dyn_fog_col = recolour(l.dyn_fog_col, turn, 1.0, val);
+    l.dyn_fog_col2 = recolour(l.dyn_fog_col2, turn, 1.0, val);
+    // (the Lighting window's sliders: depth fog 0..240, dynamic fog 0..159
+    // with 53 = off)
+    l.depth_fog = (l.depth_fog as f64 + 25.0 * strength * spread(rng)).clamp(0.0, 240.0).round() as f32;
+    if l.dyn_fog != 53.0 {
+        let v = (l.dyn_fog as f64 + 15.0 * strength * spread(rng)).clamp(0.0, 159.0).round();
+        l.dyn_fog = if v == 53.0 { 54.0 } else { v as f32 };
+    }
+}
+
+/// The looks of a variation (not in MB3D, which varies the shape only):
+/// the surface colours, the lights, the fog and background, each with its
+/// weight and strength as the shape's mutations.  A weight of 0 takes no
+/// random number, so the shapes of a seed stay the same without them.
+pub fn mutate_looks(cfg: &MutationConfig, s: &mut Scene, rng: &mut Rng) {
+    if cfg.colours_weight > 0.0 && cfg.colours_weight > rng.f64() {
+        modify_colours(s, cfg.colours_strength, rng);
+    }
+    if cfg.lights_weight > 0.0 && cfg.lights_weight > rng.f64() {
+        modify_lights(s, cfg.lights_strength, rng);
+    }
+    if cfg.fog_weight > 0.0 && cfg.fog_weight > rng.f64() {
+        modify_fog(s, cfg.fog_strength, rng);
+    }
+}
+
 /// `TPreviewRenderer.RenderPreview`: an image of at most `w` x `h` pixels
 /// (aspect kept, DE stop scaled), without volumetric light; `blank`
 /// removes background picture, depth and fog colours (probing images).
@@ -563,8 +704,16 @@ pub const TREE: [(&str, Option<usize>); 15] = [
 /// differ enough from the parent.
 pub fn breed(cfg: &MutationConfig, parent: &Member, rng: &mut Rng, threads: usize) -> Result<Member, String> {
     if !cfg.probing {
-        let s = mutate(cfg, &parent.scene, rng);
+        let mut s = mutate(cfg, &parent.scene, rng);
+        mutate_looks(cfg, &mut s, rng);
         return Ok(Member { scene: s, probe: Vec::new(), coverage: 0.0 });
+    }
+    if !cfg.changes_shape() {
+        // only the looks vary: the probing judges shapes (its pictures
+        // have no fog or background), nine equal ones would be made
+        let mut m = Member { scene: mutate(cfg, &parent.scene, rng), probe: parent.probe.clone(), coverage: parent.coverage };
+        mutate_looks(cfg, &mut m.scene, rng);
+        return Ok(m);
     }
     let mut valid: Vec<Member> = Vec::new();
     let mut invalid: Vec<Member> = Vec::new();
@@ -588,7 +737,10 @@ pub fn breed(cfg: &MutationConfig, parent: &Member, rng: &mut Rng, threads: usiz
         }
     }
     let best = |v: Vec<Member>| v.into_iter().max_by(|a, b| a.coverage.partial_cmp(&b.coverage).unwrap_or(std::cmp::Ordering::Equal));
-    best(valid).or_else(|| best(invalid)).ok_or_else(|| "no mutation".into())
+    // the looks after the probing chose the shape (it judges shapes)
+    let mut m = best(valid).or_else(|| best(invalid)).ok_or_else(|| "no mutation".to_string())?;
+    mutate_looks(cfg, &mut m.scene, rng);
+    Ok(m)
 }
 
 fn probe_size(s: &Scene, cfg: &MutationConfig) -> (usize, usize) {
@@ -705,6 +857,57 @@ pub fn caption(s: &Scene) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn colours_keep_grey_and_turn_back() {
+        assert_eq!(recolour([200, 200, 200], 90.0, 2.0, 1.0), [200, 200, 200]);
+        assert_eq!(recolour([0, 0, 0], 90.0, 2.0, 2.0), [0, 0, 0]);
+        assert_eq!(recolour([255, 0, 0], 120.0, 1.0, 1.0), [0, 255, 0]);
+        assert_eq!(recolour([255, 0, 0], -120.0, 1.0, 1.0), [0, 0, 255]);
+        for c in [[10, 200, 90], [255, 128, 0], [3, 3, 250], [77, 12, 140]] {
+            let back = recolour(recolour(c, 77.0, 1.0, 1.0), -77.0, 1.0, 1.0);
+            assert!(c.iter().zip(&back).all(|(a, b)| a.abs_diff(*b) <= 2), "{c:?} {back:?}");
+        }
+    }
+
+    #[test]
+    fn the_looks_vary_only_when_asked_and_leave_the_shape() {
+        let s = Scene::preset("Amazing Box").unwrap();
+        let shape = |s: &Scene| {
+            let mut t = s.clone();
+            t.lighting = Scene::preset("Amazing Box").unwrap().lighting;
+            t.to_text()
+        };
+        // weights of 0 (MB3D): the same variation as before, no random
+        // number taken
+        let cfg = MutationConfig { probing: false, ..Default::default() };
+        let (mut a, mut b) = (Rng::new(7), Rng::new(7));
+        let plain = breed(&cfg, &Member { scene: s.clone(), probe: Vec::new(), coverage: 0.0 }, &mut a, 1).unwrap();
+        assert_eq!(plain.scene.to_text(), mutate(&cfg, &s, &mut b).to_text());
+        assert_eq!(a.f64(), b.f64());
+        // only the looks: the shape stays, each area changes its own values
+        let none = MutationConfig { formula_weight: 0.0, params_weight: 0.0, julia_weight: 0.0, iterations_weight: 0.0, probing: false, ..Default::default() };
+        let parent = Member { scene: s.clone(), probe: Vec::new(), coverage: 0.0 };
+        let l0 = &s.lighting;
+        let pal = |l: &crate::lighting::Lighting| l.palette.iter().map(|c| (c.diffuse, c.specular)).collect::<Vec<_>>();
+        let lights = |l: &crate::lighting::Lighting| l.lights.iter().map(|x| (x.x_angle, x.y_angle, x.amplitude, x.color)).collect::<Vec<_>>();
+        let fog = |l: &crate::lighting::Lighting| (l.depth_col, l.depth_col2, l.dyn_fog_col, l.dyn_fog_col2, l.depth_fog, l.dyn_fog);
+        let m = breed(&MutationConfig { colours_weight: 1.0, ..none.clone() }, &parent, &mut Rng::new(3), 1).unwrap();
+        assert_eq!(shape(&m.scene), shape(&s));
+        assert!(pal(&m.scene.lighting) != pal(l0) && lights(&m.scene.lighting) == lights(l0) && fog(&m.scene.lighting) == fog(l0));
+        let m = breed(&MutationConfig { lights_weight: 1.0, ..none.clone() }, &parent, &mut Rng::new(3), 1).unwrap();
+        assert_eq!(shape(&m.scene), shape(&s));
+        assert!(pal(&m.scene.lighting) == pal(l0) && lights(&m.scene.lighting) != lights(l0) && fog(&m.scene.lighting) == fog(l0));
+        let m = breed(&MutationConfig { fog_weight: 1.0, ..none.clone() }, &parent, &mut Rng::new(3), 1).unwrap();
+        assert_eq!(shape(&m.scene), shape(&s));
+        assert!(pal(&m.scene.lighting) == pal(l0) && lights(&m.scene.lighting) == lights(l0) && fog(&m.scene.lighting) != fog(l0));
+        // with the probing and no shape mutation: no probe pictures made,
+        // the parent's kept
+        let probed = Member { scene: s.clone(), probe: vec![1, 2, 3], coverage: 0.5 };
+        let m = breed(&MutationConfig { colours_weight: 1.0, probing: true, ..none }, &probed, &mut Rng::new(3), 1).unwrap();
+        assert_eq!((m.probe, m.coverage), (vec![1, 2, 3], 0.5));
+        assert!(pal(&m.scene.lighting) != pal(l0));
+    }
 
     #[test]
     fn integer_ranges_from_the_option_names() {

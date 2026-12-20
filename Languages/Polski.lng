@@ -1434,6 +1434,8 @@ FlyingFrameOf=Przelot: klatka {} z {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=Mgła, tło
+;Fog, background
 FogOffset=Przesunięcie mgły
 ;Fog offset
 Folder=Folder
@@ -4651,3 +4653,7 @@ Label4.Caption = formuł
 
 [PostProForm]
 RadioGroup2.Caption = Obliczanie
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

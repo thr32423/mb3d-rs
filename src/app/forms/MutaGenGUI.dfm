@@ -262,25 +262,76 @@ object MutaGenFrm: TMutaGenFrm
               Column = 2
               Control = ModifyIterationCountStrengthTBar
               Row = 4
+            end
+            item
+              Column = 0
+              Control = Panel10
+              Row = 5
+            end
+            item
+              Column = 1
+              Control = ModifyColoursWeightTBar
+              Row = 5
+            end
+            item
+              Column = 2
+              Control = ModifyColoursStrengthTBar
+              Row = 5
+            end
+            item
+              Column = 0
+              Control = Panel11
+              Row = 6
+            end
+            item
+              Column = 1
+              Control = ModifyLightsWeightTBar
+              Row = 6
+            end
+            item
+              Column = 2
+              Control = ModifyLightsStrengthTBar
+              Row = 6
+            end
+            item
+              Column = 0
+              Control = Panel12
+              Row = 7
+            end
+            item
+              Column = 1
+              Control = ModifyFogWeightTBar
+              Row = 7
+            end
+            item
+              Column = 2
+              Control = ModifyFogStrengthTBar
+              Row = 7
             end>
           RowCollection = <
             item
               Value = 10.000000000000000000
             end
             item
-              Value = 20.000000000000000000
+              Value = 12.500000000000000000
             end
             item
-              Value = 20.000000000000000000
+              Value = 12.500000000000000000
             end
             item
-              Value = 20.000000000000000000
+              Value = 12.500000000000000000
             end
             item
-              Value = 20.000000000000000000
+              Value = 12.500000000000000000
             end
             item
-              Value = 10.000000000000000000
+              Value = 12.500000000000000000
+            end
+            item
+              Value = 12.500000000000000000
+            end
+            item
+              Value = 12.500000000000000000
             end>
           TabOrder = 1
           DesignSize = (
@@ -570,6 +621,180 @@ object MutaGenFrm: TMutaGenFrm
             Max = 2000
             ParentCtl3D = False
             TabOrder = 10
+            ThumbLength = 18
+            TickMarks = tmBoth
+            TickStyle = tsNone
+          end
+          object Panel10: TPanel
+            Left = 0
+            Top = 216
+            Width = 86
+            Height = 41
+            Align = alTop
+            BevelOuter = bvNone
+            TabOrder = 11
+            DesignSize = (
+              86
+              41)
+            object Label13: TLabel
+              Left = 4
+              Top = 4
+              Width = 37
+              Height = 13
+              Anchors = []
+              Caption = '@MB:Change'
+            end
+            object Label14: TLabel
+              Left = 4
+              Top = 18
+              Width = 74
+              Height = 13
+              Anchors = []
+              Caption = '@MB:Color'
+            end
+          end
+          object ModifyColoursWeightTBar: TTrackBarEx
+            Tag = 10
+            Left = 86
+            Top = 228
+            Width = 65
+            Height = 21
+            Anchors = []
+            Ctl3D = True
+            Max = 1000
+            ParentCtl3D = False
+            TabOrder = 12
+            ThumbLength = 18
+            TickMarks = tmBoth
+            TickStyle = tsNone
+          end
+          object ModifyColoursStrengthTBar: TTrackBarEx
+            Tag = 10
+            Left = 151
+            Top = 228
+            Width = 66
+            Height = 21
+            Anchors = []
+            Ctl3D = True
+            Max = 2000
+            ParentCtl3D = False
+            TabOrder = 13
+            ThumbLength = 18
+            TickMarks = tmBoth
+            TickStyle = tsNone
+          end
+          object Panel11: TPanel
+            Left = 0
+            Top = 261
+            Width = 86
+            Height = 41
+            Align = alTop
+            BevelOuter = bvNone
+            TabOrder = 14
+            DesignSize = (
+              86
+              41)
+            object Label15: TLabel
+              Left = 4
+              Top = 4
+              Width = 37
+              Height = 13
+              Anchors = []
+              Caption = '@MB:Change'
+            end
+            object Label16: TLabel
+              Left = 4
+              Top = 18
+              Width = 74
+              Height = 13
+              Anchors = []
+              Caption = '@MB:Lighting'
+            end
+          end
+          object ModifyLightsWeightTBar: TTrackBarEx
+            Tag = 10
+            Left = 86
+            Top = 273
+            Width = 65
+            Height = 21
+            Anchors = []
+            Ctl3D = True
+            Max = 1000
+            ParentCtl3D = False
+            TabOrder = 15
+            ThumbLength = 18
+            TickMarks = tmBoth
+            TickStyle = tsNone
+          end
+          object ModifyLightsStrengthTBar: TTrackBarEx
+            Tag = 10
+            Left = 151
+            Top = 273
+            Width = 66
+            Height = 21
+            Anchors = []
+            Ctl3D = True
+            Max = 2000
+            ParentCtl3D = False
+            TabOrder = 16
+            ThumbLength = 18
+            TickMarks = tmBoth
+            TickStyle = tsNone
+          end
+          object Panel12: TPanel
+            Left = 0
+            Top = 306
+            Width = 86
+            Height = 41
+            Align = alTop
+            BevelOuter = bvNone
+            TabOrder = 17
+            DesignSize = (
+              86
+              41)
+            object Label17: TLabel
+              Left = 4
+              Top = 4
+              Width = 37
+              Height = 13
+              Anchors = []
+              Caption = '@MB:Change'
+            end
+            object Label18: TLabel
+              Left = 4
+              Top = 18
+              Width = 74
+              Height = 13
+              Anchors = []
+              Caption = '@MB:FogBackground'
+            end
+          end
+          object ModifyFogWeightTBar: TTrackBarEx
+            Tag = 10
+            Left = 86
+            Top = 318
+            Width = 65
+            Height = 21
+            Anchors = []
+            Ctl3D = True
+            Max = 1000
+            ParentCtl3D = False
+            TabOrder = 18
+            ThumbLength = 18
+            TickMarks = tmBoth
+            TickStyle = tsNone
+          end
+          object ModifyFogStrengthTBar: TTrackBarEx
+            Tag = 10
+            Left = 151
+            Top = 318
+            Width = 66
+            Height = 21
+            Anchors = []
+            Ctl3D = True
+            Max = 2000
+            ParentCtl3D = False
+            TabOrder = 19
             ThumbLength = 18
             TickMarks = tmBoth
             TickStyle = tsNone

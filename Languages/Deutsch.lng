@@ -1434,6 +1434,8 @@ FlyingFrameOf=Flug: Bild {} von {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=Nebel, Hintergrund
+;Fog, background
 FogOffset=Nebelversatz
 ;Fog offset
 Folder=Ordner
@@ -4633,3 +4635,7 @@ Label6.Caption = Spiegelnd
 [MutaGenFrm]
 Label4.Caption = von Formeln
 Label11.Caption = Ändern der
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

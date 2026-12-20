@@ -1434,6 +1434,8 @@ FlyingFrameOf=Volando: fotograma {} de {}
 ;Flying: frame {} of {}
 Fo=Fo.{}
 ;Fo.{}
+FogBackground=Niebla, fondo
+;Fog, background
 FogOffset=Desplaz. niebla
 ;Fog offset
 Folder=Carpeta
@@ -4602,3 +4604,7 @@ Zpos=Zpos
 ;Zpos
 Zrot=Zrot
 ;Zrot
+
+[Labels]
+; Not translated yet (shown in English): remove the ";" and translate
+;M3IFailed=M3I not saved

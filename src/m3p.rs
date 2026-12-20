@@ -93,8 +93,57 @@ pub fn read_raw(path: &std::path::Path) -> Result<(Vec<u8>, Option<String>), Str
     raw_from_bytes(data, is_m3i)
 }
 
+/// A binary .m3p can be copied without going through the six-slot scene
+/// representation. Text parameters sometimes use the same file extension.
+pub fn is_binary_parameter(data: &[u8]) -> bool {
+    data.len() >= 100 && (0..=255).contains(&Rd(data).i32(0))
+}
+
+/// The version 45 sample Test8 has eight PHCustomF pointers at byte
+/// 382 instead of six, and eight 188-byte formula records. Its alternating
+/// hybrid uses slots 1 and 8. Compact disabled slots for the six-slot
+/// renderer, preserving order and the start of the repeating sequence.
+/// Leave the original bytes alone for an unmodified binary copy. None
+/// for another layout: such a file is read as version 44, as before.
+fn from_eight_slots(data: &[u8]) -> Result<Option<Vec<u8>>, String> {
+    const HEADER: usize = HEADER_SIZE + 8;
+    const END: usize = HEADER + 8 + 8 * 188;
+    if data.len() < END || data[HEADER] != 16 || data[HEADER + 1] & 3 != 0 {
+        return Ok(None);
+    }
+    let mut raw = Vec::with_capacity(HEADER_SIZE + ADDON_SIZE);
+    raw.extend_from_slice(&data[..406]);
+    raw.extend_from_slice(&data[414..HEADER + 8]);
+    raw[..4].copy_from_slice(&44i32.to_le_bytes());
+    let repeat = (data[HEADER + 5] >> 4) as usize;
+    let mut start = 0;
+    let mut count = 0;
+    for (i, slot) in data[HEADER + 8..END].chunks_exact(188).enumerate() {
+        if Rd(slot).i32(0) != 0 {
+            if i < repeat {
+                start += 1;
+            }
+            raw.extend_from_slice(slot);
+            count += 1;
+        }
+    }
+    if count > 6 || count == 0 || start >= count {
+        return Err("the version 45 hybrid cannot be represented in six formula slots".into());
+    }
+    raw[HEADER_SIZE + 4] = count;
+    raw[HEADER_SIZE + 5] = (start << 4) | (count - 1);
+    raw.resize(HEADER_SIZE + ADDON_SIZE, 0);
+    raw.extend_from_slice(&data[END..]);
+    Ok(Some(raw))
+}
+
 /// Like [`read_raw`] for file contents already in memory.
 pub fn raw_from_bytes(data: Vec<u8>, is_m3i: bool) -> Result<(Vec<u8>, Option<String>), String> {
+    if !is_m3i && is_binary_parameter(&data) && Rd(&data).i32(0) == 45 {
+        if let Some(raw) = from_eight_slots(&data)? {
+            return Ok((raw, None));
+        }
+    }
     if let Some(text) = find_text_params(&data) {
         let (raw, title) = raw_from_text(&text)?;
         Ok((raw, Some(title)))

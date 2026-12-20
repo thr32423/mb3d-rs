@@ -299,7 +299,7 @@ fn bench_cmd(argv: &[String]) -> Result<(), String> {
     for a in argv {
         match a.as_str() {
             "-h" | "--help" => {
-                println!("mb3d benchmark [--cpu]\n\nRenders the benchmark scene (Integer Power, 640 x 512, 120 iterations, the main pass)\non the processor and, unless --cpu is given, on the graphics card, and prints the\ntimes with the processor's and the card's names, as a result to post.");
+                println!("mb3d benchmark [--cpu]\n\nRenders the benchmark scene (Integer Power, 640 x 512, 120 iterations, the main pass)\non the processor and, unless --cpu is given, on the graphics card, and prints the\ntimes with the processor's and the card's names, as a result to post.\n\nOPTIONS:\n        --cpu                Run the processor benchmark only");
                 return Ok(());
             }
             "--cpu" => card = false,
@@ -494,10 +494,27 @@ fn run() -> Result<(), String> {
             "-q" | "--quiet" => quiet = true,
             s if resume_option(s) => {}
             s if s.starts_with('-') => return Err(unknown_option(s, USAGE, "mb3d --help")),
+            s if scene_file.is_some() => return Err(format!("unexpected second scene '{s}'. Use mb3d batch for several files")),
             s => scene_file = Some(s.to_string()),
         }
     }
     args_read();
+
+    let converting = save_scene.is_some() || save_text.is_some() || save_m3p.is_some();
+    let rendering = render_too || !converting;
+    // no file is written twice, and no picture over the scene it is of (a
+    // scene or parameters saved over their own file are meant: the file
+    // is read before it is written)
+    let mut pictures = Vec::new();
+    if rendering {
+        pictures.push(output.as_str());
+        pictures.extend(depth.as_deref());
+    }
+    let saved = [save_scene.as_deref(), save_text.as_deref(), save_m3p.as_deref()];
+    let all = pictures.iter().copied().chain(saved.into_iter().flatten()).map(std::path::Path::new);
+    mb3d::batch::check_destinations(None::<&std::path::Path>, all).map_err(|e| usage_err(&e))?;
+    mb3d::batch::check_destinations(scene_file.as_deref().map(std::path::Path::new), pictures.into_iter().map(std::path::Path::new))
+        .map_err(|e| usage_err(&e))?;
 
     let is_m3p = scene_file
         .as_deref()
@@ -517,16 +534,30 @@ fn run() -> Result<(), String> {
         return Err(usage_err("-f/--formula is for presets and scene files (not for MB3D or Mandelbulber parameters: use --set)"));
     }
     let raw_copy = is_m3p && overrides.is_empty() && scale.is_none();
-    if raw_copy && (save_text.is_some() || save_m3p.is_some()) {
-        let path = scene_file.clone().unwrap();
-        let (raw, title) = mb3d::m3p::read_raw(std::path::Path::new(&path)).map_err(input_err)?;
-        let title = title.unwrap_or_else(|| {
-            std::path::Path::new(&path).file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()
-        });
-        save_params(&raw, &title, save_m3p.as_deref(), save_text.as_deref(), quiet)?;
-        if !render_too {
-            return Ok(());
+    let copy_params = || -> Result<(), String> {
+        let path = std::path::Path::new(scene_file.as_deref().unwrap());
+        let data = std::fs::read(path).map_err(|e| input_err(format!("{}: {e}", path.display())))?;
+        let binary = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("m3p")) && mb3d::m3p::is_binary_parameter(&data);
+        if binary && save_text.is_none() {
+            return save_params(&data, "", save_m3p.as_deref(), None, quiet);
         }
+        // Only a combined binary and text export needs both the original
+        // bytes and the parameters converted to the six-slot layout.
+        let original = (binary && save_m3p.is_some()).then(|| data.clone());
+        let image = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("m3i"));
+        let (raw, title) = mb3d::m3p::raw_from_bytes(data, image).map_err(input_err)?;
+        let title = title.unwrap_or_else(|| path.file_stem().unwrap_or_default().to_string_lossy().into_owned());
+        if let Some(bytes) = original {
+            save_params(&bytes, "", save_m3p.as_deref(), None, quiet)?;
+            save_params(&raw, &title, None, save_text.as_deref(), quiet)
+        } else {
+            save_params(&raw, &title, save_m3p.as_deref(), save_text.as_deref(), quiet)
+        }
+    };
+    // A copy alone needs no formula lookup. When a scene is requested
+    // too, load it before writing anything, in case conversion fails.
+    if raw_copy && !rendering && save_scene.is_none() {
+        return copy_params();
     }
     let mut scene = if is_fract {
         let path = scene_file.clone().unwrap();
@@ -542,7 +573,7 @@ fn run() -> Result<(), String> {
         if let Some(f) = scale {
             s.scale_image(f);
         }
-        s.apply(&overrides.join("\n")).map_err(input_err)?
+        s.apply(&overrides.join("\n")).map_err(|e| usage_err(&e))?
     } else if is_m3p {
         let path = scene_file.clone().unwrap();
         let m = mb3d::m3p::load(std::path::Path::new(&path)).map_err(input_err)?;
@@ -559,7 +590,7 @@ fn run() -> Result<(), String> {
         if let Some(f) = scale {
             s.scale_image(f);
         }
-        s.apply(&overrides.join("\n")).map_err(input_err)?
+        s.apply(&overrides.join("\n")).map_err(|e| usage_err(&e))?
     } else {
         // file (or preset) text + command line overrides, which are inserted
         // in front of the first [section]
@@ -579,8 +610,22 @@ fn run() -> Result<(), String> {
             }
         }
         let idx = if text.starts_with('[') { 0 } else { text.find("\n[").map(|i| i + 1).unwrap_or(text.len()) };
-        text.insert_str(idx, &format!("{}\n", overrides.join("\n")));
-        let mut s = Scene::parse(&text).map_err(input_err)?;
+        let mut s = if overrides.is_empty() {
+            Scene::parse(&text).map_err(input_err)?
+        } else {
+            let separator = if idx > 0 && !text[..idx].ends_with('\n') { "\n" } else { "" };
+            let changes = format!("{separator}{}\n", overrides.join("\n"));
+            text.insert_str(idx, &changes);
+            Scene::parse(&text).map_err(|e| {
+                // Retry the input alone only on failure, to distinguish a
+                // bad command line (2) from a damaged scene file (3).
+                text.replace_range(idx..idx + changes.len(), "");
+                match Scene::parse(&text) {
+                    Ok(_) => usage_err(&e),
+                    Err(file_error) => input_err(file_error),
+                }
+            })?
+        };
         if let Some(f) = scale {
             s.scale_image(f);
         }
@@ -591,11 +636,10 @@ fn run() -> Result<(), String> {
         if !quiet {
             mb3d::elog!("  wrote scene {f}");
         }
-        if !render_too && save_text.is_none() && save_m3p.is_none() {
-            return Ok(());
-        }
     }
-    if !raw_copy && (save_text.is_some() || save_m3p.is_some()) {
+    if raw_copy && (save_text.is_some() || save_m3p.is_some()) {
+        copy_params()?;
+    } else if save_text.is_some() || save_m3p.is_some() {
         // a scene: encode it as MB3D parameters
         let raw = mb3d::m3p::write(&scene);
         let title = scene_file
@@ -603,9 +647,9 @@ fn run() -> Result<(), String> {
             .and_then(|p| std::path::Path::new(p).file_stem().map(|s| s.to_string_lossy().into_owned()))
             .unwrap_or_else(|| "mb3d-rs".into());
         save_params(&raw, &title, save_m3p.as_deref(), save_text.as_deref(), quiet)?;
-        if !render_too {
-            return Ok(());
-        }
+    }
+    if !rendering {
+        return Ok(());
     }
     if aa > 1 {
         scene.scale_image(aa as f64);
@@ -1871,7 +1915,9 @@ OPTIONS:
         --scale <F>          Size factor (e.g. 0.25 for previews)
         --aa <N>             Anti-aliasing: render N times larger and reduce
         --depth              Also write <name>_depth.png
-        --dry-run            Only list what would be rendered
+        --dry-run            List the planned images and depth files without writing
+                             them. Use a separate -o folder for .m3p inputs with
+                             --format m3p. Output paths may not replace inputs.
     -t, --threads <N>        Number of threads (default: all cores)
     -q, --quiet              No progress output
         --fresh              Start the picture under way again (a stopped batch
@@ -1929,12 +1975,15 @@ fn batch(argv: &[String]) -> Result<(), String> {
     }
     args_read();
     let outputs = mb3d::batch::output_paths(&items, &opts);
+    let sources = items.iter().map(|it| it.input.as_path()).chain(lists.iter().map(std::path::Path::new));
+    mb3d::batch::check_outputs(sources, &outputs, &opts).map_err(|e| usage_err(&e))?;
     if dry {
         let mut out = std::io::stdout().lock();
         for (it, o) in items.iter().zip(&outputs) {
             let extra = if it.overrides.is_empty() { String::new() } else { format!("  ({})", it.overrides.join(", ")) };
-            let state = if o.exists() && opts.skip_existing { "  [exists, skipped]" } else { "" };
-            if writeln!(out, "{} -> {}{extra}{state}", it.input.display(), o.display()).is_err() {
+            let depth = if opts.writes_depth() { format!(", {}", mb3d::batch::depth_path(o).display()) } else { String::new() };
+            let state = if opts.skip_existing && opts.complete(o) { "  [exists, skipped]" } else { "" };
+            if writeln!(out, "{} -> {}{depth}{extra}{state}", it.input.display(), o.display()).is_err() {
                 break; // e.g. piped into head
             }
         }

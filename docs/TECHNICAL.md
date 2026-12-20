@@ -761,9 +761,19 @@ to 6, forming an alternating hybrid) and `[light]` sections (up to 6);
 `tests/data/*.m3s` are short ones (the tests' scenes). Any key can be overridden on the command line with
 `-s key=value`. `Scene::to_text()` writes the format, and `.m3p` → `.m3s` →
 `.m3p` keeps every setting the port uses (checked over the parameter
-collection). In `[light]` sections, `slot = N` keeps MB3D's light numbering,
-`lights = none` turns all lights off, and formula options whose names are
-not valid keys are written as `optionN = value ; name`.
+collection). Put `lights = none` before the first section to turn all
+lights off. In `[light]` sections, `slot = N` keeps MB3D's light numbering
+and `relative_to_object` keeps the light's orientation, including for map
+lights. Formula options whose names are not valid keys are written as
+`optionN = value ; name`.
+
+An unmodified binary `.m3p` copy (`--save-m3p` or `batch --format m3p`)
+keeps the original bytes. For rendering and conversion, the version 45
+layout found in `Test8.m3p` has eight formula slots. The reader packs the
+active formulas of an alternating hybrid into the six slots of version 44,
+keeping their order and the start of the repeating sequence. It reports an
+error for more than six active formulas, and reads a version 45 file of
+another layout as version 44.
 
 The light values use MB3D's slider units (for example `diffuse = 50` means
 1.0, `dyn_fog = 53` means off), so the binary `.m3p` light record can be mapped
@@ -1790,8 +1800,11 @@ one that ends on `--time` or Stop stays.
 **Frames and batch pictures.** `frames::render_scaled_with` takes a
 checkpoint of the picture (its tiles when tiled); `render_frame_to_file`
 and `batch::render_item` open it with the frame's or item's file name
-and end it after the file is written (the depth picture is written
-before the frame now, so a frame counts as done only with it). The
+and end it after the files are written. With `--depth --skip-existing`
+the colour and depth files are checked separately. A regular file larger
+than one byte counts as finished. A missing file is recreated without
+replacing its partner. Batch runs reserve the names of both files and
+check them against all inputs before starting. The
 command line's `animate` and `batch` and the Animation window keep one;
 the swarm's units too (below). The Batch window's calculations
 continue without asking.

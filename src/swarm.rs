@@ -1401,6 +1401,7 @@ impl Kept {
 
     fn has(&self, k: usize) -> bool {
         self.store.is_done(k) && self.path(k).is_file()
+            && self.depth.get(k).is_none_or(|name| crate::frames::is_done(&self.store.extra_path(name)))
     }
 
     /// The kept file of unit `k`, and with `ext` another file of it (a
@@ -1535,7 +1536,7 @@ pub fn run_animation(swarm: &Path, anim: &Animation, frames: Option<&[usize]>, o
         .map(|(f, eye)| a.frame_file_eye(f, eye).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default())
         .collect();
     // the depth images, as the frames' files
-    let depth: Vec<String> = if a.save_depth {
+    let depth: Vec<String> = if a.save_depth && a.format != crate::anim::OutputFormat::M3p {
         frames
             .iter()
             .flat_map(|&f| a.stereo_eyes().into_iter().map(move |(_, eye)| (f, eye)))
@@ -1549,7 +1550,10 @@ pub fn run_animation(swarm: &Path, anim: &Animation, frames: Option<&[usize]>, o
         c.adopt(swarm, heart.id(), None);
         c.mark(&mut settings);
     }
-    let has = |k: usize| kept.as_ref().is_some_and(|c| c.has(k));
+    let target = crate::animfile::resolve_output(anim, Path::new("."));
+    let skip = |k: usize| !anim.overwrite && crate::frames::is_done(&target.join(&names[k]))
+        && depth.get(k).is_none_or(|dn| crate::frames::is_done(&target.join(dn)));
+    let has = |k: usize| skip(k) || kept.as_ref().is_some_and(|c| c.has(k));
     // the frames still missing (all eyes of the others are kept)
     let todo: Vec<usize> = (0..frames.len()).filter(|&i| !(0..eyes).all(|e| has(i * eyes + e))).collect();
     if todo.len() < frames.len() {
@@ -1586,24 +1590,30 @@ pub fn run_animation(swarm: &Path, anim: &Animation, frames: Option<&[usize]>, o
             r?;
         }
         // the frames to where the animation wants them
-        let target = crate::animfile::resolve_output(anim, Path::new("."));
         std::fs::create_dir_all(&target).map_err(|e| io(&target, e))?;
         let mut files = Vec::new();
         for (k, name) in names.iter().enumerate() {
+            let dst = target.join(name);
+            if skip(k) {
+                files.push(dst);
+                continue;
+            }
             let src = match (&kept, &job) {
                 (Some(c), _) if c.has(k) => c.path(k),
                 (_, Some(j)) => j.out_dir().join(name),
                 _ => return Err(format!("frame {name} is missing")),
             };
-            let dst = target.join(name);
-            std::fs::copy(&src, &dst).map_err(|e| io(&src, e))?;
-            files.push(dst);
             if let Some(dn) = depth.get(k) {
                 let out = job.as_ref().map(|j| j.out_dir().join(dn)).filter(|f| f.is_file());
-                if let Some(z) = kept.as_ref().and_then(|c| c.depth_file(k)).or(out) {
+                let z = kept.as_ref().and_then(|c| c.depth_file(k)).or(out).ok_or_else(|| format!("missing depth image {dn}"))?;
+                if anim.overwrite || !crate::frames::is_done(&target.join(dn)) {
                     std::fs::copy(&z, target.join(dn)).map_err(|e| io(&z, e))?;
                 }
             }
+            if anim.overwrite || !crate::frames::is_done(&dst) {
+                std::fs::copy(&src, &dst).map_err(|e| io(&src, e))?;
+            }
+            files.push(dst);
         }
         Ok(files)
     })();
@@ -1620,6 +1630,7 @@ pub fn run_animation(swarm: &Path, anim: &Animation, frames: Option<&[usize]>, o
 /// Renders a batch with the swarm: the pictures end up at `outputs`
 /// (as [`crate::batch::output_paths`] gives them).
 pub fn run_batch(swarm: &Path, items: &[BatchItem], outputs: &[PathBuf], bopts: &BatchOptions, opts: &RunOptions, report: Report) -> Result<(), String> {
+    crate::batch::check_outputs(items.iter().map(|it| it.input.as_path()), outputs, bopts)?;
     let heart = Heart::new(swarm, &opts.name);
     heart.beat_now("creating a job")?;
     let name = items.first().and_then(|i| i.input.file_stem()).map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "batch".into());
@@ -1629,7 +1640,7 @@ pub fn run_batch(swarm: &Path, items: &[BatchItem], outputs: &[PathBuf], bopts: 
         settings.insert("scale".into(), s.to_string());
     }
     settings.insert("aa".into(), bopts.aa.to_string());
-    settings.insert("depth".into(), bopts.depth.to_string());
+    settings.insert("depth".into(), bopts.writes_depth().to_string());
     // the job's names of the parameter files and of the pictures (by the
     // item's place in the whole batch, also in a continued one)
     let fnames: Vec<String> = items
@@ -1652,14 +1663,16 @@ pub fn run_batch(swarm: &Path, items: &[BatchItem], outputs: &[PathBuf], bopts: 
         text.push_str(&format!("{:?}\n", bopts.overrides.iter().chain(&it.overrides).collect::<Vec<_>>()));
     }
     // the depth images, as the batch writes them: `<stem>_depth.png`
-    let depth_of = |p: &Path| p.with_file_name(format!("{}_depth.png", p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()));
-    let depth: Vec<String> = if bopts.depth { names.iter().map(|n| depth_of(Path::new(n)).to_string_lossy().into_owned()).collect() } else { Vec::new() };
+    let depth: Vec<String> = if bopts.writes_depth() {
+        names.iter().map(|n| crate::batch::depth_path(Path::new(n)).to_string_lossy().into_owned()).collect()
+    } else { Vec::new() };
     let kept = Kept::open(JobKind::Batch, &text, &name, names.clone(), opts).map(|c| Kept { depth: depth.clone(), ..c });
     if let Some(c) = &kept {
         c.adopt(swarm, heart.id(), None);
         c.mark(&mut settings);
     }
-    let todo: Vec<usize> = (0..items.len()).filter(|&k| !kept.as_ref().is_some_and(|c| c.has(k))).collect();
+    let skip = |k: usize| bopts.skip_existing && bopts.complete(&outputs[k]);
+    let todo: Vec<usize> = (0..items.len()).filter(|&k| !skip(k) && !kept.as_ref().is_some_and(|c| c.has(k))).collect();
     if todo.len() < items.len() {
         report(&format!("continuing: {} of {} pictures kept", items.len() - todo.len(), items.len()));
     }
@@ -1701,6 +1714,9 @@ pub fn run_batch(swarm: &Path, items: &[BatchItem], outputs: &[PathBuf], bopts: 
             r?;
         }
         for (k, dst) in outputs.iter().enumerate() {
+            if skip(k) {
+                continue;
+            }
             let src = match (&kept, &job) {
                 (Some(c), _) if c.has(k) => c.path(k),
                 (_, Some(j)) => j.out_dir().join(&names[k]),
@@ -1709,12 +1725,16 @@ pub fn run_batch(swarm: &Path, items: &[BatchItem], outputs: &[PathBuf], bopts: 
             if let Some(d) = dst.parent().filter(|d| !d.as_os_str().is_empty()) {
                 std::fs::create_dir_all(d).map_err(|e| io(d, e))?;
             }
-            std::fs::copy(&src, dst).map_err(|e| io(&src, e))?;
             if let Some(dn) = depth.get(k) {
                 let out = job.as_ref().map(|j| j.out_dir().join(dn)).filter(|f| f.is_file());
-                if let Some(z) = kept.as_ref().and_then(|c| c.depth_file(k)).or(out) {
-                    std::fs::copy(&z, depth_of(dst)).map_err(|e| io(&z, e))?;
+                let z = kept.as_ref().and_then(|c| c.depth_file(k)).or(out).ok_or_else(|| format!("missing depth image {dn}"))?;
+                let dest = crate::batch::depth_path(dst);
+                if !bopts.skip_existing || !crate::frames::is_done(&dest) {
+                    std::fs::copy(&z, dest).map_err(|e| io(&z, e))?;
                 }
+            }
+            if !bopts.skip_existing || !crate::frames::is_done(dst) {
+                std::fs::copy(&src, dst).map_err(|e| io(&src, e))?;
             }
         }
         Ok(())
@@ -2772,6 +2792,12 @@ mod tests {
         assert!(outs.iter().all(|o| o.exists()), "{outs:?}");
         // the depth images come back with the pictures
         assert!(d.join("pics/a_depth.png").is_file() && d.join("pics/b_depth.png").is_file());
+        std::fs::write(&outs[0], b"existing picture").unwrap();
+        std::fs::remove_file(d.join("pics/a_depth.png")).unwrap();
+        let resume = BatchOptions { skip_existing: true, ..bopts };
+        run_batch(&swarm, &items, &outs, &resume, &RunOptions { quiet: true, ..Default::default() }, &|_| {}).unwrap();
+        assert_eq!(std::fs::read(&outs[0]).unwrap(), b"existing picture");
+        assert!(crate::frames::is_done(&d.join("pics/a_depth.png")));
         assert!(jobs(&swarm).is_empty(), "the job folder is removed");
         let _ = std::fs::remove_dir_all(&d);
     }
@@ -2822,6 +2848,14 @@ mod tests {
         assert_eq!(files.len(), a.frame_count());
         assert!(files.iter().all(|f| is_done_file(f)), "{files:?}");
         assert!((0..a.frame_count()).all(|f| a.depth_file(f).is_file()));
+        a.overwrite = false;
+        std::fs::write(&files[0], b"existing frame").unwrap();
+        let z = std::fs::read(a.depth_file(0)).unwrap();
+        std::fs::remove_file(a.depth_file(0)).unwrap();
+        let again = run_animation(&d.join("swarm"), &a, None, &RunOptions { quiet: true, ..Default::default() }, &|_| {}).unwrap();
+        assert_eq!(again, files);
+        assert_eq!(std::fs::read(&files[0]).unwrap(), b"existing frame");
+        assert_eq!(std::fs::read(a.depth_file(0)).unwrap(), z);
         let _ = std::fs::remove_dir_all(&d);
     }
 

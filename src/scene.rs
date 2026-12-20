@@ -1097,6 +1097,9 @@ impl Scene {
                 let _ = writeln!(t, "background_smooth = {}\nbackground_geographic = {}\nbackground_fit_borders = {}", l.bg_smooth, l.bg_geographic, l.bg_fit_borders);
             }
         }
+        if !l.lights.iter().any(|li| li.on || li.map > 0) {
+            let _ = writeln!(t, "lights = none");
+        }
         for f in &self.formulas {
             let _ = writeln!(t, "\n[formula]\nname = {}\niterations = {}", f.formula.name(), f.iterations);
             for (i, (k, v)) in f.formula.options().into_iter().enumerate() {
@@ -1114,9 +1117,6 @@ impl Scene {
                 }
             }
         }
-        if !l.lights.iter().any(|li| li.on || li.map > 0) {
-            let _ = writeln!(t, "lights = none");
-        }
         for (slot, li) in l.lights.iter().enumerate().filter(|(_, li)| li.on || li.map > 0) {
             let _ = writeln!(t, "\n[light]\nslot = {}\ncolor = {}", slot + 1, hex(li.color));
             if !li.on {
@@ -1125,7 +1125,7 @@ impl Scene {
             if li.map > 0 {
                 let r = li.map_rot;
                 let _ = writeln!(t, "map = {}\nmap_rotation = {}, {}, {}", li.map, r[0], r[1], r[2]);
-                let _ = writeln!(t, "amplitude = {}", li.amplitude);
+                let _ = writeln!(t, "amplitude = {}\nrelative_to_object = {}", li.amplitude, li.relative_to_object);
                 continue;
             }
             if li.positional {
@@ -1338,7 +1338,7 @@ impl Scene {
             let color = || parse_color(val).ok_or_else(|| err(format!("bad color '{val}'")));
 
             match section.as_str() {
-                "formula" => {
+                "formula" if key != "lights" => {
                     let e = match formula_at {
                         Some(i) => &mut s.formulas[i],
                         None => s.formulas.last_mut().unwrap(),
@@ -2186,6 +2186,23 @@ tile = 4, 2
 ").unwrap().tiling.unwrap().pos, None);
         assert_eq!(s.apply("tiles = 4x2
 ").unwrap().tiling.unwrap().pos, Some((3, 1)));
+    }
+
+    #[test]
+    fn text_round_trip_lighting() {
+        let dark = Scene::parse("lights = none\n[formula]\nname = Integer Power").unwrap();
+        let text = dark.to_text();
+        assert!(text.find("lights = none").unwrap() < text.find("[formula]").unwrap());
+        for t in [text, "[formula]\nname = Integer Power\nlights = none".to_string()] {
+            assert!(Scene::parse(&t).unwrap().lighting.lights.iter().all(|l| !l.on && l.map == 0));
+        }
+        let mut mapped = dark;
+        let l = &mut mapped.lighting.lights[2];
+        l.map = 71;
+        l.relative_to_object = true;
+        let copy = Scene::parse(&mapped.to_text()).unwrap();
+        let l = &copy.lighting.lights[2];
+        assert!(!l.on && l.relative_to_object && l.map == 71);
     }
 
     #[test]

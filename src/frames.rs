@@ -64,8 +64,8 @@ impl Drop for Claim {
 }
 
 /// `FileIsBigger1`
-fn is_done(path: &Path) -> bool {
-    std::fs::metadata(path).map(|m| m.len() > 1).unwrap_or(false)
+pub fn is_done(path: &Path) -> bool {
+    std::fs::metadata(path).map(|m| m.is_file() && m.len() > 1).unwrap_or(false)
 }
 
 /// Whether `path` still names the open `file` (not removed or replaced
@@ -96,6 +96,30 @@ pub fn claim(path: &Path, overwrite: bool) -> Result<Result<Claim, Skip>, String
         }
     }
     Ok(Err(Skip::Busy))
+}
+
+/// Reserve the requested files independently. When continuing a run, a
+/// missing depth map must not cause the existing colour image to be replaced.
+pub(crate) struct ImageClaims {
+    pub image: Option<Claim>,
+    pub depth: Option<Claim>,
+}
+
+pub(crate) fn claim_image(path: &Path, depth: Option<&Path>, overwrite: bool) -> Result<Result<ImageClaims, Skip>, String> {
+    let image = match claim(path, overwrite)? {
+        Ok(c) => Some(c),
+        Err(Skip::Busy) => return Ok(Err(Skip::Busy)),
+        Err(Skip::Exists) => None,
+    };
+    let depth = match depth.map(|p| claim(p, overwrite)).transpose()? {
+        Some(Ok(c)) => Some(c),
+        Some(Err(Skip::Busy)) => return Ok(Err(Skip::Busy)),
+        _ => None,
+    };
+    if image.is_none() && depth.is_none() {
+        return Ok(Err(Skip::Exists));
+    }
+    Ok(Ok(ImageClaims { image, depth }))
 }
 
 fn claim_once(path: &Path, overwrite: bool) -> Result<Option<Result<Claim, Skip>>, String> {
@@ -376,7 +400,8 @@ pub fn render_frame_to_file(
     let mut seconds = 0.0;
     for (mode, eye) in a.stereo_eyes() {
         let path = a.frame_file_eye(frame, eye);
-        let c = match claim(&path, a.overwrite)? {
+        let depth = (a.save_depth && a.format != OutputFormat::M3p).then(|| a.depth_file_eye(frame, eye));
+        let claims = match claim_image(&path, depth.as_deref(), a.overwrite)? {
             Ok(c) => c,
             Err(why) => {
                 result.get_or_insert(FrameResult::Skipped { path, why });
@@ -387,7 +412,7 @@ pub fn render_frame_to_file(
             let t0 = Instant::now();
             let mut raw = frame_params(a, frame)?;
             raw[126] = mode;
-            c.finish(&raw)?;
+            claims.image.unwrap().finish(&raw)?;
             seconds += t0.elapsed().as_secs_f64();
         } else {
             // map sequences show the image of the file index (AniFileIndex)
@@ -398,7 +423,7 @@ pub fn render_frame_to_file(
             let ck = open_frame_checkpoint(&s, &name, run.resume);
             continued = continued.or_else(|| continued_note(ck.as_ref()));
             let transparent = a.transparent && a.format == OutputFormat::Png;
-            let mut img = render_scaled_with(&s, a.scale.max(1) as usize, a.save_depth, transparent, progress, cancel, ck.as_ref(), run.resume)?;
+            let mut img = render_scaled_with(&s, a.scale.max(1) as usize, claims.depth.is_some(), transparent, progress, cancel, ck.as_ref(), run.resume)?;
             if a.motion_blur > 1 {
                 // motion blur: the average of the pictures within the
                 // shutter time (the first is the frame's own)
@@ -427,11 +452,13 @@ pub fn render_frame_to_file(
                 img.rgba = sum_a.map(|v| v.into_iter().map(avg).collect());
             }
             // (the depth first: a frame is done once its file is written)
-            if let Some(z) = &img.depth {
-                let p = a.depth_file_eye(frame, eye);
-                std::fs::write(&p, crate::png::encode_gray16(img.width, img.height, z)).map_err(|e| format!("{}: {e}", p.display()))?;
+            if let Some(c) = claims.depth {
+                let z = img.depth.as_ref().ok_or("missing frame depth")?;
+                c.finish(&crate::png::encode_gray16(img.width, img.height, z))?;
             }
-            c.finish(&encode(a.format, &img)?)?;
+            if let Some(c) = claims.image {
+                c.finish(&encode(a.format, &img)?)?;
+            }
             if let Some(ck) = ck {
                 ck.finish();
             }
@@ -605,20 +632,21 @@ fn frame_files(a: &Animation, frame: usize, run: &FrameRun, cancel: &(dyn Fn() -
 fn write_frame_files(a: &Animation, frame: usize, run: &FrameRun, files: Vec<(PathBuf, bool, Vec<u8>)>) -> Result<PathBuf, String> {
     let mut first = None;
     for (path, picture, data) in files {
-        if !picture {
-            std::fs::write(&path, &data).map_err(|e| format!("{}: {e}", path.display()))?;
-            continue;
+        if picture && first.is_none() {
+            first = Some(path.clone());
         }
         let t = Instant::now();
-        let c = loop {
-            match claim(&path, true)? {
-                Ok(c) => break c,
-                Err(_) if t.elapsed().as_secs() < 60 => std::thread::sleep(std::time::Duration::from_millis(20)),
-                Err(_) => return Err(format!("{}: held by another process", path.display())),
+        loop {
+            match claim(&path, a.overwrite)? {
+                Ok(c) => {
+                    c.finish(&data)?;
+                    break;
+                }
+                Err(Skip::Exists) => break,
+                Err(Skip::Busy) if t.elapsed().as_secs() < 60 => std::thread::sleep(std::time::Duration::from_millis(20)),
+                Err(Skip::Busy) => return Err(format!("{}: held by another process", path.display())),
             }
-        };
-        c.finish(&data)?;
-        first.get_or_insert(path);
+        }
     }
     for (mode, eye) in a.stereo_eyes() {
         let mut s = frame_render_scene(a, frame, run)?;

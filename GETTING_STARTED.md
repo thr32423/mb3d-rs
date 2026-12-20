@@ -128,11 +128,20 @@ Windows, open a command prompt in the unpacked folder and type `mb3d`
 Parameters copied from a forum post (`Mandelbulb3Dv18{...}`) can be saved
 into a text file and opened like a `.m3p`.
 
+To copy a folder of parameters, use a separate output folder, for example
+`./mb3d batch M3Parameter --format m3p -o copies`. The program checks
+all output names before it starts and stops if one would replace an input.
+Use `--dry-run` to see the planned names. With `--depth --skip-existing`,
+the program fills in missing images or depth maps and keeps the ones you have.
+
 ## 5. When something is missing
 
 * *formula 'xyz' not found*: the formula folder is not found; see step 2,
   or add `--formulas path/to/M3Formulas`.
 * *map N not found*: the same for `M3Maps` (`--maps`).
+  The example *Mandelwerk - TgladTetra inner spirals* uses diffuse map
+  1633. The archive lacks this image, so the colours may differ. If you
+  have the original map, pass its folder with `--maps`.
 * A file renders, but looks different from MB3D: please open an issue with
   the parameter file (README ▸ "Good to know" and docs/TECHNICAL.md ▸ "Known differences" list what is not ported).
 

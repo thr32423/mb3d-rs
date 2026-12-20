@@ -17,7 +17,7 @@
 //! ```
 
 use crate::anim::OutputFormat;
-use crate::frames::{claim, render_scaled_with, Skip};
+use crate::frames::{claim_image, render_scaled_with, Skip};
 use std::path::{Path, PathBuf};
 
 /// One entry of the batch list.
@@ -121,10 +121,87 @@ pub fn parse_list(text: &str, base: &Path) -> Result<Vec<BatchItem>, String> {
     Ok(items)
 }
 
-/// The output image of each item; names that would collide in a common
-/// output folder get `_2`, `_3`, ... appended.
+/// The depth file belonging to a batch image.
+pub fn depth_path(p: &Path) -> PathBuf {
+    let mut name = p.file_stem().unwrap_or_default().to_owned();
+    name.push("_depth.png");
+    p.with_file_name(name)
+}
+
+impl BatchOptions {
+    pub fn writes_depth(&self) -> bool {
+        self.depth && self.format != OutputFormat::M3p
+    }
+
+    pub fn complete(&self, p: &Path) -> bool {
+        crate::frames::is_done(p) && (!self.writes_depth() || crate::frames::is_done(&depth_path(p)))
+    }
+}
+
+/// Existing paths can be aliases through a different directory or a hard
+/// link. For new files, resolve the directory before comparing names.
+#[derive(PartialEq, Eq, Hash)]
+enum FileKey {
+    #[cfg(unix)]
+    Inode(u64, u64),
+    Name(PathBuf),
+}
+
+fn name_key(p: PathBuf) -> PathBuf {
+    #[cfg(any(windows, target_os = "macos"))]
+    let p = PathBuf::from(p.to_string_lossy().to_lowercase());
+    p
+}
+
+fn file_key(path: &Path) -> FileKey {
+    #[cfg(unix)]
+    if let Ok(m) = path.metadata() {
+        use std::os::unix::fs::MetadataExt;
+        return FileKey::Inode(m.dev(), m.ino());
+    }
+    let p = path.canonicalize().unwrap_or_else(|_| {
+        let dir = path.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
+        dir.canonicalize().unwrap_or_else(|_| std::path::absolute(dir).unwrap_or_else(|_| dir.to_owned()))
+            .join(path.file_name().unwrap_or_default())
+    });
+    FileKey::Name(name_key(p))
+}
+
+/// Check the whole plan before claiming a file. This also covers aliases
+/// through an output folder symlink or an existing hard link.
+pub fn check_destinations<'a, 'b>(inputs: impl IntoIterator<Item = &'a Path>, outputs: impl IntoIterator<Item = &'b Path>) -> Result<(), String> {
+    let inputs: std::collections::HashSet<_> = inputs.into_iter().map(file_key).collect();
+    let mut seen = std::collections::HashSet::new();
+    for p in outputs {
+        // Creating a missing folder in "new/../file" could turn a path
+        // that has no inode yet into an alias of an existing input.
+        if p.ancestors().any(|a| a.ends_with("..") && !a.is_dir()) {
+            return Err(format!("cannot resolve the output folder of '{}'. Choose a path without '..'", p.display()));
+        }
+        if p.is_symlink() && !p.exists() {
+            return Err(format!("'{}' is a link to a missing file", p.display()));
+        }
+        let key = file_key(p);
+        if inputs.contains(&key) {
+            return Err(format!("'{}' would overwrite an input. Choose a separate output with -o", p.display()));
+        }
+        if !seen.insert(key) {
+            return Err(format!("more than one output would be written to '{}'", p.display()));
+        }
+    }
+    Ok(())
+}
+
+pub fn check_outputs<'a>(inputs: impl IntoIterator<Item = &'a Path>, outputs: &[PathBuf], opts: &BatchOptions) -> Result<(), String> {
+    let depth: Vec<_> = if opts.writes_depth() { outputs.iter().map(|p| depth_path(p)).collect() } else { Vec::new() };
+    check_destinations(inputs, outputs.iter().chain(&depth).map(|p| p.as_path()))
+}
+
+/// Allocate all names together, including generated suffixes and depth
+/// maps. The same list must give the same paths when a batch is continued.
 pub fn output_paths(items: &[BatchItem], opts: &BatchOptions) -> Vec<PathBuf> {
-    let mut seen: std::collections::HashMap<PathBuf, usize> = std::collections::HashMap::new();
+    let mut seen = std::collections::HashSet::new();
+    let mut next = std::collections::HashMap::new();
     items
         .iter()
         .map(|it| {
@@ -134,13 +211,22 @@ pub fn output_paths(items: &[BatchItem], opts: &BatchOptions) -> Vec<PathBuf> {
                 None => it.input.parent().map(Path::to_path_buf).unwrap_or_default(),
             };
             let ext = opts.format.extension();
-            let mut p = dir.join(format!("{stem}.{ext}"));
-            let n = seen.entry(p.clone()).or_insert(0);
-            *n += 1;
-            if *n > 1 {
-                p = dir.join(format!("{stem}_{n}.{ext}"));
+            let n = next.entry(dir.join(&stem)).or_insert(0usize);
+            loop {
+                *n += 1;
+                let p = if *n == 1 { dir.join(format!("{stem}.{ext}")) } else { dir.join(format!("{stem}_{n}.{ext}")) };
+                // (by the names alone, not by the files in the folder: a
+                // continued batch gives the same names; check_outputs
+                // finds the paths that are one file)
+                let key = name_key(p.clone());
+                let z = opts.writes_depth().then(|| name_key(depth_path(&p)));
+                if seen.contains(&key) || z.as_ref().is_some_and(|k| k == &key || seen.contains(k)) {
+                    continue;
+                }
+                seen.insert(key);
+                seen.extend(z);
+                break p;
             }
-            p
         })
         .collect()
 }
@@ -212,36 +298,52 @@ pub fn render_item(
     cancel: &(dyn Fn() -> bool + Sync),
 ) -> ItemResult {
     let run = || -> Result<ItemResult, String> {
+        let depth = opts.writes_depth().then(|| depth_path(output));
+        check_destinations([item.input.as_path()], std::iter::once(output).chain(depth.as_deref()))?;
+        // An unmodified parameter file may include fields of a newer version.
+        if opts.format == OutputFormat::M3p && item.input.extension().is_some_and(|e| e.eq_ignore_ascii_case("m3p"))
+            && opts.overrides.is_empty() && item.overrides.is_empty() && opts.scale.is_none() && opts.aa <= 1
+        {
+            let bytes = std::fs::read(&item.input).map_err(|e| format!("{}: {e}", item.input.display()))?;
+            if crate::m3p::is_binary_parameter(&bytes) {
+                match crate::frames::claim(output, !opts.skip_existing)? {
+                    Ok(c) => c.finish(&bytes)?,
+                    Err(why) => return Ok(ItemResult::Skipped { output: output.to_path_buf(), why }),
+                }
+                return Ok(ItemResult::Done { output: output.to_path_buf(), seconds: 0.0, notes: Vec::new() });
+            }
+        }
         // load first: a broken file must not leave a claimed output behind
         let (s, aa, mut notes) = item_scene(item, opts)?;
-        let c = match claim(output, !opts.skip_existing)? {
+        let claims = match claim_image(output, depth.as_deref(), !opts.skip_existing)? {
             Ok(c) => c,
             Err(why) => return Ok(ItemResult::Skipped { output: output.to_path_buf(), why }),
         };
         if opts.format == OutputFormat::M3p {
-            c.finish(&crate::m3p::write(&s))?;
+            claims.image.unwrap().finish(&crate::m3p::write(&s))?;
             return Ok(ItemResult::Done { output: output.to_path_buf(), seconds: 0.0, notes });
         }
         let name = output.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let ck = crate::frames::open_frame_checkpoint(&s, &name, opts.resume);
         notes.extend(crate::frames::continued_note(ck.as_ref()));
-        let img = render_scaled_with(&s, aa, opts.depth, false, progress, cancel, ck.as_ref(), opts.resume)?;
+        let img = render_scaled_with(&s, aa, claims.depth.is_some(), false, progress, cancel, ck.as_ref(), opts.resume)?;
         // (the depth first: an item is done once its file is written)
-        if let Some(z) = &img.depth {
-            let stem = output.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-            let p = output.with_file_name(format!("{stem}_depth.png"));
-            std::fs::write(&p, crate::png::encode_gray16(img.width, img.height, z)).map_err(|e| format!("{}: {e}", p.display()))?;
+        if let Some(c) = claims.depth {
+            let z = img.depth.as_ref().ok_or("missing image depth")?;
+            c.finish(&crate::png::encode_gray16(img.width, img.height, z))?;
         }
-        let mut data = crate::frames::encode(opts.format, &img)?;
-        // a spherical panorama: the tags of a 360 photo
-        if crate::vr::is_pano(&s, img.width, img.height) {
-            data = match opts.format {
-                crate::anim::OutputFormat::Jpg => crate::vr::jpeg_with_pano(&data, img.width, img.height).unwrap_or(data),
-                crate::anim::OutputFormat::Png if img.rgba.is_none() => crate::vr::png_with_pano(data, img.width, img.height),
-                _ => data,
-            };
+        if let Some(c) = claims.image {
+            let mut data = crate::frames::encode(opts.format, &img)?;
+            // a spherical panorama: the tags of a 360 photo
+            if crate::vr::is_pano(&s, img.width, img.height) {
+                data = match opts.format {
+                    crate::anim::OutputFormat::Jpg => crate::vr::jpeg_with_pano(&data, img.width, img.height).unwrap_or(data),
+                    crate::anim::OutputFormat::Png if img.rgba.is_none() => crate::vr::png_with_pano(data, img.width, img.height),
+                    _ => data,
+                };
+            }
+            c.finish(&data)?;
         }
-        c.finish(&data)?;
         if let Some(ck) = ck {
             ck.finish();
         }

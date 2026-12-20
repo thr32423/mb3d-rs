@@ -2644,8 +2644,8 @@ mod tests {
         let swarm = d.join("swarm");
         let owner = Heart::new(&swarm, "owner");
         let mut s = tiny_scene();
-        s.width = 10_000_000;
-        s.height = 10_000_000;
+        s.width = crate::scene::MAX_SIDE;
+        s.height = crate::scene::MAX_SIDE;
         let mut settings = BTreeMap::new();
         for (k, v) in [("cols", "2"), ("rows", "1"), ("units", "2"), ("downscale", "1")] {
             settings.insert(k.into(), v.into());

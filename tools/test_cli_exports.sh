@@ -24,8 +24,9 @@ expect_status() {
     fi
 }
 png_type() {
-    # IHDR sample depth and colour type
-    test "$(od -An -j24 -N2 -tu1 "$1" | awk '{print $1, $2}')" = "$2"
+    # IHDR sample depth and colour type (the first line with numbers: the
+    # od of macOS ends with an empty one)
+    test "$(od -An -j24 -N2 -tu1 "$1" | awk 'NF { print $1, $2; exit }')" = "$2"
 }
 
 printf 'width = 32\nheight = 24\nlights = none\n[formula]\nname = Integer Power\n' > one.m3s

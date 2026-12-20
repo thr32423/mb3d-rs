@@ -334,6 +334,31 @@ fn routed(v: &Value) -> bool {
     }
 }
 
+/// The most requests waiting for the worker; more are answered with an
+/// error at once (cancellations and answers never wait here: `routed`).
+const QUEUE_MAX: usize = 64;
+
+/// Puts a line of input into the queue. When the queue is full the request
+/// is answered with an error by `reply` (a notification is dropped).
+/// False when the worker is gone.
+fn enqueue(tx: &std::sync::mpsc::SyncSender<Result<Value, String>>, v: Result<Value, String>, reply: &dyn Fn(&Value)) -> bool {
+    use std::sync::mpsc::TrySendError;
+    match tx.try_send(v) {
+        Ok(()) => true,
+        Err(TrySendError::Disconnected(_)) => false,
+        Err(TrySendError::Full(v)) => {
+            let id = match &v {
+                Ok(req) => req.get("id").cloned(),
+                Err(_) => Some(Value::Null),
+            };
+            if let Some(id) = id {
+                reply(&error_reply(id, -32001, "server busy: too many requests waiting, try again later"));
+            }
+            true
+        }
+    }
+}
+
 /// Serves requests until the input ends.
 pub fn serve(opt: Options) -> Result<(), String> {
     crate::log::info("mcp", &format!("MCP mode started; output folder {}", opt.output.display()));
@@ -344,7 +369,7 @@ pub fn serve(opt: Options) -> Result<(), String> {
     }
     // the input is read beside the work, so that a running call can be
     // cancelled and the user's answers reach it
-    let (tx, rx) = std::sync::mpsc::channel::<Result<Value, String>>();
+    let (tx, rx) = std::sync::mpsc::sync_channel::<Result<Value, String>>(QUEUE_MAX);
     std::thread::spawn(move || {
         for line in std::io::stdin().lock().lines() {
             let Ok(line) = line else { break };
@@ -355,7 +380,7 @@ pub fn serve(opt: Options) -> Result<(), String> {
             if v.as_ref().is_ok_and(routed) {
                 continue;
             }
-            if tx.send(v).is_err() {
+            if !enqueue(&tx, v, &send_line) {
                 break;
             }
         }
@@ -1366,6 +1391,18 @@ fn orbit_axis(sc: &Scene, asked: Option<&str>) -> Result<crate::autopilot::Orbit
     })
 }
 
+/// The most frames of an assistant's animation.
+const MAX_FRAMES: usize = 3000;
+
+/// Err when `n` frames are more than an assistant's animation may have
+/// (checked before the scenes of the frames are built).
+fn too_many_frames(n: usize) -> Result<(), String> {
+    if n > MAX_FRAMES {
+        return Err(format!("{n} frames are too many for an assistant's animation (at most {MAX_FRAMES})"));
+    }
+    Ok(())
+}
+
 /// The `animate` tool: the frames of a flight between two scenes (MB3D's
 /// linear interpolation of keyframes) or of a turntable, rendered at the
 /// size asked for, saved as JPEG pictures and joined into a GIF or AVI.
@@ -1383,6 +1420,7 @@ fn animate(opt: &Options, a: &Value) -> Result<Vec<Value>, String> {
         if n < 2 {
             return Err("the animation has fewer than 2 frames".into());
         }
+        too_many_frames(n)?;
         ((0..n).map(|i| af.anim.frame_scene(i)).collect::<Result<_, _>>()?, p.to_string())
     } else {
         let file = arg_str(a, "file").ok_or("file is missing (or give project)")?;
@@ -1400,6 +1438,7 @@ fn animate(opt: &Options, a: &Value) -> Result<Vec<Value>, String> {
                 .collect()
         } else if let Some(Value::Arr(keys)) = a.get("keyframes") {
             let anim = keyframe_animation(&start, keys, a)?;
+            too_many_frames(anim.frame_count())?;
             let v = (0..anim.frame_count()).map(|i| anim.frame_scene(i)).collect::<Result<_, _>>()?;
             project = Some(anim);
             v
@@ -1416,9 +1455,7 @@ fn animate(opt: &Options, a: &Value) -> Result<Vec<Value>, String> {
     if n < 2 {
         return Err("fewer than 2 frames".into());
     }
-    if n > 3000 {
-        return Err(format!("{n} frames are too many for an assistant's animation (at most 3000)"));
-    }
+    too_many_frames(n)?;
     // the size: `width` (default 480), the proportions of the scene
     let (w0, h0) = (scenes[0].width.max(1) as f64, scenes[0].height.max(1) as f64);
     let w = arg_num(a, "width").unwrap_or(480.0).round().clamp(32.0, 7680.0);
@@ -2080,6 +2117,36 @@ mod tests {
         let two = sc.apply("[formula 2]\nname = Amazing Box").unwrap();
         assert_eq!(two.formulas.len(), 2);
         assert_eq!(two.apply("remove_formula = 2").unwrap().formulas.len(), 1);
+    }
+
+    #[test]
+    fn animation_frames_are_counted_first() {
+        assert!(too_many_frames(MAX_FRAMES).is_ok());
+        assert!(too_many_frames(MAX_FRAMES + 1).unwrap_err().contains("too many"));
+    }
+
+    /// A full queue answers a request with an error (a notification is
+    /// dropped) and never blocks; a closed worker ends the reader.
+    #[test]
+    fn full_queue_answers_with_an_error() {
+        let (tx, rx) = std::sync::mpsc::sync_channel::<Result<Value, String>>(2);
+        let said = std::cell::RefCell::new(Vec::new());
+        let reply = |v: &Value| said.borrow_mut().push(v.to_json());
+        let req = |id: i32| json::parse(&format!(r#"{{"jsonrpc":"2.0","id":{id},"method":"tools/list"}}"#));
+        for id in 1..=2 {
+            assert!(enqueue(&tx, req(id), &reply));
+        }
+        assert!(said.borrow().is_empty());
+        assert!(enqueue(&tx, req(3), &reply));
+        assert!(enqueue(&tx, json::parse(r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#), &reply));
+        assert!(enqueue(&tx, Err("bad".into()), &reply));
+        let said = said.borrow().clone();
+        assert_eq!(said.len(), 2, "{said:?}");
+        assert!(said[0].contains(r#""id":3"#) && said[0].contains("busy"), "{said:?}");
+        assert!(said[1].contains(r#""id":null"#), "{said:?}");
+        assert_eq!(rx.try_iter().count(), 2);
+        drop(rx);
+        assert!(!enqueue(&tx, req(4), &reply));
     }
 
     #[test]

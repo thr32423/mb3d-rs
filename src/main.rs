@@ -534,9 +534,16 @@ fn run() -> Result<(), String> {
         return Err(usage_err("-f/--formula is for presets and scene files (not for MB3D or Mandelbulber parameters: use --set)"));
     }
     let raw_copy = is_m3p && overrides.is_empty() && scale.is_none();
-    let copy_params = || -> Result<(), String> {
+    // (read here, before anything is written: --save-scene may write over
+    // the file itself)
+    let source = if raw_copy && (save_text.is_some() || save_m3p.is_some()) {
         let path = std::path::Path::new(scene_file.as_deref().unwrap());
-        let data = std::fs::read(path).map_err(|e| input_err(format!("{}: {e}", path.display())))?;
+        Some(std::fs::read(path).map_err(|e| input_err(format!("{}: {e}", path.display())))?)
+    } else {
+        None
+    };
+    let copy_params = |data: Vec<u8>| -> Result<(), String> {
+        let path = std::path::Path::new(scene_file.as_deref().unwrap());
         let binary = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("m3p")) && mb3d::m3p::is_binary_parameter(&data);
         if binary && save_text.is_none() {
             return save_params(&data, "", save_m3p.as_deref(), None, quiet);
@@ -556,8 +563,8 @@ fn run() -> Result<(), String> {
     };
     // A copy alone needs no formula lookup. When a scene is requested
     // too, load it before writing anything, in case conversion fails.
-    if raw_copy && !rendering && save_scene.is_none() {
-        return copy_params();
+    if let (Some(data), false, None) = (&source, rendering, &save_scene) {
+        return copy_params(data.clone());
     }
     let mut scene = if is_fract {
         let path = scene_file.clone().unwrap();
@@ -637,8 +644,8 @@ fn run() -> Result<(), String> {
             mb3d::elog!("  wrote scene {f}");
         }
     }
-    if raw_copy && (save_text.is_some() || save_m3p.is_some()) {
-        copy_params()?;
+    if let Some(data) = source {
+        copy_params(data)?;
     } else if save_text.is_some() || save_m3p.is_some() {
         // a scene: encode it as MB3D parameters
         let raw = mb3d::m3p::write(&scene);
@@ -1908,7 +1915,7 @@ fail are reported and the batch goes on.
 OPTIONS:
         --list <FILE>        Read the files from a list file (may be repeated)
     -o, --output <DIR>       Output folder (default: next to each file)
-        --format <F>         png (default), bmp, or m3p (convert to MB3D parameter files)
+        --format <F>         png (default), bmp, or m3p (MB3D parameter files; an unchanged .m3p is copied as it is)
         --skip-existing      Keep images that exist already: continues an interrupted
                              batch, and lets several processes share a list
     -s, --set <KEY=VALUE>    Change a scene key in every file (may be repeated)

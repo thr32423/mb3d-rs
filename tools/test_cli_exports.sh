@@ -70,6 +70,11 @@ cp two.m3p self.m3p
 expect_status 0 self.m3p --save-m3p self.m3p
 cmp two.m3p self.m3p
 expect_status 2 self.m3s -o self.m3s
+# The parameters are read before the scene is written over their file.
+cp two.m3p over.m3p
+expect_status 0 over.m3p --save-scene over.m3p --save-m3p backup.m3p
+cmp two.m3p backup.m3p
+grep -q '^width = ' over.m3p
 grep -q '^width = 48' self.m3s
 # An unsupported version 45 layout can still be copied byte for byte.
 printf '\055\000\000\000' > extended.m3p

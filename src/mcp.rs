@@ -1320,7 +1320,15 @@ fn save(a: &Value) -> Result<Vec<Value>, String> {
                 return Err(format!("{file} is a picture; an .m3p is a scene: give its parameter file (or `window`)"));
             }
             let (sc, _) = load(file)?;
-            std::fs::write(&dest, crate::m3p::write(&sc)).map_err(|e| format!("{}: {e}", dest.display()))?;
+            // (parameters as they are keep their bytes: a file of a newer
+            // version has fields the writer does not know, and writing an
+            // older one anew can change its picture in the last digits)
+            let same = ext_of(Path::new(file)) == "m3p";
+            let data = match std::fs::read(file) {
+                Ok(d) if same && crate::m3p::is_binary_parameter(&d) => d,
+                _ => crate::m3p::write(&sc),
+            };
+            std::fs::write(&dest, data).map_err(|e| format!("{}: {e}", dest.display()))?;
             "scene"
         }
         other => return Err(format!("cannot save as .{other}: png, jpg or m3p")),
@@ -1934,6 +1942,25 @@ mod tests {
 
     fn ask(opt: &Options, line: &str) -> Value {
         handle(opt, &json::parse(line).unwrap()).unwrap()
+    }
+
+    /// `save` keeps the bytes of parameters it did not change (a file of
+    /// version 45 came out as version 44).
+    #[test]
+    fn save_keeps_the_bytes_of_parameters() {
+        let dir = std::env::temp_dir().join(format!("mb3d-mcp-save-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut data = crate::m3p::write(&Scene::preset("Integer Power").unwrap());
+        data[0] = 45;
+        let src = dir.join("new.m3p");
+        std::fs::write(&src, &data).unwrap();
+        let to = dir.join("copy.m3p");
+        let a = json::parse(&format!(r#"{{"file": {:?}, "to": {:?}}}"#, src.to_string_lossy(), to.to_string_lossy())).unwrap();
+        let r = save(&a);
+        let got = std::fs::read(&to);
+        let _ = std::fs::remove_dir_all(&dir);
+        r.unwrap();
+        assert_eq!(got.unwrap(), data);
     }
 
     /// The line runs alike in every shell: no `--`, the program quoted on

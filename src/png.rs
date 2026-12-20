@@ -110,7 +110,13 @@ fn deflate_fixed(data: &[u8]) -> Vec<u8> {
     const WIN: usize = 32768;
     const HBITS: usize = 15;
     let mut head = vec![usize::MAX; 1 << HBITS];
-    let mut prev = vec![usize::MAX; data.len()];
+    // (a ring of the last WIN positions, each holding the distance to the
+    // previous position of its hash, more than WIN meaning none in reach: the
+    // walk below only reads the slot of a candidate at most WIN back, which
+    // no later position has overwritten; a fixed length lets the masked
+    // index go without a bounds check)
+    let mut prev: Box<[u32; WIN]> = vec![u32::MAX; WIN].into_boxed_slice().try_into().unwrap();
+    let link = |pos: usize, before: usize| -> u32 { if before == usize::MAX { u32::MAX } else { (pos - before).min(WIN + 1) as u32 } };
     let hash = |i: usize| -> usize {
         let v = (data[i] as u32) | (data[i + 1] as u32) << 8 | (data[i + 2] as u32) << 16;
         (v.wrapping_mul(0x9E3779B1) >> (32 - HBITS)) as usize
@@ -139,10 +145,11 @@ fn deflate_fixed(data: &[u8]) -> Vec<u8> {
                         break;
                     }
                 }
-                cand = prev[cand];
+                let d = prev[cand & (WIN - 1)] as usize;
+                cand = if d > WIN { usize::MAX } else { cand - d };
                 chain += 1;
             }
-            prev[i] = head[h];
+            prev[i & (WIN - 1)] = link(i, head[h]);
             head[h] = i;
         }
         if best_len >= 3 {
@@ -150,7 +157,7 @@ fn deflate_fixed(data: &[u8]) -> Vec<u8> {
             for k in i + 1..i + best_len {
                 if k + 3 <= data.len() {
                     let h = hash(k);
-                    prev[k] = head[h];
+                    prev[k & (WIN - 1)] = link(k, head[h]);
                     head[h] = k;
                 }
             }
@@ -301,6 +308,186 @@ pub fn write_gray16(path: &str, width: usize, height: usize, gray: &[u16]) -> st
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The matcher with a link per input byte, the reference for the ring.
+    fn deflate_fixed_ref(data: &[u8]) -> Vec<u8> {
+        const WIN: usize = 32768;
+        const HBITS: usize = 15;
+        let mut head = vec![usize::MAX; 1 << HBITS];
+        let mut prev = vec![usize::MAX; data.len()];
+        let hash = |i: usize| -> usize {
+            let v = (data[i] as u32) | (data[i + 1] as u32) << 8 | (data[i + 2] as u32) << 16;
+            (v.wrapping_mul(0x9E3779B1) >> (32 - HBITS)) as usize
+        };
+        let mut b = Bits { out: Vec::with_capacity(data.len() / 2), acc: 0, n: 0 };
+        b.put(1, 1); // final block
+        b.put(1, 2); // fixed huffman
+        let mut i = 0;
+        while i < data.len() {
+            let mut best_len = 0;
+            let mut best_dist = 0;
+            if i + 3 <= data.len() {
+                let h = hash(i);
+                let mut cand = head[h];
+                let mut chain = 0;
+                while cand != usize::MAX && i - cand <= WIN && chain < 32 {
+                    let max = (data.len() - i).min(258);
+                    let mut l = 0;
+                    while l < max && data[cand + l] == data[i + l] {
+                        l += 1;
+                    }
+                    if l > best_len {
+                        best_len = l;
+                        best_dist = i - cand;
+                        if l == max {
+                            break;
+                        }
+                    }
+                    cand = prev[cand];
+                    chain += 1;
+                }
+                prev[i] = head[h];
+                head[h] = i;
+            }
+            if best_len >= 3 {
+                put_match(&mut b, best_len as u32, best_dist as u32);
+                for k in i + 1..i + best_len {
+                    if k + 3 <= data.len() {
+                        let h = hash(k);
+                        prev[k] = head[h];
+                        head[h] = k;
+                    }
+                }
+                i += best_len;
+            } else {
+                put_lit(&mut b, data[i] as u32);
+                i += 1;
+            }
+        }
+        put_lit(&mut b, 256);
+        b.finish()
+    }
+
+    fn rng(seed: u64) -> impl FnMut() -> u64 {
+        let mut x = seed | 1;
+        move || {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            x
+        }
+    }
+
+    fn same(data: &[u8]) {
+        assert!(deflate_fixed(data) == deflate_fixed_ref(data), "output differs for {} bytes", data.len());
+    }
+
+    #[test]
+    fn ring_matches_reference_random() {
+        let mut r = rng(7);
+        for n in [0usize, 1, 2, 3, 4, 100, 1000, 32767, 32768, 32769, 65536, 100_001, 300_000] {
+            let d: Vec<u8> = (0..n).map(|_| r() as u8).collect();
+            same(&d);
+            // few symbols: many chains
+            let d: Vec<u8> = (0..n).map(|_| (r() % 3) as u8).collect();
+            same(&d);
+        }
+    }
+
+    #[test]
+    fn ring_matches_reference_repetitive() {
+        let d: Vec<u8> = (0..200_000).map(|i| b"abcabcabd"[i % 9]).collect();
+        same(&d);
+        let d: Vec<u8> = (0..200_000).map(|i| (i % 251) as u8).collect();
+        same(&d);
+        same(&vec![0u8; 500_000]);
+        let mut d = vec![0u8; 100_000];
+        d[50_000] = 1;
+        d[99_999] = 2;
+        same(&d);
+    }
+
+    #[test]
+    fn ring_matches_reference_window_edges() {
+        for dist in [32766usize, 32767, 32768, 32769, 32770, 65536, 65537] {
+            let mut r = rng(dist as u64);
+            let block: Vec<u8> = (0..dist).map(|_| r() as u8).collect();
+            let mut d = block.clone();
+            d.extend(&block);
+            d.extend(&block[..dist / 2]);
+            same(&d);
+            // a short repeat at the distance inside noise
+            let mut d: Vec<u8> = (0..dist + 400).map(|_| r() as u8).collect();
+            for k in 0..300 {
+                d[dist + k] = d[k];
+            }
+            same(&d);
+        }
+    }
+
+    #[test]
+    fn ring_matches_reference_picture() {
+        // a gradient with noise, sub-filtered rows as the encoder writes them
+        let (w, h) = (800usize, 900usize);
+        let mut r = rng(99);
+        let mut raw = Vec::with_capacity((w * 3 + 1) * h);
+        for y in 0..h {
+            raw.push(1);
+            let mut prev = [0u8; 3];
+            for x in 0..w {
+                for c in 0..3 {
+                    let v = ((x * (c + 1) + y * 2) / 3) as u8 ^ (r() % 5) as u8;
+                    raw.push(v.wrapping_sub(prev[c]));
+                    prev[c] = v;
+                }
+            }
+        }
+        assert!(raw.len() > 2_000_000);
+        same(&raw);
+    }
+
+    #[test]
+    fn encode_rgb_reads_back() {
+        let (w, h) = (300usize, 200usize);
+        let mut r = rng(5);
+        let rgb: Vec<u8> = (0..w * h * 3).map(|i| ((i / 9) as u8).wrapping_add((r() % 4) as u8)).collect();
+        let img = crate::image::decode(&encode_rgb(w, h, &rgb)).unwrap();
+        assert_eq!((img.width, img.height), (w, h));
+        let got: Vec<u8> = img.data.iter().flat_map(|p| [p[0] as u8, p[1] as u8, p[2] as u8]).collect();
+        assert_eq!(got, rgb);
+    }
+
+    /// `cargo test --release ring_timing -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn ring_timing() {
+        let (w, h) = (3840usize, 2160usize);
+        let mut r = rng(3);
+        let rgb: Vec<u8> = (0..w * h * 3).map(|i| (((i / 3) % w) / 8 + (i / 3 / w) / 6) as u8 ^ (r() % 3) as u8).collect();
+        let raw = filtered_rows(w, h, &rgb);
+        for round in 0..2 {
+            let t = std::time::Instant::now();
+            let a = deflate_fixed(&raw);
+            let new = t.elapsed();
+            let t = std::time::Instant::now();
+            let b = deflate_fixed_ref(&raw);
+            let old = t.elapsed();
+            assert!(a == b);
+            println!("round {round}: ring {new:?}, link per byte {old:?}, {} bytes", a.len());
+        }
+    }
+
+    fn filtered_rows(w: usize, h: usize, rgb: &[u8]) -> Vec<u8> {
+        let mut raw = Vec::new();
+        for y in 0..h {
+            raw.push(1);
+            let row = &rgb[y * w * 3..(y + 1) * w * 3];
+            for (i, &v) in row.iter().enumerate() {
+                raw.push(v.wrapping_sub(if i >= 3 { row[i - 3] } else { 0 }));
+            }
+        }
+        raw
+    }
 
     #[test]
     fn rgb16_reads_back() {

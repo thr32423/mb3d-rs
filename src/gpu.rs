@@ -4172,7 +4172,7 @@ mod tests {
                 return;
             }
             let dp = crate::deao::DeaoParams::default();
-            let job = PostJob { shadows: None, deao: Some(dp) };
+            let job = PostJob { shadows: None, deao: Some(dp), ..Default::default() };
             let g = march(&p, &job, &|_, _| {}, &|| false, |_, _| {}).expect(&thread_status());
             let mut cpu = g.clone();
             let [_, _, w, h] = p.rect;

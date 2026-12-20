@@ -555,7 +555,18 @@ fn calculate_rows(
         // the shadows and the DE ambient occlusion run on the card with
         // the main calculation (also for a raw calculation: post_process
         // skips what is done)
-        let job = post_job(sc, &p);
+        let mut job = post_job(sc, &p);
+        if sc.post_scene().is_some() {
+            // (step settings of their own for these passes: the card
+            // marches them after the main pass, in post_process, with
+            // those; here it would march them with the main pass's and
+            // they would be calculated twice.  Their shaders compile
+            // meanwhile)
+            if crate::gpu::auto() {
+                let _ = crate::gpu::march_prepare(&p, &job);
+            }
+            (job.shadows, job.deao) = (None, None);
+        }
         // single precision too coarse for this scene (a probe on the CPU
         // and the card disagrees): double precision (the probe waits for
         // its shader only when the calculation waits for the card anyway)
@@ -2166,7 +2177,21 @@ fn material_rays(sc: &Scene) -> bool {
 /// The post calculations the scene asks for that the graphics card can
 /// run with the main calculation.
 pub fn post_job(sc: &Scene, p: &CalcParams) -> PostJob {
-    PostJob { shadows: shadow_job(sc, p), deao: sc.ao.and(sc.deao) }
+    let steps = sc.post_scene().map_or([sc.z_step_div, sc.de_stop], |s| [s.z_step_div, s.de_stop]);
+    PostJob { shadows: shadow_job(sc, p), deao: sc.ao.and(sc.deao), steps }
+}
+
+/// The parameters of the passes after the main one for a scene with step
+/// settings of its own for them (`Scene::post_scene`): what the main
+/// calculation found out about the card goes along (the march in double
+/// precision, rows that overflowed single precision, what the card ran).
+pub(crate) fn post_params(post_sc: &Scene, p: &CalcParams) -> Result<CalcParams, String> {
+    let mut q = CalcParams::new(post_sc)?;
+    q.gpu_overflow = p.gpu_overflow.clone();
+    q.gpu_double = p.gpu_double;
+    q.gpu_post = p.gpu_post.clone();
+    q.gpu_post_secs = p.gpu_post_secs;
+    Ok(q)
 }
 
 /// Whether [`post_process`] has anything left to do for the scene (the
@@ -2178,8 +2203,8 @@ pub fn post_pending(sc: &Scene, p: &CalcParams) -> bool {
     let job = post_job(sc, p);
     let done = p.gpu_post.as_ref();
     let skip = |want: bool, same: bool| want && done.is_some() && same;
-    let shadows = sc.shadows.is_some() && !skip(job.shadows.is_some(), done.is_some_and(|d| d.shadows == job.shadows));
-    let ao = sc.ao.is_some() && !skip(job.deao.is_some(), done.is_some_and(|d| d.deao == job.deao));
+    let shadows = sc.shadows.is_some() && !skip(job.shadows.is_some(), done.is_some_and(|d| d.shadows == job.shadows && d.steps == job.steps));
+    let ao = sc.ao.is_some() && !skip(job.deao.is_some(), done.is_some_and(|d| d.deao == job.deao && d.steps == job.steps));
     sc.normals_on_zbuf || shadows || ao
 }
 
@@ -2249,11 +2274,7 @@ pub fn post_process_reporting(
     // volumetric light below take `pq`
     let post_sc = sc.post_scene();
     let post_p = match &post_sc {
-        Some(s) => {
-            let mut q = CalcParams::new(s)?;
-            q.gpu_overflow = p.gpu_overflow.clone();
-            Some(q)
-        }
+        Some(s) => Some(post_params(s, p)?),
         None => None,
     };
     let (sc, p) = (post_sc.as_ref().unwrap_or(sc), post_p.as_ref().unwrap_or(p));
@@ -2264,8 +2285,8 @@ pub fn post_process_reporting(
     let (mut shadows_done, mut deao_done) = (false, false);
     if let Some(d) = &p.gpu_post {
         // (pixels that became water have no shadows or occlusion of the card's)
-        shadows_done = job.shadows.is_some() && d.shadows == job.shadows && new_water == 0;
-        deao_done = job.deao.is_some() && d.deao == job.deao && new_water == 0;
+        shadows_done = job.shadows.is_some() && d.shadows == job.shadows && d.steps == job.steps && new_water == 0;
+        deao_done = job.deao.is_some() && d.deao == job.deao && d.steps == job.steps && new_water == 0;
         if d.shadows.is_some() && !shadows_done {
             for s in gbuf.iter_mut() {
                 s.shadow &= 0x3FF;
@@ -2286,7 +2307,7 @@ pub fn post_process_reporting(
     // serves the next repaint
     #[cfg(feature = "gpu")]
     {
-        let pending = PostJob { shadows: job.shadows.clone().filter(|_| sc.shadows.is_some() && !shadows_done), deao: job.deao.filter(|_| !deao_done) };
+        let pending = PostJob { shadows: job.shadows.clone().filter(|_| sc.shadows.is_some() && !shadows_done), deao: job.deao.filter(|_| !deao_done), steps: job.steps };
         if !pending.is_empty() && p.slice_2d == 0 && !p.gpu_double && crate::gpu::enabled() && !crate::gpu::compiling() {
             if let Ok(flags) = crate::gpu::march_prepare(p, &pending) {
                 if flags.iter().all(|f| f.load(Ordering::SeqCst)) {
@@ -2845,7 +2866,7 @@ fn paint_core<S: crate::lighting::Sample>(
         // (the reflections march with the post step settings when the
         // scene has them)
         match sc.post_scene() {
-            Some(ps) => match CalcParams::new(&ps) {
+            Some(ps) => match post_params(&ps, p) {
                 Ok(pp) => crate::reflect::reflections(&ps, &pp, gbuf, &mut rgb, &cam, &lv, threads, progress, cancel),
                 Err(_) => crate::reflect::reflections(sc, p, gbuf, &mut rgb, &cam, &lv, threads, progress, cancel),
             },

@@ -39,3 +39,24 @@ fn the_shadow_pass_renders_with_post_steps() {
     assert!(same_surface);
     assert_eq!(post.coverage(), plain.coverage());
 }
+
+#[test]
+fn passes_the_card_ran_with_other_steps_are_run_again() {
+    let mut s = Scene::preset("Amazing Box").unwrap();
+    s.width = 64;
+    s.height = 48;
+    s.shadows = Some(mb3d::scene::ShadowParams { lights: 1, ..Default::default() });
+    s.lighting.lights[0].on = true;
+    s.ao = None;
+    // the card ran the shadows with the main pass's step settings
+    let mut p = mb3d::calc::CalcParams::new(&s).unwrap();
+    p.gpu_post = Some(mb3d::render::post_job(&s, &p));
+    assert!(!mb3d::render::post_pending(&s, &p));
+    // step settings of their own for the passes after the main one: the
+    // card's shadows are not these, the pass is still to run
+    s.post_steps = Some(PostSteps { raystep: s.z_step_div * 4.0, de_stop: s.de_stop });
+    assert!(mb3d::render::post_pending(&s, &p));
+    // and once they ran with those, nothing is left
+    p.gpu_post = Some(mb3d::render::post_job(&s, &p));
+    assert!(!mb3d::render::post_pending(&s, &p));
+}

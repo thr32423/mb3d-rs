@@ -186,6 +186,10 @@ impl ItStats {
 pub struct PostJob {
     pub shadows: Option<ShadowJob>,
     pub deao: Option<crate::deao::DeaoParams>,
+    /// the ray step and the DE stop the passes march with (the scene's
+    /// own, or its `Scene::post_steps`): passes the card ran with other
+    /// values are not this job's
+    pub steps: [f64; 2],
 }
 
 impl PostJob {

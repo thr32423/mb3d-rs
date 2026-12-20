@@ -240,7 +240,7 @@ The texts are labels, so the book comes in all 17 languages. What the book says 
 
 <a href="img/community/steps_window.png"><img src="img/community/steps_window.png" width="520" alt="The Steps and noise window after a doctor's run"></a>
 
-* **Own step settings for the post passes.** With the check box on, the shadows, the DE ambient occlusion, the volumetric light and the reflections march with the ray step and DE stop given here, while the main pass keeps the main window's. The settings are kept with the parameters (`post_raystep`, `post_de_stop` in the mb3d-rs block; MB3D ignores them). The card's own shadow and occlusion passes keep the main pass's settings.
+* **Own step settings for the post passes.** With the check box on, the shadows, the DE ambient occlusion, the volumetric light and the reflections march with the ray step and DE stop given here, while the main pass keeps the main window's. The settings are kept with the parameters (`post_raystep`, `post_de_stop` in the mb3d-rs block; MB3D ignores them). The graphics card marches its shadow and occlusion passes with them as well.
 * **The noise doctor** renders the middle of the picture (up to 256 x 192 pixels) with the main pass alone under three settings: as set, half the ray step, and a quarter of the step limiter (or a quarter of the ray step when the limiter is tight already). It counts the specks (a pixel far brighter or darker than its neighbours) and the holes (a background pixel among surface pixels, or the reverse) in each and reports them per thousand pixels with the time each took. *Apply the recommended setting* puts the winner into the scene: the fewest specks, among equals the fastest, and never a change for a twentieth of a speck.
 
 ## 9. Background pictures 1:1

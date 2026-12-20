@@ -33,12 +33,21 @@ pub enum Skip {
 
 impl Claim {
     /// Writes the contents (replacing what the file had) and releases it.
-    pub fn finish(mut self, data: &[u8]) -> Result<(), String> {
+    pub fn finish(self, data: &[u8]) -> Result<(), String> {
+        self.finish_with(|f| f.write_all(data))
+    }
+
+    /// [`Claim::finish`] with the writing given.  A write that fails (a
+    /// full disk) leaves the file empty, so it is removed and counts as
+    /// not done: half a picture was kept as a finished one.
+    fn finish_with(mut self, write: impl FnOnce(&mut File) -> std::io::Result<()>) -> Result<(), String> {
         let e = |e: std::io::Error| format!("{}: {e}", self.path.display());
         self.file.set_len(0).map_err(e)?;
         self.file.rewind().map_err(e)?;
-        self.file.write_all(data).map_err(e)?;
-        self.file.flush().map_err(e)?;
+        if let Err(err) = write(&mut self.file).and_then(|()| self.file.flush()) {
+            let _ = self.file.set_len(0);
+            return Err(e(err));
+        }
         self.written = true;
         let _ = self.file.unlock();
         Ok(())
@@ -697,6 +706,25 @@ mod tests {
     }
 
     use super::*;
+
+    /// A write that fails halfway leaves no file that counts as done.
+    #[test]
+    fn a_failed_write_is_not_kept() {
+        let p = std::env::temp_dir().join(format!("mb3d-claim-fail-{}.png", std::process::id()));
+        let _ = std::fs::remove_file(&p);
+        let c = claim(&p, false).unwrap().unwrap();
+        let r = c.finish_with(|f| {
+            f.write_all(b"half a picture")?;
+            Err(std::io::Error::other("disk full"))
+        });
+        assert!(r.unwrap_err().contains("disk full"));
+        assert!(!is_done(&p) && !p.exists());
+        // (and the file can be claimed and written again)
+        claim(&p, false).unwrap().unwrap().finish(b"whole").unwrap();
+        assert_eq!(std::fs::read(&p).unwrap(), b"whole");
+        let _ = std::fs::remove_file(&p);
+    }
+
 
     #[test]
     fn bmp_layout() {

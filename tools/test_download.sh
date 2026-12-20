@@ -99,6 +99,13 @@ test -f "$XDG_DATA_HOME/man/man1/mb3d.1"
 if [ "$(uname -s)" = Linux ]; then
   grep -Fq "$b/Mandelbulb3D" "$XDG_DATA_HOME/applications/mb3d-rs.desktop"
 fi
+# (a folder inside the other one is an installation of its own)
+sh "$script" "$b/inner"
+before=$(shared)
+sh "$script" --uninstall "$b"
+test "$(shared)" = "$before"
+test "$(readlink "$HOME/.local/bin/mb3d")" = "$b/inner/mb3d"
+sh "$script" "$b"
 sh "$script" --uninstall "$b/"
 test "$(shared)" = 0
 test -f "$b/mb3d"

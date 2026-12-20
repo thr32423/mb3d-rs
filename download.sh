@@ -42,10 +42,11 @@ bash_c="$data/bash-completion/completions/mb3d"
 zsh_c="$data/zsh/site-functions/_mb3d"
 fish_c="$conf/fish/completions/mb3d.fish"
 
-# a link of ours: it points into the install folder
+# a link of ours: it points to the program in the install folder (not to
+# one in a folder inside it, which is another installation)
 remove_link() {
-  if [ -L "$1" ]; then
-    case "$(readlink "$1")" in "$dir"/*) rm -f "$1" ;; esac
+  if [ -L "$1" ] && [ "$(readlink "$1")" = "$dir/$(basename "$1")" ]; then
+    rm -f "$1"
   fi
 }
 
@@ -64,7 +65,7 @@ if [ -n "$uninstall" ]; then
   # folder installed last: its command and its menu entry point there
   other=
   if [ -L "$bin/mb3d" ]; then
-    case "$(readlink "$bin/mb3d")" in "$dir"/*) ;; *) other=$(dirname "$(readlink "$bin/mb3d")") ;; esac
+    [ "$(readlink "$bin/mb3d")" = "$dir/mb3d" ] || other=$(dirname "$(readlink "$bin/mb3d")")
   fi
   if [ -z "$other" ] && [ -f "$desktop" ] && ! grep -Fq "Exec=\"$dir/Mandelbulb3D\"" "$desktop"; then
     other=$(sed -n 's|^Path=||p' "$desktop" | head -n 1)

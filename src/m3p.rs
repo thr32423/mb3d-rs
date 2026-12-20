@@ -970,7 +970,7 @@ fn upgrade_light(d: &mut [u8]) -> u32 {
     }
     if ver < 5 {
         let tb6 = rd_i32(d, b + 20);
-        d[b + 20..b + 24].copy_from_slice(&((tb6 - 53) * 2 + 53).clamp(0, 159).to_le_bytes());
+        d[b + 20..b + 24].copy_from_slice(&(tb6.wrapping_sub(53).wrapping_mul(2).wrapping_add(53)).clamp(0, 159).to_le_bytes());
         let vz = i16::from_le_bytes([d[b], d[b + 1]]) as i32;
         d[b..b + 2].copy_from_slice(&((vz * 2).clamp(-120, 360) as i16).to_le_bytes());
     }

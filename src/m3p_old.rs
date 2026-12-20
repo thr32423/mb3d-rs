@@ -206,7 +206,7 @@ fn update_light_version8(l8: &mut [u8]) {
     }
     if v < 1 {
         let w1 = gi32(l8, tb(5)) as f64;
-        let w2 = (gi32(l8, tb(5)) + gi32(l8, tb(8))) as f64;
+        let w2 = gi32(l8, tb(5)).wrapping_add(gi32(l8, tb(8))) as f64;
         let w1 = w1 / w2.max(1.0);
         let w2 = 1.0 - w1;
         for i in 0..3 {

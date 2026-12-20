@@ -710,6 +710,9 @@ struct Compiler {
     loc_ty: Vec<Ty>,
     ptr_name: String,
     loop_depth: usize,
+    /// how deep the tree being parsed is (nesting and long chains): bounded
+    /// by `MAX_NEST`, so that no recursion over it can overflow the stack
+    nest: usize,
     /// parsing a constant expression: variables are not allowed
     in_const: bool,
 }
@@ -718,7 +721,20 @@ fn err<T>(line: usize, m: impl fmt::Display) -> Result<T, String> {
     Err(format!("line {line}: {m}"))
 }
 
+/// The deepest nesting (brackets, statements) or longest chain of operators
+/// in a formula; real ones stay far below.
+const MAX_NEST: usize = 400;
+
 impl Compiler {
+    /// One level deeper; Err when it is too deep.
+    fn enter(&mut self) -> Result<(), String> {
+        self.nest += 1;
+        if self.nest > MAX_NEST {
+            return err(self.line(), "expression or statements nested too deeply");
+        }
+        Ok(())
+    }
+
     fn peek(&self) -> &Tok {
         &self.toks[self.p].0
     }
@@ -959,6 +975,13 @@ impl Compiler {
     }
 
     fn statement(&mut self) -> Result<S, String> {
+        self.enter()?;
+        let r = self.statement_inner();
+        self.nest -= 1;
+        r
+    }
+
+    fn statement_inner(&mut self) -> Result<S, String> {
         let line = self.line();
         match self.peek().clone() {
             Tok::Id(k) => match k.as_str() {
@@ -1206,13 +1229,18 @@ impl Compiler {
 
     fn simple(&mut self) -> Result<(E, Ty), String> {
         let (mut a, mut ta) = self.term()?;
+        let n0 = self.nest;
         loop {
             let op = match self.peek() {
                 Tok::Sym(s @ ("+" | "-")) => s.to_string(),
                 Tok::Id(s) if s == "or" || s == "xor" => s.clone(),
-                _ => return Ok((a, ta)),
+                _ => {
+                    self.nest = n0;
+                    return Ok((a, ta));
+                }
             };
             let line = self.line();
+            self.enter()?;
             self.bump();
             let (b, tb) = self.term()?;
             (a, ta) = binary(&op, a, ta, b, tb, line)?;
@@ -1221,13 +1249,18 @@ impl Compiler {
 
     fn term(&mut self) -> Result<(E, Ty), String> {
         let (mut a, mut ta) = self.factor()?;
+        let n0 = self.nest;
         loop {
             let op = match self.peek() {
                 Tok::Sym(s @ ("*" | "/")) => s.to_string(),
                 Tok::Id(s) if matches!(s.as_str(), "div" | "mod" | "and" | "shl" | "shr") => s.clone(),
-                _ => return Ok((a, ta)),
+                _ => {
+                    self.nest = n0;
+                    return Ok((a, ta));
+                }
             };
             let line = self.line();
+            self.enter()?;
             self.bump();
             let (b, tb) = self.factor()?;
             (a, ta) = binary(&op, a, ta, b, tb, line)?;
@@ -1235,6 +1268,13 @@ impl Compiler {
     }
 
     fn factor(&mut self) -> Result<(E, Ty), String> {
+        self.enter()?;
+        let r = self.factor_inner();
+        self.nest -= 1;
+        r
+    }
+
+    fn factor_inner(&mut self) -> Result<(E, Ty), String> {
         let line = self.line();
         match self.bump() {
             Tok::Int(v) => {
@@ -2216,6 +2256,9 @@ impl Program {
     /// become variables as in MB3D's preprocessor).
     pub fn compile(def: &M3f, source: &str) -> Result<Program, String> {
         let consts = &def.const_defs;
+        if source.len() > crate::m3f::MAX_FORMULA_BYTES {
+            return Err(format!("formula source of {} bytes is above the limit of {} bytes", source.len(), crate::m3f::MAX_FORMULA_BYTES));
+        }
         let toks = tokenize(source)?;
         let mut c = Compiler {
             toks,
@@ -2227,6 +2270,7 @@ impl Program {
             loc_ty: Vec::new(),
             ptr_name: String::new(),
             loop_depth: 0,
+            nest: 0,
             in_const: false,
         };
         let name = c.header()?;
@@ -2435,6 +2479,25 @@ end;"#;
         assert!((it.v[2] - 1.0).abs() < 1e-15);
         assert_eq!(it.v[3], 2.0 - 1.0 + 1.0);
         assert_eq!(it.j[0], 3.0);
+    }
+
+    /// Deep nesting, a long chain and a huge source are errors, not a stack
+    /// overflow.
+    #[test]
+    fn nesting_and_size_are_bounded() {
+        let wrap = |body: &str| format!("[OPTIONS]\n.Version = 9\n[SOURCE]\nprocedure F(var x, y, z, w: Double; P: TPIteration3D);\nbegin\n x := {body};\nend;\n[END]\n");
+        let deep = format!("{}1{}", "(".repeat(100_000), ")".repeat(100_000));
+        assert!(M3f::parse("t", &wrap(&deep)).unwrap_err().contains("nested too deeply"));
+        let minus = format!("{}1", "-".repeat(100_000));
+        assert!(M3f::parse("t", &wrap(&minus)).unwrap_err().contains("nested too deeply"));
+        let chain = vec!["x"; 20_000].join("+");
+        assert!(M3f::parse("t", &wrap(&chain)).unwrap_err().contains("nested too deeply"));
+        let big = format!("1{}", " ".repeat(crate::m3f::MAX_FORMULA_BYTES));
+        assert!(M3f::parse("t", &wrap(&big)).unwrap_err().contains("limit"));
+        // a moderate one still compiles
+        let ok = format!("{}x{}", "(".repeat(50), ")".repeat(50));
+        M3f::parse("t", &wrap(&ok)).unwrap();
+        M3f::parse("t", &wrap(&vec!["x"; 200].join("+"))).unwrap();
     }
 
     #[test]

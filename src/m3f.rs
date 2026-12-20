@@ -100,8 +100,22 @@ fn parse_f(s: &str) -> Option<f64> {
     s.trim().replace(',', ".").parse::<f64>().ok()
 }
 
+/// The most bytes of a formula file or source (the largest real formula has
+/// 25 KB).
+pub const MAX_FORMULA_BYTES: usize = 512 * 1024;
+
+fn too_big(len: usize) -> Result<(), String> {
+    if len > MAX_FORMULA_BYTES {
+        return Err(format!("formula of {len} bytes is above the limit of {MAX_FORMULA_BYTES} bytes"));
+    }
+    Ok(())
+}
+
 impl M3f {
     pub fn load(path: &Path) -> Result<M3f, String> {
+        if let Ok(m) = std::fs::metadata(path) {
+            too_big(m.len().min(usize::MAX as u64) as usize).map_err(|e| format!("{}: {e}", path.display()))?;
+        }
         let bytes = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
         // the files are ANSI (latin-1)
         let text: String = bytes.iter().map(|&b| b as char).collect();
@@ -110,6 +124,7 @@ impl M3f {
     }
 
     pub fn parse(name: &str, text: &str) -> Result<M3f, String> {
+        too_big(text.len()).map_err(|e| format!("{name}: {e}"))?;
         let mut f = M3f {
             name: name.to_string(),
             version: 0,

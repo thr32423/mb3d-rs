@@ -324,19 +324,22 @@ pub fn ssao15(gbuf: &mut [SiLight], w: usize, h: usize, zc_mul: f64, zcorr: f64,
                         // the steepest slope per 1/32 circle: kept if larger
                         // (the order of the samples does not matter)
                         let update = |ang: &mut [f32; 40], mut st: f32, zrt: f32, lo: usize, hi: usize| {
-                            if p.t0 {
-                                if st >= zrt {
-                                    return;
-                                }
+                            // (a slope from the threshold on counts for
+                            // nothing: less than any slope, it changes no
+                            // bucket)
+                            st = if !p.t0 {
+                                st.min(zrt)
+                            } else if st >= zrt {
+                                f32::NEG_INFINITY
+                            } else {
                                 let s3 = st / zrt;
-                                st *= 1.0 - s3 * s3 * s3;
-                            } else if st > zrt {
-                                st = zrt;
-                            }
+                                st * (1.0 - s3 * s3 * s3)
+                            };
+                            // (without branches: whether a sample is the
+                            // steepest so far cannot be predicted.  The
+                            // slopes are numbers, never NaN, and no -0)
                             for a in &mut ang[lo..=hi] {
-                                if *a < st {
-                                    *a = st;
-                                }
+                                *a = a.max(st);
                             }
                         };
                         // 32 directions + overflow rows (MB3D merges 32..35)
@@ -347,6 +350,27 @@ pub fn ssao15(gbuf: &mut [SiLight], w: usize, h: usize, zc_mul: f64, zcorr: f64,
                             let r = ring.max_rad;
                             if xi >= r && xi + r < w as i32 && yi >= r && yi + r < h as i32 {
                                 let base = (y * w + x) as isize;
+                                if !ring.multi && p.t0 {
+                                    for s in &ring.samples {
+                                        let st = (l[(base + s.off) as usize] as i32 - zp) as f32 * s.r1d;
+                                        let s3 = st / ring.zrt;
+                                        let st = if st >= ring.zrt { f32::NEG_INFINITY } else { st * (1.0 - s3 * s3 * s3) };
+                                        let a = &mut ang[(s.lo & 31) as usize];
+                                        *a = a.max(st);
+                                    }
+                                    continue;
+                                }
+                                if !ring.multi && !p.t0 {
+                                    // (one bucket a sample, the slope capped:
+                                    // no loop over buckets, and the bucket's
+                                    // number, below 32, needs no check)
+                                    for s in &ring.samples {
+                                        let st = ((l[(base + s.off) as usize] as i32 - zp) as f32 * s.r1d).min(ring.zrt);
+                                        let a = &mut ang[(s.lo & 31) as usize];
+                                        *a = a.max(st);
+                                    }
+                                    continue;
+                                }
                                 for s in &ring.samples {
                                     let st = (l[(base + s.off) as usize] as i32 - zp) as f32 * s.r1d;
                                     update(&mut ang, st, ring.zrt, s.lo as usize, s.hi as usize);
@@ -442,5 +466,39 @@ mod tests {
         let center = g[32 * w + 32].amb_shadow;
         let far = g[5 * w + 5].amb_shadow;
         assert!(center > far, "center {center} far {far}");
+    }
+
+    /// The time of the pass on a bumpy 1600 x 1600 picture and a sum of its
+    /// result (`cargo test --release --lib ssao15_timing -- --ignored --nocapture`).
+    #[test]
+    #[ignore]
+    fn ssao15_timing() {
+        let (w, h) = (1600usize, 1600usize);
+        let mut seed = 12345u32;
+        let mut rnd = || {
+            seed = seed.wrapping_mul(214013).wrapping_add(2531011);
+            (seed >> 16) as f64 / 65536.0
+        };
+        let base: Vec<SiLight> = (0..w * h)
+            .map(|i| {
+                let (x, y) = ((i % w) as f64, (i / w) as f64);
+                let z = 4_000_000.0 + 40_000.0 * ((x * 0.013).sin() * (y * 0.017).cos()) + 6_000.0 * ((x * 0.21).sin() + (y * 0.19).cos()) + 300.0 * rnd();
+                let mut s = SiLight::default();
+                s.zpos_fine = (z as u32) << 8;
+                s
+            })
+            .collect();
+        for t0 in [false, true] {
+            let mut best = f64::MAX;
+            let mut sum = 0u64;
+            for _ in 0..5 {
+                let mut g = base.clone();
+                let t = std::time::Instant::now();
+                ssao15(&mut g, w, h, 300.0, 0.001, &SsaoParams { bits15: true, t0, ..Default::default() }, 6, &|_, _| {});
+                best = best.min(t.elapsed().as_secs_f64());
+                sum = g.iter().enumerate().fold(0u64, |a, (i, s)| a.wrapping_mul(31).wrapping_add(s.amb_shadow as u64 + i as u64));
+            }
+            println!("ssao15 t0={t0}: best of 5 {best:.3} s, sum {sum:016x}");
+        }
     }
 }

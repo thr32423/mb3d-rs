@@ -475,6 +475,13 @@ pub fn set_status(s: String) {
 
 /// Why the scene cannot be calculated by the shader, `None` if it can.
 pub fn unsupported(p: &CalcParams) -> Option<String> {
+    unsupported_scene(p).or_else(|| scene_shader(p).err())
+}
+
+/// [`unsupported`] without writing the shader: for the passes that write
+/// it next anyway and get its error there (a path traced picture wrote
+/// the shader twice for every batch of rays).
+fn unsupported_scene(p: &CalcParams) -> Option<String> {
     let r = |s: &str| Some(s.to_string());
     if p.slice_2d != 0 {
         return r("2D calculation (not on the GPU yet)");
@@ -500,10 +507,10 @@ pub fn unsupported(p: &CalcParams) -> Option<String> {
             return r("volumetric light: its map is too big for the graphics card");
         }
     }
-    // the zooms beyond single precision use the double mode (scene_shader,
+    // (the zooms beyond single precision use the double mode: scene_shader,
     // needs_double; MB3D_GPU_MIN_PRECISION / MB3D_GPU_MIN_STEP: experiments
     // with the limits)
-    scene_shader(p).err()
+    None
 }
 
 /// The shader's `ground_wave` and `ground_wave_max` from the CPU's table
@@ -1523,7 +1530,7 @@ fn mc_constants(p: &CalcParams) -> Vec<(&'static str, f64)> {
 /// Monte Carlo on the card: a flag that turns true once its shader is
 /// compiled (see [`prepare`]); an error when the scene cannot run there.
 pub fn mc_prepare(p: &CalcParams) -> Result<std::sync::Arc<AtomicBool>, String> {
-    if let Some(r) = unsupported(p) {
+    if let Some(r) = unsupported_scene(p) {
         return Err(r);
     }
     let Some(_flight) = flight() else { return Err("the program ends".into()) };
@@ -1567,7 +1574,7 @@ pub fn scene_key(p: &CalcParams) -> Option<u64> {
 /// shaders of its passes are compiled (the march first; see [`prepare`]);
 /// an error when the scene cannot run there.
 pub fn march_prepare(p: &CalcParams, post: &PostJob) -> Result<Vec<std::sync::Arc<AtomicBool>>, String> {
-    if let Some(r) = unsupported(p) {
+    if let Some(r) = unsupported_scene(p) {
         return Err(r);
     }
     let Some(_flight) = flight() else { return Err("the program ends".into()) };
@@ -1621,7 +1628,7 @@ pub fn march_bands(p: &CalcParams, post: &PostJob, bands: &dyn Fn(usize) -> Opti
 }
 
 fn march_bands_card(p: &CalcParams, post: &PostJob, bands: &dyn Fn(usize) -> Option<(usize, usize)>, cancel: &(dyn Fn() -> bool + Sync), sink: &mut dyn FnMut(usize, &[SiLight])) -> Result<(), String> {
-    if let Some(r) = unsupported(p) {
+    if let Some(r) = unsupported_scene(p) {
         return Err(r);
     }
     let g = gpu()?;
@@ -2574,7 +2581,7 @@ fn reflect_batch_card(p: &CalcParams, tasks: &[ReflectTask], offset: usize, o: &
     if tasks.is_empty() {
         return Ok((Vec::new(), 0, Vec::new()));
     }
-    if let Some(r) = unsupported(p) {
+    if let Some(r) = unsupported_scene(p) {
         return Err(r);
     }
     let dbl = needs_double(p);
@@ -3068,7 +3075,7 @@ fn mc_batch_card(p: &CalcParams, tasks: &[crate::mc::McReq], offset: usize, seca
         }
         return Ok((Vec::new(), 0, Vec::new()));
     }
-    if let Some(r) = unsupported(p) {
+    if let Some(r) = unsupported_scene(p) {
         return Err(r);
     }
     let dbl = needs_double(p);
@@ -3223,7 +3230,7 @@ fn mc_batch_card(p: &CalcParams, tasks: &[crate::mc::McReq], offset: usize, seca
 /// shader calculates it (a check against the CPU's `calc::de_at`): the DE
 /// in step widths, the iteration count and `max_its_result`.
 pub fn de_probe(p: &CalcParams, mzz: f64) -> Result<Vec<DeProbe>, String> {
-    if let Some(r) = unsupported(p) {
+    if let Some(r) = unsupported_scene(p) {
         return Err(r);
     }
     guard(|| de_probe_card(p, mzz))

@@ -7,7 +7,7 @@
 <!-- languages:end -->
 
 <!-- latest:start -->
-**Latest release: [v0.3.30](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.30)** (19 Dec 2026, 09:03 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
+**Latest release: [v0.3.31](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.31)** (20 Dec 2026, 09:09 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
 <!-- latest:end -->
 
 mb3d-rs is [Mandelbulb3D](https://github.com/thargor6/mb3d) (MB3D), the
@@ -1566,6 +1566,17 @@ Each commit links to its full description and code on GitHub; the downloads
 of a release are on its page. Times are in UTC.
 
 <!-- updates:start -->
+### [v0.3.31](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.31) · 20 Dec 2026, 09:09 UTC
+
+| Commit | What it does |
+|---|---|
+| [`5dc5301`](https://github.com/thr32423/mb3d-rs/commit/5dc5301e31f46935eb856db877585a2545b5152b) | Version number and release notes of this release |
+| [`fd9b525`](https://github.com/thr32423/mb3d-rs/commit/fd9b5254167637b7e6adc677f06978af37c7187e) | Completions for all 14 commands (7 were missing) and file names with spaces in bash; tools/cli_docs.py stops when its command list differs from mb3d --help. CI and tools/check.sh run the export, completion and installer checks |
+| [`b4acbcc`](https://github.com/thr32423/mb3d-rs/commit/b4acbccb3cd24e9679c7b173bfa0b3aaf894b267) | A precision probe without a result (the card failed or was too slow) is no longer kept as 'single precision is enough': the next picture of the scene measures again |
+| [`c9185b6`](https://github.com/thr32423/mb3d-rs/commit/c9185b64bb77fca7f83db767c25d613ddca2a2c1) | Files are no longer lost or left out on export: batch refuses outputs that would replace an input (batch --format m3p beside .m3p files) and gives depth maps and pictures separate names; an untouched .m3p is copied byte for byte; --save-scene together with --save-text or --save-m3p writes all files; a scene with all lights off opens again; map lights keep relative_to_object; Test8 (version 45, eight formula slots) loads both formulas; --depth --skip-existing fills in the missing file of a pair. A second scene argument and a bad -s value are command line errors (exit 2). tools/test_cli_exports.sh checks the command line |
+| [`4fed1b9`](https://github.com/thr32423/mb3d-rs/commit/4fed1b9998404717109cac158da08ff1f73d1cab) | download.sh: an update keeps the examples (.m3p) and settings (.ini) the user changed (replaced only while still as a release brought them, by the checksums in .mb3d-rs-shipped), and removing one of several installed folders leaves the commands, menu entry, man page and completions of the one installed last. tools/test_download.sh checks both with local archives |
+| [`9f7591f`](https://github.com/thr32423/mb3d-rs/commit/9f7591f13a951f8a24ed88a20ec7045bc85201b7) | README: Updates for v0.3.30 |
+
 ### [v0.3.30](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.30) · 19 Dec 2026, 09:03 UTC
 
 | Commit | What it does |
@@ -1585,16 +1596,7 @@ of a release are on its page. Times are in UTC.
 | [`194e26f`](https://github.com/thr32423/mb3d-rs/commit/194e26f6309a685b314b6dcd5d9564ea993d8a2b) | Menger formulas in Julia mode run in the compiled hybrid loop again: it adds the Julia constant itself (since 0.3.16 such scenes ran without it, up to 3.5 times as long on the processor); pictures unchanged |
 | [`5c4220a`](https://github.com/thr32423/mb3d-rs/commit/5c4220a010f89c264c85d533848f69bc81209dfa) | README: Updates for v0.3.28 |
 
-### [v0.3.28](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.28) · 10 Dec 2026, 17:28 UTC
-
-| Commit | What it does |
-|---|---|
-| [`45009c9`](https://github.com/thr32423/mb3d-rs/commit/45009c9f7145123a5b8517c9cd99d31688243cd6) | Version number and release notes of this release |
-| [`969e7c0`](https://github.com/thr32423/mb3d-rs/commit/969e7c000f5c67646e7c64fac49264e0c09d6002) | Formula builder code: negative numbers in brackets (x * (-1.7), as Pascal compilers want them after an operator) and only the helper variables in use declared, the round counter only for timed steps |
-| [`794d4c3`](https://github.com/thr32423/mb3d-rs/commit/794d4c30bda102b4bcf19abcaa39f6b8133030e6) | Formula builder: a JIT formula put together from steps (box fold, sphere fold, mirror, kaleidoscope, rotate, scale, shift, add C, Mandelbulb power, Menger step) with sliders, on/off and "every N rounds from round K" per step, values pinned as named parameters, a preview drawn on the CPU a moment after each change, start-from examples, and Use in slot 1 / Save / Open as code; opened from the Formula window's JIT menu, which also reopens a formula the builder made |
-| [`7028b02`](https://github.com/thr32423/mb3d-rs/commit/7028b029c4b44f26f1501e844e7b71a2e4a1aeae) | README: Updates for v0.3.27 |
-
-All 141 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
+All 142 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
 <!-- updates:end -->
 
 ## For developers

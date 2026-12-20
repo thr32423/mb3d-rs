@@ -46,7 +46,7 @@ release() {
   fi
 }
 shared() {
-  find "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$HOME/.local" \( -type f -o -type l \) 2> /dev/null | wc -l
+  find "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$HOME/.local" \( -type f -o -type l \) 2> /dev/null | wc -l | tr -d " "
 }
 a="$HOME/install A"
 b="$HOME/install B"

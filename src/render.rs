@@ -279,6 +279,32 @@ pub fn march_sig(sc: &Scene) -> String {
     s.to_text()
 }
 
+fn march_files(sc: &Scene, text: &mut String) {
+    // (the same formula or map can occur in several hybrid slots)
+    let mut formulas = std::collections::BTreeSet::new();
+    let mut maps = std::collections::BTreeSet::new();
+    let interpolate = sc.interpolation.is_some();
+    for f in sc.formulas.iter().take(if interpolate { 2 } else { 6 }) {
+        if !interpolate && f.iterations == 0 {
+            continue;
+        }
+        if let crate::formulas::Formula::Custom(c) = &f.formula {
+            formulas.insert(c.name());
+            maps.extend(c.map_numbers());
+        }
+    }
+    let hash = |path: Option<std::path::PathBuf>| match path.and_then(|p| std::fs::read(p).ok()) {
+        Some(bytes) => format!("{:016x}", crate::checkpoint::fnv64(&bytes)),
+        None => "missing".into(),
+    };
+    for name in formulas {
+        text.push_str(&format!("\nformula {name} = {}", hash(crate::formulas::custom_path(name))));
+    }
+    for nr in maps {
+        text.push_str(&format!("\nmap {nr} = {}", hash(crate::maps::current_map_file(nr))));
+    }
+}
+
 /// The checkpoint key of a calculation of `sc` (Calculate 3D: the same for
 /// the program and the command line).  Its rows are the raw G-buffer, so
 /// the key leaves out the lighting and the passes after the march: a
@@ -289,7 +315,9 @@ pub fn checkpoint_key(sc: &Scene) -> String {
     // (the part of the picture calculated: the scene text leaves it out,
     // and the tiles of a tiled render differ only in it)
     let rect = sc.calc_rect.map(|r| format!("\ncalc_rect = {} {} {} {}", r[0], r[1], r[2], r[3])).unwrap_or_default();
-    crate::checkpoint::key("calc", &format!("{}\ngpu = {}{rect}", march_sig(sc), gpu_mode()))
+    let mut text = format!("{}\ngpu = {}{rect}", march_sig(sc), gpu_mode());
+    march_files(sc, &mut text);
+    crate::checkpoint::key("calc", &text)
 }
 
 /// What makes the checkpoint's data file a `.m3i` of `sc` (see
@@ -303,6 +331,9 @@ fn image_of(sc: &Scene) -> crate::checkpoint::Image {
 /// [`calculate_with`]), `name` shown for it.  None with `Policy::Off` or
 /// when it cannot be kept.
 pub fn open_checkpoint(sc: &Scene, name: &str, policy: Policy) -> Option<Store> {
+    if policy == Policy::Off {
+        return None;
+    }
     let p = CalcParams::new(sc).ok()?;
     let (w, h) = (p.rect[2].max(0) as usize, p.rect[3].max(0) as usize);
     if w == 0 || h == 0 {

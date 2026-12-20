@@ -118,6 +118,19 @@ impl CustomFormula {
     pub fn name(&self) -> &str {
         &self.def.name
     }
+
+    pub(crate) fn map_numbers(&self) -> impl Iterator<Item = i32> + '_ {
+        self.def.options.iter().zip(&self.values).filter_map(|(o, v)| {
+            if o.ty != 2 {
+                return None;
+            }
+            // (as in the formula window: other integers include the colour channels)
+            let name = o.name.trim().to_ascii_lowercase();
+            let map = name == "map" || name.starts_with("map nr") || name.starts_with("map number") || name.starts_with("mapnr");
+            let nr = v.round_ties_even() as i32;
+            (map && (1..=32000).contains(&nr)).then_some(nr)
+        })
+    }
 }
 
 impl PartialEq for CustomFormula {

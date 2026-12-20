@@ -409,7 +409,15 @@ fn map_dirs() -> &'static Mutex<Vec<PathBuf>> {
 
 /// Adds a directory searched for maps and background pictures (first).
 pub fn add_map_dir(dir: PathBuf) {
-    map_dirs().locked().insert(0, dir);
+    let mut dirs = map_dirs().locked();
+    if dirs.first() == Some(&dir) {
+        return;
+    }
+    dirs.retain(|d| d != &dir);
+    dirs.insert(0, dir);
+    // (a different picture can now have the same number or name)
+    let mut c = cache().locked();
+    c.clear();
     GENERATION.fetch_add(1, std::sync::atomic::Ordering::Release);
 }
 
@@ -655,7 +663,17 @@ fn cache() -> &'static Cache {
     C.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
+fn store_cached(key: String, m: Option<Arc<LightMap>>, generation: u64) -> Option<Arc<LightMap>> {
+    // (the folders may have changed while the picture was loading)
+    let mut c = cache().locked();
+    if GENERATION.load(std::sync::atomic::Ordering::Acquire) == generation {
+        c.insert(key, m.clone());
+    }
+    m
+}
+
 fn load_cached(key: String, find: impl FnOnce() -> Option<PathBuf>) -> Option<Arc<LightMap>> {
+    let generation = GENERATION.load(std::sync::atomic::Ordering::Acquire);
     if let Some(m) = cache().locked().get(&key) {
         return m.clone();
     }
@@ -667,8 +685,7 @@ fn load_cached(key: String, find: impl FnOnce() -> Option<PathBuf>) -> Option<Ar
             None
         }
     });
-    cache().locked().insert(key, m.clone());
-    m
+    store_cached(key, m, generation)
 }
 
 /// A map file: a picture, or a Radiance HDR picture.
@@ -682,13 +699,33 @@ fn load_map(p: &std::path::Path) -> Result<LightMap, String> {
     .map_err(|e| format!("{}: {e}", p.display()))
 }
 
+fn find_picture(name: &str) -> Option<PathBuf> {
+    let p = PathBuf::from(name);
+    if p.is_file() {
+        return Some(p);
+    }
+    search_dirs().into_iter().map(|d| d.join(name)).find(|p| p.is_file())
+}
+
+fn sequence_for(nr: i32) -> Option<MapSequence> {
+    sequences().locked().iter().find(|q| q.channel == nr).cloned()
+}
+
+/// The file read by [`by_number`] for this frame, including a sequence override.
+pub(crate) fn current_map_file(nr: i32) -> Option<PathBuf> {
+    match sequence_for(nr) {
+        Some(seq) => find_picture(&seq.filename(current_frame())?),
+        None => find_map_file(nr),
+    }
+}
+
 /// Map number `nr` (`LoadLightMapNr`), cached.  A map sequence for `nr`
 /// replaces it by the image of the current frame.
 pub fn by_number(nr: i32) -> Option<Arc<LightMap>> {
     if !(1..=32000).contains(&nr) {
         return None;
     }
-    if let Some(seq) = sequences().locked().iter().find(|q| q.channel == nr).cloned() {
+    if let Some(seq) = sequence_for(nr) {
         let name = seq.filename(current_frame())?;
         let key = format!("s:{name}");
         {
@@ -698,13 +735,7 @@ pub fn by_number(nr: i32) -> Option<Arc<LightMap>> {
                 c.retain(|k, _| !k.starts_with("s:"));
             }
         }
-        return load_cached(key, || {
-            let p = PathBuf::from(&name);
-            if p.is_file() {
-                return Some(p);
-            }
-            search_dirs().into_iter().map(|d| d.join(&name)).find(|p| p.is_file())
-        });
+        return load_cached(key, || find_picture(&name));
     }
     load_cached(format!("#{nr}"), || find_map_file(nr))
 }
@@ -846,13 +877,7 @@ pub fn by_name(name: &str) -> Option<Arc<LightMap>> {
     if name.is_empty() || name == "." || name == ".." {
         return None;
     }
-    load_cached(format!("f:{name}"), || {
-        let p = PathBuf::from(&name);
-        if p.is_file() {
-            return Some(p);
-        }
-        search_dirs().into_iter().map(|d| d.join(&name)).find(|p| p.is_file())
-    })
+    load_cached(format!("f:{name}"), || find_picture(&name))
 }
 
 /// Map numbers that were requested but not found.
@@ -1118,6 +1143,7 @@ impl LightMap {
 /// The background picture `name` ([`by_name`]) with the load options of
 /// the Lighting window applied ([`LightMap::background_copy`]), cached.
 pub fn background(name: &str, smooth: bool, geographic: bool, fit_borders: bool) -> Option<Arc<LightMap>> {
+    let generation = GENERATION.load(std::sync::atomic::Ordering::Acquire);
     let raw = by_name(name)?;
     if !(smooth || geographic || fit_borders) {
         return Some(raw);
@@ -1127,8 +1153,7 @@ pub fn background(name: &str, smooth: bool, geographic: bool, fit_borders: bool)
         return m.clone();
     }
     let m = Arc::new(raw.background_copy(smooth, geographic, fit_borders));
-    cache().locked().insert(key, Some(m.clone()));
-    Some(m)
+    store_cached(key, Some(m), generation)
 }
 
 #[cfg(test)]

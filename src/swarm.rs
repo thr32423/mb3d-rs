@@ -708,17 +708,18 @@ fn copy_scene_files(job: &Job, scene: &Scene) -> Result<(), String> {
         }
         Ok(())
     };
+    let l = &scene.lighting;
+    let mut maps: std::collections::BTreeSet<i32> = l.lights.iter().filter(|x| x.on && x.map != 0).map(|x| x.map as i32).collect();
+    if l.diff_map != 0 {
+        maps.insert(l.diff_map as i32);
+    }
     for f in &scene.formulas {
         if let crate::formulas::Formula::Custom(c) = &f.formula {
+            maps.extend(c.map_numbers());
             if let Some(p) = crate::formulas::custom_path(c.name()) {
                 copy_to(&p, "M3Formulas")?;
             }
         }
-    }
-    let l = &scene.lighting;
-    let mut maps: Vec<i32> = l.lights.iter().filter(|x| x.on && x.map != 0).map(|x| x.map as i32).collect();
-    if l.diff_map != 0 {
-        maps.push(l.diff_map as i32);
     }
     for nr in maps {
         if let Some(p) = crate::maps::find_map_file(nr) {
@@ -739,8 +740,13 @@ fn copy_scene_files(job: &Job, scene: &Scene) -> Result<(), String> {
     Ok(())
 }
 
-/// Makes a job's formula and map files known to this process (once per job).
+/// Makes a job's formula and map files known to this process.
 fn use_job_files(job: &Job, seen: &mut HashSet<String>) {
+    // (when the worker returns to a job its maps must come first again)
+    let m = job.in_dir().join("M3Maps");
+    if m.is_dir() {
+        crate::maps::add_map_dir(m);
+    }
     if !seen.insert(job.id.clone()) {
         return;
     }
@@ -754,10 +760,6 @@ fn use_job_files(job: &Job, seen: &mut HashSet<String>) {
             }
         }
         crate::formulas::add_formula_dir(f);
-    }
-    let m = job.in_dir().join("M3Maps");
-    if m.is_dir() {
-        crate::maps::add_map_dir(m);
     }
 }
 
@@ -2530,6 +2532,46 @@ mod tests {
         s.width = 24;
         s.height = 18;
         s
+    }
+
+    #[test]
+    fn a_worker_uses_each_jobs_own_map() {
+        let d = temp("job-maps");
+        let owner = Heart::new(&d, "owner");
+        let make = |name, shade| {
+            let job = new_job(&d, JobKind::Tiles, name, &owner, BTreeMap::new()).unwrap();
+            let maps = job.in_dir().join("M3Maps");
+            std::fs::create_dir_all(&maps).unwrap();
+            std::fs::write(maps.join("31971.png"), crate::png::encode_rgb(4, 4, &[shade; 48])).unwrap();
+            job
+        };
+        let a = make("a", 30);
+        let b = make("b", 90);
+        let mut seen = HashSet::new();
+        for (job, shade) in [(&a, 30.0), (&b, 90.0), (&a, 30.0)] {
+            use_job_files(job, &mut seen);
+            assert_eq!(crate::maps::with_map(31971, |m| m.avg[0]), Some(shade), "job {}", job.name);
+            assert_eq!(crate::maps::by_number(31971).unwrap().avg[0], shade);
+        }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_job_includes_the_map_used_only_by_a_formula() {
+        let d = temp("formula-map");
+        let owner = Heart::new(&d, "owner");
+        let job = new_job(&d, JobKind::Tiles, "hill", &owner, BTreeMap::new()).unwrap();
+        let pixels = crate::png::encode_rgb(4, 4, &[60; 48]);
+        std::fs::write(d.join("31972 hill.png"), &pixels).unwrap();
+        crate::maps::add_map_dir(d.clone());
+        crate::formulas::add_formula_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("M3Formulas-community"));
+        let mut sc = tiny_scene();
+        sc.formulas[0].formula = crate::formulas::lookup("HeightMapLimIFS").unwrap();
+        sc.formulas[0].formula.set_option("Map nr", 31972.0).unwrap();
+        copy_scene_files(&job, &sc).unwrap();
+        assert!(job.in_dir().join("M3Formulas/HeightMapLimIFS.m3f").is_file());
+        assert_eq!(std::fs::read(job.in_dir().join("M3Maps/31972 hill.png")).unwrap(), pixels);
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

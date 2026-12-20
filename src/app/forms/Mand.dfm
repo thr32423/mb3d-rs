@@ -925,6 +925,18 @@ object Mand3DForm: TMand3DForm
           TabOrder = 24
           OnClick = GlowBtnClick
         end
+        object ChangesBtn: TButton
+          Left = 8
+          Top = 116
+          Width = 130
+          Height = 22
+          Hint = '@MB:TheSettingsThatDifferFromThe'
+          Caption = '@MB:WhatChanged2'
+          ParentShowHint = False
+          ShowHint = True
+          TabOrder = 25
+          OnClick = ChangesBtnClick
+        end
         object ExpBtn: TButton
           Left = 8
           Top = 92

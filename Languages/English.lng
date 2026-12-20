@@ -606,6 +606,12 @@ ChangeParams=Change Params
 ;MutaGenFrm.Label6.Caption
 ChangeTheJuliaValuesWithRadius=Change the julia values with radius, longitude and latitude
 ;FNavigator.CheckBox8.Hint
+ChangedSince=Changed since "Compare from now" was pressed:
+;the program
+ChangedSinceTheProgramStarted=Changed since the program started:
+;ChangesFrm.SinceLabel.Caption; the program
+ChangedSinceWasOpened=Changed since {} was opened:
+;the program
 ChangesTheColouringOnlyNotThe=changes the colouring only, not the shape
 ;the program
 CheckColors=Check colors
@@ -717,7 +723,7 @@ ClickToTypeTheZoomIt=Click to type the zoom (it stays: fixed zoom).
 ClippingR=ClippingR:
 ;PostProForm.Label2.Caption
 Close=Close
-;AiConnectFrm.Button3.Caption, AnimTemplatesFrm.CloseBtn.Caption, BenchFrm.CloseBtn.Caption and 14 more
+;AiConnectFrm.Button3.Caption, AnimTemplatesFrm.CloseBtn.Caption, BenchFrm.CloseBtn.Caption and 15 more
 CloseMesh=Close Mesh
 ;BulbTracer2Frm.CloseMeshCheckbox.Caption
 CloseTheCurrentWindow=Close the current window:
@@ -784,6 +790,8 @@ CombineMapYWithDiffuseColors=Combine map Y with diffuse colors
 ;LightAdjustForm.CheckBox18.Caption
 Common=Common
 ;Mand3DForm.RadioGroup2.Items
+CompareFromNow=Compare from now
+;ChangesFrm.NowBtn.Caption
 ComparingFiles=comparing files
 ;the program
 Compile=Compile
@@ -2742,6 +2750,8 @@ NoteToPreviewVertexColorsChoose=Note: to preview vertex colors, choose point-mod
 ;BulbTracer2Frm.Label6.Caption
 NothingCalculatedThePictureSWidth=Nothing calculated: the picture's width and height must be whole numbers of at least 1.
 ;the program
+NothingChanged=Nothing changed.
+;the program
 NothingRenderedYet={}: nothing rendered yet
 ;the program
 NothingToSave=nothing to save
@@ -4112,6 +4122,8 @@ TheSelectionMustBeBiggerThanLower=the selection must be bigger than 2 pixels in 
 ;the program
 TheSettingsBackToTheirStart=The settings back to their starting values
 ;DrosteFrm.ResetBtn.Hint
+TheSettingsThatDifferFromThe=The settings that differ from the parameters as they were opened; each can be taken back alone
+;Mand3DForm.ChangesBtn.Hint
 TheSharedFolderOfTheSwarm=The shared folder of the swarm
 ;the program
 TheSineBulbWhereArbitraryPower=The sine bulb where arbitrary power values can be used, the calculation is slower than of integer powers.\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4161,6 +4173,8 @@ ThisIsAAbsoluteOffsetIn=This is a absolute offset in x direction of the rotated 
 ThisIsANewCopyOf=This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ;the program
 ThisIsMyFirst=This is my first
+;the program
+ThisLineCannotBeTakenBack=This line cannot be taken back alone: use Undo all.
 ;the program
 ThisRenderIsRunningRightNow=This render is running right now.
 ;the program
@@ -4310,6 +4324,10 @@ UnderWay=, {} under way
 ;the program
 Undo=Undo:
 ;HotkeysFrm.Label13.Caption
+UndoAll=Undo all
+;ChangesFrm.UndoAllBtn.Caption
+UndoThisChange=Undo this change
+;ChangesFrm.UndoBtn.Caption
 UnfinishedCalculation=Unfinished calculation
 ;the program
 UnfinishedRender=Unfinished render
@@ -4456,6 +4474,10 @@ WeightColon=Weight:
 ;the program
 WelcomeTo=Welcome to {}!
 ;the program
+WhatChanged=What changed
+;ChangesFrm.Caption
+WhatChanged2=What changed...
+;Mand3DForm.ChangesBtn.Caption
 WhatDidIDoInMb3d=What did I do in mb3d today? Were there any errors?
 ;the program
 WhatHappened=What happened

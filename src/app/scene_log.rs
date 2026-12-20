@@ -27,6 +27,43 @@ pub struct State {
     base: Option<Scene>,
     /// the user changed something at this time (not described yet)
     dirty: Option<Instant>,
+    /// the forms' scene when the parameters were opened (or the program
+    /// started, or "Compare from now" was pressed): what the "What
+    /// changed" window compares with.  A calculation does not replace it
+    opened: Option<Scene>,
+    since: Since,
+    /// a file was opened: `opened` is taken from the forms at the next
+    /// idle work (as the forms give the file's scene)
+    opened_pending: bool,
+}
+
+/// What [`State::opened`] is the scene of.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub enum Since {
+    /// the program's start
+    #[default]
+    Start,
+    /// a parameter file opened (its name)
+    File(String),
+    /// "Compare from now" in the "What changed" window
+    Now,
+}
+
+/// The scene the "What changed" window compares with.
+pub fn opened_scene(app: &Mb3d) -> Option<&Scene> {
+    app.scene_log.opened.as_ref()
+}
+
+pub fn since(app: &Mb3d) -> &Since {
+    &app.scene_log.since
+}
+
+/// "Compare from now": the forms' scene is what later changes are
+/// compared with.
+pub fn compare_from_now(app: &mut Mb3d, ui: &mut Ui) {
+    app.scene_log.opened = Some(forms_scene(app, ui));
+    app.scene_log.since = Since::Now;
+    app.scene_log.opened_pending = false;
 }
 
 /// The scene the forms describe now (the current scene stays as it is).
@@ -43,6 +80,10 @@ pub fn touched(app: &mut Mb3d) {
 
 /// The idle work: a line once the user stopped editing.
 pub fn idle(app: &mut Mb3d, ui: &mut Ui) {
+    if app.scene_log.opened.is_none() || app.scene_log.opened_pending {
+        app.scene_log.opened = Some(forms_scene(app, ui));
+        app.scene_log.opened_pending = false;
+    }
     if app.scene_log.seen.is_none() {
         let sc = forms_scene(app, ui);
         app.scene_log.base.get_or_insert_with(|| sc.clone());
@@ -82,6 +123,8 @@ pub fn calculated(app: &mut Mb3d, history: Option<&Path>) {
 /// A parameter file opened as the current scene.
 pub fn opened(app: &mut Mb3d, path: &Path) {
     crate::log::info("scene", &format!("opened {}", path.display()));
+    app.scene_log.since = Since::File(path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default());
+    app.scene_log.opened_pending = true;
     app.scene_log.base = Some(app.scene.clone());
     app.scene_log.seen = Some(app.scene.clone());
     app.scene_log.dirty = None;

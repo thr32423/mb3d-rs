@@ -606,6 +606,12 @@ ChangeParams=Cambiar parám.
 ;Change Params
 ChangeTheJuliaValuesWithRadius=Cambiar los valores julia con radio, longitud y latitud
 ;Change the julia values with radius, longitude and latitude
+ChangedSince=Cambios desde que se pulsó "Comparar desde ahora":
+;Changed since "Compare from now" was pressed:
+ChangedSinceTheProgramStarted=Cambios desde el inicio del programa:
+;Changed since the program started:
+ChangedSinceWasOpened=Cambios desde que se abrió {}:
+;Changed since {} was opened:
 ChangesTheColouringOnlyNotThe=cambia solo el coloreado, no la forma
 ;changes the colouring only, not the shape
 CheckColors=Comprobar colores
@@ -784,6 +790,8 @@ CombineMapYWithDiffuseColors=Combinar mapa Y con colores difusos
 ;Combine map Y with diffuse colors
 Common=Común
 ;Common
+CompareFromNow=Comparar desde ahora
+;Compare from now
 ComparingFiles=comparando archivos
 ;comparing files
 Compile=Compilar
@@ -2740,6 +2748,8 @@ NoteToPreviewVertexColorsChoose=Nota: para ver los colores de vértice, elija el
 ;Note: to preview vertex colors, choose point-mode in the preview-window
 NothingCalculatedThePictureSWidth=No se calculó nada: el ancho y el alto de la imagen deben ser números enteros de al menos 1.
 ;Nothing calculated: the picture's width and height must be whole numbers of at least 1.
+NothingChanged=Nada ha cambiado.
+;Nothing changed.
 NothingRenderedYet={}: aún no se ha renderizado nada
 ;{}: nothing rendered yet
 NothingToSave=nada que guardar
@@ -4110,6 +4120,8 @@ TheSelectionMustBeBiggerThanLower=la selección debe medir más de 2 píxeles de
 ;the selection must be bigger than 2 pixels in width and height
 TheSettingsBackToTheirStart=Los ajustes vuelven a sus valores iniciales
 ;The settings back to their starting values
+TheSettingsThatDifferFromThe=Los ajustes que difieren de los parámetros tal como se abrieron; cada uno se puede deshacer por separado
+;The settings that differ from the parameters as they were opened; each can be taken back alone
 TheSharedFolderOfTheSwarm=La carpeta compartida del enjambre
 ;The shared folder of the swarm
 TheSineBulbWhereArbitraryPower=El bulbo seno donde se pueden usar valores de potencia arbitrarios; el cálculo es más lento que con potencias enteras.\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4160,6 +4172,8 @@ ThisIsANewCopyOf=Esta es una copia nueva de mb3d-rs. Junto a ella está la copia
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=Es mi primera
 ;This is my first
+ThisLineCannotBeTakenBack=Esta línea no se puede deshacer por separado: use "Deshacer todo".
+;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=Este render está en curso ahora mismo.
 ;This render is running right now.
 ThisRenderKeepsNoImage=Este render no conserva imagen.
@@ -4308,6 +4322,10 @@ UnderWay=, {} en curso
 ;, {} under way
 Undo=Deshacer:
 ;Undo:
+UndoAll=Deshacer todo
+;Undo all
+UndoThisChange=Deshacer este cambio
+;Undo this change
 UnfinishedCalculation=Cálculo sin terminar
 ;Unfinished calculation
 UnfinishedRender=Render sin terminar
@@ -4454,6 +4472,10 @@ WeightColon=Peso:
 ;Weight:
 WelcomeTo=¡Bienvenido a {}!
 ;Welcome to {}!
+WhatChanged=Qué ha cambiado
+;What changed
+WhatChanged2=Qué ha cambiado...
+;What changed...
 WhatDidIDoInMb3d=¿Qué hice hoy en mb3d? ¿Hubo algún error?
 ;What did I do in mb3d today? Were there any errors?
 WhatHappened=Qué pasó

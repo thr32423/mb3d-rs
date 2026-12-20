@@ -59,14 +59,33 @@ pub fn tidy(v: &str) -> String {
 }
 
 fn deg(a: [f64; 3]) -> String {
-    a.iter().map(|x| format!("{:.2}", x)).collect::<Vec<_>>().join(", ")
+    // (no "-0.00")
+    a.iter().map(|x| format!("{:.2}", (x * 100.0).round() / 100.0 + 0.0)).collect::<Vec<_>>().join(", ")
+}
+
+/// One change from a scene to another: its line as [`changes`] gives it,
+/// and what puts this one value back.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Change {
+    pub text: String,
+    /// `key = value` lines for `Scene::apply` that give the value of
+    /// `before` back; None for what cannot be taken back alone (a value
+    /// or a section that was not there before or is gone, a value of a
+    /// formula that was exchanged: its name's line takes them all back)
+    pub undo: Option<String>,
 }
 
 /// The changes from `before` to `after`, one line each.
 pub fn changes(before: &Scene, after: &Scene) -> Vec<String> {
+    change_list(before, after).into_iter().map(|c| c.text).collect()
+}
+
+/// [`changes`] with what takes each one back.
+pub fn change_list(before: &Scene, after: &Scene) -> Vec<Change> {
     let (a, b) = (entries(before), entries(after));
     let find = |list: &[(String, String, String)], p: &str, k: &str| list.iter().find(|(pp, kk, _)| pp == p && kk == k).map(|e| e.2.clone());
     let name = |p: &str, k: &str| if p.is_empty() { k.to_string() } else { format!("[{p}] {k}") };
+    let back = |p: &str, lines: String| Some(if p.is_empty() { lines } else { format!("[{p}]\n{lines}") });
     let mut out = Vec::new();
     for (p, k, v) in &b {
         match find(&a, p, k) {
@@ -75,15 +94,26 @@ pub fn changes(before: &Scene, after: &Scene) -> Vec<String> {
                 if k == "vgrads" {
                     // the view matrix: as the angles of `rotation` when
                     // they give it back
-                    match (crate::mcp::view_angles(before), crate::mcp::view_angles(after)) {
-                        (Some(x), Some(y)) => out.push(format!("rotation = {} (was {})", deg(y), deg(x))),
-                        _ => out.push("the view direction (vgrads)".into()),
-                    }
+                    let text = match (crate::mcp::view_angles(before), crate::mcp::view_angles(after)) {
+                        (Some(x), Some(y)) => format!("rotation = {} (was {})", deg(y), deg(x)),
+                        _ => "the view direction (vgrads)".into(),
+                    };
+                    out.push(Change { text, undo: back(p, format!("{k} = {old}")) });
                     continue;
                 }
-                out.push(format!("{} = {} (was {})", name(p, k), tidy(v), tidy(&old)));
+                // a formula exchanged for another: its name brings the old
+                // one back with all its values (a name alone resets them)
+                let exchanged = p.starts_with("formula") && find(&a, p, "name") != find(&b, p, "name");
+                let undo = if !exchanged {
+                    back(p, format!("{k} = {old}"))
+                } else if k == "name" {
+                    back(p, a.iter().filter(|e| &e.0 == p).map(|(_, k, v)| format!("{k} = {v}")).collect::<Vec<_>>().join("\n"))
+                } else {
+                    None
+                };
+                out.push(Change { text: format!("{} = {} (was {})", name(p, k), tidy(v), tidy(&old)), undo });
             }
-            None => out.push(format!("{} = {} (new)", name(p, k), tidy(v))),
+            None => out.push(Change { text: format!("{} = {} (new)", name(p, k), tidy(v)), undo: None }),
         }
     }
     let mut gone: Vec<String> = Vec::new();
@@ -99,7 +129,7 @@ pub fn changes(before: &Scene, after: &Scene) -> Vec<String> {
         }
     }
     for g in gone {
-        out.push(format!("{g} removed"));
+        out.push(Change { text: format!("{g} removed"), undo: None });
     }
     out
 }
@@ -187,6 +217,40 @@ pub fn line(ch: &[String]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn each_change_is_taken_back_alone() {
+        let a = Scene::parse("width = 320\nheight = 200\nde_stop = 1\nraystep = 0.5\n[formula]\nname = Integer Power\npower = 8\n[light]\ncolor = #ff8000\n[light]\ncolor = #0080ff\n").unwrap();
+        let mut b = Scene::parse(&a.to_text().replace("power = 8", "power = 4").replace("#0080FF", "#FF0000")).unwrap().apply("de_stop = 2.5\nrotation = 10, 20, 30").unwrap();
+        b.post_steps = Some(crate::scene::PostSteps { raystep: 0.25, de_stop: 3.0 });
+        let list = change_list(&a, &b);
+        assert_eq!(list.iter().map(|c| c.text.clone()).collect::<Vec<_>>(), changes(&a, &b));
+        let undoable: Vec<&Change> = list.iter().filter(|c| c.undo.is_some()).collect();
+        // (the post step settings were not there before: not taken back alone)
+        assert_eq!(undoable.len(), 4, "{list:?}");
+        assert_eq!(list.len(), 6, "{list:?}");
+        for c in &undoable {
+            let back = b.clone().apply(c.undo.as_ref().unwrap()).unwrap();
+            let left = changes(&a, &back);
+            assert_eq!(left.len(), list.len() - 1, "{} -> {left:?}", c.text);
+            assert!(!left.contains(&c.text), "{} -> {left:?}", c.text);
+        }
+        // all of them one after the other: the scene before, but for what
+        // was new
+        let mut sc = b.clone();
+        for c in &undoable {
+            sc = sc.apply(c.undo.as_ref().unwrap()).unwrap();
+        }
+        assert_eq!(changes(&a, &sc).len(), 2);
+        // a formula exchanged: its name's line brings the old one back
+        // with its values, its other lines do not stand alone
+        let x = a.clone().apply("[formula 1]\nname = Amazing Box").unwrap();
+        let list = change_list(&a, &x);
+        let names: Vec<&Change> = list.iter().filter(|c| c.undo.is_some()).collect();
+        assert_eq!(names.len(), 1, "{list:?}");
+        assert!(names[0].text.starts_with("[formula 1] name"), "{list:?}");
+        assert!(changes(&a, &x.clone().apply(names[0].undo.as_ref().unwrap()).unwrap()).is_empty());
+    }
 
     #[test]
     fn changes_in_the_keys_of_the_scene_text() {

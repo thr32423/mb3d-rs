@@ -607,6 +607,12 @@ ChangeParams=フォーミュラの
 ;Change Params
 ChangeTheJuliaValuesWithRadius=Julia値を半径・経度・緯度で変更します。
 ;Change the julia values with radius, longitude and latitude
+ChangedSince=「今から比較」を押してからの変更:
+;Changed since "Compare from now" was pressed:
+ChangedSinceTheProgramStarted=プログラム開始からの変更:
+;Changed since the program started:
+ChangedSinceWasOpened={} を開いてからの変更:
+;Changed since {} was opened:
 ChangesTheColouringOnlyNotThe=色付けだけを変え、形は変えません
 ;changes the colouring only, not the shape
 CheckColors=色をチェック
@@ -785,6 +791,8 @@ CombineMapYWithDiffuseColors=マップ Y を拡散色と合成
 ;Combine map Y with diffuse colors
 Common=標準
 ;Common
+CompareFromNow=今から比較
+;Compare from now
 ComparingFiles=ファイルを比較中
 ;comparing files
 Compile=コンパイル
@@ -2741,6 +2749,8 @@ NoteToPreviewVertexColorsChoose=注: 頂点カラーをプレビューするに�
 ;Note: to preview vertex colors, choose point-mode in the preview-window
 NothingCalculatedThePictureSWidth=計算されませんでした：画像の幅と高さは 1 以上の整数である必要があります。
 ;Nothing calculated: the picture's width and height must be whole numbers of at least 1.
+NothingChanged=変更はありません。
+;Nothing changed.
 NothingRenderedYet={}: まだ何もレンダリングされていません
 ;{}: nothing rendered yet
 NothingToSave=保存するものがありません
@@ -4111,6 +4121,8 @@ TheSelectionMustBeBiggerThanLower=選択範囲は幅と高さが 2 ピクセル�
 ;the selection must be bigger than 2 pixels in width and height
 TheSettingsBackToTheirStart=設定を初期値に戻します
 ;The settings back to their starting values
+TheSettingsThatDifferFromThe=開いたときのパラメータと異なる設定。それぞれ個別に元に戻せます
+;The settings that differ from the parameters as they were opened; each can be taken back alone
 TheSharedFolderOfTheSwarm=スウォームの共有フォルダ
 ;The shared folder of the swarm
 TheSineBulbWhereArbitraryPower=任意のべき乗値を使えるサインバルブ。整数べき乗より計算が遅くなります。\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4161,6 +4173,8 @@ ThisIsANewCopyOf=これは mb3d-rs の新しいコピーです。その隣に、
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=初めて使う
 ;This is my first
+ThisLineCannotBeTakenBack=この行は単独では元に戻せません。「すべて元に戻す」を使ってください。
+;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=このレンダリングは現在実行中です。
 ;This render is running right now.
 ThisRenderKeepsNoImage=このレンダリングは画像を保持しません。
@@ -4309,6 +4323,10 @@ UnderWay=, {} を実行中
 ;, {} under way
 Undo=元に戻す:
 ;Undo:
+UndoAll=すべて元に戻す
+;Undo all
+UndoThisChange=この変更を元に戻す
+;Undo this change
 UnfinishedCalculation=未完了の計算
 ;Unfinished calculation
 UnfinishedRender=未完了のレンダリング
@@ -4455,6 +4473,10 @@ WeightColon=重み:
 ;Weight:
 WelcomeTo={} へようこそ!
 ;Welcome to {}!
+WhatChanged=変更点
+;What changed
+WhatChanged2=変更点...
+;What changed...
 WhatDidIDoInMb3d=今日 mb3d で何をした? エラーはあった?
 ;What did I do in mb3d today? Were there any errors?
 WhatHappened=出来事

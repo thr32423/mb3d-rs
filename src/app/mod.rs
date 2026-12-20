@@ -43,6 +43,7 @@ pub mod log_form;
 pub mod share_form;
 pub mod formula_book_form;
 pub mod steps_form;
+pub mod changes_form;
 pub mod bench_form;
 pub mod texture_form;
 pub mod droste_form;
@@ -60,7 +61,7 @@ use std::path::PathBuf;
 pub const FORMS: &[&str] = &[
     "Mand", "FormulaGUI", "LightAdjust", "PostProcessForm", "Navigator", "Animation", "AniPreviewWindow", "AniProcess",
     "BatchForm", "BRInfoWindow", "ColorOptionForm", "ColorPick", "FormulaParser", "IniDirsForm", "MapSequencesGUI",
-    "MonteCarloForm", "MutaGenGUI", "ParamValueEditGUI", "Swarm", "TextBox", "Tiling", "Unfinished", "History", "Log", "Share", "FormulaBook", "Steps", "Benchmark", "TextureExport", "Droste", "FormulaBuilder", "AiConnect", "Experimental", "GlowPoints", "AnimTemplates", "Splat", "uMapCalcWindow", "VisualThemesGUI",
+    "MonteCarloForm", "MutaGenGUI", "ParamValueEditGUI", "Swarm", "TextBox", "Tiling", "Unfinished", "History", "Log", "Share", "FormulaBook", "Steps", "Changes", "Benchmark", "TextureExport", "Droste", "FormulaBuilder", "AiConnect", "Experimental", "GlowPoints", "AnimTemplates", "Splat", "uMapCalcWindow", "VisualThemesGUI",
     "VoxelExport", "ZBuf16BitGenUI", "Curves", "BulbTracer2UI", "HeightMapGenUI", "JITFormulaEditGUI", "MeshPreviewUI", "LanguageGUI", "HotkeysGUI",
 ];
 
@@ -97,6 +98,7 @@ pub struct Mb3d {
     pub share: share_form::State,
     pub book: formula_book_form::State,
     pub steps: steps_form::State,
+    pub changes: changes_form::State,
     pub bench: bench_form::State,
     pub texture: texture_form::State,
     pub droste: droste_form::State,
@@ -307,6 +309,7 @@ impl App for Mb3d {
             "ShareFrm" => share_form::event(self, ui, e),
             "FormulaBookFrm" => formula_book_form::event(self, ui, e),
             "StepsFrm" => steps_form::event(self, ui, e),
+            "ChangesFrm" => changes_form::event(self, ui, e),
             "BenchFrm" => bench_form::event(self, ui, e),
             "TextureFrm" => texture_form::event(self, ui, e),
             "DrosteFrm" => droste_form::event(self, ui, e),
@@ -377,6 +380,7 @@ impl App for Mb3d {
         scene_log::idle(self, ui);
         history_form::idle(self, ui);
         log_form::idle(self, ui);
+        changes_form::idle(self, ui);
     }
 }
 
@@ -527,6 +531,7 @@ pub fn build(args: &[String]) -> Result<Option<(Ui, Mb3d)>, String> {
         share: Default::default(),
         book: Default::default(),
         steps: Default::default(),
+        changes: Default::default(),
         bench: Default::default(),
         texture: Default::default(),
         droste: Default::default(),

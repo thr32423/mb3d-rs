@@ -40,6 +40,7 @@ pub const ALL: &[(&str, &str)] = &[
     ("Share", include_str!("forms/Share.dfm")),
     ("FormulaBook", include_str!("forms/FormulaBook.dfm")),
     ("Steps", include_str!("forms/Steps.dfm")),
+    ("Changes", include_str!("forms/Changes.dfm")),
     ("Benchmark", include_str!("forms/Benchmark.dfm")),
     ("TextureExport", include_str!("forms/TextureExport.dfm")),
     ("AiConnect", include_str!("forms/AiConnect.dfm")),

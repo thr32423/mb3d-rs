@@ -607,6 +607,12 @@ ChangeParams=變更公式
 ;Change Params
 ChangeTheJuliaValuesWithRadius=以半徑、經度與緯度變更 Julia 值
 ;Change the julia values with radius, longitude and latitude
+ChangedSince=自按下「從現在開始比較」以來的變更：
+;Changed since "Compare from now" was pressed:
+ChangedSinceTheProgramStarted=自程式啟動以來的變更：
+;Changed since the program started:
+ChangedSinceWasOpened=自開啟 {} 以來的變更：
+;Changed since {} was opened:
 ChangesTheColouringOnlyNotThe=只改變著色，不改變形狀
 ;changes the colouring only, not the shape
 CheckColors=檢查顏色
@@ -785,6 +791,8 @@ CombineMapYWithDiffuseColors=將貼圖 Y 與漫射色彩結合
 ;Combine map Y with diffuse colors
 Common=一般
 ;Common
+CompareFromNow=從現在開始比較
+;Compare from now
 ComparingFiles=正在比對檔案
 ;comparing files
 Compile=編譯
@@ -2741,6 +2749,8 @@ NoteToPreviewVertexColorsChoose=注意：若要預覽頂點顏色，請在預覽
 ;Note: to preview vertex colors, choose point-mode in the preview-window
 NothingCalculatedThePictureSWidth=未計算任何內容：圖像的寬度和高度必須是不小於 1 的整數。
 ;Nothing calculated: the picture's width and height must be whole numbers of at least 1.
+NothingChanged=沒有變更。
+;Nothing changed.
 NothingRenderedYet={}：尚未渲染任何內容
 ;{}: nothing rendered yet
 NothingToSave=沒有可儲存的內容
@@ -4111,6 +4121,8 @@ TheSelectionMustBeBiggerThanLower=選取範圍的寬度與高度必須大於 2 �
 ;the selection must be bigger than 2 pixels in width and height
 TheSettingsBackToTheirStart=設定恢復為初始值
 ;The settings back to their starting values
+TheSettingsThatDifferFromThe=與開啟時的參數不同的設定；每一項都可以單獨復原
+;The settings that differ from the parameters as they were opened; each can be taken back alone
 TheSharedFolderOfTheSwarm=swarm 的共用資料夾
 ;The shared folder of the swarm
 TheSineBulbWhereArbitraryPower=可使用任意冪值的正弦球莖，計算比整數冪慢。\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4161,6 +4173,8 @@ ThisIsANewCopyOf=這是 mb3d-rs 的一個新副本。它旁邊是您以前使用
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=這是我的第一份
 ;This is my first
+ThisLineCannotBeTakenBack=此行無法單獨復原：請使用「全部復原」。
+;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=此渲染正在執行中。
 ;This render is running right now.
 ThisRenderKeepsNoImage=此渲染不保留影像。
@@ -4309,6 +4323,10 @@ UnderWay=, {} 進行中
 ;, {} under way
 Undo=復原:
 ;Undo:
+UndoAll=全部復原
+;Undo all
+UndoThisChange=復原此變更
+;Undo this change
 UnfinishedCalculation=未完成的計算
 ;Unfinished calculation
 UnfinishedRender=未完成的渲染
@@ -4455,6 +4473,10 @@ WeightColon=權重：
 ;Weight:
 WelcomeTo=歡迎使用 {}！
 ;Welcome to {}!
+WhatChanged=變更內容
+;What changed
+WhatChanged2=變更內容...
+;What changed...
 WhatDidIDoInMb3d=我今天在 mb3d 中做了什麼？有沒有發生任何錯誤？
 ;What did I do in mb3d today? Were there any errors?
 WhatHappened=發生的事

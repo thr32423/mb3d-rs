@@ -606,6 +606,12 @@ ChangeParams=Parameters wijzigen
 ;Change Params
 ChangeTheJuliaValuesWithRadius=Wijzig de Julia-waarden met straal, lengtegraad en breedtegraad
 ;Change the julia values with radius, longitude and latitude
+ChangedSince=Gewijzigd sinds op "Vanaf nu vergelijken" is gedrukt:
+;Changed since "Compare from now" was pressed:
+ChangedSinceTheProgramStarted=Gewijzigd sinds de start van het programma:
+;Changed since the program started:
+ChangedSinceWasOpened=Gewijzigd sinds {} werd geopend:
+;Changed since {} was opened:
 ChangesTheColouringOnlyNotThe=verandert alleen de kleuring, niet de vorm
 ;changes the colouring only, not the shape
 CheckColors=Kleuren controleren
@@ -784,6 +790,8 @@ CombineMapYWithDiffuseColors=Map Y combineren met diffuse kleuren
 ;Combine map Y with diffuse colors
 Common=Gewoon
 ;Common
+CompareFromNow=Vanaf nu vergelijken
+;Compare from now
 ComparingFiles=bestanden vergelijken
 ;comparing files
 Compile=Compileren
@@ -2740,6 +2748,8 @@ NoteToPreviewVertexColorsChoose=Opmerking: kies de puntmodus in het voorbeeldven
 ;Note: to preview vertex colors, choose point-mode in the preview-window
 NothingCalculatedThePictureSWidth=Niets berekend: de breedte en hoogte van de afbeelding moeten gehele getallen van minstens 1 zijn.
 ;Nothing calculated: the picture's width and height must be whole numbers of at least 1.
+NothingChanged=Niets gewijzigd.
+;Nothing changed.
 NothingRenderedYet={}: nog niets gerenderd
 ;{}: nothing rendered yet
 NothingToSave=niets om op te slaan
@@ -4110,6 +4120,8 @@ TheSelectionMustBeBiggerThanLower=de selectie moet in breedte en hoogte groter z
 ;the selection must be bigger than 2 pixels in width and height
 TheSettingsBackToTheirStart=De instellingen terug naar hun beginwaarden
 ;The settings back to their starting values
+TheSettingsThatDifferFromThe=De instellingen die afwijken van de parameters zoals ze zijn geopend; elke kan afzonderlijk ongedaan worden gemaakt
+;The settings that differ from the parameters as they were opened; each can be taken back alone
 TheSharedFolderOfTheSwarm=De gedeelde map van de zwerm
 ;The shared folder of the swarm
 TheSineBulbWhereArbitraryPower=De sinusbulb waarbij willekeurige machtswaarden kunnen worden gebruikt; de berekening is langzamer dan bij gehele machten.\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4160,6 +4172,8 @@ ThisIsANewCopyOf=Dit is een nieuwe kopie van mb3d-rs. Ernaast staat de kopie die
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=Dit is mijn eerste
 ;This is my first
+ThisLineCannotBeTakenBack=Deze regel kan niet afzonderlijk ongedaan worden gemaakt: gebruik "Alles ongedaan maken".
+;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=Deze rendering loopt op dit moment.
 ;This render is running right now.
 ThisRenderKeepsNoImage=Deze rendering bewaart geen afbeelding.
@@ -4308,6 +4322,10 @@ UnderWay=, {} bezig
 ;, {} under way
 Undo=Ongedaan maken:
 ;Undo:
+UndoAll=Alles ongedaan maken
+;Undo all
+UndoThisChange=Deze wijziging ongedaan maken
+;Undo this change
 UnfinishedCalculation=Onvoltooide berekening
 ;Unfinished calculation
 UnfinishedRender=Onvoltooide rendering
@@ -4454,6 +4472,10 @@ WeightColon=Gewicht:
 ;Weight:
 WelcomeTo=Welkom bij {}!
 ;Welcome to {}!
+WhatChanged=Wat is gewijzigd
+;What changed
+WhatChanged2=Wat is gewijzigd...
+;What changed...
 WhatDidIDoInMb3d=Wat heb ik vandaag in mb3d gedaan? Waren er fouten?
 ;What did I do in mb3d today? Were there any errors?
 WhatHappened=Wat er gebeurde

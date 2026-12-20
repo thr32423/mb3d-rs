@@ -205,39 +205,48 @@ pub fn apply(app: &mut Mb3d, ui: &mut Ui, changes: &str, calculate: bool) -> Res
         }
         return Err("these changes change nothing in the window's scene (check the keys with describe_scene)".into());
     }
-    let current = std::mem::replace(&mut app.scene, after.clone());
-    app.scene_to_forms(ui);
-    super::scene_log::by_assistant(app, &before, &after, calculate);
     if !calculate {
-        // only the fields, as when the user types into them: the current
-        // scene (the one calculated, or being calculated) stays until
-        // Calculate 3D
-        app.scene = current;
-        // what has no field in the windows (ground, Droste, ...) is kept in
-        // the scene itself, as the Droste window does: the rest of the
-        // changes put there
-        let mut now = super::scene_log::forms_scene(app, ui);
-        if let Ok(rest) = crate::scene_diff::assignments(&now, &after) {
-            if !rest.is_empty() {
-                if let Ok(sc) = app.scene.clone().apply(&rest) {
-                    app.scene = sc;
-                    now = super::scene_log::forms_scene(app, ui);
-                }
-            }
-        }
-        // lights and colours repaint the picture at once, as a change in
-        // the Lighting window does (the rest waits for Calculate 3D)
-        if lighting_only(&before, &after) {
-            super::light_form::trigger_repaint(app, ui);
-            now = super::scene_log::forms_scene(app, ui);
-        }
+        let now = fields_only(app, ui, &before, &after);
+        super::scene_log::by_assistant(app, &before, &after, false);
         return Ok(crate::scene_diff::fingerprint(&now));
     }
+    app.scene = after.clone();
+    app.scene_to_forms(ui);
+    super::scene_log::by_assistant(app, &before, &after, true);
     ui.click(super::MAIN, "Button2");
     Ok(format!(
         "Put into the program's window, which calculates it now (its undo button goes back):\n  {}",
         ch.join("\n  ")
     ))
+}
+
+/// `after` put into the fields of the windows, which give `before` now,
+/// as when the user types into them: the current scene (the one
+/// calculated, or being calculated) stays until Calculate 3D.  Returns
+/// the scene the windows give after it.
+pub fn fields_only(app: &mut Mb3d, ui: &mut Ui, before: &crate::scene::Scene, after: &crate::scene::Scene) -> crate::scene::Scene {
+    let current = std::mem::replace(&mut app.scene, after.clone());
+    app.scene_to_forms(ui);
+    app.scene = current;
+    // what has no field in the windows (ground, Droste, ...) is kept in
+    // the scene itself, as the Droste window does: the rest of the
+    // changes put there
+    let mut now = super::scene_log::forms_scene(app, ui);
+    if let Ok(rest) = crate::scene_diff::assignments(&now, after) {
+        if !rest.is_empty() {
+            if let Ok(sc) = app.scene.clone().apply(&rest) {
+                app.scene = sc;
+                now = super::scene_log::forms_scene(app, ui);
+            }
+        }
+    }
+    // lights and colours repaint the picture at once, as a change in
+    // the Lighting window does (the rest waits for Calculate 3D)
+    if lighting_only(before, after) {
+        super::light_form::trigger_repaint(app, ui);
+        now = super::scene_log::forms_scene(app, ui);
+    }
+    now
 }
 
 /// Whether `after` differs from `before` only in the lighting (lights,

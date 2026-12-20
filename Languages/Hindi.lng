@@ -607,6 +607,12 @@ ChangeParams=पैरामीटर बदलें
 ;Change Params
 ChangeTheJuliaValuesWithRadius=Julia मानों को त्रिज्या, देशांतर और अक्षांश से बदलें
 ;Change the julia values with radius, longitude and latitude
+ChangedSince="अब से तुलना करें" दबाने के बाद से बदला:
+;Changed since "Compare from now" was pressed:
+ChangedSinceTheProgramStarted=प्रोग्राम शुरू होने के बाद से बदला:
+;Changed since the program started:
+ChangedSinceWasOpened={} खोलने के बाद से बदला:
+;Changed since {} was opened:
 ChangesTheColouringOnlyNotThe=केवल रंगाई बदलता है, आकार नहीं
 ;changes the colouring only, not the shape
 CheckColors=रंग जाँचें
@@ -785,6 +791,8 @@ CombineMapYWithDiffuseColors=मैप Y को डिफ़्यूज़ र�
 ;Combine map Y with diffuse colors
 Common=सामान्य
 ;Common
+CompareFromNow=अब से तुलना करें
+;Compare from now
 ComparingFiles=फ़ाइलों की तुलना हो रही है
 ;comparing files
 Compile=कंपाइल करें
@@ -2741,6 +2749,8 @@ NoteToPreviewVertexColorsChoose=ध्यान दें: वर्टेक्
 ;Note: to preview vertex colors, choose point-mode in the preview-window
 NothingCalculatedThePictureSWidth=कुछ भी गणना नहीं हुई: चित्र की चौड़ाई और ऊँचाई कम से कम 1 की पूर्ण संख्याएँ होनी चाहिए।
 ;Nothing calculated: the picture's width and height must be whole numbers of at least 1.
+NothingChanged=कुछ नहीं बदला।
+;Nothing changed.
 NothingRenderedYet={}: अभी तक कुछ रेंडर नहीं हुआ
 ;{}: nothing rendered yet
 NothingToSave=सहेजने के लिए कुछ नहीं
@@ -4111,6 +4121,8 @@ TheSelectionMustBeBiggerThanLower=चयन की चौड़ाई और ऊ
 ;the selection must be bigger than 2 pixels in width and height
 TheSettingsBackToTheirStart=सेटिंग्स वापस अपने आरंभिक मानों पर
 ;The settings back to their starting values
+TheSettingsThatDifferFromThe=वे सेटिंग्स जो खोले गए पैरामीटर से अलग हैं; हर एक को अलग से वापस लिया जा सकता है
+;The settings that differ from the parameters as they were opened; each can be taken back alone
 TheSharedFolderOfTheSwarm=स्वार्म का साझा फ़ोल्डर
 ;The shared folder of the swarm
 TheSineBulbWhereArbitraryPower=साइन बल्ब, जिसमें कोई भी घात मान उपयोग किया जा सकता है; गणना पूर्णांक घातों से धीमी है।\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4161,6 +4173,8 @@ ThisIsANewCopyOf=यह mb3d-rs की एक नई कॉपी है। इ�
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=यह मेरी पहली है
 ;This is my first
+ThisLineCannotBeTakenBack=यह पंक्ति अकेले वापस नहीं ली जा सकती: "सभी वापस लें" का उपयोग करें।
+;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=यह रेंडर अभी चल रहा है।
 ;This render is running right now.
 ThisRenderKeepsNoImage=यह रेंडर कोई छवि नहीं रखता।
@@ -4309,6 +4323,10 @@ UnderWay=, {} जारी
 ;, {} under way
 Undo=पूर्ववत करें:
 ;Undo:
+UndoAll=सभी वापस लें
+;Undo all
+UndoThisChange=यह बदलाव वापस लें
+;Undo this change
 UnfinishedCalculation=अधूरी गणना
 ;Unfinished calculation
 UnfinishedRender=अधूरा रेंडर
@@ -4455,6 +4473,10 @@ WeightColon=भार:
 ;Weight:
 WelcomeTo={} में आपका स्वागत है!
 ;Welcome to {}!
+WhatChanged=क्या बदला
+;What changed
+WhatChanged2=क्या बदला...
+;What changed...
 WhatDidIDoInMb3d=आज मैंने mb3d में क्या किया? क्या कोई त्रुटियाँ थीं?
 ;What did I do in mb3d today? Were there any errors?
 WhatHappened=क्या हुआ

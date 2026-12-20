@@ -607,6 +607,12 @@ ChangeParams=수식의
 ;Change Params
 ChangeTheJuliaValuesWithRadius=Julia 값을 반경, 경도, 위도로 변경합니다
 ;Change the julia values with radius, longitude and latitude
+ChangedSince="지금부터 비교"를 누른 이후 변경됨:
+;Changed since "Compare from now" was pressed:
+ChangedSinceTheProgramStarted=프로그램 시작 이후 변경됨:
+;Changed since the program started:
+ChangedSinceWasOpened={}을(를) 연 이후 변경됨:
+;Changed since {} was opened:
 ChangesTheColouringOnlyNotThe=색만 바꾸고 형태는 바꾸지 않습니다
 ;changes the colouring only, not the shape
 CheckColors=색상 검사
@@ -785,6 +791,8 @@ CombineMapYWithDiffuseColors=맵 Y를 확산 색상과 결합
 ;Combine map Y with diffuse colors
 Common=일반
 ;Common
+CompareFromNow=지금부터 비교
+;Compare from now
 ComparingFiles=파일 비교 중
 ;comparing files
 Compile=컴파일
@@ -2741,6 +2749,8 @@ NoteToPreviewVertexColorsChoose=참고: 정점 색상을 미리 보려면 미리
 ;Note: to preview vertex colors, choose point-mode in the preview-window
 NothingCalculatedThePictureSWidth=계산되지 않았습니다: 그림의 너비와 높이는 1 이상의 정수여야 합니다.
 ;Nothing calculated: the picture's width and height must be whole numbers of at least 1.
+NothingChanged=변경된 내용이 없습니다.
+;Nothing changed.
 NothingRenderedYet={}: 아직 렌더링된 것이 없습니다
 ;{}: nothing rendered yet
 NothingToSave=저장할 내용이 없습니다
@@ -4111,6 +4121,8 @@ TheSelectionMustBeBiggerThanLower=선택 영역은 너비와 높이가 2픽셀�
 ;the selection must be bigger than 2 pixels in width and height
 TheSettingsBackToTheirStart=설정을 처음 값으로 되돌립니다
 ;The settings back to their starting values
+TheSettingsThatDifferFromThe=열었을 때의 매개변수와 다른 설정입니다. 각각 따로 되돌릴 수 있습니다
+;The settings that differ from the parameters as they were opened; each can be taken back alone
 TheSharedFolderOfTheSwarm=스웜의 공유 폴더
 ;The shared folder of the swarm
 TheSineBulbWhereArbitraryPower=임의의 거듭제곱 값을 사용할 수 있는 사인 벌브로, 정수 거듭제곱보다 계산이 느립니다.\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4161,6 +4173,8 @@ ThisIsANewCopyOf=이것은 mb3d-rs의 새 사본입니다. 그 옆에 전에 쓰
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=처음 사용합니다
 ;This is my first
+ThisLineCannotBeTakenBack=이 줄은 따로 되돌릴 수 없습니다. "모두 되돌리기"를 사용하세요.
+;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=이 렌더링은 지금 실행 중입니다.
 ;This render is running right now.
 ThisRenderKeepsNoImage=이 렌더링은 이미지를 보관하지 않습니다.
@@ -4309,6 +4323,10 @@ UnderWay=, {} 진행 중
 ;, {} under way
 Undo=실행 취소:
 ;Undo:
+UndoAll=모두 되돌리기
+;Undo all
+UndoThisChange=이 변경 되돌리기
+;Undo this change
 UnfinishedCalculation=완료되지 않은 계산
 ;Unfinished calculation
 UnfinishedRender=완료되지 않은 렌더링
@@ -4455,6 +4473,10 @@ WeightColon=가중치:
 ;Weight:
 WelcomeTo={}에 오신 것을 환영합니다!
 ;Welcome to {}!
+WhatChanged=변경된 내용
+;What changed
+WhatChanged2=변경된 내용...
+;What changed...
 WhatDidIDoInMb3d=오늘 mb3d에서 무엇을 했나요? 오류가 있었나요?
 ;What did I do in mb3d today? Were there any errors?
 WhatHappened=발생한 일

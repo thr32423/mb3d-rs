@@ -2796,6 +2796,7 @@ pub fn event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
         "StepsBtnClick" => super::steps_form::open(app, ui),
         "BenchBtnClick" => super::bench_form::open(app, ui),
         "TexBtnClick" => super::texture_form::open(app, ui),
+        "ChangesBtnClick" => super::changes_form::open(app, ui),
         "SwarmBtnClick" => ui.show("SwarmFrm"),
         "GlowBtnClick" => super::glow_form::open(app, ui),
         "ResumeBtnClick" => ui.show("UnfinishedFrm"),

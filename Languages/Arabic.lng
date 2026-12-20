@@ -607,6 +607,12 @@ ChangeParams=تغيير المعاملات
 ;Change Params
 ChangeTheJuliaValuesWithRadius=تغيير قيم جوليا بنصف القطر وخط الطول وخط العرض
 ;Change the julia values with radius, longitude and latitude
+ChangedSince=ما تغيّر منذ الضغط على "المقارنة من الآن":
+;Changed since "Compare from now" was pressed:
+ChangedSinceTheProgramStarted=ما تغيّر منذ بدء البرنامج:
+;Changed since the program started:
+ChangedSinceWasOpened=ما تغيّر منذ فتح {}:
+;Changed since {} was opened:
 ChangesTheColouringOnlyNotThe=يغيّر التلوين فقط، لا الشكل
 ;changes the colouring only, not the shape
 CheckColors=فحص الألوان
@@ -785,6 +791,8 @@ CombineMapYWithDiffuseColors=دمج الخريطة Y مع الألوان الا�
 ;Combine map Y with diffuse colors
 Common=عادية
 ;Common
+CompareFromNow=المقارنة من الآن
+;Compare from now
 ComparingFiles=جارٍ مقارنة الملفات
 ;comparing files
 Compile=ترجمة
@@ -2741,6 +2749,8 @@ NoteToPreviewVertexColorsChoose=ملاحظة: لمعاينة ألوان الرؤ
 ;Note: to preview vertex colors, choose point-mode in the preview-window
 NothingCalculatedThePictureSWidth=لم يُحسب شيء: يجب أن يكون عرض الصورة وارتفاعها عددين صحيحين لا يقلان عن 1.
 ;Nothing calculated: the picture's width and height must be whole numbers of at least 1.
+NothingChanged=لم يتغيّر شيء.
+;Nothing changed.
 NothingRenderedYet={}: لم يُصيَّر شيء بعد
 ;{}: nothing rendered yet
 NothingToSave=لا شيء للحفظ
@@ -4111,6 +4121,8 @@ TheSelectionMustBeBiggerThanLower=يجب أن يكون الجزء المحدد �
 ;the selection must be bigger than 2 pixels in width and height
 TheSettingsBackToTheirStart=إعادة الإعدادات إلى قيمها الأولى
 ;The settings back to their starting values
+TheSettingsThatDifferFromThe=الإعدادات التي تختلف عن المعاملات كما فُتحت؛ يمكن التراجع عن كل منها على حدة
+;The settings that differ from the parameters as they were opened; each can be taken back alone
 TheSharedFolderOfTheSwarm=المجلد المشترك للسرب
 ;The shared folder of the swarm
 TheSineBulbWhereArbitraryPower=البصلة الجيبية التي يمكن فيها استخدام قيم قوة اعتباطية، والحساب فيها أبطأ منه مع القوى الصحيحة.\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4161,6 +4173,8 @@ ThisIsANewCopyOf=هذه نسخة جديدة من mb3d-rs. وبجانبها ال�
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=هذه أول نسخة لي
 ;This is my first
+ThisLineCannotBeTakenBack=لا يمكن التراجع عن هذا السطر وحده: استخدم "التراجع عن الكل".
+;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=هذا التصيير يجري الآن.
 ;This render is running right now.
 ThisRenderKeepsNoImage=هذا التصيير لا يحتفظ بصورة.
@@ -4309,6 +4323,10 @@ UnderWay=، {} قيد التنفيذ
 ;, {} under way
 Undo=تراجع:
 ;Undo:
+UndoAll=التراجع عن الكل
+;Undo all
+UndoThisChange=التراجع عن هذا التغيير
+;Undo this change
 UnfinishedCalculation=حساب غير مكتمل
 ;Unfinished calculation
 UnfinishedRender=تصيير غير مكتمل
@@ -4455,6 +4473,10 @@ WeightColon=الوزن:
 ;Weight:
 WelcomeTo=مرحبًا بك في {}!
 ;Welcome to {}!
+WhatChanged=ما الذي تغيّر
+;What changed
+WhatChanged2=ما الذي تغيّر...
+;What changed...
 WhatDidIDoInMb3d=ماذا فعلت في mb3d اليوم؟ هل كانت هناك أخطاء؟
 ;What did I do in mb3d today? Were there any errors?
 WhatHappened=ما حدث

@@ -607,6 +607,12 @@ ChangeParams=அளவுருக்களை மாற்று
 ;Change Params
 ChangeTheJuliaValuesWithRadius=ஆரம், தீர்க்கரேகை மற்றும் அட்சரேகையுடன் ஜூலியா மதிப்புகளை மாற்று
 ;Change the julia values with radius, longitude and latitude
+ChangedSince="இப்போதிலிருந்து ஒப்பிடு" அழுத்தியதிலிருந்து மாறியவை:
+;Changed since "Compare from now" was pressed:
+ChangedSinceTheProgramStarted=நிரல் தொடங்கியதிலிருந்து மாறியவை:
+;Changed since the program started:
+ChangedSinceWasOpened={} திறக்கப்பட்டதிலிருந்து மாறியவை:
+;Changed since {} was opened:
 ChangesTheColouringOnlyNotThe=வண்ணமிடுதலை மட்டும் மாற்றும், வடிவத்தை அல்ல
 ;changes the colouring only, not the shape
 CheckColors=நிறங்களைச் சரிபார்
@@ -785,6 +791,8 @@ CombineMapYWithDiffuseColors=வரைபட Y ஐப் பரவல் நி�
 ;Combine map Y with diffuse colors
 Common=பொது
 ;Common
+CompareFromNow=இப்போதிலிருந்து ஒப்பிடு
+;Compare from now
 ComparingFiles=கோப்புகளை ஒப்பிடுகிறது
 ;comparing files
 Compile=தொகு
@@ -2741,6 +2749,8 @@ NoteToPreviewVertexColorsChoose=குறிப்பு: முனை நிற
 ;Note: to preview vertex colors, choose point-mode in the preview-window
 NothingCalculatedThePictureSWidth=எதுவும் கணக்கிடப்படவில்லை: படத்தின் அகலமும் உயரமும் குறைந்தது 1 ஆன முழு எண்களாக இருக்க வேண்டும்.
 ;Nothing calculated: the picture's width and height must be whole numbers of at least 1.
+NothingChanged=எதுவும் மாறவில்லை.
+;Nothing changed.
 NothingRenderedYet={}: இன்னும் எதுவும் ரெண்டர் செய்யப்படவில்லை
 ;{}: nothing rendered yet
 NothingToSave=சேமிக்க எதுவுமில்லை
@@ -4111,6 +4121,8 @@ TheSelectionMustBeBiggerThanLower=தேர்வு அகலத்திலு
 ;the selection must be bigger than 2 pixels in width and height
 TheSettingsBackToTheirStart=அமைப்புகள் அவற்றின் தொடக்க மதிப்புகளுக்குத் திரும்பும்
 ;The settings back to their starting values
+TheSettingsThatDifferFromThe=திறக்கப்பட்டபோது இருந்த அளவுருக்களிலிருந்து வேறுபடும் அமைப்புகள்; ஒவ்வொன்றையும் தனியாகத் திரும்பப்பெறலாம்
+;The settings that differ from the parameters as they were opened; each can be taken back alone
 TheSharedFolderOfTheSwarm=ஸ்வார்மின் பகிர்ந்த கோப்புறை
 ;The shared folder of the swarm
 TheSineBulbWhereArbitraryPower=எந்த அடுக்கு மதிப்புகளையும் பயன்படுத்தக்கூடிய சைன் பல்ப், கணக்கீடு முழு எண் அடுக்குகளை விட மெதுவானது.\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4161,6 +4173,8 @@ ThisIsANewCopyOf=இது mb3d-rs இன் புதிய நகல். இ�
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=இது என் முதல் நகல்
 ;This is my first
+ThisLineCannotBeTakenBack=இந்த வரியைத் தனியாகத் திரும்பப்பெற முடியாது: "அனைத்தையும் திரும்பப்பெறு" என்பதைப் பயன்படுத்தவும்.
+;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=இந்த ரெண்டர் இப்போது இயங்குகிறது.
 ;This render is running right now.
 ThisRenderKeepsNoImage=இந்த ரெண்டர் படத்தை வைத்திருக்கவில்லை.
@@ -4309,6 +4323,10 @@ UnderWay=, {} நடந்து கொண்டிருக்கிறது
 ;, {} under way
 Undo=செயல்தவிர்:
 ;Undo:
+UndoAll=அனைத்தையும் திரும்பப்பெறு
+;Undo all
+UndoThisChange=இந்த மாற்றத்தைத் திரும்பப்பெறு
+;Undo this change
 UnfinishedCalculation=முடிக்கப்படாத கணக்கீடு
 ;Unfinished calculation
 UnfinishedRender=முடிக்கப்படாத ரெண்டர்
@@ -4455,6 +4473,10 @@ WeightColon=எடை:
 ;Weight:
 WelcomeTo={} க்கு வரவேற்கிறோம்!
 ;Welcome to {}!
+WhatChanged=என்ன மாறியது
+;What changed
+WhatChanged2=என்ன மாறியது...
+;What changed...
 WhatDidIDoInMb3d=இன்று mb3d இல் நான் என்ன செய்தேன்? ஏதேனும் பிழைகள் இருந்தனவா?
 ;What did I do in mb3d today? Were there any errors?
 WhatHappened=என்ன நடந்தது

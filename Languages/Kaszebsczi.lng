@@ -606,6 +606,12 @@ ChangeParams=Zmieni parametrë
 ;Change Params
 ChangeTheJuliaValuesWithRadius=Zmieniwô wôrtnotë Julia bez promiéń, dłëgòsc i szerokòsc geògraficzną
 ;Change the julia values with radius, longitude and latitude
+ChangedSince=Zmienioné òd nacësniãcô "Przërównôj òd terô":
+;Changed since "Compare from now" was pressed:
+ChangedSinceTheProgramStarted=Zmienioné òd zrëszeniô programù:
+;Changed since the program started:
+ChangedSinceWasOpened=Zmienioné òd òtemkniãcô {}:
+;Changed since {} was opened:
 ChangesTheColouringOnlyNotThe=zmieniwô blós farwienié, nié sztôłt
 ;changes the colouring only, not the shape
 CheckColors=Sprawdzë farwë
@@ -784,6 +790,8 @@ CombineMapYWithDiffuseColors=Łączë Y mapë z difuzyjnyma farwama
 ;Combine map Y with diffuse colors
 Common=Zwëczajny
 ;Common
+CompareFromNow=Przërównôj òd terô
+;Compare from now
 ComparingFiles=pòrównywanié lopków
 ;comparing files
 Compile=Kòmpilëj
@@ -2740,6 +2748,8 @@ NoteToPreviewVertexColorsChoose=Bôczënk: bë òbaczëc farwë wiérzków, wëb
 ;Note: to preview vertex colors, choose point-mode in the preview-window
 NothingCalculatedThePictureSWidth=Nic nie je rechòwóné: szérzô ë wiżô òbrôzka mùszą bëc całima lëczbama òd 1 w górã.
 ;Nothing calculated: the picture's width and height must be whole numbers of at least 1.
+NothingChanged=Nick sã nie zmieniło.
+;Nothing changed.
 NothingRenderedYet={}: jesz nick nie wërenderowóné
 ;{}: nothing rendered yet
 NothingToSave=nie ma czegò zapisac
@@ -4110,6 +4120,8 @@ TheSelectionMustBeBiggerThanLower=wëbiérk mùszi bëc wikszi jak 2 piksle w sz
 ;the selection must be bigger than 2 pixels in width and height
 TheSettingsBackToTheirStart=Ùstôwë wrôcają do zôczątkòwëch wôrtnotów
 ;The settings back to their starting values
+TheSettingsThatDifferFromThe=Nastôwë, co sã różnią òd parametrów przë òtemkniãcym; kòżdą jidze copnąc òsóbno
+;The settings that differ from the parameters as they were opened; each can be taken back alone
 TheSharedFolderOfTheSwarm=Dzelony katalog roju
 ;The shared folder of the swarm
 TheSineBulbWhereArbitraryPower=Sinusowi bulb, w chtërnym mòże bëc ùżëwóné lëbòwné wôrtnotë pòtãdżi; rechòwanié je pòwòlniészé jak przë całkòwitëch pòtãdżach.\n\nr  = sqrt(x*x + y*y + z*z)\nth = ArcTan2(y, x) * Float_power\nph = ArcSin(z/r) * Float_power\nr  = Power(r, Float_power)\nx  = r * cos(ph) * cos(th) + Cx\ny  = r * cos(ph) * sin(th) + Cy\nz  = Z_multiplier * r * sin(ph) + Cz
@@ -4160,6 +4172,8 @@ ThisIsANewCopyOf=To je nowô kòpiô mb3d-rs. Kòl ni je kòpiô, chtërny jes �
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=To je mòja pierszô
 ;This is my first
+ThisLineCannotBeTakenBack=Ti lënie nie jidze copnąc òsóbno: ùżij "Copnij wszëtkò".
+;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=Nen render jidze prawie terô.
 ;This render is running right now.
 ThisRenderKeepsNoImage=Nen render nie zachòwiwô òbrôzka.
@@ -4308,6 +4322,10 @@ UnderWay=, {} w robòce
 ;, {} under way
 Undo=Copnij:
 ;Undo:
+UndoAll=Copnij wszëtkò
+;Undo all
+UndoThisChange=Copnij tã zmianã
+;Undo this change
 UnfinishedCalculation=Nieskùńczoné rechòwanié
 ;Unfinished calculation
 UnfinishedRender=Nieskùńczony render
@@ -4454,6 +4472,10 @@ WeightColon=Wôga:
 ;Weight:
 WelcomeTo=Witôj w {}!
 ;Welcome to {}!
+WhatChanged=Co sã zmieniło
+;What changed
+WhatChanged2=Co sã zmieniło...
+;What changed...
 WhatDidIDoInMb3d=Co jem dzysô robił w mb3d? Bëłë jaczés felë?
 ;What did I do in mb3d today? Were there any errors?
 WhatHappened=Co sã stało

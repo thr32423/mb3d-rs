@@ -388,8 +388,11 @@ fn create_mutation(app: &mut Mb3d, ui: &mut Ui, from: Option<usize>, root_only: 
     let shared = app.mutagen.shared.clone();
     *shared.locked() = Shared::default();
     let waker = ui.waker();
+    // (the tests: a seed instead of the clock, another for every generation)
+    let seed = TEST_SEED.load(Ordering::SeqCst);
+    let generation = app.mutagen.generations.len() as u64;
     std::thread::spawn(move || {
-        let mut rng = Rng::from_time();
+        let mut rng = if seed != 0 { Rng::new(seed.wrapping_add(generation)) } else { Rng::from_time() };
         let mut out: Vec<Member> = Vec::new();
         let render = |m: &Member| -> Bitmap {
             match crate::mutagen::preview(&m.scene, bw, bh, false, threads) {
@@ -404,6 +407,10 @@ fn create_mutation(app: &mut Mb3d, ui: &mut Ui, from: Option<usize>, root_only: 
             for (i, (_, p)) in TREE.iter().enumerate() {
                 if cancel.load(Ordering::Relaxed) || (root_only && i > 0) {
                     return Ok(());
+                }
+                // (the tests: wait before this member until they let go)
+                while matches!(TEST_HOLD.load(Ordering::SeqCst), h if h != 0 && i >= h) && !cancel.load(Ordering::Relaxed) {
+                    std::thread::sleep(std::time::Duration::from_millis(2));
                 }
                 let (m, img) = match p {
                     None => {
@@ -580,6 +587,17 @@ pub fn test_state(app: &Mb3d, member: usize) -> (bool, usize, Option<String>) {
     let t = m.generations.get(m.current).and_then(|g| g.get(member)?.as_ref()).map(|x| x.member.scene.to_text());
     (m.running || m.main_waiting.is_some(), m.generations.len(), t)
 }
+
+/// For the tests: the seed of the variations (0: the clock, as always
+/// outside them), so a test sees the same variations every run.
+#[doc(hidden)]
+pub static TEST_SEED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// For the tests: a generation waits before making the member of this
+/// number (0: no waiting) until it is set to 0, so a test can act while a
+/// generation is certainly under way.
+#[doc(hidden)]
+pub static TEST_HOLD: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
 /// For the tests: the panel of a member (0: the centre).
 #[doc(hidden)]

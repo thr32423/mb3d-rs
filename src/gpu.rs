@@ -1603,7 +1603,8 @@ fn reflect_constants(p: &CalcParams, march: bool, hs: bool, ao: bool) -> Vec<(&'
 /// Starts compiling the reflection pass's pipelines in the background:
 /// the march, and the shadows (`hs`) and occlusion (`ao`) of the hits.
 pub fn reflect_prepare(p: &CalcParams, hs: bool, ao: bool) {
-    if unsupported(p).is_some() {
+    // (the shader written once: its own error ends this below)
+    if unsupported_scene(p).is_some() {
         return;
     }
     let Some(_flight) = flight() else { return };

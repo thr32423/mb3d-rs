@@ -4,7 +4,8 @@
 
 #![cfg(feature = "gui")]
 
-use mb3d::app::mutagen_form::{test_panel, test_state};
+use mb3d::app::mutagen_form::{test_panel, test_state, TEST_HOLD, TEST_SEED};
+use std::sync::atomic::Ordering;
 use mb3d::vcl::{App, Ev};
 
 const F: &str = "MutaGenFrm";
@@ -35,11 +36,14 @@ fn a_variation_sent_to_main_is_the_centre_when_the_window_opens_again() {
     let (ui, app) = (&mut ui, &mut app);
     ui.click("Mand3DForm", "MutaGenBtn");
     run(app, ui, |a| !test_state(a, 0).0);
-    // (the variations are random: again until one had values the main
-    // window rounds)
+    // (the variations from a seed, the same every run: again until one
+    // had values the main window rounds)
+    TEST_SEED.store(20261118, Ordering::SeqCst);
     let mut rounded = false;
     for _ in 0..8 {
-        // double-click the centre: a new generation around it
+        // double-click the centre: a new generation around it, which waits
+        // after its first child until that is sent
+        TEST_HOLD.store(2, Ordering::SeqCst);
         ui.post(F, &test_panel(0), "Panel_1DblClick", Ev::DblClick);
         app.process(ui);
         run(app, ui, |a| test_state(a, 1).2.is_some());
@@ -50,6 +54,7 @@ fn a_variation_sent_to_main_is_the_centre_when_the_window_opens_again() {
         ui.post(F, "SendtoMainItm", "SendtoMainItmClick", Ev::Click);
         app.process(ui);
         assert!(!ui.showing(F), "Send to Main closes the window");
+        TEST_HOLD.store(0, Ordering::SeqCst);
         app.make_scene(ui);
         rounded |= app.scene.to_text() != sent;
         run(app, ui, |a| !test_state(a, 0).0);

@@ -2812,7 +2812,7 @@ fn paint_core<S: crate::lighting::Sample>(
         stage("subsurface light");
         lv.sub_light = crate::subsurface::light(sc, p, gbuf, &lv, &cam, thread_count(sc), progress, cancel);
     }
-    let mut rgb = vec![S::default(); (w * h * 3) as usize];
+    let mut rgb = vec![S::default(); w as usize * h as usize * 3];
     let chunk_rows = ((h as usize) + threads - 1) / threads;
     std::thread::scope(|s| {
         for (ci, chunk) in rgb.chunks_mut(chunk_rows * w as usize * 3).enumerate() {

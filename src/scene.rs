@@ -702,14 +702,26 @@ impl Default for Scene {
     }
 }
 
+/// The longest side of a picture, in pixels (65536 x 65536 is 2^32 pixels,
+/// still addressable; anything beyond is a typing error or a hostile file).
+pub const MAX_SIDE: i32 = 65536;
+
+/// A picture side from a scene text: at least 16, at most `MAX_SIDE`.
+fn side(v: i32, key: &str) -> Result<i32, String> {
+    if v > MAX_SIDE {
+        return Err(format!("{key} {v} is above the limit of {MAX_SIDE} pixels"));
+    }
+    Ok(v.max(16))
+}
+
 impl Scene {
     /// Changes the image size by `f` and keeps the look of the image: the DE
     /// stop threshold is given in pixels, so it is scaled too (like rendering
     /// at full size and downsampling).
     pub fn scale_image(&mut self, f: f64) {
         let f = f.max(1e-4);
-        let w = ((self.width as f64 * f).round() as i32).max(16);
-        let h = ((self.height as f64 * f).round() as i32).max(16);
+        let w = ((self.width as f64 * f).round() as i32).clamp(16, MAX_SIDE);
+        let h = ((self.height as f64 * f).round() as i32).clamp(16, MAX_SIDE);
         let real = w as f64 / self.width as f64;
         self.width = w;
         self.height = h;
@@ -1404,8 +1416,8 @@ impl Scene {
                     }
                 }
                 _ => match key.as_str() {
-                    "width" => s.width = int()?.max(16),
-                    "height" => s.height = int()?.max(16),
+                    "width" => s.width = side(int()?, "width").map_err(&err)?,
+                    "height" => s.height = side(int()?, "height").map_err(&err)?,
                     "tiles" => {
                         let v = val.to_ascii_lowercase();
                         if matches!(v.as_str(), "off" | "none") {
@@ -2142,6 +2154,20 @@ mod tests {
         assert_eq!(s.finish.unwrap().vignette, 0.5);
         s.optic = CameraOptic::Fisheye;
         assert_eq!(s.finish_for_camera().unwrap().vignette, 0.5);
+    }
+
+    /// A picture side above the limit is an error, a big legal one is kept,
+    /// and scaling cannot go beyond the limit.
+    #[test]
+    fn picture_size_is_bounded() {
+        assert_eq!(Scene::parse("width = 32768\nheight = 16384\n").map(|s| (s.width, s.height)), Ok((32768, 16384)));
+        assert_eq!(Scene::parse("width = 2\n").unwrap().width, 16);
+        let e = Scene::parse("width = 2147483647\n").unwrap_err();
+        assert!(e.contains("limit"), "{e}");
+        assert!(Scene::parse("height = 99999\n").is_err());
+        let mut s = Scene::parse("width = 65536\nheight = 65536\n").unwrap();
+        s.scale_image(1e9);
+        assert_eq!((s.width, s.height), (MAX_SIDE, MAX_SIDE));
     }
 
     /// The Droste effect's keys read back as written, `off` removes it,

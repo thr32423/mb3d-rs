@@ -605,20 +605,21 @@ fn convert_light8_to9(l8: &[u8], l9: &mut [u8]) {
     l9[260..384].copy_from_slice(&l8[148..272]); // LCols, ICols
     l9[384] = 0; // BGbmp
     let sqr = |v: i32| v.wrapping_mul(v);
-    let i = sqr(gi32(l9, tb(10)) + 30).max(0);
-    let j = sqr(gi32(l9, tb(9)) + 30).max(0);
+    // (wrapping, as Delphi's integers: a broken file has any number here)
+    let i = sqr(gi32(l9, tb(10)).wrapping_add(30)).max(0);
+    let j = sqr(gi32(l9, tb(9)).wrapping_add(30)).max(0);
     if tbo & 0x10000 != 0 {
         // fine adjustment down
-        pi32(l9, tb(10), round(((i + i - j).max(0) as f64).sqrt() - 30.0));
+        pi32(l9, tb(10), round(((i.wrapping_add(i).wrapping_sub(j)).max(0) as f64).sqrt() - 30.0));
         let (i, j) = (l9[48] as i32, l9[49] as i32);
         l9[48] = (i / 2 + 15) as u8;
         l9[49] = (j - (j - i) / 4).clamp(0, 255) as u8;
     } else {
-        pi32(l9, tb(10), round(((i + ((i - j) * 7) / 4).max(0) as f64).sqrt() - 30.0));
+        pi32(l9, tb(10), round(((i.wrapping_add(i.wrapping_sub(j).wrapping_mul(7) / 4)).max(0) as f64).sqrt() - 30.0));
     }
     let i = sqr(sqr((tbo & 127) as i32));
     let j = sqr(sqr(((tbo >> 7) & 127) as i32));
-    let j = round((((j + ((j - i) * 7) / 4).max(0)) as f64).sqrt().sqrt()).clamp(0, 120);
+    let j = round((((j.wrapping_add(j.wrapping_sub(i).wrapping_mul(7) / 4)).max(0)) as f64).sqrt().sqrt()).clamp(0, 120);
     tbo = (tbo & 0x3F_C07F) | (j as u32) << 7;
     pu32(l9, 44, tbo);
     let vz = i16::from_le_bytes([l9[0], l9[1]]).wrapping_mul(2);

@@ -53,7 +53,7 @@ fn check(p: &Path, found: &mut Vec<String>) {
 fn no_words_the_malware_scanner_flags() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let mut found = Vec::new();
-    for d in ["src", "examples", "tests", "tools", ".github", "build.rs"] {
+    for d in ["src", "examples", "tests", "tools", ".github", "build.rs", "download.sh"] {
         check(&root.join(d), &mut found);
     }
     assert!(

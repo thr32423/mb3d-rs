@@ -27,6 +27,10 @@ pub struct BatchState {
     /// the picture under way (1-based) and how many the run has
     pub nr: usize,
     pub total: usize,
+    /// where the .m3i of each list row goes, fixed when the run starts
+    pub targets: Vec<Option<PathBuf>>,
+    /// saving the finished picture failed (shown in its row by `batch_next`)
+    pub failed: bool,
 }
 
 fn batch_rows(ui: &Ui) -> Vec<Vec<String>> {
@@ -58,11 +62,13 @@ fn batch_add(ui: &mut Ui, p: &Path) {
     batch_set_rows(ui, rows);
 }
 
-/// Where the .m3i of a batch file goes.
-fn m3i_target(app: &Mb3d, ui: &Ui, src: &Path) -> PathBuf {
-    let name = src.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-    let dir = if ui.checked(BF, "CheckBox2") { app.ini.dir(super::ini::DIR_M3I) } else { src.parent().map(Path::to_path_buf).unwrap_or_default() };
-    dir.join(format!("{name}.m3i"))
+/// Where the .m3i of each checked file goes: next to it, or in the folder
+/// `out_dir`. Files of one name get the numbered names of the command-line
+/// batch (`x.m3i`, `x_2.m3i`), so none overwrites another.
+pub(crate) fn m3i_targets(inputs: &[PathBuf], out_dir: Option<&Path>) -> Vec<PathBuf> {
+    let items: Vec<crate::batch::BatchItem> = inputs.iter().map(|p| crate::batch::BatchItem { input: p.clone(), overrides: Vec::new() }).collect();
+    let opts = crate::batch::BatchOptions { output_dir: out_dir.map(Path::to_path_buf), ..Default::default() };
+    crate::batch::output_paths(&items, &opts).into_iter().map(|p| p.with_extension("m3i")).collect()
 }
 
 /// `NextFile`: the next checked file into the main window and calculate.
@@ -76,7 +82,7 @@ pub fn batch_next(app: &mut Mb3d, ui: &mut Ui) {
     }
     if i < rows.len() {
         checks[i] = false;
-        rows[i][1] = tr("@MB:M3IDone");
+        rows[i][1] = tr(if std::mem::take(&mut app.batch.failed) { "@MB:M3IFailed" } else { "@MB:M3IDone" });
     }
     loop {
         i = if i == usize::MAX { 0 } else { i + 1 };
@@ -127,18 +133,21 @@ pub fn batch_finished(app: &mut Mb3d, ui: &mut Ui) {
         return;
     }
     let rows = batch_rows(ui);
-    if let Some(r) = rows.get(app.batch.index) {
-        let m3i = m3i_target(app, ui, Path::new(&r[0]));
-        super::main_form::save_m3i(app, ui, &m3i);
+    if let (Some(_), Some(Some(m3i))) = (rows.get(app.batch.index), app.batch.targets.get(app.batch.index).cloned()) {
+        let mut ok = super::main_form::save_m3i(app, ui, &m3i);
         if ui.checked(BF, "SavePNGPreviewCBx") {
             let name = m3i.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
             let dir = m3i.parent().map(Path::to_path_buf).unwrap_or_default();
             if let Some((rgb, w, h)) = app.main.rgb.clone() {
                 let s = app.main.image_scale.max(1) as usize;
                 let (px, w, h) = if s > 1 { crate::render::downsample(&rgb, w, h, s) } else { ((*rgb).clone(), w, h) };
-                let _ = crate::png::write_rgb(&dir.join(format!("{name}.png")).to_string_lossy(), w, h, &px);
+                ok &= crate::png::write_rgb(&dir.join(format!("{name}.png")).to_string_lossy(), w, h, &px).is_ok();
             }
         }
+        app.batch.failed = !ok;
+    } else if app.batch.index < rows.len() {
+        // (ticked after the start: no target was fixed for it)
+        app.batch.failed = true;
     }
     batch_next(app, ui);
 }
@@ -180,8 +189,21 @@ pub fn batch_event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
                 app.batch.index = usize::MAX;
                 app.batch.nr = 0;
                 app.batch.total = ui.c(BF, "ListView1").checks.iter().filter(|c| **c).count();
-                // the formula combinations whose shaders the card compiles first
                 let checks = ui.c(BF, "ListView1").checks.clone();
+                let rows = batch_rows(ui);
+                let picked: Vec<PathBuf> = rows.iter().zip(checks.iter().chain(std::iter::repeat(&false))).filter(|(_, c)| **c).map(|(r, _)| PathBuf::from(&r[0])).collect();
+                let out_dir = ui.checked(BF, "CheckBox2").then(|| app.ini.dir(super::ini::DIR_M3I));
+                let names = m3i_targets(&picked, out_dir.as_deref());
+                if let Err(e) = crate::batch::check_destinations(picked.iter().map(|p| p.as_path()), names.iter().map(|p| p.as_path())) {
+                    app.batch.status = 0;
+                    ui.set_caption(BF, "Button1", &tr("@MB:StartBatchRendering"));
+                    app.notify(ui, &e);
+                    return;
+                }
+                let mut names = names.into_iter();
+                app.batch.targets = checks.iter().chain(std::iter::repeat(&false)).take(rows.len()).map(|c| if *c { names.next() } else { None }).collect();
+                app.batch.failed = false;
+                // the formula combinations whose shaders the card compiles first
                 let items: Vec<crate::batch::BatchItem> = batch_rows(ui)
                     .iter()
                     .zip(checks.iter().chain(std::iter::repeat(&false)))
@@ -1125,5 +1147,20 @@ mod tests {
         assert_eq!(tile_caption(1, 2, None, true), "tile X=1 Y=2");
         assert_eq!(tile_caption(1, 2, Some(1500.0), true), "tile X=1 Y=2 · about 25 min left in total");
         assert_eq!(tile_caption(3, 3, Some(120.0), false), "tile X=3 Y=3 · 2 min left");
+    }
+
+    #[test]
+    fn batch_m3i_names_do_not_collide() {
+        let ins: Vec<PathBuf> = ["a/x.m3p", "b/x.m3p", "b/y.m3p", "c/x_2.m3p", "c/x.m3p"].iter().map(PathBuf::from).collect();
+        // next to the files: one folder each, nothing to change
+        assert_eq!(m3i_targets(&ins[..3], None), ["a/x.m3i", "b/x.m3i", "b/y.m3i"].map(PathBuf::from));
+        // in one folder: the numbered names of the command-line batch
+        let t = m3i_targets(&ins, Some(Path::new("out")));
+        assert_eq!(t, ["out/x.m3i", "out/x_2.m3i", "out/y.m3i", "out/x_2_2.m3i", "out/x_3.m3i"].map(PathBuf::from));
+        let all: std::collections::HashSet<_> = t.iter().collect();
+        assert_eq!(all.len(), t.len());
+        assert!(crate::batch::check_destinations(ins.iter().map(|p| p.as_path()), t.iter().map(|p| p.as_path())).is_ok());
+        // dots in a name stay
+        assert_eq!(m3i_targets(&[PathBuf::from("d/a.b.m3p")], Some(Path::new("o"))), [PathBuf::from("o/a.b.m3i")]);
     }
 }

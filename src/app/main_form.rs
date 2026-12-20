@@ -2255,7 +2255,7 @@ pub fn idle(app: &mut Mb3d, ui: &mut Ui) {
                 ui.set_caption(F, "Label50", &stage(stats.stages.reflections.map(Some)));
                 // (always with the picture, Mand.pas:2321)
                 if let Some(p) = auto_m3i {
-                    save_m3i(app, ui, &p);
+                    let _ = save_m3i(app, ui, &p);
                 }
                 if let Some(p) = auto_stereo {
                     save_image(app, ui, &p);
@@ -3795,8 +3795,8 @@ fn zbuf8(g: &[crate::gbuffer::SiLight], w: usize, h: usize, s: usize) -> (usize,
 /// finished picture as an .m3i, as MB3D does after a batch calculation
 /// and "Start rendering and save the M3I" (`SaveM3I(.., True)`,
 /// Mand.pas:2321, 2330).
-pub fn save_m3i(app: &mut Mb3d, ui: &mut Ui, path: &std::path::Path) {
-    save_m3i_with(app, ui, path, true);
+pub fn save_m3i(app: &mut Mb3d, ui: &mut Ui, path: &std::path::Path) -> bool {
+    save_m3i_with(app, ui, path, true)
 }
 
 /// Saves the calculated picture's parameters with its G-buffer as an

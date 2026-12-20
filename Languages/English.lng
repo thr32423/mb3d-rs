@@ -2255,6 +2255,7 @@ M3DVoxelProjectM3v=M3D voxel project (*.m3v)
 M3FFormulaFilesLoad=M3F formula files load:
 ;IniDirForm.Button6.Caption
 M3IDone=M3I done
+M3IFailed=M3I not saved
 ;the program
 M3ILightParameter=M3I light parameter:
 ;IniDirForm.Button9.Caption

@@ -81,6 +81,50 @@ fn main() {
     ui.show("BatchForm1");
     app.process(&mut ui);
     ui.save_form_png("BatchForm1", &out.join("BatchForm1.png"), 1.0).unwrap();
+    // GUI batch: files of one name into one folder, and a save that fails
+    // (run with APPTEST_ONLY=batch and XDG_CONFIG_HOME, XDG_DATA_HOME and
+    // XDG_CACHE_HOME in an empty folder, so the user's settings stay alone)
+    if !only.is_empty() && want("batch") {
+        use mb3d::vcl::{DialogResult, Ev};
+        let dir = std::env::temp_dir().join(format!("mb3d_apptest_batch_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut sc = mb3d::scene::Scene::preset("Integer Power").unwrap();
+        sc.width = 40;
+        sc.height = 30;
+        let m3p = mb3d::m3p::write(&sc);
+        let mut files = Vec::new();
+        for f in ["a/x.m3p", "b/x.m3p", "b/y.m3p", "c/z.m3p"] {
+            let p = dir.join(f);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(&p, &m3p).unwrap();
+            files.push(p);
+        }
+        // (a folder where the third file's .m3i belongs: its save fails)
+        std::fs::create_dir_all(dir.join("out/z.m3i")).unwrap();
+        app.ini.dirs[mb3d::app::ini::DIR_M3I] = dir.join("out");
+        ui.show("BatchForm1");
+        ui.post("BatchForm1", "@drop", "", Ev::DialogResult(DialogResult::Files(files)));
+        app.process(&mut ui);
+        ui.set_checked("BatchForm1", "CheckBox2", true);
+        ui.click("BatchForm1", "Button1");
+        app.process(&mut ui);
+        for _ in 0..1200 {
+            std::thread::sleep(std::time::Duration::from_millis(100));
+            mb3d::vcl::App::idle(&mut app, &mut ui);
+            app.process(&mut ui);
+            if app.batch.status == 0 {
+                break;
+            }
+        }
+        let rows = ui.c("BatchForm1", "ListView1").cells.clone();
+        let state: Vec<&str> = rows.iter().map(|r| r[1].as_str()).collect();
+        for n in ["x.m3i", "x_2.m3i", "y.m3i"] {
+            assert!(dir.join("out").join(n).is_file(), "missing {n}: {state:?}");
+        }
+        assert_eq!(state, ["M3I done", "M3I done", "M3I done", "M3I not saved"], "rows");
+        println!("batch check passed: {state:?}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
     // Mesh export: import, preview, a small mesh
     if want("btracer") {
         ui.show("BulbTracer2Frm");

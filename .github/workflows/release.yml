@@ -298,7 +298,38 @@ jobs:
       # build provenance attestations of the archives (gh attestation verify)
       id-token: write
       attestations: write
+      # the CI run of the tagged commit is looked up below
+      actions: read
     steps:
+      # a release does not get ahead of CI: the CI run of this commit (the
+      # one the branch push started, found by the commit, not the ref) must
+      # have passed; one still going is waited for
+      - name: CI passed for this commit
+        if: inputs.tag == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          i=0
+          while :; do
+            runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow CI --commit "$GITHUB_SHA" --json status,conclusion,databaseId)
+            n=$(jq length <<< "$runs")
+            if [ "$n" -eq 0 ]; then
+              echo "::error::no CI run for commit $GITHUB_SHA (push the commit to main and let CI pass before tagging)"; exit 1
+            fi
+            open=$(jq '[.[] | select(.status != "completed")] | length' <<< "$runs")
+            if [ "$open" -eq 0 ]; then break; fi
+            i=$((i + 1))
+            if [ "$i" -gt 90 ]; then
+              echo "::error::the CI run of commit $GITHUB_SHA is still not finished after 90 minutes"; exit 1
+            fi
+            echo "CI of $GITHUB_SHA still running, waiting ($i/90)"
+            sleep 60
+          done
+          # (a cancelled run, replaced by a newer push, counts as failed)
+          if [ "$(jq '[.[] | select(.conclusion == "success")] | length' <<< "$runs")" -eq 0 ]; then
+            echo "::error::CI did not succeed for commit $GITHUB_SHA: $(jq -c '[.[] | {databaseId, conclusion}]' <<< "$runs")"; exit 1
+          fi
+          echo "CI passed: $(jq -c '.' <<< "$runs")"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: dist

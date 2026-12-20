@@ -1246,11 +1246,8 @@ fn montecarlo(sc: &Scene, a: &Value, preview: bool, cancel: &(dyn Fn() -> bool +
         }
         progress(img.stats().avg_rays as usize, rays as usize, "path tracing (rays per pixel)");
     }
-    let mut rgb = crate::mc::paint_finished(&img, sc);
     let denoise = a.get("denoise").and_then(Value::as_bool).unwrap_or(true);
-    if denoise {
-        rgb = crate::denoise::dct_denoise(&rgb, w, h, crate::mc::noise_sigma(&img), threads);
-    }
+    let rgb = crate::mc::filtered_picture(&img, sc, if denoise { crate::mc::McFilter::Dct(None) } else { crate::mc::McFilter::None }, threads)?;
     let st = img.stats();
     let how = format!(
         " with Monte Carlo: {} passes, {:.0} rays per pixel{}{}",

@@ -1194,17 +1194,6 @@ fn ai_denoise_check() -> Result<(), String> {
     Err(usage_err("--denoise-ai: this program was built without Intel Open Image Denoise"))
 }
 
-/// `--denoise-ai`: the picture through Intel Open Image Denoise.
-fn ai_denoised(img: &mb3d::mc::McImage, sc: &mb3d::scene::Scene) -> Result<Vec<u8>, String> {
-    #[cfg(feature = "oidn")]
-    return mb3d::oidn::denoised_mc_picture(img, &sc.mc, sc.lighting.gamma);
-    #[cfg(not(feature = "oidn"))]
-    {
-        let _ = (img, sc);
-        Err("built without Intel Open Image Denoise".into())
-    }
-}
-
 /// `--denoise`: the DCT noise filter (GIMP's "Denoise DCT") with this
 /// strength, 0 = off.
 fn denoised(rgb: Vec<u8>, w: usize, h: usize, sigma: f32) -> Vec<u8> {
@@ -3079,13 +3068,12 @@ fn mc_cmd(argv: &[String]) -> Result<(), String> {
     }
     let mut reached = false;
     let write_picture = |img: &mb3d::mc::McImage| -> Result<(), String> {
-        let mut rgb = if denoise_ai { ai_denoised(img, &scene)? } else { mb3d::mc::paint(img, &scene.mc, scene.lighting.gamma) };
-        if let (false, Some(sigma)) = (denoise_ai, denoise) {
-            let sigma = sigma.unwrap_or_else(|| mb3d::mc::noise_sigma(img));
-            let n = if threads > 0 { threads } else { std::thread::available_parallelism().map_or(4, |n| n.get()) };
-            rgb = mb3d::denoise::dct_denoise(&rgb, img.width, img.height, sigma, n);
-        }
-        mb3d::finish::apply_rgb8(&mut rgb, img.width, img.height, scene.finish_for_camera().as_ref());
+        let filter = match (denoise_ai, denoise) {
+            (true, _) => mb3d::mc::McFilter::Ai,
+            (false, Some(sigma)) => mb3d::mc::McFilter::Dct(sigma),
+            (false, None) => mb3d::mc::McFilter::None,
+        };
+        let rgb = mb3d::mc::filtered_picture(img, &scene, filter, threads)?;
         write_png(&out, &scene, img.width, img.height, &rgb)
     };
     if let Some(dir) = &swarm {

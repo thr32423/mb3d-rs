@@ -360,17 +360,17 @@ fn noise_filter(app: &mut Mb3d, ui: &mut Ui) {
 fn ai_noise_filter(app: &mut Mb3d, ui: &mut Ui) {
     let (Some(p), Some(img)) = (&app.mc.paras, &app.mc.img) else { return };
     let (w, h) = (img.width, img.height);
+    // (the finishing and the Droste effect after the filter, as on the
+    // command line)
     #[cfg(feature = "oidn")]
-    let r = crate::oidn::denoised_mc_picture(img, &p.mc, p.lighting.gamma);
+    let r = crate::mc::filtered_picture(img, p, crate::mc::McFilter::Ai, 0);
     #[cfg(not(feature = "oidn"))]
     let r: Result<Vec<u8>, String> = {
         let _ = p;
         Err(tr("@MB:BuiltWithoutIntelOpenImageDenoise"))
     };
     match r {
-        Ok(mut out) => {
-            // (the finishing after the filter, as on the command line)
-            crate::finish::apply_rgb8(&mut out, w, h, p.finish_for_camera().as_ref());
+        Ok(out) => {
             set_image(ui, w, h, &out);
             app.mc.picture_changed = true;
             app.message(ui, &tr("@MB:NeuralNoiseFilterDone"));

@@ -3948,10 +3948,47 @@ pub fn paint(img: &McImage, mc: &McSettings, gamma: f32) -> Vec<u8> {
 /// [`paint`] with the scene's finishing (`Scene::finish`) of the whole
 /// picture.
 pub fn paint_finished(img: &McImage, sc: &Scene) -> Vec<u8> {
-    let mut rgb = paint(img, &sc.mc, sc.lighting.gamma);
+    finished(paint(img, &sc.mc, sc.lighting.gamma), img, sc)
+}
+
+/// The scene's finishing and Droste effect on a painted picture.
+fn finished(mut rgb: Vec<u8>, img: &McImage, sc: &Scene) -> Vec<u8> {
     crate::finish::apply_rgb8(&mut rgb, img.width, img.height, sc.finish_for_camera().as_ref());
     crate::droste::apply_rgb8(&mut rgb, img.width, img.height, sc.droste_for_camera().as_ref());
     rgb
+}
+
+/// The noise filter of a Monte Carlo picture that is written or handed
+/// out ([`filtered_picture`]).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum McFilter {
+    None,
+    /// the DCT filter ([`crate::denoise`]) with this strength; None: the
+    /// strength the rays per pixel ask for ([`noise_sigma`])
+    Dct(Option<f32>),
+    /// Intel Open Image Denoise ([`crate::oidn`]), on the records
+    Ai,
+}
+
+/// The picture of a Monte Carlo render as the command line, the
+/// assistants' tools and the window's neural filter give it: painted, the
+/// noise filter, then the scene's finishing and Droste effect.  The filter
+/// comes before the finishing: its strength is that of the rays' noise,
+/// which a glow or a vignette would change, and the Droste effect would
+/// lay differently filtered copies beside each other.  `threads`: 0 = all.
+pub fn filtered_picture(img: &McImage, sc: &Scene, filter: McFilter, threads: usize) -> Result<Vec<u8>, String> {
+    let rgb = match filter {
+        McFilter::None => paint(img, &sc.mc, sc.lighting.gamma),
+        McFilter::Dct(sigma) => {
+            let n = if threads > 0 { threads } else { std::thread::available_parallelism().map_or(4, |n| n.get()) };
+            crate::denoise::dct_denoise(&paint(img, &sc.mc, sc.lighting.gamma), img.width, img.height, sigma.unwrap_or_else(|| noise_sigma(img)), n)
+        }
+        #[cfg(feature = "oidn")]
+        McFilter::Ai => crate::oidn::denoised_mc_picture(img, &sc.mc, sc.lighting.gamma)?,
+        #[cfg(not(feature = "oidn"))]
+        McFilter::Ai => return Err("built without Intel Open Image Denoise".into()),
+    };
+    Ok(finished(rgb, img, sc))
 }
 
 /// [`paint`] of some of the records (e.g. a row), RGB for each.
@@ -4201,6 +4238,24 @@ mod tests {
         sc.height = 36;
         sc.threads = 2;
         sc
+    }
+
+    #[test]
+    fn the_filter_comes_before_the_finishing_and_the_droste_effect() {
+        let mut sc = small_scene();
+        sc.finish = Some(crate::finish::Finish { exposure: 0.5, ..Default::default() });
+        sc.droste = Some(Default::default());
+        let mut img = McImage::new(48, 36);
+        pass(&sc, &mut img, 2, &|_, _| {}, &|| false).unwrap();
+        // no filter: the painted and finished picture
+        assert_eq!(filtered_picture(&img, &sc, McFilter::None, 1).unwrap(), paint_finished(&img, &sc));
+        // the DCT filter on the painted picture, then both effects
+        let mut want = crate::denoise::dct_denoise(&paint(&img, &sc.mc, sc.lighting.gamma), 48, 36, noise_sigma(&img), 1);
+        crate::finish::apply_rgb8(&mut want, 48, 36, sc.finish_for_camera().as_ref());
+        crate::droste::apply_rgb8(&mut want, 48, 36, sc.droste_for_camera().as_ref());
+        let got = filtered_picture(&img, &sc, McFilter::Dct(None), 1).unwrap();
+        assert_eq!(got, want);
+        assert_ne!(got, paint_finished(&img, &sc));
     }
 
     #[test]

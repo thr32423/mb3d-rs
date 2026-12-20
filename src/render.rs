@@ -1252,11 +1252,15 @@ fn probe_verdict(sc: &Scene, p: &CalcParams, threads: usize, compile: bool, stop
             None => crate::elog!("  probe: no result ({:.0} ms)", t.elapsed().as_secs_f64() * 1000.0),
         }
     }
-    let mut list = PROBED.locked();
-    if list.len() >= 256 {
-        list.remove(0);
+    // (a probe without a result, the card failed or was too slow for it,
+    // is not kept: the next picture of the scene measures again)
+    if f.is_some() {
+        let mut list = PROBED.locked();
+        if list.len() >= 256 {
+            list.remove(0);
+        }
+        list.push((key, d, mixed, f.map(|f| f.single)));
     }
-    list.push((key, d, mixed, f.map(|f| f.single)));
     Some(d)
 }
 

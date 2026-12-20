@@ -2147,10 +2147,19 @@ mismatch or without checksums. It then installs, for the user only:
 
 (`$XDG_DATA_HOME` is `~/.local/share` and `$XDG_CONFIG_HOME` `~/.config`
 unless set.) A file in `~/.local/bin` that is not a link is left alone.
+An update keeps the examples (`.m3p`) and settings (`.ini`) of the
+release that the user changed: such a file is replaced only while it is
+still as a release brought it (`.mb3d-rs-shipped` in the folder lists the
+checksums of the release's files; in a folder of an older `download.sh`,
+without the list, a file that differs from the new one stays). The files
+are set aside as `<name>.mb3d-keep` while the archive is unpacked.
 `download.sh --uninstall [FOLDER]` removes these files and links (only
 links that point into the folder); the folder stays, as it may hold the
-user's parameters and History. `MB3D_RS_URL` points the script to
-another release folder (`file://` works, for tests).
+user's parameters and History. With several folders installed, the
+commands, the menu entry, the man page and the completions are those of
+the one installed last: removing another folder leaves them. `MB3D_RS_URL`
+points the script to another release folder (`file://` works, for tests:
+`sh tools/test_download.sh`).
 
 **Packages.** The release workflow also builds `mb3d-rs-linux-x64.deb`
 (`tools/build_deb.sh` from the Linux release folder; `dpkg-deb`, or `ar`

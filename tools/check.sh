@@ -49,6 +49,13 @@ step() {
     fi
 }
 step "Build" cargo build --release
+case "$(uname -s)" in
+    Linux|Darwin)
+        step "CLI exports" sh tools/test_cli_exports.sh
+        step "Manual and completions" bash tools/test_cli_docs.sh
+        step "Local installation" sh tools/test_download.sh
+        ;;
+esac
 step "Build the renderer alone (no desktop application)" cargo build --release --no-default-features --bin mb3d
 step "Test" cargo test --release
 # (a separate target folder: the features differ, and the main one keeps

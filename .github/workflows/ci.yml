@@ -51,6 +51,12 @@ jobs:
           echo "CURL_HOME=$d" >> "$GITHUB_ENV"
       - name: Build
         run: cargo build --release
+      - name: File exports, completions and local installation
+        if: runner.os != 'Windows'
+        run: |
+          sh tools/test_cli_exports.sh
+          bash tools/test_cli_docs.sh
+          sh tools/test_download.sh
       - name: Build the renderer alone (no desktop application)
         run: cargo build --release --no-default-features --bin mb3d
       - name: Test

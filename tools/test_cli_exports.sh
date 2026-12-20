@@ -4,8 +4,12 @@ set -eu
 exe=${1:-target/release/mb3d}
 case "$exe" in /*) ;; *) exe="$PWD/$exe" ;; esac
 work=$(mktemp -d)
-trap 'find "$work" -depth -delete' EXIT
+# (the commands are traced into a file: when a check fails, its last lines
+# say which one, also for a plain test that prints nothing)
+trap 'code=$?; set +x; [ "$code" = 0 ] || tail -n 30 "$work/trace.log" >&3; find "$work" -depth -delete' EXIT
 cd "$work"
+exec 3>&2 2> "$work/trace.log"
+set -x
 export HOME="$work" XDG_DATA_HOME="$work/data" XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
 export MB3D_PORTABLE=0 MB3D_GPU=0 MB3D_RESUME_DIR="$work/resume"
 expect_status() {

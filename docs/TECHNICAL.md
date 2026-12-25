@@ -2384,8 +2384,10 @@ translate and why not (`LIFT_DEBUG=1`).
 
 ## Nightly tests
 
-`.github/workflows/nightly.yml` runs every night at 02:30 UTC (and by hand
-from the Actions tab) on Linux, Windows and macOS, with the command line
+`.github/workflows/nightly.yml` (Linux and Windows) and `nightly-macos.yml`
+run every night at 02:30 UTC, and by hand from the Actions tab; their steps
+are in `nightly-run.yml`. GitHub often has no Mac free, so macOS is tried
+again at 12:30 UTC if it was not tested that night. They run the command line
 renderer alone (the runners have no graphics card, so the processor's path
 is tested). `tools/nightly.py` runs each render in a process of its own
 with a time limit, so a crash or a hang is caught and the rest goes on:
@@ -2409,11 +2411,12 @@ then:
   system, the output, and the command that runs it again; the same failure
   (test, item, kind, message without numbers) on another system is added
   to its issue;
-- closes a nightly issue, with a note, when its test passed on every
-  system it had failed on;
+- closes a nightly issue, with a note, when its test has passed again on
+  every system it had failed on (not necessarily in the same run);
 - opens one issue per night that changed example pictures (label
   `picture-change`), to be closed when the change was meant;
-- opens an issue for a system that left no results (its build failed).
+- opens an issue for a system that left no results (its build failed),
+  or that GitHub had no computer for.
 
 It only touches issues labelled `nightly`; their bodies carry hidden
 markers (`<!-- nightly-sig: ... -->`) by which they are found again.

@@ -1,0 +1,51 @@
+name: Nightly (macOS)
+
+# The tests of nightly-run.yml on macOS. GitHub often has no Mac free and
+# cancels the job; so there is a second try later in the day, left out when
+# the first one got a Mac.
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: nightly-macos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  due:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=yes
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=results-macos&per_page=1" --jq '.artifacts[0].created_at // empty')
+            if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt $((14 * 3600)) ]; then
+              run=no
+              echo "tested on macOS at $last already"
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  nightly:
+    needs: due
+    if: needs.due.outputs.run == 'yes'
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    uses: ./.github/workflows/nightly-run.yml
+    with:
+      systems: '["macos"]'

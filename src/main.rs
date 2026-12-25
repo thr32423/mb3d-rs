@@ -12,7 +12,7 @@ const USAGE: &str = "\
 mb3d - Mandelbulb3D renderer (Rust port)
 
 USAGE:
-    mb3d [OPTIONS] [SCENE_FILE]                                    render one image
+    mb3d [render] [OPTIONS] [SCENE_FILE]                           render one image
     mb3d animate ANIMATION | KEYFRAME_FILES... [OPTIONS]           render an animation
     mb3d batch FILES... | --list LISTFILE [OPTIONS]                render many files
     mb3d voxel FILE [OPTIONS]                                      voxel slices (PNG stack)
@@ -386,7 +386,12 @@ fn resumed_note(ck: Option<&mb3d::checkpoint::Store>, what: &str, quiet: bool) {
 fn run() -> Result<(), String> {
     #[cfg(feature = "gpu")]
     mb3d::gpu::set_enabled(mb3d::gpu::default_on());
-    let all: Vec<String> = split_equals(std::env::args().skip(1));
+    let mut all: Vec<String> = split_equals(std::env::args().skip(1));
+    // rendering one image is what the program does without a command: its
+    // name may be given as well
+    if all.first().is_some_and(|a| a == "render") {
+        all.remove(0);
+    }
     // no arguments at all: render the default preset (with a hint to the help)
     if all.is_empty() {
         mb3d::elog!("no scene file: rendering the \"Integer Power\" preset to mb3d.png (mb3d --help shows the options)");

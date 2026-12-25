@@ -6,10 +6,12 @@ results.json per computer) into GitHub issues with the `gh` command:
   failure on another system is added to it. Failures are the same when
   their test, item, kind and message (without numbers) are;
 * an open nightly issue whose failure is gone (its test ran and passed on
-  every system it failed on) is closed with a note;
+  every system it failed on, in this run or, system by system, in several)
+  is closed with a note;
 * example pictures that changed since the night before get one issue per
   night with the list (someone decides whether the change was meant);
-* a system that left no results (its build failed) gets an issue too.
+* a system that left no results (its build failed) gets an issue too; one
+  that GitHub had no computer for says so instead.
 
 Issues carry the label `nightly`; their body holds hidden markers
 (<!-- nightly-sig: ... -->) by which they are found again. Only issues with
@@ -29,18 +31,32 @@ import sys
 from pathlib import Path
 
 LABEL = "nightly"
-WORDS = {"crash": "crashes", "timeout": "hangs", "error": "fails"}
+WORDS = {"crash": "crashes", "timeout": "hangs", "error": "fails", "missing": "was not available"}
 
 
 def gh(args, dry, quiet=False):
     """Runs gh; with `dry` only shows what it would change (reads run)."""
-    if dry and args[:2] != ["issue", "list"]:
+    if dry and args[:2] != ["issue", "list"] and args[0] != "api":
         print("DRY gh " + " ".join(a if len(a) < 160 else a[:157] + "..." for a in args))
         return ""
     r = subprocess.run([os.environ.get("GH", "gh")] + args, capture_output=True, text=True)
     if r.returncode != 0 and not quiet:
         print(f"gh {' '.join(args[:3])}: {r.stderr.strip()}", file=sys.stderr)
     return r.stdout
+
+
+def without_computer(run_url):
+    """The systems whose job GitHub never started, as it had no computer
+    free: such a job has neither a runner nor steps. Empty if unknown."""
+    m = re.search(r"github\.com/([^/]+/[^/]+)/actions/runs/(\d+)", run_url or "")
+    if not m:
+        return set()
+    try:
+        jobs = json.loads(gh(["api", f"repos/{m.group(1)}/actions/runs/{m.group(2)}/jobs?per_page=100"], False))["jobs"]
+    except (ValueError, KeyError):
+        return set()
+    names = {j["name"] for j in jobs if j.get("conclusion") == "cancelled" and not j.get("runner_id") and not j.get("steps")}
+    return {m.group(1) for m in (re.fullmatch(r"(?:.* / )?test \((.+)\)", n) for n in names) if m}
 
 
 def signature(r):
@@ -100,12 +116,18 @@ def main():
                 continue
             g = groups.setdefault(signature(r), {"r": r, "systems": []})
             g["systems"].append(os_)
-    for os_ in a.systems.split(","):
-        if os_ not in runs:
+    systems = a.systems.split(",")
+    absent = without_computer(a.run_url) if any(s not in runs for s in systems) else set()
+    for os_ in systems:
+        if os_ in absent:
+            r = {"test": "computer", "item": os_, "status": "missing", "detail": f"GitHub had no {os_} computer free: nothing was built or tested on it", "command": "", "seconds": 0}
+            groups.setdefault(signature(r), {"r": r, "systems": [os_]})
+        elif os_ not in runs:
             r = {"test": "build", "item": os_, "status": "error", "detail": f"no results from {os_}: the build or the test run stopped (see the run's log)", "command": "", "seconds": 0}
             groups.setdefault(signature(r), {"r": r, "systems": [os_]})
         else:
             passed.add(("build", os_, os_))
+            passed.add(("computer", os_, os_))
 
     for name, color, what in [(LABEL, "5319e7", "Found by the nightly test run"), ("picture-change", "fbca04", "A picture changed between two nights")]:
         gh(["label", "create", name, "--color", color, "--description", what, "--force"], dry, quiet=True)
@@ -148,8 +170,15 @@ def main():
             continue
         test, name = item.split("|", 1)
         systems = [s for s in (read_marker(i["body"], "systems") or "").split(",") if s]
-        if systems and all((test, name, s) in passed for s in systems):
-            gh(["issue", "close", str(i["number"]), "--comment", f"Passes again in {run} of {short} on {', '.join(systems)}."], dry)
+        good = [s for s in systems if (test, name, s) in passed]
+        left = [s for s in systems if s not in good]
+        if good and not left:
+            gh(["issue", "close", str(i["number"]), "--comment", f"Passes again in {run} of {short} on {', '.join(good)}."], dry)
+        elif good:
+            # (the other systems may be tested by another run)
+            body = i["body"].replace(marker("systems", ",".join(systems)), marker("systems", ",".join(left)))
+            gh(["issue", "edit", str(i["number"]), "--body", body], dry)
+            gh(["issue", "comment", str(i["number"]), "--body", f"Passes again in {run} of {short} on {', '.join(good)}; not yet on {', '.join(left)}."], dry)
 
     # changed pictures
     rows = []

@@ -115,6 +115,10 @@ echo 'width = bad' > invalid.m3s
 expect_status 2 -W bad
 expect_status 2 one.m3s --height=bad
 expect_status 2 one.m3s another.m3s
+expect_status 2 render one.m3s another.m3s
+expect_status 0 one.m3s -o plain.png
+expect_status 0 render one.m3s -o named.png
+cmp plain.png named.png
 expect_status 2 one.m3s -o pic.png --depth pic.png
 expect_status 3 invalid.m3s -W 32
 test ! -e pic.png

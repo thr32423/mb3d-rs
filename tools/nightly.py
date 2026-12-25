@@ -124,7 +124,8 @@ def compare(a, b):
             if sa != sb:
                 changed += 1
                 most = max(most, max(abs(u - v) for u, v in zip(sa, sb)))
-    return {"pixels": changed, "of": w * h, "max": most}
+    # (the same pixels in another file: only the compression changed)
+    return {"pixels": changed, "of": w * h, "max": most} if changed else None
 
 
 # ---------------------------------------------------------------------------

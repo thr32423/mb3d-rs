@@ -1570,6 +1570,16 @@ pub fn scene_key(p: &CalcParams) -> Option<u64> {
     Some(h.finish())
 }
 
+/// A key of the scene's shader and its formulas' constants alone, from
+/// any view (see [`scene_key`]).
+pub fn shader_key(p: &CalcParams) -> Option<u64> {
+    use std::hash::{Hash, Hasher};
+    let sh = scene_shader(p).ok()?;
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    (&sh.code, &sh.cst, &sh.rtpl, &sh.slots, &sh.slotx, &sh.maps).hash(&mut h);
+    Some(h.finish())
+}
+
 /// A normal calculation on the card: flags that turn true once the
 /// shaders of its passes are compiled (the march first; see [`prepare`]);
 /// an error when the scene cannot run there.

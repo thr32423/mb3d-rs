@@ -68,6 +68,10 @@ name = "navlatency"
 required-features = ["gui", "gpu"]
 
 [[example]]
+name = "navhold"
+required-features = ["gui"]
+
+[[example]]
 name = "navrestcheck"
 required-features = ["gui", "gpu"]
 

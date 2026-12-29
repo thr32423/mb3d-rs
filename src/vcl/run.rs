@@ -964,7 +964,9 @@ impl<A: App> Runner<A> {
             if code != 0 {
                 raws = self.ui.forms[fi].key_down(code, shift);
             }
+            self.ui.repeating = ev.repeat;
             self.dispatch(fi, raws);
+            self.ui.repeating = false;
             if let Some(t) = &ev.text {
                 // Ctrl+Alt is AltGr; on macOS Option alone types characters (@, [ ...)
                 let (ctrl, alt) = (shift & SS_CTRL != 0, shift & SS_ALT != 0);
@@ -1008,7 +1010,10 @@ impl<A: App> Runner<A> {
             }
             let raws = self.ui.forms[fi].tick(now);
             if !raws.is_empty() {
+                // (a held button's or arrow's repeats)
+                self.ui.repeating = true;
                 self.dispatch(fi, raws);
+                self.ui.repeating = false;
             }
             let f = &mut self.ui.forms[fi];
             if let Some(t) = f.repeat_at {

@@ -24,6 +24,11 @@ pub struct State {
     pub ver: u64,
     pub orig: (i32, i32),
     pub de_mul: f64,
+    /// The zoom of the view taken from the main window (or left by "Fixed
+    /// zoom") over the one the distance to the surface gives: the automatic
+    /// zoom starts from the view as it is and comes to its own over the
+    /// next moves.  (MB3D's first move jumped to the automatic zoom.)
+    pub zoom_mul: f64,
     pub moving: bool,
     pub look: bool,
     pub double_click: bool,
@@ -67,6 +72,7 @@ impl Default for State {
             ver: 0,
             orig: (640, 480),
             de_mul: 1.0,
+            zoom_mul: 1.0,
             moving: false,
             look: false,
             double_click: true,
@@ -201,7 +207,7 @@ fn set_zoom(app: &mut Mb3d, ui: &mut Ui) {
     if !fixed {
         if let Some(d) = local_de(sc) {
             let d = d * st.de_mul;
-            sc.zoom = length_of_size(sc) * 2.0 / (d * sc.width as f64);
+            sc.zoom = length_of_size(sc) * 2.0 / (d * sc.width as f64) * st.zoom_mul;
             de = Some(d);
         }
     }
@@ -209,6 +215,31 @@ fn set_zoom(app: &mut Mb3d, ui: &mut Ui) {
     let fp = ptf(&ui.text(F, "Edit4")).clamp(1.0, 90000.0);
     sc.z_end = sc.z_start + (de * fp).min(9999.0);
     st.de_mul = (st.de_mul - 1.0) * 0.8 + 1.0;
+}
+
+/// The automatic zoom goes on from the view's zoom as it is (see
+/// [`State::zoom_mul`]): after the view was taken from the main window or
+/// reset, and when "Fixed zoom" is switched off.
+fn keep_zoom(app: &mut Mb3d) {
+    let st = &mut app.navi;
+    let sc = &st.scene;
+    st.zoom_mul = match local_de(sc) {
+        Some(d) => {
+            let auto = length_of_size(sc) * 2.0 / (d * st.de_mul * sc.width as f64);
+            let m = sc.zoom / auto;
+            if m.is_finite() && m > 0.0 { m } else { 1.0 }
+        }
+        None => 1.0,
+    };
+}
+
+/// A move: the zoom a fifth of the way (of its factor) nearer to the
+/// automatic one.
+fn ease_zoom(st: &mut State) {
+    st.zoom_mul = st.zoom_mul.powf(0.8);
+    if (st.zoom_mul - 1.0).abs() < 0.005 {
+        st.zoom_mul = 1.0;
+    }
 }
 
 /// `SetWindowSize`: window and image positions for the preview size.
@@ -485,6 +516,9 @@ fn insert_main(app: &mut Mb3d, ui: &mut Ui) {
     // the view before the user has navigated, and View to main would then
     // overwrite the original camera position.
     set_window_size(app, ui, ui.visible(F, "Panel2"));
+    // (the first move no longer jumps to the automatic zoom: it starts
+    // from this one)
+    keep_zoom(app);
     new_calc(app, ui);
 }
 
@@ -625,6 +659,7 @@ fn navigate(app: &mut Mb3d, ui: &mut Ui, t: i64, fine: bool) {
         let dz = sc.mid[2] - zm0;
         sc.z_start = zs0 + dz;
         sc.z_end += dz;
+        ease_zoom(st);
         set_zoom(app, ui);
     } else {
         let d = ptf(&ui.text(F, "Edit2")) * -PID180 * dm;
@@ -661,6 +696,7 @@ fn slide_by(app: &mut Mb3d, ui: &mut Ui, dx: i32, dy: i32) {
     sc.z_start += dz;
     sc.z_end += dz;
     st.moving = true;
+    ease_zoom(st);
     set_zoom(app, ui);
     new_calc(app, ui);
 }
@@ -1049,6 +1085,9 @@ pub fn event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
             ui.close_ok(F);
         }
         "SpeedButton1Click" => {
+            if step_waits(app, ui) {
+                return;
+            }
             let t = ui.tag(F, &e.sender);
             navigate(app, ui, t, false);
         }
@@ -1252,6 +1291,9 @@ pub fn event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
         "CheckBox1Click" => {
             let v = ui.checked(F, "CheckBox1");
             ui.set_visible(F, "UpDown3", v);
+            if !v {
+                keep_zoom(app);
+            }
         }
         "CheckBox3Click" | "RadioGroup2Click" => new_calc(app, ui),
         "ShowCoordsCBxClick" => {
@@ -1620,6 +1662,7 @@ fn reset_view(app: &mut Mb3d, ui: &mut Ui) {
     // taken, not recomputed (as insert_main leaves them)
     ui.set_checked(F, "CheckBox1", app.navi.start_fixed);
     app.navi.de_mul = 1.0;
+    keep_zoom(app);
     new_calc(app, ui);
 }
 
@@ -1728,6 +1771,9 @@ fn form_key_down(app: &mut Mb3d, ui: &mut Ui, key: u16, shift: bool) {
         let c = !ui.checked(F, "CheckBox1");
         ui.set_checked(F, "CheckBox1", c);
         ui.set_visible(F, "UpDown3", c);
+        if !c {
+            keep_zoom(app);
+        }
         return;
     }
     // the edits take their keys
@@ -1766,7 +1812,19 @@ fn form_key_down(app: &mut Mb3d, ui: &mut Ui, key: u16, shift: bool) {
         }
         _ => return,
     };
+    if step_waits(app, ui) {
+        return;
+    }
     navigate(app, ui, t, shift);
+}
+
+/// A key or a move button held down: its repeats wait for the picture of
+/// the last step (its first pass), so that every step is seen and the
+/// camera is where the picture shows it when the key is let go, as in
+/// MB3D.  (The repeats came faster than a slow scene's pictures: the camera
+/// ran ahead of what was shown.)  A press of its own always steps.
+fn step_waits(app: &Mb3d, ui: &Ui) -> bool {
+    ui.repeating && !app.navi.eng.caught_up()
 }
 
 // ---------------------------------------------------------------------------

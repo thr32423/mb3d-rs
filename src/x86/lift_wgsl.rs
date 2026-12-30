@@ -31,7 +31,7 @@ pub enum CellTy {
 }
 
 /// A formula translated to WGSL.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct WgslFormula {
     /// the function `fn <name>(cb: u32)`; `cb` = first index xof the slot's
     /// constants in the storage buffer `cst`

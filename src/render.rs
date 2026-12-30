@@ -252,6 +252,21 @@ pub fn calculate_coarse_pass(
         COARSE_PASS.with(|c| c.set(true));
         Reset
     };
+    // "Calculate on: Auto": the coarse passes stay on the CPU.  It has
+    // their few pixels done before the card answers (a round to the card
+    // takes as long as the whole 1/8 pass), and the pass then waited for
+    // the card's rounds under way: 90 ms and more for a pass of 25 ms.
+    // (With "Graphics card" chosen they go to the card as before.)
+    #[cfg(feature = "gpu")]
+    struct Cpu(bool);
+    #[cfg(feature = "gpu")]
+    impl Drop for Cpu {
+        fn drop(&mut self) {
+            crate::gpu::cpu_in_thread(self.0);
+        }
+    }
+    #[cfg(feature = "gpu")]
+    let _cpu = crate::gpu::auto().then(|| Cpu(crate::gpu::cpu_in_thread(true)));
     calculate_cancellable(sc, progress, cancel)
 }
 

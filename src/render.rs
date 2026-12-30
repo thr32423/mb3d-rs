@@ -219,6 +219,42 @@ pub fn calculate_cancellable(
     calculate_inner(sc, progress, &no_stage, cancel, 2, None, None)
 }
 
+#[cfg(feature = "gpu")]
+thread_local! {
+    /// A coarse pass of the Navigator's preview is calculated on this
+    /// thread ([`calculate_coarse_pass`]).
+    static COARSE_PASS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// [`calculate_cancellable`] for the coarse passes of the Navigator's
+/// preview (1/8, 1/4 and 1/2 of its size).  On the card they take the
+/// precision the last probe of the scene found from another view, when it
+/// is at most [`COARSE_PROBE_SECS`] old: the probe ([`double_probe`]) is
+/// kept by the view, so every pass of every step of the camera ran one,
+/// which marches the pass's pixels on the CPU first (all of them at 1/8).
+/// The pass at full size probes as before, and a camera that keeps moving
+/// probes every few seconds.
+pub fn calculate_coarse_pass(
+    sc: &Scene,
+    progress: &(dyn Fn(usize, usize) + Sync),
+    cancel: &(dyn Fn() -> bool + Sync),
+) -> Result<(CalcParams, Vec<SiLight>), String> {
+    #[cfg(feature = "gpu")]
+    struct Reset;
+    #[cfg(feature = "gpu")]
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            COARSE_PASS.with(|c| c.set(false));
+        }
+    }
+    #[cfg(feature = "gpu")]
+    let _reset = {
+        COARSE_PASS.with(|c| c.set(true));
+        Reset
+    };
+    calculate_cancellable(sc, progress, cancel)
+}
+
 /// Like [`calculate_cancellable`] but without the post calculations (hard
 /// shadows, ambient occlusion, normals on the z-buffer): run
 /// [`post_process`] on (a copy of) the result.  The editor keeps the raw
@@ -572,7 +608,9 @@ fn calculate_rows(
         // its shader only when the calculation waits for the card anyway)
         // (not for the work probe: its rows only weigh the calculation's)
         if !is_probe {
-            p.gpu_double = double_probe(sc, &p, threads, !crate::gpu::auto());
+            // (a calculation given up does not wait for its probe: the
+            // Navigator's next view starts sooner)
+            p.gpu_double = probe_verdict(sc, &p, threads, !crate::gpu::auto(), cancel).unwrap_or(false);
         }
         // such a scene: the card marches in single precision all the same
         // and the CPU finishes its pixels in double (the surface, normal,
@@ -1175,6 +1213,30 @@ static PROBED: std::sync::Mutex<Vec<((usize, u64), bool, bool, Option<f64>)>> = 
 #[allow(clippy::type_complexity)]
 static PROBE_CPU: std::sync::Mutex<Option<(u64, std::sync::Arc<Vec<std::sync::OnceLock<SiLight>>>)>> = std::sync::Mutex::new(None);
 
+/// The last probe with a result: its card, the scene from any view
+/// ([`probe_scene_key`]), when it ran, and what it found (as in
+/// [`PROBED`]).  The coarse passes of the Navigator's preview go by it
+/// ([`calculate_coarse_pass`]).
+#[cfg(feature = "gpu")]
+#[allow(clippy::type_complexity)]
+static LAST_PROBE: std::sync::Mutex<Option<(usize, u64, Instant, bool, bool, Option<f64>)>> = std::sync::Mutex::new(None);
+
+/// How long a probe's result stands for the coarse passes of the
+/// Navigator's preview from other views (seconds).
+#[cfg(feature = "gpu")]
+const COARSE_PROBE_SECS: f64 = 2.0;
+
+/// [`probe_key`] without the view: the scene's shader, its formulas'
+/// constants and its lighting.
+#[cfg(feature = "gpu")]
+fn probe_scene_key(sc: &Scene, p: &CalcParams) -> Option<u64> {
+    use std::hash::{Hash, Hasher};
+    let key = crate::gpu::shader_key(p)?;
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    (key, format!("{:?}", effective_lighting(sc))).hash(&mut h);
+    Some(h.finish())
+}
+
 /// What the probe's decision depends on: the scene as the card marches it
 /// and its lighting.
 #[cfg(feature = "gpu")]
@@ -1255,6 +1317,23 @@ fn probe_verdict(sc: &Scene, p: &CalcParams, threads: usize, compile: bool, stop
     if let Some(&(_, d, ..)) = PROBED.locked().iter().find(|(k, ..)| *k == key) {
         return Some(d);
     }
+    // a coarse pass of the Navigator's preview: what the last probe of the
+    // scene found from another view a moment ago (kept for this view too,
+    // for what reads the probe's result later: `mixed_ok`)
+    let scene_key = probe_scene_key(sc, p);
+    if COARSE_PASS.with(|c| c.get()) {
+        let last = *LAST_PROBE.locked();
+        if let Some((card, scene, at, d, mixed, single)) = last {
+            if card == key.0 && Some(scene) == scene_key && at.elapsed().as_secs_f64() < COARSE_PROBE_SECS {
+                let mut list = PROBED.locked();
+                if list.len() >= 256 {
+                    list.remove(0);
+                }
+                list.push((key, d, mixed, single));
+                return Some(d);
+            }
+        }
+    }
     let ready = if compile {
         match crate::gpu::march_prepare(p, &PostJob::default()) {
             Ok(flags) => {
@@ -1302,6 +1381,9 @@ fn probe_verdict(sc: &Scene, p: &CalcParams, threads: usize, compile: bool, stop
             list.remove(0);
         }
         list.push((key, d, mixed, f.map(|f| f.single)));
+        if let Some(scene) = scene_key {
+            *LAST_PROBE.locked() = Some((key.0, scene, Instant::now(), d, mixed, f.map(|f| f.single)));
+        }
     }
     Some(d)
 }

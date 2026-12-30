@@ -1388,6 +1388,47 @@ window's:
   button's menu opens when it is released without a drag. (From the
   workspace branch, where it was the docked Navigator's only.)
 
+**The camera under a stream of input** (PatCook1's report, discussions 61
+to 63: the picture lagged behind held keys, the mouse was not smooth):
+
+* **The first pass is not given up.** Every key and every mouse move
+  starts a new `Job::Preview`, and a new job used to stop the running one
+  at once: while the input came faster than the 1/8 pass took (a mouse
+  sends 125 to 1000 moves a second), no picture was finished until the
+  input paused. A preview replaced by a newer one now finishes and shows
+  its first pass, then the newest view follows (`engine::preview`: `cancel`
+  between the passes and within the later ones, `stopped` within the
+  first; `Engine::stop` and any other job stop it outright, and a first
+  pass that has taken a second, waiting for a shader for instance, is
+  given up as before).
+* **Every pass is shown at once** (`Inner::wake` after it is published).
+  The window looked for a new picture only every 100 ms while a job ran
+  on, and was woken only when the last job ended.
+* **A held key's or button's repeats wait for the picture** of the last
+  step (`step_waits`: `Ui::repeating`, set by the window loop for a key's
+  repeats and a held button's, and `Engine::caught_up`). The repeats came
+  faster than a slow scene's pictures and the camera ran ahead of what was
+  shown; now each step is seen, as in MB3D. A press of its own always
+  steps.
+* **The first move keeps the zoom.** The view taken from the main window
+  keeps the main window's zoom, and the first move set the automatic one
+  (from the distance to the surface): a jump, in MB3D too. The automatic
+  zoom now starts from the view's (`State::zoom_mul`, `keep_zoom`) and
+  comes to its own over the next moves (`ease_zoom`: a fifth of the way,
+  of its factor, with each move); the same when "Fixed zoom" is switched
+  off and after "Reset view". The steps' lengths are as they were.
+* **The card's precision probe** (`render::double_probe`) is kept by the
+  view, so every pass of every step ran one, which marches the pass's
+  pixels on the CPU first. The coarse passes (`calculate_coarse_pass`) go
+  by the last probe of the scene from another view when it is at most 2 s
+  old; the full size pass probes as before. A calculation given up no
+  longer waits for its probe.
+
+`examples/navhold.rs` holds a key down and moves the mouse without a
+display and counts the pictures (a mouse look on *Fern 1*, 4 threads, no
+card: none in 3 s before, 151 after); `tests/navigator_smooth.rs` checks
+the above.
+
 `examples/navrestcheck.rs` compares the Navigator's picture with the main
 picture reduced to its size, with the switch and without it;
 `examples/navlatency.rs` times a move made while the picture at rest is

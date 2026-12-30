@@ -104,6 +104,10 @@ pub struct Ui {
     pub dialog_dirs: HashMap<String, std::path::PathBuf>,
     /// The colour dialog whose eyedropper waits for a click (its form).
     pub(crate) eyedropper: Option<usize>,
+    /// The events being handled come from a key or a button held down (its
+    /// auto-repeat), not from a press of its own: the Navigator takes such
+    /// a step only when the last one's picture is shown.
+    pub repeating: bool,
 }
 
 impl Default for Ui {
@@ -139,6 +143,7 @@ impl Ui {
             recent_colors: Vec::new(),
             dialog_dirs: HashMap::new(),
             eyedropper: None,
+            repeating: false,
         }
     }
 

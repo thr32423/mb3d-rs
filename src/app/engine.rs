@@ -207,6 +207,8 @@ pub struct Output {
     pub finished: u64,
     /// the last job was cancelled (by Stop or new parameters)
     pub cancelled: bool,
+    /// the job (its number, see [`Engine::start`]) whose picture `rgb` is
+    pub pic_job: u64,
 }
 
 /// The calculation under way, for its live picture: the rows marched
@@ -249,6 +251,12 @@ pub struct Inner {
     partial_id: AtomicU64,
     waker: Mutex<Option<Waker>>,
     busy: AtomicBool,
+    /// the jobs before this one were stopped outright ([`Engine::stop`], or
+    /// another kind of job started); a preview that a newer preview
+    /// replaces is not: it shows its first pass first (see [`preview`])
+    hard: AtomicU64,
+    /// the job the worker runs
+    cur: AtomicU64,
 }
 
 pub struct Engine(pub Arc<Inner>);
@@ -366,6 +374,8 @@ impl Engine {
             partial_id: AtomicU64::new(0),
             waker: Mutex::new(None),
             busy: AtomicBool::new(false),
+            hard: AtomicU64::new(0),
+            cur: AtomicU64::new(0),
         });
         let i2 = inner.clone();
         std::thread::Builder::new().name("mb3d-calc".into()).spawn(move || worker(i2)).expect("calculation thread");
@@ -376,9 +386,13 @@ impl Engine {
         *self.0.waker.locked() = w;
     }
 
-    /// Starts a job; a running one is cancelled.
+    /// Starts a job; a running one is cancelled.  (A preview replaced by a
+    /// newer preview still shows its first, coarse pass: see [`preview`].)
     pub fn start(&self, job: Job) {
         let gen = self.0.gen.fetch_add(1, Ordering::SeqCst) + 1;
+        if !matches!(job, Job::Preview { .. }) {
+            self.0.hard.store(gen, Ordering::SeqCst);
+        }
         // (under the job's lock: the worker ending the last job does not
         // see it running without the new one, see `worker`)
         let mut j = self.0.job.locked();
@@ -399,8 +413,24 @@ impl Engine {
 
     /// Stops the running calculation (the "Stop" button).
     pub fn stop(&self) {
-        self.0.gen.fetch_add(1, Ordering::SeqCst);
+        let gen = self.0.gen.fetch_add(1, Ordering::SeqCst) + 1;
+        self.0.hard.store(gen, Ordering::SeqCst);
         *self.0.job.locked() = None;
+    }
+
+    /// The number of the job started last (a stop counts too).
+    pub fn job(&self) -> u64 {
+        self.0.gen.load(Ordering::SeqCst)
+    }
+
+    /// The picture shown is of the job started last (at least its first
+    /// pass), or nothing is being calculated: the Navigator's held keys and
+    /// buttons take their next step then, so that every step is seen (as
+    /// MB3D's, which calculates a step's first picture before it takes the
+    /// next key).
+    pub fn caught_up(&self) -> bool {
+        let o = self.0.out.locked();
+        !o.running || o.pic_job == self.0.gen.load(Ordering::SeqCst)
     }
 
     pub fn running(&self) -> bool {
@@ -586,6 +616,7 @@ impl Inner {
         o.w = w;
         o.h = h;
         o.ver += 1;
+        o.pic_job = self.cur.load(Ordering::SeqCst);
         o.stage = stage.to_string();
         if let Some(s) = stats {
             o.stats = s;
@@ -666,7 +697,10 @@ fn worker(e: Arc<Inner>) {
             j.take().unwrap()
         };
         e.busy.store(true, Ordering::SeqCst);
+        e.cur.store(gen, Ordering::SeqCst);
         let cancel = || e.gen.load(Ordering::SeqCst) != gen;
+        // (stopped, not only replaced by a newer preview)
+        let stopped = || e.hard.load(Ordering::SeqCst) > gen;
         // a panic ends the job with an error message instead of leaving
         // the window waiting for it
         let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| match job {
@@ -676,7 +710,7 @@ fn worker(e: Arc<Inner>) {
             Job::Relight { scene, hs_off } => relight(&e, &scene, hs_off),
             Job::Blocky { scene } => blocky(&e, &scene, &cancel),
             Job::Stereo { scene, layout } => stereo(&e, &scene, layout, &cancel),
-            Job::Preview { scene, rest } => preview(&e, &scene, &cancel).and_then(|_| rest.map_or(Ok(()), |r| preview_rest(&e, &r, &cancel))),
+            Job::Preview { scene, rest } => preview(&e, &scene, &cancel, &stopped).and_then(|_| rest.map_or(Ok(()), |r| preview_rest(&e, &r, &cancel))),
             Job::Recalc { scene, rect, div, nearer, hs, deao, keep_as } => recalc(&e, &scene, rect, div, nearer, (hs, deao, keep_as), &cancel),
             Job::ReflectSel { scene, rect } => reflect_sel(&e, &scene, rect, &cancel),
             Job::Swarm { scene, dir, cols, rows, name } => swarm_tiles(&e, &scene, &dir, cols, rows, name, gen, &cancel),
@@ -935,8 +969,22 @@ fn blocky(e: &Inner, sc: &Scene, cancel: &(dyn Fn() -> bool + Sync)) -> Result<(
     Ok(())
 }
 
-fn preview(e: &Inner, sc: &Scene, cancel: &(dyn Fn() -> bool + Sync)) -> Result<(), String> {
+/// How long the first pass of a preview goes on after a newer preview was
+/// started (see [`preview`]).
+const FIRST_PASS_HOLD: std::time::Duration = std::time::Duration::from_secs(1);
+
+/// The Navigator's picture in passes of growing size.  A newer preview
+/// (`cancel`) ends the job between the passes and within the later ones,
+/// but not within the first: every input used to start the picture again,
+/// so while a key was held or the mouse moved faster than the first pass
+/// took, no picture was finished until the camera rested.  Now the first
+/// pass is shown and the newest view follows it (only `stopped` ends it,
+/// or a newer preview once it has taken [`FIRST_PASS_HOLD`]: a pass that
+/// waits for the card to compile a shader, or a scene too slow to fly
+/// through anyway, is given up as before).
+fn preview(e: &Inner, sc: &Scene, cancel: &(dyn Fn() -> bool + Sync), stopped: &(dyn Fn() -> bool + Sync)) -> Result<(), String> {
     let full = sc.width.max(8);
+    let mut first = true;
     for div in [8, 4, 2, 1] {
         if cancel() {
             return Err("cancelled".into());
@@ -945,6 +993,9 @@ fn preview(e: &Inner, sc: &Scene, cancel: &(dyn Fn() -> bool + Sync)) -> Result<
         if w < 24 && div > 1 {
             continue;
         }
+        let began = Instant::now();
+        let held = || stopped() || began.elapsed() > FIRST_PASS_HOLD && cancel();
+        let cancel: &(dyn Fn() -> bool + Sync) = if std::mem::take(&mut first) { &held } else { cancel };
         let mut ps = sc.clone();
         ps.calc_rect = None;
         ps.tiling = None;
@@ -952,13 +1003,16 @@ fn preview(e: &Inner, sc: &Scene, cancel: &(dyn Fn() -> bool + Sync)) -> Result<
         ps.width = w;
         ps.height = ((sc.height as f64 * f).round() as i32).max(4);
         let progress = |d: usize, t: usize| e.progress.store((d * 1000 / t.max(1)) as u32, Ordering::Relaxed);
-        let (p, g) = crate::render::calculate_cancellable(&ps, &progress, cancel)?;
+        let (p, g) = if div > 1 { crate::render::calculate_coarse_pass(&ps, &progress, cancel)? } else { crate::render::calculate_cancellable(&ps, &progress, cancel)? };
         if cancel() {
             return Err("cancelled".into());
         }
         let (rgb, plain) = crate::render::paint_plain(&ps, &p, &g);
         let (pw, ph) = (ps.width as usize, ps.height as usize);
         e.publish_plain(rgb, plain, pw, ph, "", None);
+        // (shown at once: the window looked for a new picture only ten
+        // times a second while the job ran on)
+        e.wake();
         if div == 1 {
             let g = Arc::new(g);
             *e.base.locked() = Some(Arc::new(Base { scene: ps.clone(), params: p, raw: g.clone(), post: g, post_sig: post_sig(&ps), w: pw, h: ph }));

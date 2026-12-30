@@ -614,6 +614,34 @@ fn needs_double(p: &CalcParams) -> bool {
     (numeric && precision(p) < env("MB3D_GPU_MIN_PRECISION", MIN_PRECISION)) || step_precision(p) < env("MB3D_GPU_MIN_STEP", MIN_STEP_PRECISION)
 }
 
+/// The .m3f formulas translated to WGSL so far ([`lifted`]): the program's
+/// hash, the function's name, dIFS, the cell types forced; the newest last.
+#[allow(clippy::type_complexity)]
+static LIFTED: Mutex<Vec<((u64, String, bool, Vec<(u32, crate::x86::lift_wgsl::CellTy)>), Option<crate::x86::lift_wgsl::WgslFormula>)>> = Mutex::new(Vec::new());
+
+/// `prog.emit_wgsl_with(name, difs, force)`, kept: the translation of a
+/// formula's machine code takes milliseconds (a large formula ten), and
+/// the scene's shader is made several times for every calculation (its
+/// keys, whether it is compiled, its passes), so with every step of the
+/// Navigator's camera.  The hash is of the program's bytes from its entry
+/// and `name` has its slot, which is where it is loaded: the same key is
+/// the same program at the same place.
+fn lifted(prog: &crate::x86::Prog, name: &str, difs: bool, force: &std::collections::BTreeMap<u32, crate::x86::lift_wgsl::CellTy>) -> Option<crate::x86::lift_wgsl::WgslFormula> {
+    let key = (prog.hash, name.to_string(), difs, force.iter().map(|(c, t)| (*c, *t)).collect::<Vec<_>>());
+    if let Some((_, w)) = LIFTED.locked().iter().find(|(k, _)| *k == key) {
+        return w.clone();
+    }
+    let w = prog.emit_wgsl_with(name, difs, force);
+    let mut list = LIFTED.locked();
+    if !list.iter().any(|(k, _)| *k == key) {
+        if list.len() >= 64 {
+            list.remove(0);
+        }
+        list.push((key, w.clone()));
+    }
+    w
+}
+
 fn scene_shader(p: &CalcParams) -> Result<SceneShader, String> {
     if needs_double(p) && !gpu()?.f64 {
         return Err("the zoom needs double precision (the graphics card has no doubles)".into());
@@ -668,7 +696,7 @@ fn make_scene_shader(p: &CalcParams, max_buffer: Option<u64>) -> Result<SceneSha
             let prog = m.prog(crate::custom::code_addr(n)).ok_or_else(|| format!("{}: not compiled", c.name()))?;
             let wf = match crate::x86::handwritten::wgsl(prog.hash, &format!("fd{n}")) {
                 Some(wf) => wf,
-                None => prog.emit_wgsl(&format!("fd{n}"), true).ok_or_else(|| format!("{} is not on the GPU yet", c.name()))?,
+                None => lifted(prog, &format!("fd{n}"), true, &Default::default()).ok_or_else(|| format!("{} is not on the GPU yet", c.name()))?,
             };
             if wf.writes_vars {
                 return Err(format!("{} keeps state in its variables", c.name()));
@@ -733,7 +761,7 @@ fn make_scene_shader(p: &CalcParams, max_buffer: Option<u64>) -> Result<SceneSha
             Formula::Custom(c) if c.def.jit.is_none() => {
                 let m = p.machine.as_ref().ok_or("no formula machine")?;
                 let prog = m.prog(crate::custom::code_addr(n)).ok_or_else(|| format!("{}: not compiled", c.name()))?;
-                let wf = prog.emit_wgsl(&format!("fm{n}"), false).ok_or_else(|| format!("{} is not on the GPU yet", c.name()))?;
+                let wf = lifted(prog, &format!("fm{n}"), false, &Default::default()).ok_or_else(|| format!("{} is not on the GPU yet", c.name()))?;
                 if wf.writes_vars {
                     return Err(format!("{} keeps state in its variables", c.name()));
                 }
@@ -774,7 +802,7 @@ fn make_scene_shader(p: &CalcParams, max_buffer: Option<u64>) -> Result<SceneSha
             let prog = p.machine.as_ref().and_then(|m| m.prog(crate::custom::code_addr(*n))).ok_or("not compiled")?;
             let difs = w.code.contains(&format!("fn fd{n}("));
             let name = if difs { format!("fd{n}") } else { format!("fm{n}") };
-            *w = prog.emit_wgsl_with(&name, difs, &unified).ok_or("formula typing")?;
+            *w = lifted(prog, &name, difs, &unified).ok_or("formula typing")?;
         }
     }
     let refs: Vec<&WgslFormula> = wfs.iter().map(|(_, w)| w).collect();
@@ -3788,7 +3816,9 @@ fn ssao15_card(gbuf: &mut [SiLight], w: usize, h: usize, zc_mul: f64, zcorr: f64
     let levels: Vec<u32> = lv.lev.iter().flat_map(|l| l.iter().map(|&v| v as u32)).collect();
     let zps: Vec<u32> = gbuf.iter().map(|s| lv.zp_of(s) as u32).collect();
     let par = [w as u32, h as u32, lv.count as u32, szrt.to_bits(), st2.to_bits(), smul.to_bits(), p.t0 as u32, p.wrap_x as u32];
+    drop(lv);
     let out = run_pipeline(g, &pl, &[&par, &levels, &zps], w * h, (w.div_ceil(8) as u32, h.div_ceil(8) as u32))?;
+    drop((levels, zps));
     for (s, v) in gbuf.iter_mut().zip(out) {
         if s.zpos() < 32768 {
             s.amb_shadow = v.min(16383) as u16;
@@ -3888,20 +3918,30 @@ fn dof_strip_card(s: &DofStrip, cancel: &(dyn Fn() -> bool + Sync)) -> Result<Ve
     Ok(v.chunks_exact(4).map(|c| f32::from_le_bytes(c.try_into().unwrap())).collect())
 }
 
+/// The words of a storage buffer written to the card at once (16 MB).
+const UPLOAD_WORDS: usize = 4 << 20;
+
 /// Runs `pipeline` once with the storage buffers `inputs` (bindings 0..,
 /// read only) and an output buffer of `out_len` words (the next binding);
 /// `groups` workgroups in x and y.
 fn run_pipeline(g: &Gpu, pipeline: &wgpu::ComputePipeline, inputs: &[&[u32]], out_len: usize, groups: (u32, u32)) -> Result<Vec<u32>, String> {
     let mut bufs = Vec::new();
     for d in inputs {
-        let words = if d.is_empty() { vec![0u32] } else { d.to_vec() };
+        let words: &[u32] = if d.is_empty() { &[0] } else { d };
         let b = g.device.create_buffer(&wgpu::BufferDescriptor {
             label: None,
             size: (words.len() * 4) as u64,
             usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
-        g.queue.write_buffer(&b, 0, &bytes(&words));
+        // in parts, each sent before the next: a big picture's depths are
+        // not three more times in memory (a copy, its bytes, the queue's)
+        for (i, part) in words.chunks(UPLOAD_WORDS).enumerate() {
+            g.queue.write_buffer(&b, (i * UPLOAD_WORDS * 4) as u64, &bytes(part));
+            if words.len() > UPLOAD_WORDS {
+                g.queue.submit([]);
+            }
+        }
         bufs.push(b);
     }
     let size = (out_len.max(1) * 4) as u64;

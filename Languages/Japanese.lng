@@ -73,6 +73,8 @@ ALanguageFileHasOneLabel=言語ファイルには 1 行に 1 つのラベルが�
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=ハードシャドウ計算の最大長を、いくつかの画像サイズパラメータに対する\n相対値で定義する乗数です (既定 = 1)。\n遠くのオブジェクトの影が欠ける場合は値を増やしてください。
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=ネットワークフォルダーは、コンピュータ名と共有フォルダ名で書きます。例: \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=AO 計算時間:
 ;AO calc time:
 APlanarOpticWithAField=視野角 1 度の平面光学: ほぼ正射影で、高さマップに遠近がありません。その後に再計算してください。
@@ -93,6 +95,8 @@ ATransformationShowsNothingAlonePut=変換は単体では何も表示しませ�
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=透明な背景には PNG フレームが必要です。出力形式に PNG を選んでください。
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=AVI動画 (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=動画には画像が必要です。出力形式に BMP、PNG または JPG を選んでください。
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=ステレオアニメーションの動画は作成されません。「ステレオアニメーションをレンダリング」をオフにしてください。
@@ -251,8 +255,6 @@ AndRemove=および削除
 ;and remove
 AngleUnitConversionRoutines={ 角度の単位変換ルーチン }
 ;{ Angle unit conversion routines }
-AniGif=AniGif
-;AniGif
 AniKeyfrF=アニメ キーフレーム (f)
 ;Ani keyfr. (f)
 AniKeyframe=アニメ キーフレーム
@@ -327,6 +329,8 @@ Artist=作者:
 ;Artist:
 AsFullBackgroundSphere=全天球の背景として:
 ;As full background sphere:
+AsOnThisComputer=このコンピュータの設定どおり
+;As on this computer
 Aspect=縦横比:
 ;Aspect:
 AssignActualFormulaSettings=現在の数式設定を取り込みます。
@@ -727,10 +731,14 @@ Close=閉じる
 ;Close
 CloseMesh=メッシュを閉じる
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=先にアニメーションプレビューを閉じてください。開いている間はキーフレームを変更できません
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=現在のウィンドウを閉じる:
 ;Close the current window:
 CloseTheMeshAtTheBorders=境界でメッシュを閉じます。
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=プレビューを閉じますか? フレームは保持されません。
+;Close the preview? Its frames are not kept.
 CloseWindow=ウィンドウを閉じる
 ;Close window
 CloudDriftX=雲の流れ X
@@ -891,6 +899,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder=フォルダー {} を作成できませんでした: {}
+;Could not create the folder {}: {}
 CouldNotDelete={} を削除できませんでした
 ;Could not delete {}
 CouldNotLoadFormula=数式 <{}> を読み込めませんでした: {}
@@ -991,6 +1001,8 @@ DOUBLEIMAGESIZE=画像サイズ2倍
 ;DOUBLE IMAGESIZE
 DateModified=更新日時
 ;Date modified
+DatesInFileLists=ファイル一覧の日付:
+;Dates in file lists:
 Day=日
 ;Day
 DblClickHideRightPanel=ダブルクリック: 右パネルを隠す
@@ -2267,6 +2279,8 @@ M3FFormulaFilesLoad=M3F 数式ファイルの読み込み:
 ;M3F formula files load:
 M3IDone=M3I 完了
 ;M3I done
+M3IFailed=M3Iは保存されませんでした
+;M3I not saved
 M3ILightParameter=M3I ライトパラメータ:
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=M3Iにレンダリングする M3P ファイル
@@ -2611,6 +2625,8 @@ Name=名前:
 ;Name:
 Name2=名前
 ;Name
+NameOfTheNewFolder=新しいフォルダーの名前:
+;Name of the new folder:
 NamedParams=名前付きパラメータ:
 ;Named Params:
 NaviExperimental=実験的：メインウィンドウに合わせる
@@ -2637,6 +2653,8 @@ NeuralNoiseFilterOnTheShown=表示中の画像にニューラルノイズフィ�
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=新規
 ;new
+NewFolder=新しいフォルダー
+;New folder
 NewJITCompiledFormula=新しい JIT コンパイル数式
 ;New JIT-compiled Formula
 NewSequence=新規シーケンス
@@ -2797,6 +2815,8 @@ OjectColorsOnCutsAnd2d=断面と 2D 内部のオブジェクト色です。ク�
 ;Oject colors on cuts and 2d inside, click to change them.
 On=オン
 ;On
+OnEveryComputerChooseTheSame=すべてのコンピュータで、同じ共有フォルダ(全員が書き込めるもの)を選び、「このコンピュータを共有」にチェックを入れます。すると、同じバージョンのプログラムのコンピュータが一覧に表示されます。どれか1台でいつもどおりレンダーを開始します(3D計算、大判レンダー、モンテカルロ、アニメーション)。ジョブに表示され、コンピュータ間で分担されます。
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=新しいキーフレームの挿入時:
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=数式の 1 回分、上から下へ
@@ -3039,6 +3059,8 @@ PinnedValuesBecomeNamedParametersOf=固定した値は数式の名前付きパ�
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=ピクセル。大きいほど細部が残り、ファイルも大きくなります
 ;pixels; larger keeps more detail and makes a larger file
+Places=場所
+;Places
 PleaseChooseAnOutputFile=出力ファイルを選んでください。
 ;Please choose an output file.
 PleaseMakeASelectionInThe=先に画像内で範囲を選択してください。
@@ -3523,6 +3545,8 @@ SaveThisVoxelProject=このボクセルプロジェクトを保存します
 ;Save this voxel project
 SaveType=保存形式:
 ;Save type:
+SaveVideo=動画を保存
+;Save video
 SaveXYAndZMid=X・Y・Z の中心、Z 開始、Z 終了、ズームをファイルに保存し、別のシーンで使えるようにします。
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=Zバッファを保存(png)
@@ -3665,8 +3689,8 @@ SharedInThePostTextIs=フォルダー「{}」に保存しました。投稿テ�
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=共有中ですが、スウォームに他のコンピュータがまだいません: レンダリングはこのコンピュータだけで行われます
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=共有を停止しました: {}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=共有を停止しました: {}。もう一度共有するには「このコンピュータを共有」にチェックを入れてください
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween={} と共有中: レンダリングは {} 台のコンピュータで分担されます
 ;Sharing with {}: renders are split between the {} computers
 Sharp=シャープ:
@@ -4091,6 +4115,8 @@ TheNewestJobSoFarRendered=現時点で最新のジョブ: レンダリング済�
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=パラメータが未完了の計算と一致しなくなりました。「3D計算」を押して計算してください。
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=パラメータは変更されていますが、保存されていません。それでもプログラムを閉じますか?
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=0 から 1: 隣り合う複製が混ざり合う一段の割合。0 では境目がくっきり残ります
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=DE 組み合わせの{}部で dIFS 数式 ({}) とほかの数式 ({}) が混ざっています。各部は 1 種類しか計算できません。dIFS 数式を一方の部に、ほかの数式をもう一方の部に入れてください (第 2 部の開始位置は数式ウィンドウの「DEcombinate」タブで設定します)。
@@ -4103,6 +4129,8 @@ ThePictureSFinishingAfterAll=他のすべてのパスの後に行う画像の仕
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=平面の色 (クリックで変更)
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=プレビューを動画ファイル(AVI)またはアニメーションGIFとして保存
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=プレビューは計算した画像を縮小したものです。「今すぐ描画」で効果を元の大きさで描きます。効果はパラメータと共に保存され、アニメーションのフレームにも使われます。
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=画像の短い辺に対する割合で表した半径。二つの半径の間の環が残される部分
@@ -4167,12 +4195,16 @@ ThisEffectIsAccumulatedOnEach=この効果はボタンを押すたびに累積�
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=このファイルは既に存在します。上書きしてもよろしいですか?
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=このフォルダーは開けません: {}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=回転後のバルブのx方向の絶対オフセットです。
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=これは mb3d-rs の新しいコピーです。その隣に、以前使っていたコピーがフォルダー「{}」にあります。\n\nmb3d-rs のコピーはそれぞれ、あなたのものを自分のフォルダーに保存します：設定、画像の履歴、保存したパラメーター、追加したマップ、大判レンダリングやメッシュ。そのため、ここでは見当たらないように見えます。\n\n引き継ぐ：設定はコピーされ、あなたが作ったものはすべてこのコピーに移動します。古いコピーはファイルなしで引き続き起動できます。そのフォルダーは後で削除できます。\n別のフォルダー…：以前のコピーのフォルダーを自分で選びます。\n引き継がずに開始：このコピーはそれらなしで開始し、今後この質問は表示されません。
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=初めて使う
 ;This is my first
+ThisIsNotANameFor=フォルダーの名前として使えません
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=この行は単独では元に戻せません。「すべて元に戻す」を使ってください。
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=このレンダリングは現在実行中です。
@@ -4315,6 +4347,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\s物体判定の方式です。
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=まず新しい言語の名前を入力してください。それがファイル名になります。
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=この数式の割り当てを解除
+;Unassign this formula
 UncheckThisIfTheImageLooks=画像が平坦でノイズが多く見える場合はオフにしてください。
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=すでに計算済みの画像を上書きしない場合はチェックを外します。\nファイル名が一致している必要があります (同じ出力形式・インデックス、\nステレオモードでは「left」または「right」の接尾辞)。
@@ -4673,7 +4707,3 @@ Label11.Caption = 反復回数の
 
 [PostProForm]
 RadioGroup2.Caption = 計算方法
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

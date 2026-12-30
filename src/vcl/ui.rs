@@ -102,6 +102,10 @@ pub struct Ui {
     /// there next time, before the folder the program asks for (not in
     /// MB3D). The program keeps them ([`Ui::DIALOG_DIR_KEY`]).
     pub dialog_dirs: HashMap<String, std::path::PathBuf>,
+    /// the folders typed into the file dialogs by hand, the newest first:
+    /// they are among a dialog's places (a network folder is reached by
+    /// typing it); the application keeps them
+    pub file_places: Vec<std::path::PathBuf>,
     /// The colour dialog whose eyedropper waits for a click (its form).
     pub(crate) eyedropper: Option<usize>,
     /// The events being handled come from a key or a button held down (its
@@ -142,6 +146,7 @@ impl Ui {
             screen: None,
             recent_colors: Vec::new(),
             dialog_dirs: HashMap::new(),
+            file_places: Vec::new(),
             eyedropper: None,
             repeating: false,
         }

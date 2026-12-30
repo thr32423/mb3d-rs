@@ -72,6 +72,8 @@ ALanguageFileHasOneLabel=A language file has one label per line: left of the "="
 ;LanguageFrm.NoteLabel.Caption
 AMultiplierThatDefinesTheMiximal=A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
 ;PostProForm.Edit5.Hint
+ANetworkFolderIsWrittenWith=A network folder is written with its computer and its shared folder, like \\\\server\\share
+;the program
 AOCalcTime=AO calc time:
 ;Mand3DForm.Label47.Caption
 APlanarOpticWithAField=A planar optic with a field of view of 1 degree: nearly orthographic, no perspective in the height map. Calculate again afterwards.
@@ -91,6 +93,8 @@ ATransformationItChangesThePoint=A transformation: it changes the point only and
 ATransformationShowsNothingAlonePut=A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ;the program
 ATransparentBackgroundNeedsPNGFrames=A transparent background needs PNG frames: choose PNG as the output format.
+;the program
+AVIVideoMotionJPEG=AVI video (Motion JPEG)
 ;the program
 AVideoNeedsImagesChooseBMP=A video needs images: choose BMP, PNG or JPG as the output format.
 ;the program
@@ -250,8 +254,6 @@ AndRemove=and remove
 ;MutaGenFrm.Label5.Caption
 AngleUnitConversionRoutines={ Angle unit conversion routines }
 ;JITFormulaEditorForm.SupportedFunctionsEdit.Lines
-AniGif=AniGif
-;AniPreviewForm.SpeedButton1.Caption
 AniKeyfrF=Ani keyfr. (f)
 ;FNavigator.SpeedButton18.Caption; the program
 AniKeyframe=Ani keyframe
@@ -275,7 +277,7 @@ AnimationMakerParen=Animation maker   ({})
 AnimationPicsOutput=Animation pics output:
 ;IniDirForm.Button7.Caption
 AnimationPreview=Animation preview
-;AniPreviewForm.Caption
+;AniPreviewForm.Caption; the program
 AnimationProcessing=Animation processing
 ;AniProcessForm.Caption
 AnimationRenderingStopped=Animation rendering stopped.
@@ -326,6 +328,8 @@ Artist=Artist:
 ;ShareFrm.Label2.Caption
 AsFullBackgroundSphere=As full background sphere:
 ;LightAdjustForm.CheckBox12.Caption
+AsOnThisComputer=As on this computer
+;the program
 Aspect=Aspect:
 ;Mand3DForm.Label4.Caption
 AssignActualFormulaSettings=Assign actual formula settings
@@ -723,13 +727,17 @@ ClickToTypeTheZoomIt=Click to type the zoom (it stays: fixed zoom).
 ClippingR=ClippingR:
 ;PostProForm.Label2.Caption
 Close=Close
-;AiConnectFrm.Button3.Caption, AnimTemplatesFrm.CloseBtn.Caption, BenchFrm.CloseBtn.Caption and 15 more
+;AiConnectFrm.Button3.Caption, AniPreviewForm.Button1.Caption, AnimTemplatesFrm.CloseBtn.Caption and 16 more
 CloseMesh=Close Mesh
 ;BulbTracer2Frm.CloseMeshCheckbox.Caption
+CloseTheAnimationPreviewFirstThe=Close the animation preview first: the keyframes cannot be changed while it is open
+;the program
 CloseTheCurrentWindow=Close the current window:
 ;HotkeysFrm.Label8.Caption
 CloseTheMeshAtTheBorders=Close the mesh at the borders
 ;BulbTracer2Frm.CloseMeshCheckbox.Hint
+CloseThePreviewItsFramesAre=Close the preview? Its frames are not kept.
+;the program
 CloseWindow=Close window
 ;AnimationForm.Button1.Caption, BatchForm1.Button2.Caption
 CloudDriftX=Cloud drift X
@@ -890,6 +898,8 @@ Cos22=Cos/2+\s
 ;LightAdjustForm.ComboBox1.Items
 Cos23=(Cos/2+)²
 ;LightAdjustForm.ComboBox1.Items
+CouldNotCreateTheFolder=Could not create the folder {}: {}
+;the program
 CouldNotDelete=Could not delete {}
 ;the program
 CouldNotLoadFormula=Could not load formula <{}>: {}
@@ -990,6 +1000,8 @@ DOUBLEIMAGESIZE=DOUBLE IMAGESIZE
 ;PostProForm.GroupBox6.Caption
 DateModified=Date modified
 ;the program
+DatesInFileLists=Dates in file lists:
+;IniDirForm.Label2.Caption
 Day=Day
 ;LogFrm.Label7.Caption
 DblClickHideRightPanel=DblClick: hide right panel
@@ -1317,7 +1329,7 @@ ExchangeThisFrameWithTheNext=Exchange this frame with the next one
 ExchangeThisFrameWithThePrevious=Exchange this frame with the previous one
 ;AnimationForm.SpeedButton2.Hint
 Exit=Exit
-;AniPreviewForm.Button1.Caption, AniProcessForm.Button1.Caption
+;AniProcessForm.Button1.Caption
 ExpandThePanel=Expand the panel
 ;LightAdjustForm.SpeedButton32.Hint
 Experimental=Experimental...
@@ -2612,6 +2624,8 @@ Name=Name:
 ;FormulaBuilderFrm.NameLbl.Caption, ParamValueEditFrm.Label2.Caption, TextureFrm.NameLabel.Caption
 Name2=Name
 ;HistoryFrm.Caption, UnfinishedFrm.ListView1.Caption; the program
+NameOfTheNewFolder=Name of the new folder:
+;the program
 NamedParams=Named Params:
 ;JITFormulaEditorForm.Label4.Caption
 NaviExperimental=Experimental: match the main window
@@ -2637,6 +2651,8 @@ NeuralNoiseFilterDone=Neural noise filter: done
 NeuralNoiseFilterOnTheShown=Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 ;MCForm.Button10.Hint
 New=new
+;the program
+NewFolder=New folder
 ;the program
 NewJITCompiledFormula=New JIT-compiled Formula
 ;FormulaGUIForm.NewJITFormulaItm.Caption
@@ -2798,6 +2814,8 @@ OjectColorsOnCutsAnd2d=Oject colors on cuts and 2d inside, click to change them.
 ;LightAdjustForm.SpeedButton33.Hint
 On=On
 ;FormulaBuilderFrm.OnCheck.Caption, LightAdjustForm.CheckBox4.Caption
+OnEveryComputerChooseTheSame=On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
+;SwarmFrm.Label12.Caption
 OnInsertingANewKeyframe=On inserting a new keyframe:
 ;AnimationForm.GroupBox4.Caption
 OneRoundOfTheFormulaTop=One round of the formula, top to bottom
@@ -3040,6 +3058,8 @@ PinnedValuesBecomeNamedParametersOf=Pinned values become named parameters of the
 ;FormulaBuilderFrm.PinNoteLbl.Caption
 PixelsLargerKeepsMoreDetailAnd=pixels; larger keeps more detail and makes a larger file
 ;SplatFrm.SizeNote.Caption
+Places=Places
+;the program
 PleaseChooseAnOutputFile=Please choose an output file.
 ;the program
 PleaseMakeASelectionInThe=Please make a selection in the image first.
@@ -3524,6 +3544,8 @@ SaveThisVoxelProject=Save this voxel project
 ;FVoxelExport.SpeedButton9.Hint
 SaveType=Save type:
 ;BulbTracer2Frm.Label10.Caption
+SaveVideo=Save video
+;AniPreviewForm.SpeedButton1.Caption
 SaveXYAndZMid=Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 ;Mand3DForm.SavePositionBtn.Hint
 SaveZBufferPng=Save Z buffer (png)
@@ -3666,7 +3688,7 @@ SharedInThePostTextIs=Saved in the folder "{}"; the post text is on the clipboar
 ;the program
 SharingButNoOtherComputerIs=Sharing, but no other computer is in the swarm yet: renders run on this computer alone
 ;the program
-SharingStopped=sharing stopped: {}
+SharingStoppedTickShareThisComputer=Sharing stopped: {}. Tick "Share this computer" to share again
 ;the program
 SharingWithRendersAreSplitBetween=Sharing with {}: renders are split between the {} computers
 ;the program
@@ -3851,7 +3873,7 @@ StickThisWindowToTheRight=Stick this window to the right side
 Stone=Stone
 ;PostProForm.DetailKindCB.Items
 Stop=Stop
-;SplatFrm.StopBtn.Caption; the program
+;AniPreviewForm.StopBtn.Caption, SplatFrm.StopBtn.Caption; the program
 StopBatchRendering=Stop batch rendering
 ;the program
 StopRendering=Stop rendering
@@ -4092,6 +4114,8 @@ TheNewestJobSoFarRendered=The newest job so far: rendered parts, parts under way
 ;SwarmFrm.Image1.Hint
 TheParametersDoNotMatchThe=The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
 ;the program
+TheParametersWereChangedAndAre=The parameters were changed and are not saved. Close the program anyway?
+;the program
 ThePartOfAStepOverWhich=0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ;DrosteFrm.BlendEdit.Hint
 ThePartOfTheDECombination=The {} part of the DE combination mixes dIFS formulas ({}) with others ({}). Each part calculates one kind only: put the dIFS formulas in one part and the others in the other part (the "DEcombinate" tab of the Formula window sets where the second part starts).
@@ -4104,6 +4128,8 @@ ThePictureSFinishingAfterAll=The picture's finishing after all other passes: exp
 ;PostProForm.FinishCbx.Hint
 ThePlaneSColourClickTo=The plane's colour (click to change)
 ;Mand3DForm.GroundColBtn.Hint
+ThePreviewAsAVideoFile=The preview as a video file (AVI) or an animated GIF
+;AniPreviewForm.SpeedButton1.Hint
 ThePreviewIsTheCalculatedPicture=The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 ;the program
 TheRadiiAsPartsOfThe=The radii as parts of the picture's shorter side: the ring between them is the part of the picture kept
@@ -4168,11 +4194,15 @@ ThisEffectIsAccumulatedOnEach=This effect is accumulated on each button press, y
 ;PostProForm.Button1.Hint
 ThisFileAlreadyExistsDoYou=This file already exists. Do you really want to overwrite it?
 ;the program
+ThisFolderCannotBeOpened=This folder cannot be opened: {}
+;the program
 ThisIsAAbsoluteOffsetIn=This is a absolute offset in x direction of the rotated bulb.
 ;BulbTracer2Frm.XOffsetEdit.Hint, BulbTracer2Frm.YOffsetEdit.Hint, BulbTracer2Frm.ZOffsetEdit.Hint and 3 more
 ThisIsANewCopyOf=This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ;the program
 ThisIsMyFirst=This is my first
+;the program
+ThisIsNotANameFor=this is not a name for a folder
 ;the program
 ThisLineCannotBeTakenBack=This line cannot be taken back alone: use Undo all.
 ;the program
@@ -4316,6 +4346,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\sType of object determination, 
 ;the program
 TypeTheNameOfTheNew=Type the name of the new language first; it is the name of its file.
 ;the program
+UnassignThisFormula=Unassign this formula
+;FormulaGUIForm.UnassignFormulaItm.Caption
 UncheckThisIfTheImageLooks=Uncheck this, if the image looks flat and noisy.
 ;Mand3DForm.CheckBox1.Hint
 UncheckToNotOverwriteImagesThat=Uncheck to not overwrite images that has already been calculated.\nThe filename must be equal (same output format, index and 'left' or 'right'\nsuffix in stereo mode).

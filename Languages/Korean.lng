@@ -73,6 +73,8 @@ ALanguageFileHasOneLabel=언어 파일에는 한 줄에 레이블이 하나씩 �
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=하드 섀도우 계산의 최대 길이를 정하는 배율로,\n일부 이미지 크기 매개변수에 상대적입니다(기본값 = 1).\n먼 물체의 그림자가 빠져 있으면 값을 높이십시오.
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=네트워크 폴더는 컴퓨터 이름과 공유 폴더 이름으로 씁니다. 예: \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=AO 계산 시간:
 ;AO calc time:
 APlanarOpticWithAField=시야각 1도의 평면 광학: 거의 직교 투영이며 높이 맵에 원근이 없습니다. 이후 다시 계산하세요.
@@ -93,6 +95,8 @@ ATransformationShowsNothingAlonePut=변환은 단독으로는 아무것도 보�
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=투명 배경에는 PNG 프레임이 필요합니다. 출력 형식으로 PNG를 선택하십시오.
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=AVI 동영상 (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=동영상에는 이미지가 필요합니다. 출력 형식으로 BMP, PNG 또는 JPG를 선택하십시오.
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=스테레오 애니메이션의 동영상은 만들지 않습니다. '스테레오 애니메이션 렌더링'을 끄십시오.
@@ -251,8 +255,6 @@ AndRemove=및 제거
 ;and remove
 AngleUnitConversionRoutines={ 각도 단위 변환 루틴 }
 ;{ Angle unit conversion routines }
-AniGif=AniGif
-;AniGif
 AniKeyfrF=애니 키프레임 (f)
 ;Ani keyfr. (f)
 AniKeyframe=애니 키프레임
@@ -327,6 +329,8 @@ Artist=작가:
 ;Artist:
 AsFullBackgroundSphere=전체 배경 구로:
 ;As full background sphere:
+AsOnThisComputer=이 컴퓨터 설정대로
+;As on this computer
 Aspect=비율:
 ;Aspect:
 AssignActualFormulaSettings=현재 포뮬러 설정을 적용합니다
@@ -727,10 +731,14 @@ Close=닫기
 ;Close
 CloseMesh=메시 닫기
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=먼저 애니메이션 미리보기를 닫으세요. 열려 있는 동안에는 키프레임을 바꿀 수 없습니다
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=현재 창 닫기:
 ;Close the current window:
 CloseTheMeshAtTheBorders=경계에서 메시를 닫습니다.
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=미리보기를 닫을까요? 프레임은 보관되지 않습니다.
+;Close the preview? Its frames are not kept.
 CloseWindow=창 닫기
 ;Close window
 CloudDriftX=구름 흐름 X
@@ -891,6 +899,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder=폴더 {}을(를) 만들 수 없습니다: {}
+;Could not create the folder {}: {}
 CouldNotDelete={}을(를) 삭제할 수 없습니다
 ;Could not delete {}
 CouldNotLoadFormula=공식 <{}>을(를) 불러올 수 없습니다: {}
@@ -991,6 +1001,8 @@ DOUBLEIMAGESIZE=이미지 크기 2배
 ;DOUBLE IMAGESIZE
 DateModified=수정한 날짜
 ;Date modified
+DatesInFileLists=파일 목록의 날짜:
+;Dates in file lists:
 Day=날짜
 ;Day
 DblClickHideRightPanel=더블클릭: 오른쪽 패널 숨기기
@@ -2267,6 +2279,8 @@ M3FFormulaFilesLoad=M3F 포뮬러 파일 불러오기:
 ;M3F formula files load:
 M3IDone=M3I 완료
 ;M3I done
+M3IFailed=M3I가 저장되지 않음
+;M3I not saved
 M3ILightParameter=M3I 조명 매개변수:
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=M3I로 렌더링할 M3P 파일
@@ -2611,6 +2625,8 @@ Name=이름:
 ;Name:
 Name2=이름
 ;Name
+NameOfTheNewFolder=새 폴더 이름:
+;Name of the new folder:
 NamedParams=명명 파라미터:
 ;Named Params:
 NaviExperimental=실험적: 메인 창과 같게
@@ -2637,6 +2653,8 @@ NeuralNoiseFilterOnTheShown=표시된 그림에 신경망 노이즈 필터를 �
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=새로 만듦
 ;new
+NewFolder=새 폴더
+;New folder
 NewJITCompiledFormula=새 JIT 컴파일 공식
 ;New JIT-compiled Formula
 NewSequence=새 시퀀스
@@ -2797,6 +2815,8 @@ OjectColorsOnCutsAnd2d=절단면과 2D 내부의 물체 색상입니다. 클릭�
 ;Oject colors on cuts and 2d inside, click to change them.
 On=켜기
 ;On
+OnEveryComputerChooseTheSame=모든 컴퓨터에서: 같은 공유 폴더(모두가 쓸 수 있는 폴더)를 선택하고 "이 컴퓨터 공유"에 체크하세요. 그러면 같은 버전의 프로그램을 쓰는 컴퓨터들이 목록에 나타납니다. 그중 아무 컴퓨터에서나 평소처럼 렌더링을 시작하세요(3D 계산, 대형 렌더링, 몬테카를로, 애니메이션). 작업에 나타나고 컴퓨터들이 나누어 처리합니다.
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=새 키프레임 삽입 시:
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=수식 1회분, 위에서 아래로
@@ -3039,6 +3059,8 @@ PinnedValuesBecomeNamedParametersOf=고정한 값은 수식의 이름 있는 파
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=픽셀. 클수록 세부가 더 남고 파일이 커집니다
 ;pixels; larger keeps more detail and makes a larger file
+Places=위치
+;Places
 PleaseChooseAnOutputFile=출력 파일을 선택하십시오.
 ;Please choose an output file.
 PleaseMakeASelectionInThe=먼저 이미지에서 영역을 선택하십시오.
@@ -3523,6 +3545,8 @@ SaveThisVoxelProject=이 복셀 프로젝트를 저장합니다
 ;Save this voxel project
 SaveType=저장 형식:
 ;Save type:
+SaveVideo=동영상 저장
+;Save video
 SaveXYAndZMid=X, Y, Z 중심, Z 시작, Z 끝과 확대를 파일에 저장하여 다른 장면에서 사용합니다.
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=Z 버퍼 저장(png)
@@ -3665,8 +3689,8 @@ SharedInThePostTextIs="{}" 폴더에 저장했습니다. 게시물 텍스트는 
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=공유 중이지만 아직 스웜에 다른 컴퓨터가 없습니다. 렌더링은 이 컴퓨터에서만 실행됩니다
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=공유 중지됨: {}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=공유 중지됨: {}. 다시 공유하려면 "이 컴퓨터 공유"에 체크하세요
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween={}와(과) 공유 중: 렌더링을 컴퓨터 {}대가 나눠 맡습니다
 ;Sharing with {}: renders are split between the {} computers
 Sharp=선명도:
@@ -4091,6 +4115,8 @@ TheNewestJobSoFarRendered=지금까지의 최신 작업: 렌더링된 부분, �
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=매개변수가 더 이상 완료되지 않은 계산과 일치하지 않습니다. 계산하려면 "3D 계산"을 누르십시오.
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=매개변수가 변경되었고 저장되지 않았습니다. 그래도 프로그램을 닫을까요?
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=0에서 1: 이웃한 복제가 서로 섞이는 한 단계의 비율. 0이면 경계가 선명하게 남습니다
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=DE 조합의 {} 부분에 dIFS 공식({})과 다른 공식({})이 섞여 있습니다. 각 부분은 한 종류만 계산합니다. dIFS 공식은 한 부분에, 다른 공식은 다른 부분에 넣으십시오(두 번째 부분이 시작되는 위치는 공식 창의 "DEcombinate" 탭에서 정합니다).
@@ -4103,6 +4129,8 @@ ThePictureSFinishingAfterAll=다른 모든 패스 다음에 하는 이미지 마
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=평면의 색 (클릭하여 변경)
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=미리보기를 동영상 파일(AVI) 또는 움직이는 GIF로 저장
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=미리보기는 계산된 그림을 축소한 것입니다. 「지금 그리기」가 효과를 원래 크기로 그립니다. 효과는 매개변수와 함께 저장되고 애니메이션 프레임에도 쓰입니다.
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=그림의 짧은 변에 대한 비율로 나타낸 반지름. 두 반지름 사이의 고리가 남는 부분
@@ -4167,12 +4195,16 @@ ThisEffectIsAccumulatedOnEach=이 효과는 버튼을 누를 때마다 누적되
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=이 파일이 이미 있습니다. 덮어쓰시겠습니까?
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=이 폴더를 열 수 없습니다: {}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=회전된 벌브의 x 방향 절대 오프셋입니다.
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=이것은 mb3d-rs의 새 사본입니다. 그 옆에 전에 쓰던 사본이 "{}" 폴더에 있습니다.\n\nmb3d-rs의 각 사본은 사용자의 것을 자기 폴더에 보관합니다: 설정, 그림 기록, 저장한 매개변수, 추가한 맵, 큰 렌더링과 메시. 그래서 여기서는 없어진 것처럼 보입니다.\n\n가져오기: 설정은 복사되고, 만든 것은 모두 이 사본으로 옮겨집니다. 이전 사본은 파일 없이 계속 실행됩니다. 그 폴더는 나중에 지워도 됩니다.\n다른 폴더…: 이전 사본의 폴더를 직접 고릅니다.\n없이 시작: 이 사본은 그것들 없이 시작하며, 다시 묻지 않습니다.
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=처음 사용합니다
 ;This is my first
+ThisIsNotANameFor=폴더 이름으로 쓸 수 없습니다
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=이 줄은 따로 되돌릴 수 없습니다. "모두 되돌리기"를 사용하세요.
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=이 렌더링은 지금 실행 중입니다.
@@ -4315,6 +4347,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\s객체 판정 방식입니다.
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=먼저 새 언어의 이름을 입력하십시오. 이 이름이 파일 이름이 됩니다.
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=이 포뮬러 지정 해제
+;Unassign this formula
 UncheckThisIfTheImageLooks=이미지가 평평하고 노이즈가 많아 보이면 선택을 해제하십시오.
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=이미 계산된 이미지를 덮어쓰지 않으려면 선택을 해제하십시오.\n파일 이름이 같아야 합니다(같은 출력 형식, 인덱스, 스테레오 모드에서는\n'left' 또는 'right' 접미사).
@@ -4673,7 +4707,3 @@ Label6.Caption = 반사광
 [MutaGenFrm]
 Label4.Caption = 교환, 추가
 Label11.Caption = 반복 횟수
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

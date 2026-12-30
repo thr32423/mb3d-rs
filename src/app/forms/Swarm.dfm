@@ -1,7 +1,8 @@
 object SwarmFrm: TSwarmFrm
   Left = 200
   Top = 160
-  BorderStyle = bsToolWindow
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
   Caption = '@MB:SwarmRenderingSharedBetweenYourComputers'
   ClientHeight = 424
   ClientWidth = 1000
@@ -232,6 +233,15 @@ object SwarmFrm: TSwarmFrm
     AutoSize = False
     WordWrap = True
     Caption = ''
+  end
+  object Label12: TLabel
+    Left = 660
+    Top = 20
+    Width = 320
+    Height = 200
+    AutoSize = False
+    WordWrap = True
+    Caption = '@MB:OnEveryComputerChooseTheSame'
   end
   object Timer1: TTimer
     Enabled = False

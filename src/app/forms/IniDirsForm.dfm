@@ -3,7 +3,7 @@ object IniDirForm: TIniDirForm
   Top = 170
   BorderStyle = bsDialog
   Caption = '@MB:LoadingAndSavingInitialDirectories'
-  ClientHeight = 457
+  ClientHeight = 489
   ClientWidth = 678
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -19,10 +19,27 @@ object IniDirForm: TIniDirForm
   TextHeight = 13
   object Label1: TLabel
     Left = 11
-    Top = 435
+    Top = 467
     Width = 174
     Height = 13
     Caption = '@MB:ClickAButtonToChangeA'
+  end
+  object Label2: TLabel
+    Left = 11
+    Top = 431
+    Width = 118
+    Height = 13
+    Caption = '@MB:DatesInFileLists'
+  end
+  object ComboBox1: TComboBox
+    Left = 133
+    Top = 427
+    Width = 260
+    Height = 21
+    Style = csDropDownList
+    ItemHeight = 13
+    TabOrder = 27
+    OnChange = ComboBox1Change
   end
   object Edit1: TEdit
     Left = 133
@@ -33,7 +50,7 @@ object IniDirForm: TIniDirForm
   end
   object Button15: TButton
     Left = 379
-    Top = 427
+    Top = 459
     Width = 181
     Height = 25
     Hint = '@MB:TheFolderOfYourEarlierCopy'
@@ -45,7 +62,7 @@ object IniDirForm: TIniDirForm
   end
   object Button1: TButton
     Left = 571
-    Top = 427
+    Top = 459
     Width = 91
     Height = 25
     Caption = '@MB:SaveExit'

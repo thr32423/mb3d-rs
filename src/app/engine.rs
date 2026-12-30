@@ -133,6 +133,10 @@ pub struct Base {
     pub raw: Arc<Vec<SiLight>>,
     /// after hard shadows / ambient occlusion
     pub post: Arc<Vec<SiLight>>,
+    /// a big picture ([`ONE_BUFFER_PIXELS`]): the post calculations ran in
+    /// `raw` itself, which is `post`; what needs the buffer before them
+    /// calculates the picture again
+    pub raw_lost: bool,
     pub post_sig: PostSig,
     pub w: usize,
     pub h: usize,
@@ -584,7 +588,7 @@ impl Engine {
         let raw = Arc::new(gbuf);
         let (rgb, plain) = crate::render::paint_preview_plain(sc, &p, &raw);
         let unfinished = p.slice_2d == 0 && (sc.mc.reflections || sc.clouds.is_some() || sc.dof.is_some());
-        *self.0.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw: raw.clone(), post: raw, post_sig: post_sig(sc), w, h }));
+        *self.0.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw: raw.clone(), post: raw, raw_lost: false, post_sig: post_sig(sc), w, h }));
         *self.0.stereo_base.locked() = None;
         let mut o = self.0.out.locked();
         o.rgb = Some(Arc::new(rgb));
@@ -681,6 +685,10 @@ impl Inner {
         }
     }
 }
+
+/// Pictures of this many pixels and more keep one G-buffer instead of two
+/// (see [`Base::raw_lost`]): 24M pixels, 6000 x 4000, half a GB a buffer.
+const ONE_BUFFER_PIXELS: usize = 24_000_000;
 
 /// Pictures of more pixels (together with the last one) do not keep the
 /// last picture's buffers while they are calculated: 64M pixels, 1.3 GB a
@@ -841,7 +849,7 @@ fn swarm_tiles(e: &Arc<Inner>, sc: &Scene, dir: &std::path::Path, cols: u32, row
     }
     let mut stats = stats_of(&raw, &p, t0.elapsed().as_secs_f64());
     stats.stages.reflections = refl_s;
-    *e.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw: raw.clone(), post: raw, post_sig: post_sig(&sc), w, h }));
+    *e.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw: raw.clone(), post: raw, raw_lost: false, post_sig: post_sig(&sc), w, h }));
     e.publish_plain(rgb, plain, w, h, "done (swarm)", Some(stats));
     Ok(())
 }
@@ -861,6 +869,12 @@ pub fn unfinished_calc(sc: &Scene) -> Option<crate::checkpoint::Entry> {
 }
 
 fn calc(e: &Inner, sc: &Scene, slice: u8, resume: crate::checkpoint::Policy, name: &str, cancel: &(dyn Fn() -> bool + Sync)) -> Result<(), String> {
+    calc_keeping(e, sc, slice, resume, name, cancel, ONE_BUFFER_PIXELS)
+}
+
+/// [`calc`]; a picture of `one_buffer` pixels and more keeps one G-buffer
+/// ([`Base::raw_lost`]).
+fn calc_keeping(e: &Inner, sc: &Scene, slice: u8, resume: crate::checkpoint::Policy, name: &str, cancel: &(dyn Fn() -> bool + Sync), one_buffer: usize) -> Result<(), String> {
     let sc = calc_scene(sc, slice);
     let t0 = Instant::now();
     let params = CalcParams::new(&sc)?;
@@ -917,15 +931,26 @@ fn calc(e: &Inner, sc: &Scene, slice: u8, resume: crate::checkpoint::Policy, nam
     let (p, raw) = r?;
     *e.partial.locked() = None;
     let t1 = Instant::now();
-    let raw = Arc::new(raw);
     let mut stages = crate::render::card_post_times(&sc, &p);
-    let post = if needs_post(&sc, &p) {
+    // a big picture keeps one G-buffer, not two: the shadows and the
+    // occlusion are calculated in the buffer of the main calculation (20
+    // bytes a pixel less while they run and afterwards: a picture of
+    // 9000 x 6750 took 5.5 GB, twice MB3D's)
+    let raw_lost = w * h >= one_buffer && needs_post(&sc, &p);
+    let (raw, post) = if raw_lost {
+        let mut g = raw;
+        stages = crate::render::post_process_reporting(&sc, &p, &mut g, crate::render::thread_count(&sc), &progress, &stage, cancel)?;
+        let g = Arc::new(g);
+        (g.clone(), g)
+    } else if needs_post(&sc, &p) {
+        let raw = Arc::new(raw);
         let mut g = (*raw).clone();
         stages = crate::render::post_process_reporting(&sc, &p, &mut g, crate::render::thread_count(&sc), &progress, &stage, cancel)?;
-        Arc::new(g)
+        (raw, Arc::new(g))
     } else {
         // the card ran the shadows and the occlusion with the main calculation
-        raw.clone()
+        let raw = Arc::new(raw);
+        (raw.clone(), raw)
     };
     if cancel() {
         return Err("cancelled".into());
@@ -938,7 +963,7 @@ fn calc(e: &Inner, sc: &Scene, slice: u8, resume: crate::checkpoint::Policy, nam
     let mut stats = stats_of(&post, &p, (t1 - t0).as_secs_f64());
     stats.stages = stages;
     e.publish_plain(rgb, plain, w, h, "", Some(stats));
-    *e.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw, post, post_sig: post_sig(&sc), w, h }));
+    *e.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw, post, raw_lost, post_sig: post_sig(&sc), w, h }));
     if let Some(ck) = ck {
         ck.finish();
     }
@@ -965,7 +990,7 @@ fn blocky(e: &Inner, sc: &Scene, cancel: &(dyn Fn() -> bool + Sync)) -> Result<(
     let stats = stats_of(&g, &p, t0.elapsed().as_secs_f64());
     e.publish_plain(rgb, plain, w, h, "", Some(stats));
     let g = Arc::new(g);
-    *e.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw: g.clone(), post: g, post_sig: post_sig(&sc), w, h }));
+    *e.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw: g.clone(), post: g, raw_lost: false, post_sig: post_sig(&sc), w, h }));
     Ok(())
 }
 
@@ -1015,7 +1040,7 @@ fn preview(e: &Inner, sc: &Scene, cancel: &(dyn Fn() -> bool + Sync), stopped: &
         e.wake();
         if div == 1 {
             let g = Arc::new(g);
-            *e.base.locked() = Some(Arc::new(Base { scene: ps.clone(), params: p, raw: g.clone(), post: g, post_sig: post_sig(&ps), w: pw, h: ph }));
+            *e.base.locked() = Some(Arc::new(Base { scene: ps.clone(), params: p, raw: g.clone(), post: g, raw_lost: false, post_sig: post_sig(&ps), w: pw, h: ph }));
         }
     }
     Ok(())
@@ -1050,7 +1075,7 @@ fn preview_rest(e: &Inner, sc: &Scene, cancel: &(dyn Fn() -> bool + Sync)) -> Re
     let [_, _, w, h] = p.rect;
     let (w, h) = (w as usize, h as usize);
     e.publish_plain(rgb, plain, w, h, "", None);
-    *e.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw, post, post_sig: post_sig(&sc), w, h }));
+    *e.base.locked() = Some(Arc::new(Base { scene: sc.clone(), params: p, raw, post, raw_lost: false, post_sig: post_sig(&sc), w, h }));
     Ok(())
 }
 
@@ -1113,6 +1138,12 @@ fn repaint(e: &Inner, sc: &Scene, opts: (bool, Option<PostStep>, u8), cancel: &(
             crate::render::post_process_reporting(&only, &q, &mut g, crate::render::thread_count(&target), &progress, &stage, cancel)?;
         }
         Arc::new(g)
+    } else if b.raw_lost {
+        // a big picture kept one buffer: all post calculations again (a
+        // step switched off, another calculation setting) need the
+        // picture calculated again
+        drop(b);
+        return calc(e, &target, 0, crate::checkpoint::Policy::Off, "", cancel);
     } else {
         stage("post processing");
         let mut g = (*b.raw).clone();
@@ -1140,13 +1171,15 @@ fn repaint(e: &Inner, sc: &Scene, opts: (bool, Option<PostStep>, u8), cancel: &(
     let mut g = e.base.locked();
     // (the buffers painted on meanwhile ("Paint on image") are kept: their
     // own repaint follows)
-    let (raw, post) = match g.as_ref() {
-        Some(cur) if reuse => (cur.raw.clone(), cur.post.clone()),
-        _ => (b.raw.clone(), post),
+    let (raw, post, raw_lost) = match g.as_ref() {
+        Some(cur) if reuse => (cur.raw.clone(), cur.post.clone(), cur.raw_lost),
+        // (one buffer: the new result is both)
+        _ if b.raw_lost => (post.clone(), post, true),
+        _ => (b.raw.clone(), post, false),
     };
     // (painted only: the kept result is still the one of its old settings)
     let post_sig = if reuse { g.as_ref().map(|cur| cur.post_sig.clone()).unwrap_or(psig) } else { psig };
-    *g = Some(Arc::new(Base { scene: target, params: b.params.clone(), raw, post, post_sig, w: b.w, h: b.h }));
+    *g = Some(Arc::new(Base { scene: target, params: b.params.clone(), raw, post, raw_lost, post_sig, w: b.w, h: b.h }));
     Ok(())
 }
 
@@ -1234,11 +1267,11 @@ fn relight(e: &Inner, sc: &Scene, hs_off: u8) -> Result<(), String> {
     let rgb = crate::render::paint_preview(&paint, &b.params, &b.post);
     e.publish(rgb, b.w, b.h, "", None);
     let mut g = e.base.locked();
-    let (raw, post, post_sig) = match g.as_ref() {
-        Some(cur) => (cur.raw.clone(), cur.post.clone(), cur.post_sig.clone()),
-        None => (b.raw.clone(), b.post.clone(), b.post_sig.clone()),
+    let (raw, post, raw_lost, post_sig) = match g.as_ref() {
+        Some(cur) => (cur.raw.clone(), cur.post.clone(), cur.raw_lost, cur.post_sig.clone()),
+        None => (b.raw.clone(), b.post.clone(), b.raw_lost, b.post_sig.clone()),
     };
-    *g = Some(Arc::new(Base { scene: target, params: b.params.clone(), raw, post, post_sig, w: b.w, h: b.h }));
+    *g = Some(Arc::new(Base { scene: target, params: b.params.clone(), raw, post, raw_lost, post_sig, w: b.w, h: b.h }));
     Ok(())
 }
 
@@ -1298,7 +1331,8 @@ fn recalc(e: &Inner, sc: &Scene, rect: [i32; 4], div: f64, nearer: bool, opts: (
     let threads = crate::render::thread_count(&target);
     // the selection in the kept buffers: the new surfaces in the raw
     // G-buffer, and in the processed one with its shadows again
-    let mut raw = (*b.raw).clone();
+    // (a big picture's one buffer: the processed one only)
+    let mut raw = if b.raw_lost { Vec::new() } else { (*b.raw).clone() };
     let mut post = (*b.post).clone();
     let mut part = take_rect(&post, w, r, 1);
     for (i, n) in g.iter().enumerate() {
@@ -1312,7 +1346,7 @@ fn recalc(e: &Inner, sc: &Scene, rect: [i32; 4], div: f64, nearer: bool, opts: (
             o.amb_shadow = amb;
         }
         let (x, y) = (x0 + i % rw, y0 + i / rw);
-        if !nearer || n.zpos_fine < raw[y * w + x].zpos_fine {
+        if !b.raw_lost && (!nearer || n.zpos_fine < raw[y * w + x].zpos_fine) {
             raw[y * w + x] = *n;
         }
     }
@@ -1349,7 +1383,9 @@ fn recalc(e: &Inner, sc: &Scene, rect: [i32; 4], div: f64, nearer: bool, opts: (
     e.publish(rgb, w, h, "", None);
     // (post_sig stays the old one: outside the selection the processing is
     // the old image's)
-    *e.base.locked() = Some(Arc::new(Base { scene: target.clone(), params: p, raw: Arc::new(raw), post: Arc::new(post), post_sig: b.post_sig.clone(), w, h }));
+    let post = Arc::new(post);
+    let raw = if b.raw_lost { post.clone() } else { Arc::new(raw) };
+    *e.base.locked() = Some(Arc::new(Base { scene: target.clone(), params: p, raw, post, raw_lost: b.raw_lost, post_sig: b.post_sig.clone(), w, h }));
     Ok(())
 }
 
@@ -1424,6 +1460,53 @@ mod tests {
         let mut d = a.clone();
         d.zoom *= 2.0;
         assert_eq!(steps_on_kept(&old, &post_sig(&d), None), None);
+    }
+
+    /// A big picture keeps one G-buffer: the same result and picture as
+    /// with two, a post step alone still runs on it, and what needs the
+    /// buffer before the post calculations calculates the picture again.
+    #[test]
+    fn a_big_picture_keeps_one_buffer() {
+        use super::{calc_keeping, repaint};
+        use crate::checkpoint::Policy;
+        use std::sync::Arc;
+        #[cfg(feature = "gpu")]
+        crate::gpu::cpu_in_thread(true);
+        let mut s = Scene::preset("Integer Power").unwrap();
+        s.width = 64;
+        s.height = 48;
+        s.ao = Some(Default::default());
+        s.shadows = Some(ShadowParams { lights: 1, ..Default::default() });
+        s.lighting.lights[0].on = true;
+        let never = || false;
+        let fresh = |sc: &Scene| {
+            let e = Engine::new();
+            calc_keeping(&e.0, sc, 0, Policy::Off, "", &never, usize::MAX).unwrap();
+            (e.base().unwrap(), e.picture().unwrap().0)
+        };
+        let (two, pic) = fresh(&s);
+        assert!(!two.raw_lost && !Arc::ptr_eq(&two.raw, &two.post));
+        let e = Engine::new();
+        calc_keeping(&e.0, &s, 0, Policy::Off, "", &never, 0).unwrap();
+        let one = e.base().unwrap();
+        assert!(one.raw_lost && Arc::ptr_eq(&one.raw, &one.post));
+        assert!(*one.post == *two.post, "the same result in one buffer");
+        assert!(*e.picture().unwrap().0 == *pic, "the same picture");
+        drop(one);
+        // the shadow light moved, "Calculate now" of the shadows: on the one buffer
+        let mut c = s.clone();
+        c.lighting.lights[0].y_angle += 0.5;
+        repaint(&e.0, &c, (false, Some(PostStep::Shadows), 0), &never).unwrap();
+        let b = e.base().unwrap();
+        assert!(b.raw_lost && Arc::ptr_eq(&b.raw, &b.post));
+        assert!(*b.post == *fresh(&c).0.post, "the shadows of the moved light");
+        drop(b);
+        // the ambient shadows switched off: all again, from a new calculation
+        let mut d = s.clone();
+        d.ao = None;
+        repaint(&e.0, &d, (false, Some(PostStep::Ao), 0), &never).unwrap();
+        let b = e.base().unwrap();
+        assert!(*b.post == *fresh(&d).0.post, "calculated again without the ambient shadows");
     }
 
     #[test]

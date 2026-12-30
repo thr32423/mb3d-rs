@@ -1776,6 +1776,13 @@ object FormulaGUIForm: TFormulaGUIForm
       Caption = '@MB:CopyTheValuesTo'
       OnClick = Copythevaluesto1Click
     end
+    object N4: TMenuItem
+      Caption = '-'
+    end
+    object UnassignFormulaItm: TMenuItem
+      Caption = '@MB:UnassignThisFormula'
+      OnClick = UnassignFormulaItmClick
+    end
   end
   object Timer1: TTimer
     Tag = 5

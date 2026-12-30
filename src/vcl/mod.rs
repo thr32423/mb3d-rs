@@ -15,6 +15,7 @@ pub mod bitmap;
 pub mod canvas;
 pub mod clipboard;
 pub mod control;
+pub mod dates;
 pub mod dfm;
 pub mod dialogs;
 pub mod font;

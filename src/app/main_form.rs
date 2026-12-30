@@ -2950,6 +2950,9 @@ pub fn event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
             let mc = ui.has_form("MCForm") && ui.caption("MCForm", "Button2") == tr("@MB:StopRendering");
             if long_calculation(app) || mc {
                 ui.message_box("main:closequery", &tr("@MB:Warning"), &tr("@MB:DoYouReallyWantToStop"), &[MR_YES, crate::vcl::form::MR_NO]);
+            } else if super::scene_log::unsaved(app, ui) {
+                // parameters changed since they were opened or saved
+                ui.message_box("main:closequery", &tr("@MB:Warning"), &tr("@MB:TheParametersWereChangedAndAre"), &[MR_YES, crate::vcl::form::MR_NO]);
             } else {
                 app.eng.stop();
                 ui.close_ok(F);
@@ -3917,14 +3920,14 @@ pub fn set_save_names(app: &mut Mb3d, ui: &mut Ui, p: &std::path::Path) {
     set_caption(app, ui);
 }
 
-/// The picture dialog's file type chosen last: this program's own line
-/// `SaveImageType` (its order of types), else MB3D's `SaveImagePNG` (0 a
-/// bitmap, 1 a PNG).
+/// The file type the picture dialog of the PNG button starts with: the
+/// PNG kind (or OpenEXR) chosen last there, this program's own line
+/// `SaveImageType`; a PNG otherwise.  It never starts with a bitmap: the
+/// settings of MB3D (`SaveImagePNG` 0) and a bitmap saved once made the
+/// PNG button offer bitmaps from then on.
 fn saved_png_type(app: &Mb3d) -> usize {
     match app.ini.get_extra("SaveImageType").and_then(|v| v.parse::<usize>().ok()) {
-        Some(k @ 1..=5) => k,
-        // (an ini of MB3D: its SaveImagePNG, 0 for a bitmap)
-        _ if app.ini.get("SaveImagePNG") == "0" && app.ini.get_extra("SaveImageType").is_none() => 4,
+        Some(k @ (1..=3 | 5)) => k,
         _ => 1,
     }
 }
@@ -4093,6 +4096,7 @@ pub fn dialog(app: &mut Mb3d, ui: &mut Ui, what: &str, r: &DialogResult) {
             match crate::m3p::write_file(&p, &crate::m3p::write(&app.scene)) {
                 Ok(()) => {
                     set_save_names(app, ui, &p);
+                    super::scene_log::saved_now(app);
                     app.message(ui, &trf("@MB:Saved2", &[&p.display()]));
                 }
                 Err(e) => app.notify(ui, &format!("{}: {e}", p.display())),
@@ -4105,6 +4109,7 @@ pub fn dialog(app: &mut Mb3d, ui: &mut Ui, what: &str, r: &DialogResult) {
             let img = ui.checked(F, "CheckBox16");
             if save_m3i_with(app, ui, &p, img) {
                 set_save_names(app, ui, &p);
+                super::scene_log::saved_now(app);
             }
         }
         ("autom3i", DialogResult::File(Some(p))) => {
@@ -4140,8 +4145,9 @@ pub fn dialog(app: &mut Mb3d, ui: &mut Ui, what: &str, r: &DialogResult) {
             dlg_used(app, what, p);
             app.make_scene(ui);
             let m3p = p.with_extension("m3p");
-            if let Err(e) = crate::m3p::write_file(&m3p, &crate::m3p::write(&app.scene)) {
-                app.notify(ui, &format!("{}: {e}", m3p.display()));
+            match crate::m3p::write_file(&m3p, &crate::m3p::write(&app.scene)) {
+                Ok(()) => super::scene_log::saved_now(app),
+                Err(e) => app.notify(ui, &format!("{}: {e}", m3p.display())),
             }
             // (the picture follows on a background thread; the window takes
             // its name when it is done, in save_done)

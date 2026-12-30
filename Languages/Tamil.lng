@@ -73,6 +73,8 @@ ALanguageFileHasOneLabel=ஒரு மொழிக் கோப்பில் �
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=கடின நிழல் கணக்கீட்டின் அதிகபட்ச நீளத்தை வரையறுக்கும் ஒரு பெருக்கி,\nசில படத் தோற்ற அளவுருக்களைச் சார்ந்தது (இயல்பு = 1).\nதொலைதூரப் பொருள்களின் நிழல்கள் இல்லாவிட்டால் மதிப்பை அதிகரிக்கவும்.
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=நெட்வொர்க் கோப்புறை அதன் கணினி மற்றும் பகிர்ந்த கோப்புறையின் பெயருடன் எழுதப்படும், எடுத்துக்காட்டாக \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=AO கணக்கீட்டு நேரம்:
 ;AO calc time:
 APlanarOpticWithAField=1 பாகை பார்வைக் கோணத்துடன் கூடிய தட்டை ஒளியியல்: கிட்டத்தட்ட செங்குத்து வீழ்த்தம், உயர வரைபடத்தில் முன்னோக்கு இல்லை. பிறகு மீண்டும் கணக்கிடவும்.
@@ -93,6 +95,8 @@ ATransformationShowsNothingAlonePut=உருமாற்றம் தனிய�
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=ஒளிபுகும் பின்னணிக்கு PNG பிரேம்கள் தேவை: வெளியீட்டு வடிவமாக PNG ஐத் தேர்வு செய்யுங்கள்.
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=AVI வீடியோ (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=வீடியோவிற்குப் படங்கள் தேவை: வெளியீட்டு வடிவமாக BMP, PNG அல்லது JPG ஐத் தேர்வு செய்யுங்கள்.
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=ஸ்டீரியோ அனிமேஷனின் வீடியோ உருவாக்கப்படவில்லை: 'Render stereo animation' ஐ அணைக்கவும்.
@@ -251,8 +255,6 @@ AndRemove=மற்றும் நீக்கு
 ;and remove
 AngleUnitConversionRoutines={ கோண அலகு மாற்ற நடைமுறைகள் }
 ;{ Angle unit conversion routines }
-AniGif=AniGif
-;AniGif
 AniKeyfrF=அனி. முக்கிய பிரேம் (f)
 ;Ani keyfr. (f)
 AniKeyframe=அனி. முக்கிய பிரேம்
@@ -327,6 +329,8 @@ Artist=கலைஞர்:
 ;Artist:
 AsFullBackgroundSphere=முழுப் பின்னணிக் கோளமாக:
 ;As full background sphere:
+AsOnThisComputer=இந்தக் கணினியில் உள்ளபடி
+;As on this computer
 Aspect=விகிதம்:
 ;Aspect:
 AssignActualFormulaSettings=தற்போதைய சூத்திர அமைப்புகளை ஒப்படை
@@ -727,10 +731,14 @@ Close=மூடு
 ;Close
 CloseMesh=Mesh ஐ மூடு
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=முதலில் அனிமேஷன் முன்னோட்டத்தை மூடவும்: அது திறந்திருக்கும்போது முக்கிய பிரேம்களை மாற்ற முடியாது
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=தற்போதைய சாளரத்தை மூடு:
 ;Close the current window:
 CloseTheMeshAtTheBorders=விளிம்புகளில் mesh ஐ மூடு
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=முன்னோட்டத்தை மூடவா? அதன் பிரேம்கள் வைக்கப்படாது.
+;Close the preview? Its frames are not kept.
 CloseWindow=சாளரத்தை மூடு
 ;Close window
 CloudDriftX=மேக நகர்வு X
@@ -891,6 +899,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder={} கோப்புறையை உருவாக்க முடியவில்லை: {}
+;Could not create the folder {}: {}
 CouldNotDelete={} ஐ நீக்க முடியவில்லை
 ;Could not delete {}
 CouldNotLoadFormula=சூத்திரம் <{}> ஐ ஏற்ற முடியவில்லை: {}
@@ -991,6 +1001,8 @@ DOUBLEIMAGESIZE=படஅளவை இரட்டிப்பாக்கு
 ;DOUBLE IMAGESIZE
 DateModified=மாற்றிய தேதி
 ;Date modified
+DatesInFileLists=கோப்புப் பட்டியல்களில் தேதிகள்:
+;Dates in file lists:
 Day=நாள்
 ;Day
 DblClickHideRightPanel=இரட்டைக் கிளிக்: வலது பலகத்தை மறை
@@ -2267,6 +2279,8 @@ M3FFormulaFilesLoad=M3F சூத்திரக் கோப்புகள் 
 ;M3F formula files load:
 M3IDone=M3I முடிந்தது
 ;M3I done
+M3IFailed=M3I சேமிக்கப்படவில்லை
+;M3I not saved
 M3ILightParameter=M3I ஒளி அளவுரு:
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=M3I ஆக ரெண்டர் செய்ய வேண்டிய M3P கோப்புகள்
@@ -2611,6 +2625,8 @@ Name=பெயர்:
 ;Name:
 Name2=பெயர்
 ;Name
+NameOfTheNewFolder=புதிய கோப்புறையின் பெயர்:
+;Name of the new folder:
 NamedParams=பெயரிடப்பட்ட அளவுருக்கள்:
 ;Named Params:
 NaviExperimental=சோதனை முயற்சி: முதன்மைச் சாளரத்துடன் பொருத்து
@@ -2637,6 +2653,8 @@ NeuralNoiseFilterOnTheShown=காட்டப்படும் படத்த
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=புதிய
 ;new
+NewFolder=புதிய கோப்புறை
+;New folder
 NewJITCompiledFormula=புதிய JIT தொகுக்கப்பட்ட சூத்திரம்
 ;New JIT-compiled Formula
 NewSequence=புதிய தொடர்
@@ -2797,6 +2815,8 @@ OjectColorsOnCutsAnd2d=வெட்டுகளிலும் 2d உள்ள�
 ;Oject colors on cuts and 2d inside, click to change them.
 On=இயக்கு
 ;On
+OnEveryComputerChooseTheSame=ஒவ்வொரு கணினியிலும்: அதே பகிர்ந்த கோப்புறையைத் தேர்ந்தெடுக்கவும் (எல்லாக் கணினிகளும் எழுதக்கூடியது), "இந்தக் கணினியைப் பகிர்" என்பதைத் தேர்வு செய்யவும். அப்போது கணினிகள் பட்டியலில் தோன்றும், நிரலின் அதே பதிப்புடன். அவற்றில் ஏதேனும் ஒன்றில் வழக்கம்போல் ரெண்டரைத் தொடங்கவும் (3D ஐக் கணக்கிடு, பெரிய ரெண்டர், மான்டே கார்லோ, அனிமேஷன்): அது பணிகளில் தோன்றி, கணினிகளுக்கிடையே பிரிக்கப்படும்.
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=புதிய முக்கிய பிரேமைச் செருகும்போது:
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=சூத்திரத்தின் ஒரு சுற்று, மேலிருந்து கீழாக
@@ -3039,6 +3059,8 @@ PinnedValuesBecomeNamedParametersOf=பொருத்திய மதிப்�
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=பிக்சல்கள்; பெரியது அதிக விவரங்களை வைத்துப் பெரிய கோப்பை உருவாக்கும்
 ;pixels; larger keeps more detail and makes a larger file
+Places=இடங்கள்
+;Places
 PleaseChooseAnOutputFile=ஒரு வெளியீட்டுக் கோப்பைத் தேர்ந்தெடுங்கள்.
 ;Please choose an output file.
 PleaseMakeASelectionInThe=முதலில் படத்தில் ஒரு தேர்வைச் செய்யுங்கள்.
@@ -3523,6 +3545,8 @@ SaveThisVoxelProject=இந்த voxel திட்டத்தைச் சே
 ;Save this voxel project
 SaveType=சேமிப்பு வகை:
 ;Save type:
+SaveVideo=வீடியோவைச் சேமி
+;Save video
 SaveXYAndZMid=X, Y, Z நடு, Z தொடக்கம், Z முடிவு, பெரிதாக்கம் ஆகியவற்றை வேறொரு காட்சியில் பயன்படுத்த கோப்பில் சேமி.
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=Z buffer ஐச் சேமி (png)
@@ -3665,8 +3689,8 @@ SharedInThePostTextIs="{}" கோப்புறையில் சேமிக�
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=பகிர்கிறது, ஆனால் ஸ்வார்மில் இன்னும் வேறு கணினி இல்லை: ரெண்டர்கள் இந்தக் கணினியில் மட்டும் இயங்கும்
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=பகிர்வு நிறுத்தப்பட்டது: {}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=பகிர்வு நிறுத்தப்பட்டது: {}. மீண்டும் பகிர "இந்தக் கணினியைப் பகிர்" என்பதைத் தேர்வு செய்யவும்
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween={} உடன் பகிர்கிறது: ரெண்டர்கள் {} கணினிகளுக்கிடையே பிரிக்கப்படுகின்றன
 ;Sharing with {}: renders are split between the {} computers
 Sharp=கூர்மை:
@@ -4091,6 +4115,8 @@ TheNewestJobSoFarRendered=இதுவரை புதிய பணி: ரெ�
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=அளவுருக்கள் இனி முடிக்கப்படாத கணக்கீட்டுடன் பொருந்தவில்லை: கணக்கிட "Calculate 3D" ஐ அழுத்துங்கள்.
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=அளவுருக்கள் மாற்றப்பட்டுள்ளன, சேமிக்கப்படவில்லை. இருந்தாலும் நிரலை மூடவா?
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=0 முதல் 1: அருகிலுள்ள படிகள் ஒன்றோடொன்று கலக்கும் படியின் பங்கு; 0 கூர்மையான விளிம்புகளை விடுகிறது
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=DE இணைப்பின் {} பகுதி dIFS சூத்திரங்களை ({}) மற்றவற்றுடன் ({}) கலக்கிறது. ஒவ்வொரு பகுதியும் ஒரு வகையை மட்டுமே கணக்கிடும்: dIFS சூத்திரங்களை ஒரு பகுதியிலும் மற்றவற்றை மற்றொரு பகுதியிலும் வைக்கவும் (சூத்திரச் சாளரத்தின் "DEcombinate" தாவல் இரண்டாம் பகுதி எங்கு தொடங்கும் என்பதை அமைக்கும்).
@@ -4103,6 +4129,8 @@ ThePictureSFinishingAfterAll=மற்ற எல்லா பாஸ்களு�
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=தளத்தின் நிறம் (மாற்றக் கிளிக் செய்யவும்)
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=முன்னோட்டத்தை வீடியோ கோப்பாக (AVI) அல்லது அனிமேஷன் GIF ஆக
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=முன்னோட்டம் என்பது கணக்கிடப்பட்ட படம் சிறிய அளவில். «இப்போது வரை» விளைவை முழு அளவில் வரைகிறது; அது அளவுருக்களுடன் சேமிக்கப்பட்டு அசைவூட்டச் சட்டங்களுக்குப் பயன்படுகிறது.
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=படத்தின் குறுகிய பக்கத்தின் பங்குகளாக ஆரங்கள்: அவற்றுக்கு இடையிலான வளையமே படத்தின் வைத்துக்கொள்ளப்படும் பகுதி
@@ -4167,12 +4195,16 @@ ThisEffectIsAccumulatedOnEach=இந்த விளைவு ஒவ்வொர
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=இந்தக் கோப்பு ஏற்கனவே உள்ளது. உண்மையில் மேலெழுதவா?
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=இந்தக் கோப்புறையைத் திறக்க முடியாது: {}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=இது சுழற்றிய பல்பின் x திசையில் முழுமையான ஆஃப்செட்.
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=இது mb3d-rs இன் புதிய நகல். இதன் அருகில், நீங்கள் முன்பு பயன்படுத்திய நகல் "{}" என்ற கோப்புறையில் உள்ளது.\n\nmb3d-rs இன் ஒவ்வொரு நகலும் உங்கள் பொருட்களை தன் சொந்த கோப்புறையில் வைத்திருக்கிறது: உங்கள் அமைப்புகள், உங்கள் படங்களின் வரலாறு, நீங்கள் சேமித்த அளவுருக்கள், சேர்த்த வரைபடங்கள், உங்கள் பெரிய ரெண்டர்கள் மற்றும் மெஷ்கள். அதனால்தான் அவை இங்கே காணாமல் போனது போலத் தெரிகிறது.\n\nஇங்கே கொண்டு வா: உங்கள் அமைப்புகள் நகலெடுக்கப்படும், நீங்கள் உருவாக்கிய அனைத்தும் இந்த நகலுக்கு நகர்த்தப்படும். பழைய நகல் உங்கள் கோப்புகள் இல்லாமல் தொடர்ந்து இயங்கும்; அதன் கோப்புறையை பின்னர் நீக்கலாம்.\nவேறு கோப்புறை…: உங்கள் முந்தைய நகலின் கோப்புறையை நீங்களே தேர்ந்தெடுங்கள்.\nஅவை இல்லாமல் தொடங்கு: இந்த நகல் அவை இல்லாமல் தொடங்கும், மீண்டும் கேட்கப்படாது.
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=இது என் முதல் நகல்
 ;This is my first
+ThisIsNotANameFor=இது கோப்புறைக்கான பெயர் அல்ல
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=இந்த வரியைத் தனியாகத் திரும்பப்பெற முடியாது: "அனைத்தையும் திரும்பப்பெறு" என்பதைப் பயன்படுத்தவும்.
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=இந்த ரெண்டர் இப்போது இயங்குகிறது.
@@ -4315,6 +4347,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\sபொருள் நிர�
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=முதலில் புதிய மொழியின் பெயரைத் தட்டச்சு செய்யுங்கள்; அது அதன் கோப்பின் பெயர்.
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=இந்தச் சூத்திரத்தை நீக்கு
+;Unassign this formula
 UncheckThisIfTheImageLooks=படம் தட்டையாகவும் இரைச்சலாகவும் தெரிந்தால் இதன் தேர்வை நீக்குங்கள்.
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=ஏற்கனவே கணக்கிட்ட படங்களை மேலெழுதாமல் இருக்கத் தேர்வை நீக்குங்கள்.\nகோப்புப் பெயர் சமமாக இருக்க வேண்டும் (அதே வெளியீட்டு வடிவம், குறியீடு மற்றும் ஸ்டீரியோ முறையில்\n'left' அல்லது 'right' பின்னொட்டு).
@@ -4627,7 +4661,3 @@ Zpos=Zpos
 ;Zpos
 Zrot=Zrot
 ;Zrot
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

@@ -15,6 +15,7 @@ object AniPreviewForm: TAniPreviewForm
   FormStyle = fsStayOnTop
   OldCreateOrder = False
   Position = poDesigned
+  OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnHide = FormHide
@@ -29,11 +30,14 @@ object AniPreviewForm: TAniPreviewForm
     Align = alBottom
     TabOrder = 0
     object SpeedButton1: TSpeedButton
-      Left = 152
+      Left = 107
       Top = 24
-      Width = 73
+      Width = 118
       Height = 25
-      Caption = '@MB:AniGif'
+      Hint = '@MB:ThePreviewAsAVideoFile'
+      ParentShowHint = False
+      ShowHint = True
+      Caption = '@MB:SaveVideo'
       Glyph.Data = {
         F6000000424DF600000000000000760000002800000010000000100000000100
         04000000000080000000C30E0000C30E0000100000001000000000000000FF00
@@ -51,14 +55,24 @@ object AniPreviewForm: TAniPreviewForm
       Top = 24
       Width = 75
       Height = 25
-      Caption = '@MB:Exit'
+      Caption = '@MB:Close'
       TabOrder = 0
       OnClick = Button1Click
+    end
+    object StopBtn: TButton
+      Left = 207
+      Top = 24
+      Width = 75
+      Height = 25
+      Caption = '@MB:Stop'
+      TabOrder = 8
+      Visible = False
+      OnClick = StopBtnClick
     end
     object ProgressBar1: TProgressBar
       Left = 107
       Top = 25
-      Width = 164
+      Width = 94
       Height = 24
       Smooth = True
       TabOrder = 1

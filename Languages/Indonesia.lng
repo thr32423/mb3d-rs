@@ -72,6 +72,8 @@ ALanguageFileHasOneLabel=File bahasa berisi satu label per baris: di kiri "=" ID
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=Pengali yang menentukan panjang maksimal perhitungan bayangan keras,\nrelatif terhadap beberapa parameter ukuran gambar (bawaan = 1).\nNaikkan nilainya jika bayangan objek yang jauh hilang.
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=Folder jaringan ditulis dengan nama komputer dan folder bersamanya, misalnya \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=Waktu hitung AO:
 ;AO calc time:
 APlanarOpticWithAField=Optik planar dengan sudut pandang 1 derajat: hampir ortografis, tanpa perspektif di peta tinggi. Hitung lagi sesudahnya.
@@ -92,6 +94,8 @@ ATransformationShowsNothingAlonePut=Transformasi sendiri tidak menampilkan apa p
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=Latar belakang transparan memerlukan frame PNG: pilih PNG sebagai format keluaran.
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=Video AVI (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=Video memerlukan gambar: pilih BMP, PNG, atau JPG sebagai format keluaran.
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=Video animasi stereo tidak dibuat: matikan 'Render animasi stereo'.
@@ -250,8 +254,6 @@ AndRemove=dan hapus
 ;and remove
 AngleUnitConversionRoutines={ Rutin konversi satuan sudut }
 ;{ Angle unit conversion routines }
-AniGif=AniGif
-;AniGif
 AniKeyfrF=Keyfr. ani (f)
 ;Ani keyfr. (f)
 AniKeyframe=Keyframe ani
@@ -326,6 +328,8 @@ Artist=Seniman:
 ;Artist:
 AsFullBackgroundSphere=Sebagai bola latar penuh:
 ;As full background sphere:
+AsOnThisComputer=Seperti di komputer ini
+;As on this computer
 Aspect=Aspek:
 ;Aspect:
 AssignActualFormulaSettings=Terapkan pengaturan formula saat ini
@@ -726,10 +730,14 @@ Close=Tutup
 ;Close
 CloseMesh=Tutup Mesh
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=Tutup dulu pratinjau animasi: keyframe tidak dapat diubah selama pratinjau terbuka
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=Tutup jendela saat ini:
 ;Close the current window:
 CloseTheMeshAtTheBorders=Tutup mesh di tepinya
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=Tutup pratinjau? Frame-nya tidak disimpan.
+;Close the preview? Its frames are not kept.
 CloseWindow=Tutup jendela
 ;Close window
 CloudDriftX=Geser awan X
@@ -890,6 +898,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder=Tidak dapat membuat folder {}: {}
+;Could not create the folder {}: {}
 CouldNotDelete=Tidak dapat menghapus {}
 ;Could not delete {}
 CouldNotLoadFormula=Tidak dapat memuat formula <{}>: {}
@@ -990,6 +1000,8 @@ DOUBLEIMAGESIZE=GANDAKAN UKURAN GAMBAR
 ;DOUBLE IMAGESIZE
 DateModified=Tanggal diubah
 ;Date modified
+DatesInFileLists=Tanggal dalam daftar berkas:
+;Dates in file lists:
 Day=Hari
 ;Day
 DblClickHideRightPanel=Klik ganda: sembunyikan panel kanan
@@ -2266,6 +2278,8 @@ M3FFormulaFilesLoad=Muat file formula M3F:
 ;M3F formula files load:
 M3IDone=M3I selesai
 ;M3I done
+M3IFailed=M3I tidak disimpan
+;M3I not saved
 M3ILightParameter=Parameter cahaya M3I:
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=File M3P yang akan dirender ke M3I
@@ -2610,6 +2624,8 @@ Name=Nama:
 ;Name:
 Name2=Nama
 ;Name
+NameOfTheNewFolder=Nama folder baru:
+;Name of the new folder:
 NamedParams=Param Bernama:
 ;Named Params:
 NaviExperimental=Eksperimental: sama dengan jendela utama
@@ -2636,6 +2652,8 @@ NeuralNoiseFilterOnTheShown=Filter derau neural pada gambar yang ditampilkan (In
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=baru
 ;new
+NewFolder=Folder baru
+;New folder
 NewJITCompiledFormula=Formula Baru yang dikompilasi JIT
 ;New JIT-compiled Formula
 NewSequence=Urutan Baru
@@ -2796,6 +2814,8 @@ OjectColorsOnCutsAnd2d=Warna objek pada potongan dan bagian dalam 2d, klik untuk
 ;Oject colors on cuts and 2d inside, click to change them.
 On=Aktif
 ;On
+OnEveryComputerChooseTheSame=Di setiap komputer: pilih folder bersama yang sama (yang dapat ditulisi oleh semuanya) dan centang "Bagikan komputer ini". Komputer-komputer itu lalu muncul dalam daftar, dengan versi program yang sama. Mulai render seperti biasa di salah satunya (Hitung 3D, render besar, Monte Carlo, animasi): render itu muncul di bawah Tugas dan dibagi di antara komputer.
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=Saat menyisipkan keyframe baru:
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=Satu putaran formula, dari atas ke bawah
@@ -3038,6 +3058,8 @@ PinnedValuesBecomeNamedParametersOf=Nilai yang disematkan menjadi parameter bern
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=piksel; lebih besar menyimpan lebih banyak detail dan membuat file lebih besar
 ;pixels; larger keeps more detail and makes a larger file
+Places=Tempat
+;Places
 PleaseChooseAnOutputFile=Pilih file keluaran.
 ;Please choose an output file.
 PleaseMakeASelectionInThe=Buat pilihan di gambar terlebih dahulu.
@@ -3522,6 +3544,8 @@ SaveThisVoxelProject=Simpan proyek voxel ini
 ;Save this voxel project
 SaveType=Jenis simpan:
 ;Save type:
+SaveVideo=Simpan video
+;Save video
 SaveXYAndZMid=Simpan X, Y dan Z tengah, Z awal, Z akhir, dan zoom ke berkas, untuk dipakai di adegan lain.
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=Simpan Z buffer (png)
@@ -3664,8 +3688,8 @@ SharedInThePostTextIs=Disimpan di folder "{}"; teks postingan ada di clipboard.
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=Berbagi, tetapi belum ada komputer lain di swarm: render berjalan hanya di komputer ini
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=berbagi dihentikan: {}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=Berbagi dihentikan: {}. Centang "Bagikan komputer ini" untuk berbagi lagi
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween=Berbagi dengan {}: render dibagi di antara {} komputer
 ;Sharing with {}: renders are split between the {} computers
 Sharp=tajam:
@@ -4090,6 +4114,8 @@ TheNewestJobSoFarRendered=Tugas terbaru sejauh ini: bagian yang sudah dirender, 
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=Parameter tidak lagi cocok dengan perhitungan yang belum selesai: tekan "Hitung 3D" untuk menghitungnya.
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=Parameter telah diubah dan belum disimpan. Tetap tutup program?
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=0 sampai 1: bagian dari satu langkah tempat salinan bertetangga membaur; 0 meninggalkan tepi tajam
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=Bagian {} dari kombinasi DE mencampur formula dIFS ({}) dengan formula lain ({}). Setiap bagian hanya menghitung satu jenis: taruh formula dIFS di satu bagian dan yang lain di bagian lainnya (tab "DEcombinate" di jendela Formula menentukan di mana bagian kedua dimulai).
@@ -4102,6 +4128,8 @@ ThePictureSFinishingAfterAll=Penyelesaian gambar setelah semua tahap lain: ekspo
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=Warna bidang (klik untuk mengubah)
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=Pratinjau sebagai berkas video (AVI) atau GIF animasi
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=Pratinjau adalah gambar yang dihitung dalam ukuran kecil. Lukis sekarang melukis efek dalam ukuran penuh; efek disimpan bersama parameter dan dipakai untuk bingkai animasi.
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=Jari-jari sebagai bagian dari sisi gambar yang lebih pendek: cincin di antaranya adalah bagian gambar yang dipertahankan
@@ -4166,12 +4194,16 @@ ThisEffectIsAccumulatedOnEach=Efek ini terakumulasi setiap kali tombol ditekan, 
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=File ini sudah ada. Yakin ingin menimpanya?
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=Folder ini tidak dapat dibuka: {}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=Ini adalah offset absolut ke arah x dari bulb yang diputar.
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=Ini adalah salinan baru mb3d-rs. Di sebelahnya ada salinan yang Anda pakai sebelumnya, di folder "{}".\n\nSetiap salinan mb3d-rs menyimpan barang-barang Anda di foldernya sendiri: pengaturan Anda, Riwayat gambar Anda, parameter yang Anda simpan, peta yang Anda tambahkan, render besar dan mesh Anda. Itulah sebabnya semuanya tampak hilang di sini.\n\nBawa ke sini: pengaturan Anda disalin, dan semua yang Anda buat dipindahkan ke salinan ini. Salinan lama tetap bisa dijalankan, tanpa berkas Anda; foldernya bisa Anda hapus nanti.\nFolder lain…: pilih sendiri folder salinan Anda sebelumnya.\nMulai tanpa itu: salinan ini dimulai tanpa semua itu, dan Anda tidak akan ditanya lagi.
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=Ini yang pertama
 ;This is my first
+ThisIsNotANameFor=ini bukan nama untuk folder
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=Baris ini tidak dapat dibatalkan sendiri: gunakan "Batalkan semua".
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=Render ini sedang berjalan saat ini.
@@ -4314,6 +4346,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\sJenis penentuan objek, menurun
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=Ketik dulu nama bahasa baru; itulah nama file-nya.
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=Lepaskan formula ini
+;Unassign this formula
 UncheckThisIfTheImageLooks=Hapus centang ini jika gambar tampak datar dan berderau.
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=Hapus centang agar gambar yang sudah dihitung tidak ditimpa.\nNama file harus sama (format keluaran, indeks, dan akhiran 'left' atau 'right'\nyang sama dalam mode stereo).
@@ -4626,7 +4660,3 @@ Zpos=Zpos
 ;Zpos
 Zrot=Zrot
 ;Zrot
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

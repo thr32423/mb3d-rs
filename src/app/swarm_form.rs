@@ -48,6 +48,8 @@ pub struct State {
     units: ItemsLeft,
     units_seen: Option<(String, usize, std::time::Instant)>,
     left_shown: Option<Shown>,
+    /// why sharing ended by itself, until it is switched on again
+    stopped: Option<String>,
 }
 
 impl Default for State {
@@ -65,6 +67,7 @@ impl Default for State {
             units: ItemsLeft::default(),
             units_seen: None,
             left_shown: None,
+            stopped: None,
         }
     }
 }
@@ -211,14 +214,16 @@ fn refresh(app: &mut Mb3d, ui: &mut Ui) {
         // the worker ended by itself (the folder went away, ...)
         stop_worker(app, true);
         ui.set_checked(F, "CheckBox1", false);
-        ui.set_caption(F, "Label7", &trf("@MB:SharingStopped", &[&e]));
+        crate::log::warn("swarm", &format!("sharing stopped: {e}"));
+        app.swarm.stopped = Some(e);
     }
     // a worker that ended just as sharing was switched on again
     if app.swarm.sharing() && app.swarm.worker.as_ref().is_some_and(|w| w.thread.as_ref().is_some_and(|t| t.is_finished())) {
         stop_worker(app, true);
         if let Err(e) = start_worker(app) {
             ui.set_checked(F, "CheckBox1", false);
-            ui.set_caption(F, "Label7", &trf("@MB:SharingStopped", &[&e]));
+            crate::log::warn("swarm", &format!("sharing stopped: {e}"));
+            app.swarm.stopped = Some(e);
         }
     }
     // a worker that finished its last unit after sharing was switched off
@@ -304,6 +309,9 @@ fn refresh(app: &mut Mb3d, ui: &mut Ui) {
         }
     } else if app.swarm.finishing() {
         tr("@MB:StoppingThisComputerFinishesThePart")
+    } else if let Some(e) = &app.swarm.stopped {
+        // (said until sharing is ticked again: the sentences below hid it)
+        trf("@MB:SharingStoppedTickShareThisComputer", &[e])
     } else if helpers.is_empty() {
         tr("@MB:NotSharingTickShareThisComputer")
     } else {
@@ -322,6 +330,8 @@ fn refresh(app: &mut Mb3d, ui: &mut Ui) {
 /// (with a progress bar), missing.
 fn show_preview(app: &mut Mb3d, ui: &mut Ui, dir: &Path) {
     let job = crate::swarm::jobs(dir).into_iter().filter(|j| !j.done()).next_back();
+    // how to use the swarm, where the picture of a job will be
+    ui.set_visible(F, "Label12", job.is_none());
     let Some(job) = job else {
         if app.swarm.preview_of.take().is_some() {
             ui.set_picture(F, "Image1", None);
@@ -421,6 +431,7 @@ pub fn event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
         }
         "CheckBox1Click" => {
             read_fields(app, ui);
+            app.swarm.stopped = None;
             if ui.checked(F, "CheckBox1") {
                 if let Err(e) = start_worker(app) {
                     ui.set_checked(F, "CheckBox1", false);

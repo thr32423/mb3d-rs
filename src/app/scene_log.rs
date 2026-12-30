@@ -35,6 +35,13 @@ pub struct State {
     /// a file was opened: `opened` is taken from the forms at the next
     /// idle work (as the forms give the file's scene)
     opened_pending: bool,
+    /// the forms' scene when the parameters were opened or last saved (or
+    /// the program started): what the question at the program's end
+    /// compares with
+    saved: Option<Scene>,
+    /// parameters were opened or saved: `saved` is taken from the forms at
+    /// the next idle work
+    saved_pending: bool,
 }
 
 /// What [`State::opened`] is the scene of.
@@ -66,6 +73,21 @@ pub fn compare_from_now(app: &mut Mb3d, ui: &mut Ui) {
     app.scene_log.opened_pending = false;
 }
 
+/// The parameters were saved as a file (.m3p, .m3i).
+pub fn saved_now(app: &mut Mb3d) {
+    app.scene_log.saved_pending = true;
+}
+
+/// The forms' scene differs from the parameters opened or last saved (the
+/// question at the program's end).
+pub fn unsaved(app: &mut Mb3d, ui: &mut Ui) -> bool {
+    if app.scene_log.saved_pending || app.scene_log.saved.is_none() {
+        return false;
+    }
+    let now = forms_scene(app, ui);
+    app.scene_log.saved.as_ref().is_some_and(|s| !crate::scene_diff::change_list(s, &now).is_empty())
+}
+
 /// The scene the forms describe now (the current scene stays as it is).
 pub fn forms_scene(app: &mut Mb3d, ui: &mut Ui) -> Scene {
     let saved = app.scene.clone();
@@ -83,6 +105,10 @@ pub fn idle(app: &mut Mb3d, ui: &mut Ui) {
     if app.scene_log.opened.is_none() || app.scene_log.opened_pending {
         app.scene_log.opened = Some(forms_scene(app, ui));
         app.scene_log.opened_pending = false;
+    }
+    if app.scene_log.saved.is_none() || app.scene_log.saved_pending {
+        app.scene_log.saved = Some(forms_scene(app, ui));
+        app.scene_log.saved_pending = false;
     }
     if app.scene_log.seen.is_none() {
         let sc = forms_scene(app, ui);
@@ -125,6 +151,7 @@ pub fn opened(app: &mut Mb3d, path: &Path) {
     crate::log::info("scene", &format!("opened {}", path.display()));
     app.scene_log.since = Since::File(path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default());
     app.scene_log.opened_pending = true;
+    app.scene_log.saved_pending = true;
     app.scene_log.base = Some(app.scene.clone());
     app.scene_log.seen = Some(app.scene.clone());
     app.scene_log.dirty = None;

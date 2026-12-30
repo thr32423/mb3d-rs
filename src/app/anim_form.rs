@@ -332,7 +332,7 @@ fn paint_box(app: &Mb3d, ui: &mut Ui) {
     if vis {
         ui.set_text(F, "Edit1", &st.anim.keyframes[cur - 1].frames.to_string());
     }
-    let running = st.job.locked().running;
+    let running = timeline_locked(app, ui);
     if !running {
         ui.set_enabled(F, "SpeedButton2", cur > 1 && cur <= n);
         ui.set_enabled(F, "SpeedButton3", cur < n);
@@ -375,12 +375,29 @@ fn paint_box(app: &Mb3d, ui: &mut Ui) {
 fn set_scroll_button(app: &Mb3d, ui: &mut Ui) {
     let n = count(app);
     if n > 1 {
-        let pw = ui.c(F, "Panel3").width;
-        let sw = ui.c(F, "Shape1").width;
-        let l = (((app.anim.current as f64 - 0.5) * (pw - sw) as f64 / n as f64).round() as i32 - sw / 2).clamp(0, pw - sw);
+        let (t0, t1) = scroll_track(ui);
+        let l = (t0 + ((app.anim.current as f64 - 0.5) * (t1 - t0) as f64 / n as f64).round() as i32 - ui.c(F, "Shape1").width / 2).clamp(t0, t1);
         ui.cm(F, "Shape1").left = l;
     }
 }
+
+/// Where the scroll handle (`Shape1`) moves: its leftmost and rightmost
+/// place, between the two arrow buttons of the bar (under which it got
+/// lost with many keyframes).
+fn scroll_track(ui: &Ui) -> (i32, i32) {
+    let t0 = ui.c(F, "SpeedButton7").left + ui.c(F, "SpeedButton7").width;
+    let t1 = ui.c(F, "SpeedButton6").left - ui.c(F, "Shape1").width;
+    (t0, t1.max(t0))
+}
+
+/// The keyframes cannot be changed: frames are rendered, or a preview is
+/// rendered or open (it shows the keyframes as they were).
+fn timeline_locked(app: &Mb3d, ui: &Ui) -> bool {
+    app.anim.job.locked().running || ui.showing(PV)
+}
+
+/// What changes the keyframes (locked with [`timeline_locked`]).
+const TIMELINE_CONTROLS: [&str; 13] = ["SpeedButton1", "SpeedButton2", "SpeedButton3", "SpeedButton4", "SpeedButton5", "SpeedButton8", "SpeedButton9", "SpeedButton10", "SpeedButton11", "SpeedButton12", "SpeedButton14", "Edit1", "Button3"];
 
 /// `calcTimeForPreviewRender`: frames and memory of the preview.
 fn calc_time(app: &mut Mb3d, ui: &mut Ui) {
@@ -463,6 +480,10 @@ fn day_time(ms: f64) -> String {
 
 /// Inserts a keyframe at the current position (`InsertFromHeader`).
 pub fn insert_keyframe(app: &mut Mb3d, ui: &mut Ui, sc: Scene) {
+    // (the Navigator's button, the templates: not while a preview is open)
+    if ui.showing(PV) {
+        return app.notify(ui, &tr("@MB:CloseTheAnimationPreviewFirstThe"));
+    }
     ui.show(F);
     read_settings(app, ui);
     let cur = app.anim.current;
@@ -658,6 +679,9 @@ pub fn idle(app: &mut Mb3d, ui: &mut Ui) {
         ui.set_caption(F, "Label22", &format!("{}:{:02}:{:02}", el / 3600, el / 60 % 60, el % 60));
     }
     if !running {
+        if !ui.showing(PV) {
+            free_preview(app, ui);
+        }
         end_rendering(app, ui);
         if !err.is_empty() {
             app.notify(ui, &trf("@MB:Animation2", &[&err]));
@@ -667,6 +691,7 @@ pub fn idle(app: &mut Mb3d, ui: &mut Ui) {
         }
         if ui.showing(PV) {
             ui.set_visible(PV, "ProgressBar1", false);
+            ui.set_visible(PV, "StopBtn", false);
             ui.set_visible(PV, "SpeedButton1", frames_len > 0);
             app.anim.playing = true;
             app.anim.play_frame = 0;
@@ -680,8 +705,11 @@ fn end_rendering(app: &mut Mb3d, ui: &mut Ui) {
         super::main_form::enable_buttons(app, ui);
     }
     ui.set_enabled(F, "Button2", count(app) > 1);
-    for b in ["SpeedButton1", "SpeedButton9", "SpeedButton10", "SpeedButton11", "Edit1", "Button3"] {
-        ui.set_enabled(F, b, true);
+    // (an open preview keeps the keyframes locked: its closing comes here)
+    if !ui.showing(PV) {
+        for b in ["SpeedButton1", "SpeedButton9", "SpeedButton10", "SpeedButton11", "Edit1", "Button3"] {
+            ui.set_enabled(F, b, true);
+        }
     }
     ui.set_enabled(F, "Button4", count(app) > 1);
     paint_box(app, ui);
@@ -734,9 +762,10 @@ fn start_rendering(app: &mut Mb3d, ui: &mut Ui) {
         Err(e) => return ui.show_message(&e),
     };
     save_output_settings(app, ui);
-    for b in ["SpeedButton1", "SpeedButton2", "SpeedButton3", "SpeedButton4", "SpeedButton5", "SpeedButton8", "SpeedButton9", "SpeedButton10", "SpeedButton11", "SpeedButton12", "SpeedButton14", "Edit1", "Button3", "Button4"] {
+    for b in TIMELINE_CONTROLS {
         ui.set_enabled(F, b, false);
     }
+    ui.set_enabled(F, "Button4", false);
     ui.set_caption(F, "Button2", &tr("@MB:PauseRendering"));
     // as in MB3D, the main window's Calculate button stops the animation
     ui.set_caption(MAIN, "Button2", &tr("@MB:Stop"));
@@ -907,9 +936,13 @@ fn start_preview(app: &mut Mb3d, ui: &mut Ui) {
         let mut j = app.anim.job.locked();
         *j = Job { running: true, total: frames.len(), frames: vec![None; frames.len()], changed: true, ..Default::default() };
     }
-    // no new job while this one runs (end_rendering enables them again)
+    // no new job while this one runs (end_rendering enables them again),
+    // and no change of the keyframes while the preview is open, as in MB3D
     ui.set_enabled(F, "Button2", false);
     ui.set_enabled(F, "Button4", false);
+    for b in TIMELINE_CONTROLS {
+        ui.set_enabled(F, b, false);
+    }
     // the preview window: an image of the frame size
     let (w, h) = ((a.width as f64 / down).round() as i32, (a.height as f64 / down).round() as i32);
     setup_preview_window(ui, w, h, frames.len());
@@ -918,6 +951,7 @@ fn start_preview(app: &mut Mb3d, ui: &mut Ui) {
     ui.set_checked(PV, "CheckBox3", true);
     ui.set_picture(PV, "FrameImage", None);
     ui.show(PV);
+    ui.set_visible(PV, "StopBtn", true);
     ui.set_visible(PV, "ProgressBar1", true);
     ui.cm(PV, "ProgressBar1").max = frames.len() as i64;
     let job = app.anim.job.clone();
@@ -988,16 +1022,31 @@ fn setup_preview_window(ui: &mut Ui, w: i32, h: i32, n: usize) {
     sb.position = 0;
 }
 
+/// The frames of a closed preview go: their memory is given back (they
+/// stayed until the next preview or the program's end).
+fn free_preview(app: &mut Mb3d, ui: &mut Ui) {
+    let mut j = app.anim.job.locked();
+    if !j.running && !j.frames.is_empty() {
+        j.frames = Vec::new();
+        drop(j);
+        if ui.fm(PV).id("FrameImage").is_some() {
+            ui.set_picture(PV, "FrameImage", None);
+        }
+    }
+}
+
 /// Preview frame `k` as shown: with its number when "Frame nr." is on.
 fn frame_picture(app: &Mb3d, ui: &Ui, k: usize) -> Option<Bitmap> {
     let j = app.anim.job.locked();
     let mut b = j.frames.get(k)?.clone()?;
     drop(j);
     if ui.checked(PV, "CheckBox1") {
-        // the frame number in the corner
+        // the frame number in the corner, large enough to read while it
+        // plays (keyframes are repaired by it)
         let nr = k * app.anim.preview_step + app.anim.preview_start;
         let col = if ui.checked(PV, "CheckBox2") { 0xFFFF_FFFF } else { 0xFF00_0000 };
-        draw_digits(&mut b, 2, 2, nr, col);
+        let scale = (b.h / 48).clamp(2, 6);
+        draw_digits(&mut b, scale, scale, nr, col, scale);
     }
     Some(b)
 }
@@ -1025,17 +1074,49 @@ fn save_ani_gif(app: &mut Mb3d, ui: &mut Ui, p: &std::path::Path) {
     }
 }
 
-/// A tiny 3x5 pixel font for the frame numbers of the preview.
-fn draw_digits(b: &mut Bitmap, x: usize, y: usize, n: usize, col: u32) {
+/// The preview frames as a video at the preview's speed: an AVI file with
+/// Motion JPEG (`crate::video`), the frame numbers in it when they show.
+fn save_ani_avi(app: &mut Mb3d, ui: &mut Ui, p: &std::path::Path) {
+    let n = app.anim.job.locked().frames.len();
+    let fps = pti(&ui.text(PV, "Edit1")).clamp(1, 60) as f64;
+    let mut out: Option<crate::video::AviWriter> = None;
+    let mut written = || -> Result<usize, String> {
+        for k in 0..n {
+            let Some(b) = frame_picture(app, ui, k) else { continue };
+            if out.is_none() {
+                out = Some(crate::video::AviWriter::new(p, b.w as u32, b.h as u32, fps)?);
+            }
+            let rgb: Vec<u8> = b.px.iter().flat_map(|&c| [(c >> 16) as u8, (c >> 8) as u8, c as u8]).collect();
+            if let Some(w) = out.as_mut() {
+                w.add_rgb(&rgb)?;
+            }
+        }
+        match out.take() {
+            Some(w) => w.finish(),
+            None => Ok(0),
+        }
+    };
+    match written() {
+        Ok(0) => {}
+        Ok(_) => app.notify(ui, &trf("@MB:AnimationVideoWritten", &[&p.display()])),
+        Err(e) => ui.show_message(&trf("@MB:CouldNotWrite", &[&p.display(), &e])),
+    }
+}
+
+/// A 3x5 pixel font for the frame numbers of the preview, every pixel of
+/// it `scale` pixels wide and high.
+fn draw_digits(b: &mut Bitmap, x: usize, y: usize, n: usize, col: u32, scale: usize) {
     const G: [u16; 10] = [0x7B6F, 0x2C97, 0x73E7, 0x73CF, 0x5BC9, 0x79CF, 0x79EF, 0x7249, 0x7BEF, 0x7BCF];
     for (i, ch) in n.to_string().chars().enumerate() {
         let g = G[ch.to_digit(10).unwrap_or(0) as usize];
         for r in 0..5 {
             for c in 0..3 {
                 if g >> (14 - (r * 3 + c)) & 1 != 0 {
-                    let (px, py) = (x + i * 4 + c, y + r);
-                    if px < b.w && py < b.h {
-                        b.px[py * b.w + px] = col;
+                    for (sx, sy) in (0..scale * scale).map(|k| (k % scale, k / scale)) {
+                        let (px, py) = (x + (i * 4 + c) * scale + sx, y + r * scale + sy);
+                        if px < b.w && py < b.h {
+                            b.px[py * b.w + px] = col;
+                        }
                     }
                 }
             }
@@ -1065,13 +1146,20 @@ fn play_tick(app: &mut Mb3d, ui: &mut Ui) {
 
 pub fn preview_event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
     match e.handler.as_str() {
-        "Button1Click" => {
-            // a running preview is only cancelled (the frames done play
-            // then), a finished one closes (AniPreviewWindow.pas Button1Click)
-            app.anim.stop.store(true, Ordering::SeqCst);
-            if !app.anim.job.locked().running {
-                app.anim.playing = false;
-                ui.hide(PV);
+        // "Stop" ends the rendering (the frames done play then), "Close"
+        // closes the window.  (In MB3D one button, "Exit", did both, and
+        // closed a preview that was only meant to stop.)
+        "StopBtnClick" => app.anim.stop.store(true, Ordering::SeqCst),
+        "Button1Click" => ui.close(PV),
+        "FormCloseQuery" => {
+            // the frames go with the window: asked, when there are some
+            let j = app.anim.job.locked();
+            let any = j.running || j.frames.iter().any(|f| f.is_some());
+            drop(j);
+            if any {
+                ui.message_box("anim:pvclose", &tr("@MB:AnimationPreview"), &tr("@MB:CloseThePreviewItsFramesAre"), &[crate::vcl::form::MR_YES, crate::vcl::form::MR_NO]);
+            } else {
+                ui.close_ok(PV);
             }
         }
         "FormShow" => {
@@ -1084,18 +1172,20 @@ pub fn preview_event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
         "FormHide" => {
             app.anim.stop.store(true, Ordering::SeqCst);
             app.anim.playing = false;
-            // (while the preview thread still runs, end_rendering does this)
+            // (while the preview thread still runs, idle does this at its end)
             if !app.anim.job.locked().running {
-                ui.set_enabled(F, "Button4", count(app) > 1);
+                free_preview(app, ui);
+                end_rendering(app, ui);
             }
             // the speed for the next start (IniVal[8], AniPrevFPS)
             let fps = pti(&ui.text(PV, "Edit1")).clamp(1, 30);
             app.ini.set("AniPrevFPS", &fps.to_string());
         }
         "SpeedButton1Click" => {
+            // (a video keeps the pictures' quality, a GIF has 256 colours)
             let o = crate::vcl::dialogs::FileOptions {
-                filter: format!("{}|*.gif", tr("@MB:AnimatedGif")),
-                default_ext: "gif".into(),
+                filter: format!("{}|*.avi|{}|*.gif", tr("@MB:AVIVideoMotionJPEG"), tr("@MB:AnimatedGif")),
+                default_ext: "avi".into(),
                 initial_dir: Some(app.ini.dir(super::ini::DIR_IMG)),
                 file_name: app.anim.anim.name.clone(),
                 ..Default::default()
@@ -1352,6 +1442,18 @@ fn event_inner(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
                 paint_box(app, ui);
             }
         }
+        "PaintBox1MouseDown" => {
+            // a click on one of the five pictures: that keyframe becomes
+            // the current one, in the middle
+            if let Ev::MouseDown { x, button: MouseButton::Left, .. } = e.ev {
+                let dx = (ui.c(F, "Label2").left - ui.c(F, "Label1").left).max(1);
+                let k = (x / dx).clamp(0, 4) as usize + app.anim.current;
+                if k >= 3 && k - 3 < n && k - 2 != app.anim.current {
+                    app.anim.current = k - 2;
+                    paint_box(app, ui);
+                }
+            }
+        }
         "Shape1MouseDown" => {
             if let Ev::MouseDown { button: MouseButton::Left, .. } = e.ev {
                 let mx = ui.f(F).mouse.0;
@@ -1365,11 +1467,10 @@ fn event_inner(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
                     return;
                 }
                 let mx = ui.f(F).mouse.0;
-                let pw = ui.c(F, "Panel3").width;
-                let sw = ui.c(F, "Shape1").width;
-                let l = (l0 + mx - mx0).clamp(0, pw - sw);
+                let (t0, t1) = scroll_track(ui);
+                let l = (l0 + mx - mx0).clamp(t0, t1);
                 ui.cm(F, "Shape1").left = l;
-                let cn = ((l as f64 * n as f64 / (pw - sw).max(1) as f64).round() as usize).min(n) + 1;
+                let cn = (((l - t0) as f64 * n as f64 / (t1 - t0).max(1) as f64).round() as usize).min(n) + 1;
                 if cn != app.anim.current {
                     app.anim.current = cn;
                     paint_box(app, ui);
@@ -1529,8 +1630,26 @@ pub fn dialog(app: &mut Mb3d, ui: &mut Ui, what: &str, r: &DialogResult) {
             // (the folders of the settings change only in their window, as MB3D)
             app.anim.anim.output_folder = p.display().to_string();
         }
+        ("pvclose", DialogResult::Button(b)) => {
+            if *b == crate::vcl::form::MR_YES {
+                app.anim.stop.store(true, Ordering::SeqCst);
+                ui.close_ok(PV);
+            } else {
+                ui.close_cancel(PV);
+            }
+        }
         ("gif", DialogResult::File(Some(p))) => {
-            save_ani_gif(app, ui, &p.with_extension("gif"));
+            // by the file's ending, else the type chosen in the dialog
+            let gif = match p.extension() {
+                Some(e) if e.eq_ignore_ascii_case("gif") => true,
+                Some(e) if e.eq_ignore_ascii_case("avi") => false,
+                _ => ui.filter_index == 2,
+            };
+            if gif {
+                save_ani_gif(app, ui, &p.with_extension("gif"));
+            } else {
+                save_ani_avi(app, ui, &p.with_extension("avi"));
+            }
         }
         ("open", DialogResult::File(Some(p))) => {
             load_animation(app, ui, p);

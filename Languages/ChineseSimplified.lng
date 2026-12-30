@@ -73,6 +73,8 @@ ALanguageFileHasOneLabel=语言文件每行一个标签：“=”左边是其 ID
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=一个乘数，相对于若干图像尺寸参数定义硬阴影计算的\n最大长度（默认 = 1）。\n若远处物体的阴影缺失，请增大该值。
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=网络文件夹要写出计算机名和共享文件夹名，例如 \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=AO 计算时间：
 ;AO calc time:
 APlanarOpticWithAField=视场 1 度的平面光学：近乎正交，高度图中没有透视。之后请重新计算。
@@ -93,6 +95,8 @@ ATransformationShowsNothingAlonePut=变换单独不显示任何东西：把形�
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=透明背景需要 PNG 帧：请选择 PNG 作为输出格式。
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=AVI 视频 (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=视频需要图像：请选择 BMP、PNG 或 JPG 作为输出格式。
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=立体动画不会生成视频：请关闭“渲染立体动画”。
@@ -251,8 +255,6 @@ AndRemove=及移除
 ;and remove
 AngleUnitConversionRoutines={ 角度单位转换例程 }
 ;{ Angle unit conversion routines }
-AniGif=动画 GIF
-;AniGif
 AniKeyfrF=动画关键帧 (f)
 ;Ani keyfr. (f)
 AniKeyframe=动画关键帧
@@ -327,6 +329,8 @@ Artist=作者：
 ;Artist:
 AsFullBackgroundSphere=作为完整背景球：
 ;As full background sphere:
+AsOnThisComputer=与本机设置相同
+;As on this computer
 Aspect=宽高比：
 ;Aspect:
 AssignActualFormulaSettings=采用当前的公式设置
@@ -727,10 +731,14 @@ Close=关闭
 ;Close
 CloseMesh=封闭网格
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=请先关闭动画预览：预览打开时不能更改关键帧
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=关闭当前窗口:
 ;Close the current window:
 CloseTheMeshAtTheBorders=在边界处封闭网格
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=关闭预览？其中的帧不会保留。
+;Close the preview? Its frames are not kept.
 CloseWindow=关闭窗口
 ;Close window
 CloudDriftX=云漂移 X
@@ -891,6 +899,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder=无法创建文件夹 {}：{}
+;Could not create the folder {}: {}
 CouldNotDelete=无法删除 {}
 ;Could not delete {}
 CouldNotLoadFormula=无法加载公式 <{}>：{}
@@ -991,6 +1001,8 @@ DOUBLEIMAGESIZE=图像尺寸加倍
 ;DOUBLE IMAGESIZE
 DateModified=修改日期
 ;Date modified
+DatesInFileLists=文件列表中的日期：
+;Dates in file lists:
 Day=日期
 ;Day
 DblClickHideRightPanel=双击：隐藏右侧面板
@@ -2267,6 +2279,8 @@ M3FFormulaFilesLoad=M3F 公式文件加载：
 ;M3F formula files load:
 M3IDone=M3I 完成
 ;M3I done
+M3IFailed=M3I 未保存
+;M3I not saved
 M3ILightParameter=M3I 光照参数：
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=要渲染为 M3I 的 M3P 文件
@@ -2611,6 +2625,8 @@ Name=名称：
 ;Name:
 Name2=名称
 ;Name
+NameOfTheNewFolder=新文件夹的名称：
+;Name of the new folder:
 NamedParams=命名参数：
 ;Named Params:
 NaviExperimental=实验性：与主窗口一致
@@ -2637,6 +2653,8 @@ NeuralNoiseFilterOnTheShown=对显示的图片使用神经网络降噪滤镜 (In
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=新建
 ;new
+NewFolder=新建文件夹
+;New folder
 NewJITCompiledFormula=新建 JIT 编译的公式
 ;New JIT-compiled Formula
 NewSequence=新建序列
@@ -2797,6 +2815,8 @@ OjectColorsOnCutsAnd2d=切面及 2D 内部的物体颜色，点击更改。
 ;Oject colors on cuts and 2d inside, click to change them.
 On=开
 ;On
+OnEveryComputerChooseTheSame=在每台计算机上：选择同一个共享文件夹（所有计算机都能写入），并勾选“共享本机”。这些计算机随后会出现在列表中，程序版本须相同。在其中任意一台上照常开始渲染（计算 3D、大图渲染、蒙特卡洛、动画）：它会出现在任务中，并分给各台计算机。
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=插入新关键帧时：
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=公式的一轮，从上到下
@@ -3039,6 +3059,8 @@ PinnedValuesBecomeNamedParametersOf=固定的值会成为公式的命名参数�
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=像素；越大保留的细节越多，文件也越大
 ;pixels; larger keeps more detail and makes a larger file
+Places=位置
+;Places
 PleaseChooseAnOutputFile=请选择输出文件。
 ;Please choose an output file.
 PleaseMakeASelectionInThe=请先在图像中选取区域。
@@ -3523,6 +3545,8 @@ SaveThisVoxelProject=保存此体素项目
 ;Save this voxel project
 SaveType=保存类型：
 ;Save type:
+SaveVideo=保存视频
+;Save video
 SaveXYAndZMid=将 X、Y、Z 中心、Z 起点、Z 终点和缩放保存到文件，以便在其他场景中使用。
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=保存 Z 缓冲 (png)
@@ -3665,8 +3689,8 @@ SharedInThePostTextIs=已保存到文件夹“{}”；帖子文本已复制到�
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=已共享，但集群中暂无其他计算机：渲染仅在本机运行
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=共享已停止：{}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=共享已停止：{}。勾选“共享本机”可重新共享
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween=正在与 {} 共享：渲染在 {} 台计算机之间分配
 ;Sharing with {}: renders are split between the {} computers
 Sharp=锐化：
@@ -4091,6 +4115,8 @@ TheNewestJobSoFarRendered=目前最新的任务：已渲染的部分、进行中
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=参数已与未完成的计算不再匹配：请按“计算 3D”重新计算。
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=参数已更改但尚未保存。仍要关闭程序吗？
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=0 到 1：相邻复制相互渐变所占一级的比例；0 保留硬边
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=DE 组合的{}部分把 dIFS 公式（{}）和其他公式（{}）混在一起。每个部分只能计算一类：请把 dIFS 公式放在一个部分，其他公式放在另一个部分（公式窗口的“DEcombinate”选项卡设置第二部分从哪里开始）。
@@ -4103,6 +4129,8 @@ ThePictureSFinishingAfterAll=在所有其他处理之后对图片的修饰：曝
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=平面的颜色（点击更改）
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=将预览保存为视频文件 (AVI) 或动画 GIF
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=预览是缩小后的已计算图像。"立即绘制"以全尺寸绘制该效应；效应随参数保存，并用于动画帧。
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=半径，以图像短边的比例表示：两半径之间的环是保留下来的图像部分
@@ -4167,12 +4195,16 @@ ThisEffectIsAccumulatedOnEach=每按一次按钮此效果都会累积，可按�
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=此文件已存在。确定要覆盖吗？
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=无法打开此文件夹：{}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=这是旋转后的分形体在 x 方向上的绝对偏移。
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=这是 mb3d-rs 的一个新副本。它旁边是您以前使用的副本，位于文件夹“{}”中。\n\nmb3d-rs 的每个副本都把您的东西保存在自己的文件夹里：您的设置、图片的历史记录、保存的参数、添加的贴图、大图渲染和网格。所以它们在这里看起来不见了。\n\n迁移过来：您的设置会被复制，您制作的一切会移到这个副本中。旧副本仍可启动，只是没有您的文件；以后可以删除它的文件夹。\n其他文件夹…：自己选择旧副本所在的文件夹。\n不迁移直接开始：这个副本不带它们开始，以后不会再询问。
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=这是我的第一份
 ;This is my first
+ThisIsNotANameFor=这不能用作文件夹名称
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=此行无法单独撤销：请使用“全部撤销”。
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=此渲染正在运行。
@@ -4315,6 +4347,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\s对象判定方式。降低 Ma
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=请先输入新语言的名称；它将作为其文件名。
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=取消指定此公式
+;Unassign this formula
 UncheckThisIfTheImageLooks=如果图像看起来平坦且有噪点，请取消勾选。
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=取消勾选则不覆盖已计算好的图像。\n文件名必须相同（相同的输出格式、索引，以及立体模式下的\n“left”或“right”后缀）。
@@ -4662,7 +4696,3 @@ LightSheet.Caption = 光源
 
 [PostProForm]
 RadioGroup2.Caption = 计算方式
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

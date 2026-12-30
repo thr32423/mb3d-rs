@@ -1161,6 +1161,9 @@ pub fn event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
                 ui.set_visible(F, "ListBoxEx15", false);
             }
         }
+        // the slot without a formula (MB3D has no such item: there, and
+        // here still, the blank first row of a formula list does it)
+        "UnassignFormulaItmClick" => select_formula(app, ui, ""),
         "Copythisformulatoformulanr11Click" => {
             let dest = ui.tag(F, &e.sender).clamp(0, 5) as usize;
             let src = tab(ui);

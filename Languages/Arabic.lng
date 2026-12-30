@@ -73,6 +73,8 @@ ALanguageFileHasOneLabel=في ملف اللغة تسمية واحدة في كل 
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=مُعامل ضرب يحدد الطول الأقصى لحساب الظل الحاد،\nنسبةً إلى بعض معاملات حجم الصورة (الافتراضي = 1).\nزِد القيمة إذا غابت ظلال الأجسام البعيدة.
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=يُكتب مجلد الشبكة باسم حاسوبه ومجلده المشترك، مثل \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=زمن حساب AO:
 ;AO calc time:
 APlanarOpticWithAField=بصريات مستوية بزاوية رؤية درجة واحدة: شبه متعامدة، بلا منظور في خريطة الارتفاع. أعد الحساب بعدها.
@@ -93,6 +95,8 @@ ATransformationShowsNothingAlonePut=التحويل وحده لا يُظهر شي
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=الخلفية الشفافة تحتاج إلى إطارات PNG: اختر PNG صيغةً للإخراج.
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=فيديو AVI (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=الفيديو يحتاج إلى صور: اختر BMP أو PNG أو JPG صيغةً للإخراج.
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=لا يُصنع فيديو لتحريك مجسم: أطفئ «تصيير تحريك مجسم».
@@ -251,8 +255,6 @@ AndRemove=وإزالة
 ;and remove
 AngleUnitConversionRoutines={ إجراءات تحويل وحدات الزوايا }
 ;{ Angle unit conversion routines }
-AniGif=AniGif
-;AniGif
 AniKeyfrF=إطار مفتاحي (f)
 ;Ani keyfr. (f)
 AniKeyframe=إطار مفتاحي للتحريك
@@ -327,6 +329,8 @@ Artist=الفنان:
 ;Artist:
 AsFullBackgroundSphere=كرةً خلفية كاملة:
 ;As full background sphere:
+AsOnThisComputer=كما في هذا الحاسوب
+;As on this computer
 Aspect=نسبة الأبعاد:
 ;Aspect:
 AssignActualFormulaSettings=تعيين إعدادات الصيغة الحالية
@@ -727,10 +731,14 @@ Close=إغلاق
 ;Close
 CloseMesh=إغلاق الشبكة
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=أغلق معاينة التحريك أولاً: لا يمكن تغيير الإطارات المفتاحية ما دامت مفتوحة
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=إغلاق النافذة الحالية:
 ;Close the current window:
 CloseTheMeshAtTheBorders=إغلاق الشبكة عند الحدود
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=هل تريد إغلاق المعاينة؟ لن تُحفظ إطاراتها.
+;Close the preview? Its frames are not kept.
 CloseWindow=إغلاق النافذة
 ;Close window
 CloudDriftX=انجراف السحب X
@@ -891,6 +899,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder=تعذّر إنشاء المجلد {}: {}
+;Could not create the folder {}: {}
 CouldNotDelete=تعذّر حذف {}
 ;Could not delete {}
 CouldNotLoadFormula=تعذر تحميل الصيغة <{}>: {}
@@ -991,6 +1001,8 @@ DOUBLEIMAGESIZE=مضاعفة حجم الصورة
 ;DOUBLE IMAGESIZE
 DateModified=تاريخ التعديل
 ;Date modified
+DatesInFileLists=التواريخ في قوائم الملفات:
+;Dates in file lists:
 Day=اليوم
 ;Day
 DblClickHideRightPanel=نقر مزدوج: إخفاء اللوحة اليمنى
@@ -2267,6 +2279,8 @@ M3FFormulaFilesLoad=تحميل ملفات صيغ M3F:
 ;M3F formula files load:
 M3IDone=اكتمل M3I
 ;M3I done
+M3IFailed=لم يُحفظ M3I
+;M3I not saved
 M3ILightParameter=معاملات إضاءة M3I:
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=ملفات M3P المراد تصييرها إلى M3I
@@ -2611,6 +2625,8 @@ Name=الاسم:
 ;Name:
 Name2=الاسم
 ;Name
+NameOfTheNewFolder=اسم المجلد الجديد:
+;Name of the new folder:
 NamedParams=المعاملات المسماة:
 ;Named Params:
 NaviExperimental=تجريبي: مثل النافذة الرئيسية
@@ -2637,6 +2653,8 @@ NeuralNoiseFilterOnTheShown=مرشح التشويش العصبي على الصو
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=جديد
 ;new
+NewFolder=مجلد جديد
+;New folder
 NewJITCompiledFormula=صيغة جديدة مترجمة بـ JIT
 ;New JIT-compiled Formula
 NewSequence=تسلسل جديد
@@ -2797,6 +2815,8 @@ OjectColorsOnCutsAnd2d=ألوان الجسم على القطوع والداخل 
 ;Oject colors on cuts and 2d inside, click to change them.
 On=تشغيل
 ;On
+OnEveryComputerChooseTheSame=على كل حاسوب: اختر المجلد المشترك نفسه (مجلد تستطيع كلها الكتابة فيه) وفعّل "مشاركة هذا الحاسوب". تظهر الحواسيب عندئذ في القائمة، بالإصدار نفسه من البرنامج. ابدأ التصيير كالمعتاد على أي منها (احسب ثلاثي الأبعاد، تصيير كبير، مونت كارلو، تحريك): يظهر تحت المهام ويُقسَّم بين الحواسيب.
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=عند إدراج إطار مفتاحي جديد:
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=تكرار واحد للصيغة، من الأعلى إلى الأسفل
@@ -3039,6 +3059,8 @@ PinnedValuesBecomeNamedParametersOf=القيم المثبّتة تصبح معا�
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=بكسل؛ الأكبر يحفظ تفاصيل أكثر ويُنتج ملفًا أكبر
 ;pixels; larger keeps more detail and makes a larger file
+Places=الأماكن
+;Places
 PleaseChooseAnOutputFile=يرجى اختيار ملف إخراج.
 ;Please choose an output file.
 PleaseMakeASelectionInThe=يرجى تحديد جزء من الصورة أولًا.
@@ -3523,6 +3545,8 @@ SaveThisVoxelProject=حفظ مشروع الفوكسل هذا
 ;Save this voxel project
 SaveType=نوع الحفظ:
 ;Save type:
+SaveVideo=حفظ الفيديو
+;Save video
 SaveXYAndZMid=يحفظ منتصف X وY وZ وبداية Z ونهاية Z والتكبير في ملف لاستخدامها في مشهد آخر.
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=حفظ مخزن Z (png)
@@ -3665,8 +3689,8 @@ SharedInThePostTextIs=حُفظت في المجلد "{}"؛ نص المنشور ف
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=المشاركة مفعّلة، لكن لا حاسوب آخر في السرب بعد: تجري التصييرات على هذا الحاسوب وحده
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=توقفت المشاركة: {}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=توقفت المشاركة: {}. فعّل "مشاركة هذا الحاسوب" للمشاركة من جديد
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween=المشاركة مع {}: تُقسم التصييرات بين الحواسيب الـ {}
 ;Sharing with {}: renders are split between the {} computers
 Sharp=الحدة:
@@ -4091,6 +4115,8 @@ TheNewestJobSoFarRendered=أحدث مهمة حتى الآن: الأجزاء ال
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=لم تعد المعاملات تطابق الحساب غير المكتمل: اضغط «احسب ثلاثي الأبعاد» لحسابها.
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=تم تغيير المعاملات ولم تُحفظ. هل تريد إغلاق البرنامج على أي حال؟
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=من 0 إلى 1: الجزء من الخطوة الذي تتمازج فيه النسخ المتجاورة؛ 0 يترك حوافًا حادة
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=الجزء {} من دمج DE يخلط صيغ dIFS ({}) بصيغ أخرى ({}). كل جزء يحسب نوعًا واحدًا فقط: ضع صيغ dIFS في جزء والأخرى في الجزء الآخر (تبويب "دمج DE" في نافذة الصيغ يحدد أين يبدأ الجزء الثاني).
@@ -4103,6 +4129,8 @@ ThePictureSFinishingAfterAll=إنهاء الصورة بعد كل المراحل 
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=لون المستوى (انقر للتغيير)
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=المعاينة كملف فيديو (AVI) أو GIF متحرك
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=المعاينة هي الصورة المحسوبة بحجم مصغّر. «ارسم الآن» يرسم التأثير بالحجم الكامل؛ ويُحفظ مع المعاملات ويُستعمل في إطارات الرسوم المتحركة.
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=نصفا القطر كجزأين من ضلع الصورة الأقصر: الحلقة بينهما هي الجزء المحتفظ به من الصورة
@@ -4167,12 +4195,16 @@ ThisEffectIsAccumulatedOnEach=يتراكم هذا التأثير مع كل ضغ�
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=هذا الملف موجود مسبقًا. أتريد حقًّا الكتابة فوقه؟
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=لا يمكن فتح هذا المجلد: {}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=هذه إزاحة مطلقة في اتجاه x للجسم المُدار.
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=هذه نسخة جديدة من mb3d-rs. وبجانبها النسخة التي كنت تستخدمها من قبل، في المجلد "{}".\n\nكل نسخة من mb3d-rs تحفظ أشياءك في مجلدها الخاص: إعداداتك، وسجل صورك، والمعاملات التي حفظتها، والخرائط التي أضفتها، والتصييرات الكبيرة والشبكات. لهذا تبدو مفقودة هنا.\n\nانقلها إلى هنا: تُنسخ إعداداتك، ويُنقل كل ما صنعته إلى هذه النسخة. تظل النسخة القديمة تعمل، لكن من دون ملفاتك؛ ويمكنك حذف مجلدها لاحقًا.\nمجلد آخر…: اختر بنفسك مجلد نسختك السابقة.\nابدأ من دونها: تبدأ هذه النسخة من دونها، ولن يُطرح عليك السؤال مرة أخرى.
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=هذه أول نسخة لي
 ;This is my first
+ThisIsNotANameFor=هذا ليس اسماً لمجلد
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=لا يمكن التراجع عن هذا السطر وحده: استخدم "التراجع عن الكل".
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=هذا التصيير يجري الآن.
@@ -4315,6 +4347,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\sنوع تحديد الجسم،
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=اكتب اسم اللغة الجديدة أولًا؛ فهو اسم ملفها.
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=إلغاء تعيين هذه الصيغة
+;Unassign this formula
 UncheckThisIfTheImageLooks=ألغِ تحديد هذا إن بدت الصورة مسطحة ومشوشة.
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=ألغِ التحديد لعدم الكتابة فوق الصور المحسوبة من قبل.\nيجب أن يتطابق اسم الملف (صيغة الإخراج نفسها والرقم واللاحقة 'left' أو 'right'\nفي الوضع المجسم).
@@ -4627,7 +4661,3 @@ Zpos=موضع Z
 ;Zpos
 Zrot=دوران Z
 ;Zrot
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

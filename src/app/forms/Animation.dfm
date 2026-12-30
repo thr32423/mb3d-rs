@@ -26,6 +26,7 @@ object AnimationForm: TAnimationForm
     Width = 767
     Height = 125
     Align = alTop
+    OnMouseDown = PaintBox1MouseDown
     OnPaint = PaintBox1Paint
   end
   object Shape2: TShape
@@ -529,7 +530,7 @@ object AnimationForm: TAnimationForm
     end
     object Label19: TLabel
       Left = 480
-      Top = 206
+      Top = 199
       Width = 3
       Height = 13
     end
@@ -554,8 +555,8 @@ object AnimationForm: TAnimationForm
       OnClick = SpeedButton9Click
     end
     object Label22: TLabel
-      Left = 600
-      Top = 206
+      Left = 480
+      Top = 213
       Width = 3
       Height = 13
     end

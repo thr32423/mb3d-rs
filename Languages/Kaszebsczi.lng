@@ -72,6 +72,8 @@ ALanguageFileHasOneLabel=Lopk jãzëka mô jedną etiketã w régù: lewò òd "
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=Mnożnik, chtëren òkresliwô maksymalną długòsc rechòwaniô cwiardégò cénia,\nwzglãdno niechtërnëch parametrów wiôlgòscë òbrôzka (domëslno = 1).\nZwikszë wôrtnosc, jeżlë felëją cénie daleczich òbiektów.
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=Sécowi katalog pisze sã z miona kòmpùtra ë dzelonégò katalogù, na przëmiôr \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=Czas rechòwaniô AO:
 ;AO calc time:
 APlanarOpticWithAField=Planarnô òptika z pòlã widzeniô 1 stãpnia: wnet òrtograficznô, bez perspektiwë w mapie wësokòscë. Pòtemù wërechùj znowa.
@@ -92,6 +94,8 @@ ATransformationShowsNothingAlonePut=Transformacjô sama nick nie pòkazywô: wst
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=Przezérné tło pòtrzebùje klatków PNG: wëbierzë PNG jakno fòrmat wińdzeniô.
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=Wideò AVI (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=Wideò pòtrzebùje òbrôzków: wëbierzë BMP, PNG abò JPG jakno fòrmat wińdzeniô.
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=Wideò ze stereo animacji nie je robioné: wëłączë 'Renderuj stereo animacjã'.
@@ -250,8 +254,6 @@ AndRemove=ë rëmôj
 ;and remove
 AngleUnitConversionRoutines={ Procedurë kònwersji jednostków nórta }
 ;{ Angle unit conversion routines }
-AniGif=AniGif
-;AniGif
 AniKeyfrF=Klucz. klatka (f)
 ;Ani keyfr. (f)
 AniKeyframe=Kluczowô klatka ani
@@ -326,6 +328,8 @@ Artist=Artista:
 ;Artist:
 AsFullBackgroundSphere=Jakno fùl kùla spòdla:
 ;As full background sphere:
+AsOnThisComputer=Jak na tim kòmpùtrze
+;As on this computer
 Aspect=Propòrcje:
 ;Aspect:
 AssignActualFormulaSettings=Przëjimô aktualné nastawë fòrmùłë
@@ -726,10 +730,14 @@ Close=Zamkni
 ;Close
 CloseMesh=Zamkni séc
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=Nôprzód zamkni pòdzérk animacje: kluczowëch klatków nie jidze zmieniwac, czej je òtemkłi
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=Zamkni biéżné òkno:
 ;Close the current window:
 CloseTheMeshAtTheBorders=Zamikô séc na grańcach
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=Zamknąc pòdzérk? Jegò klatczi nie òstóną zachòwóné.
+;Close the preview? Its frames are not kept.
 CloseWindow=Zamkni òkno
 ;Close window
 CloudDriftX=Dryft chmùrów X
@@ -890,6 +898,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder=Nie szło ùsadzëc katalogù {}: {}
+;Could not create the folder {}: {}
 CouldNotDelete=Nie mòże rëgnąc {}
 ;Could not delete {}
 CouldNotLoadFormula=Nie dało sã wczëtac fòrmùłë <{}>: {}
@@ -990,6 +1000,8 @@ DOUBLEIMAGESIZE=PÒDWÒJENIÉ WIÔLGÒSCË ÒBRÔZKA
 ;DOUBLE IMAGESIZE
 DateModified=Datum zmianë
 ;Date modified
+DatesInFileLists=Datë w lëstach lopków:
+;Dates in file lists:
 Day=Dzéń
 ;Day
 DblClickHideRightPanel=Dwaklik: schòwôj prawi panel
@@ -2266,6 +2278,8 @@ M3FFormulaFilesLoad=Wczëtiwanié lopków fòrmùłów M3F:
 ;M3F formula files load:
 M3IDone=M3I gòtowé
 ;M3I done
+M3IFailed=M3I nie zapisóné
+;M3I not saved
 M3ILightParameter=Parametrë swiatła M3I:
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=Lopczi M3P do renderowaniô na M3I
@@ -2610,6 +2624,8 @@ Name=Miono:
 ;Name:
 Name2=Miono
 ;Name
+NameOfTheNewFolder=Miono nowégò katalogù:
+;Name of the new folder:
 NamedParams=Mionowóné parametrë:
 ;Named Params:
 NaviExperimental=Eksperimentalno: jak w przédnym òknie
@@ -2636,6 +2652,8 @@ NeuralNoiseFilterOnTheShown=Neuronowi filter szëmù na wëskrzënionym òbrazu 
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=nowi
 ;new
+NewFolder=Nowi katalog
+;New folder
 NewJITCompiledFormula=Nowô fòrmùła kòmpilowónô JIT
 ;New JIT-compiled Formula
 NewSequence=Nowô sekwencjô
@@ -2796,6 +2814,8 @@ OjectColorsOnCutsAnd2d=Farwë òbiektu na cãcach ë bënë 2d, klikni, żebë j
 ;Oject colors on cuts and 2d inside, click to change them.
 On=Wł.
 ;On
+OnEveryComputerChooseTheSame=Na kòżdim kòmpùtrze: wëbierzë nen sóm dzelony katalog (taczi, w jaczim wszëtczé mògą pisac) ë zaznaczë „Dzelë nen kòmpùtr”. Kòmpùtrë pòkôżą sã tedë w lësce, z tą sómą wersją programù. Zrëszë render jak wiedno na jednym z nich (Rechùj 3D, wiôldżi render, Monte Carlo, animacjô): pòkôże sã w Robòtach ë bãdze pòdzelony midzë kòmpùtrë.
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=Przë wstôwianim nowi kluczowi klatczi:
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=Jedna runda fòrmùłë, òd górë do dołu
@@ -3038,6 +3058,8 @@ PinnedValuesBecomeNamedParametersOf=Przëpiãté wôrtnotë stôwają sã mionow
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=pikselów; wikszi trzimô wicy detalów ë dôwô wikszi lopk
 ;pixels; larger keeps more detail and makes a larger file
+Places=Môle
+;Places
 PleaseChooseAnOutputFile=Wëbierzë lopk wińdzeniô.
 ;Please choose an output file.
 PleaseMakeASelectionInThe=Nôprzód zaznaczë wëbiérk na òbrôzkù.
@@ -3522,6 +3544,8 @@ SaveThisVoxelProject=Zapiszë nen projekt wòkselów
 ;Save this voxel project
 SaveType=Ôrt zapisu:
 ;Save type:
+SaveVideo=Zapiszë wideò
+;Save video
 SaveXYAndZMid=Zapiszë X, Y ë Z westrzódka, Z zôczątka, Z kùńca ë zoom w lopkù, żebë ùżëc jich w jinszi scenie.
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=Zapiszë Z-bufor (png)
@@ -3664,8 +3688,8 @@ SharedInThePostTextIs=Zapisóné w katalogù "{}"; tekst wpisu je w schówkù.
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=Dzelenié, ale w roju nie ma jesz jinégò kòmpùtra: renderë jidą le na tim kòmpùtrze
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=dzelenié zatrzëmóné: {}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=Dzelenié zatrzëmóné: {}. Zaznaczë „Dzelë nen kòmpùtr”, żebë dzelëc znôwù
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween=Dzelenié z {}: renderë są dzeloné midzë {} kòmpùtrë
 ;Sharing with {}: renders are split between the {} computers
 Sharp=òstrosc:
@@ -4090,6 +4114,8 @@ TheNewestJobSoFarRendered=Nônowszô robòta donëchczôs: wërenderowóné dzé
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=Parametrë ju nie pasëją do nieskùńczonégò rechòwaniô: wcësni "Rechùj 3D", bë je wërechòwac.
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=Parametrë òstałë zmienioné ë nie są zapisóné. Zamknąc program mimò te?
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=Òd 0 do 1: dzél krokù, na jaczim sąsedné kòpie sã przenikają; 0 òstôwiô òstré kantë
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=W kòmbinacji DE dzél {} mieszô fòrmùłë dIFS ({}) z jinszima ({}). Kòżdi dzél rechùje leno jeden ôrt: wstôw fòrmùłë dIFS w jeden dzél, a jinszé w drëdżi (karta "DEcombinate" w òknie fòrmùłów òznôczô, dze zaczinô sã drëdżi dzél).
@@ -4102,6 +4128,8 @@ ThePictureSFinishingAfterAll=Wëkùńczenié òbrôzka pò wszëtczich jinszich 
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=Farwa płaszczëznë (klëknij, żebë zmienic)
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=Pòdzérk jakno lopk wideò (AVI) abò animòwóny GIF
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=Pòdzérk to wërechòwóny òbrôz w pòmniészenim. Malëj terô malëje efekt w fùl wiôlgòscë; je zapisywóny z paramétrama ë brëkòwóny w klatkach animacji.
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=Promienie jakno dzéle krótszégò bòkù òbrazu: pierscéń midzë nima to zachòwóny dzél òbrazu
@@ -4166,12 +4194,16 @@ ThisEffectIsAccumulatedOnEach=Ten efekt zbiérô sã z kòżdim nacësniãcym kn
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=Nen lopk ju je. Czë gwësno chcesz gò nadpisac?
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=Negò katalogù nie jidze òtemknąc: {}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=To je absolutné przesëniãcé w czerënkù x òbróconégò bulba.
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=To je nowô kòpiô mb3d-rs. Kòl ni je kòpiô, chtërny jes ùżiwôł przódë, w katalogù „{}”.\n\nKòżdô kòpiô mb3d-rs trzimô twòje rzeczë we swòjim katalogù: ùstôwë, Historiã twòjich òbrazków, zapisóné parametrë, dodóné mapë, wiôldżé renderë ë sece. Temù wëzdrzi, że tu jich felëje.\n\nPrzeniesë je: ùstôwë są skòpiérowóné, a wszëtkò, co jes zrobił, je przeniosłé do ti kòpii. Stôrô kòpiô dali sã zrëszô, le bez twòjich lopków; ji katalog mòżesz pózni rëmnąc.\nJiny katalog…: sóm wskôżë katalog swòji wczasniészi kòpii.\nZacznij bez nich: ta kòpiô zaczinô bez nich, a pëtanié sã nie wrócy.
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=To je mòja pierszô
 ;This is my first
+ThisIsNotANameFor=to nie je miono katalogù
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=Ti lënie nie jidze copnąc òsóbno: ùżij "Copnij wszëtkò".
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=Nen render jidze prawie terô.
@@ -4314,6 +4346,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\sÔrt òkresliwaniô òbiektu; 
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=Nôprzód wpiszë miono nowégò jãzëka; to je miono jegò lopka.
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=Wëcygni nã fòrmùłã
+;Unassign this formula
 UncheckThisIfTheImageLooks=Òdznaczë to, jeżlë òbrôzk wëzdrzi płaskò i zaszëmiono.
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=Òdznaczë, żebë nie nadpisëwac ju òbliczonëch òbrôzków.\nMiono lopka mùszi bëc taczé samò (ten sóm fòrmat, indeks i sufiks 'left' abò 'right'\nw tribie stereo).
@@ -4683,7 +4717,3 @@ ListView1.Columns.4 = Grafikòwô kôrta
 
 [TilingForm]
 Label24.Caption = òstri:
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

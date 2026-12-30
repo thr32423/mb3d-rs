@@ -40,6 +40,10 @@ struct Win {
     /// Wine on a tiling manager that bounced between the two sizes forever
     /// and the windows never got painted)
     synced: (i32, i32, f64),
+    /// (Windows) how often in a row a fixed window that the system made
+    /// larger was put back to its size (a few times only: see `synced`)
+    #[cfg(target_os = "windows")]
+    put_back: u8,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -91,6 +95,9 @@ struct Runner<A: App> {
     /// them after the focus was given), until then
     #[cfg(target_os = "windows")]
     refocus: Option<(usize, Instant)>,
+    /// the windows that stay on top (`fsStayOnTop`) are above all others
+    /// now: they are while one of the program's windows has the focus
+    on_top: bool,
 }
 
 /// The event loop. On Linux X11 is preferred, also on a Wayland desktop
@@ -144,6 +151,7 @@ pub fn run<A: App + 'static>(mut ui: Ui, app: A) -> Result<(), String> {
         hidden_with_main: None,
         #[cfg(target_os = "windows")]
         refocus: None,
+        on_top: true,
     };
     el.run_app(&mut r).map_err(|e| e.to_string())
 }
@@ -328,6 +336,18 @@ impl<A: App> Runner<A> {
             self.ctx = softbuffer::Context::new(el.owned_display_handle()).ok();
         }
         let theme = self.ui.theme;
+        // the windows that stay on top do so above the program's own
+        // windows, not above another program the user went to (MB3D's
+        // stayed above everything)
+        let active = self.ui.forms.iter().any(|f| f.visible && f.active);
+        if active != self.on_top {
+            self.on_top = active;
+            for w in self.wins.values() {
+                if self.ui.forms[w.form].stay_on_top {
+                    w.window.set_window_level(if active { WindowLevel::AlwaysOnTop } else { WindowLevel::Normal });
+                }
+            }
+        }
         for fi in 0..self.ui.forms.len() {
             let visible = self.ui.forms[fi].visible;
             match (visible, self.by_form.get(&fi).copied()) {
@@ -496,7 +516,7 @@ impl<A: App> Runner<A> {
             let min_h = f.ctl[0].min_h.max(60) + b + f.caption_h(&theme);
             attrs = attrs.with_min_inner_size(LogicalSize::new((min_w as f64 * us).min(sw), (min_h as f64 * us).min(sh)));
         }
-        if f.stay_on_top {
+        if f.stay_on_top && self.on_top {
             attrs = attrs.with_window_level(WindowLevel::AlwaysOnTop);
         }
         // position
@@ -543,7 +563,7 @@ impl<A: App> Runner<A> {
         };
         let id = window.id();
         window.request_redraw();
-        self.wins.insert(id, Win { window, surface, form: fi, cursor: (0.0, 0.0), nc: Nc::Client, cursor_icon: CursorIcon::Default, title: self.ui.forms[fi].caption().to_string(), synced: (w, h, us) });
+        self.wins.insert(id, Win { window, surface, form: fi, cursor: (0.0, 0.0), nc: Nc::Client, cursor_icon: CursorIcon::Default, title: self.ui.forms[fi].caption().to_string(), synced: (w, h, us), #[cfg(target_os = "windows")] put_back: 0 });
         self.by_form.insert(fi, id);
         f_created(&mut self.ui, fi);
     }
@@ -1139,6 +1159,26 @@ impl<A: App> ApplicationHandler<UserEvent> for Runner<A> {
                     trace_line(&format!("resized {}: {:.0}x{:.0} logical, maximized {}", f.name, l.width, l.height, f.maximized));
                 }
                 let before = f.client_size();
+                // (Windows) a window of a fixed size that the system made
+                // larger, as on its way to a monitor with another scale,
+                // stays as it is and is put back
+                #[cfg(target_os = "windows")]
+                {
+                    let (ow, oh) = f.outer_size(&theme);
+                    let grown = l.width > ow as f64 + 1.5 || l.height > oh as f64 + 1.5;
+                    let w = self.wins.get_mut(&id).unwrap();
+                    if grown && !f.sizeable() && !f.maximized && w.put_back < 3 {
+                        w.put_back += 1;
+                        let us = self.ui.ui_scale;
+                        let _ = window.request_inner_size(LogicalSize::new(ow as f64 * us, oh as f64 * us));
+                        window.request_redraw();
+                        return;
+                    }
+                    if !grown {
+                        w.put_back = 0;
+                    }
+                }
+                let f = &mut self.ui.forms[fi];
                 f.set_outer_size(l.width.round() as i32, l.height.round() as i32, &theme);
                 let (ow, oh) = f.outer_size(&theme);
                 let us = self.ui.ui_scale;
@@ -1156,8 +1196,19 @@ impl<A: App> ApplicationHandler<UserEvent> for Runner<A> {
                 }
                 window.request_redraw();
             }
-            WindowEvent::ScaleFactorChanged { .. } => {
-                self.ui.forms[fi].dirty = true;
+            WindowEvent::ScaleFactorChanged { scale_factor, mut inner_size_writer } => {
+                // on a monitor with another scale the window keeps its size
+                // in logical pixels: asked for here, instead of left to
+                // what the system makes of the old size
+                let theme = self.ui.theme;
+                let us = self.ui.ui_scale;
+                let f = &mut self.ui.forms[fi];
+                f.dirty = true;
+                if !f.maximized {
+                    let (ow, oh) = f.outer_size(&theme);
+                    let s = scale_factor * us;
+                    let _ = inner_size_writer.request_inner_size(winit::dpi::PhysicalSize::new((ow as f64 * s).round() as u32, (oh as f64 * s).round() as u32));
+                }
             }
             WindowEvent::Moved(p) => {
                 let l: LogicalPosition<f64> = p.to_logical(self.wins[&id].window.scale_factor());

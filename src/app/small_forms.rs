@@ -77,6 +77,18 @@ pub fn inidirs_event(app: &mut Mb3d, ui: &mut Ui, e: &Event) {
             }
             // (a copy that keeps its files in its own folder)
             ui.set_visible(ID, "Button15", crate::earlier::applies());
+            // how the file lists write their dates: today's, in each way
+            use crate::vcl::dates::{local_in, system_style, Style};
+            let now = std::time::SystemTime::now();
+            let items = vec![format!("{} ({})", tr("@MB:AsOnThisComputer"), local_in(system_style(), now)), local_in(Style::Iso, now), local_in(Style::Dmy, now), local_in(Style::Mdy, now)];
+            ui.set_items(ID, "ComboBox1", items);
+            ui.set_item_index(ID, "ComboBox1", crate::vcl::dates::choice() as i32);
+        }
+        // (at once, like the language: no folder is changed by it)
+        "ComboBox1Change" => {
+            let k = ui.item_index(ID, "ComboBox1").clamp(0, 3) as u8;
+            crate::vcl::dates::set_choice(k);
+            app.ini.set_extra("DateFormat", &k.to_string());
         }
         // the settings and files of an earlier copy (crate::earlier)
         "Button15Click" => {

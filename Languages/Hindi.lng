@@ -73,6 +73,8 @@ ALanguageFileHasOneLabel=भाषा फ़ाइल में हर पंक
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=एक गुणक जो कठोर छाया गणना की अधिकतम लंबाई तय करता है,\nकुछ छवि आकार पैरामीटरों के सापेक्ष (डिफ़ॉल्ट = 1)।\nयदि दूर की वस्तुओं की छायाएँ गायब हों तो मान बढ़ाएँ।
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=नेटवर्क फ़ोल्डर उसके कंप्यूटर और साझा फ़ोल्डर के नाम से लिखा जाता है, जैसे \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=AO गणना समय:
 ;AO calc time:
 APlanarOpticWithAField=1 डिग्री दृश्य क्षेत्र वाली समतल प्रकाशिकी: लगभग लंबकोणीय, ऊँचाई मैप में कोई परिप्रेक्ष्य नहीं। बाद में फिर से गणना करें।
@@ -93,6 +95,8 @@ ATransformationShowsNothingAlonePut=रूपांतरण अकेले क
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=पारदर्शी पृष्ठभूमि के लिए PNG फ़्रेम चाहिए: आउटपुट फ़ॉर्मैट के रूप में PNG चुनें।
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=AVI वीडियो (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=वीडियो के लिए छवियाँ चाहिए: आउटपुट फ़ॉर्मैट के रूप में BMP, PNG या JPG चुनें।
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=स्टीरियो एनिमेशन का वीडियो नहीं बनता: 'Render stereo animation' बंद करें।
@@ -251,8 +255,6 @@ AndRemove=और हटाएँ
 ;and remove
 AngleUnitConversionRoutines={ कोण इकाई रूपांतरण रूटीन }
 ;{ Angle unit conversion routines }
-AniGif=AniGif
-;AniGif
 AniKeyfrF=एनि कीफ़्रेम (f)
 ;Ani keyfr. (f)
 AniKeyframe=एनि कीफ़्रेम
@@ -327,6 +329,8 @@ Artist=कलाकार:
 ;Artist:
 AsFullBackgroundSphere=पूर्ण पृष्ठभूमि गोले के रूप में:
 ;As full background sphere:
+AsOnThisComputer=जैसा इस कंप्यूटर पर है
+;As on this computer
 Aspect=अनुपात:
 ;Aspect:
 AssignActualFormulaSettings=वर्तमान फ़ॉर्मूला सेटिंग्स लागू करें
@@ -727,10 +731,14 @@ Close=बंद करें
 ;Close
 CloseMesh=मेश बंद करें
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=पहले एनिमेशन पूर्वावलोकन बंद करें: जब तक वह खुला है, कीफ़्रेम बदले नहीं जा सकते
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=मौजूदा विंडो बंद करें:
 ;Close the current window:
 CloseTheMeshAtTheBorders=किनारों पर मेश बंद करें
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=पूर्वावलोकन बंद करें? इसके फ़्रेम नहीं रखे जाते।
+;Close the preview? Its frames are not kept.
 CloseWindow=विंडो बंद करें
 ;Close window
 CloudDriftX=बादल बहाव X
@@ -891,6 +899,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder=फ़ोल्डर {} नहीं बनाया जा सका: {}
+;Could not create the folder {}: {}
 CouldNotDelete={} हटाया नहीं जा सका
 ;Could not delete {}
 CouldNotLoadFormula=फ़ॉर्मूला <{}> लोड नहीं हो सका: {}
@@ -991,6 +1001,8 @@ DOUBLEIMAGESIZE=छवि आकार दोगुना
 ;DOUBLE IMAGESIZE
 DateModified=संशोधन तिथि
 ;Date modified
+DatesInFileLists=फ़ाइल सूचियों में तारीख़ें:
+;Dates in file lists:
 Day=दिन
 ;Day
 DblClickHideRightPanel=डबल-क्लिक: दायाँ पैनल छिपाएँ
@@ -2267,6 +2279,8 @@ M3FFormulaFilesLoad=M3F फ़ॉर्मूला फ़ाइलें लो
 ;M3F formula files load:
 M3IDone=M3I पूर्ण
 ;M3I done
+M3IFailed=M3I सहेजा नहीं गया
+;M3I not saved
 M3ILightParameter=M3I प्रकाश पैरामीटर:
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=M3P फ़ाइलें जिन्हें M3I में रेंडर करना है
@@ -2611,6 +2625,8 @@ Name=नाम:
 ;Name:
 Name2=नाम
 ;Name
+NameOfTheNewFolder=नए फ़ोल्डर का नाम:
+;Name of the new folder:
 NamedParams=नामित पैरामीटर:
 ;Named Params:
 NaviExperimental=प्रायोगिक: मुख्य विंडो जैसा
@@ -2637,6 +2653,8 @@ NeuralNoiseFilterOnTheShown=दिखाए गए चित्र पर न्
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=नया
 ;new
+NewFolder=नया फ़ोल्डर
+;New folder
 NewJITCompiledFormula=नया JIT-कंपाइल्ड फ़ॉर्मूला
 ;New JIT-compiled Formula
 NewSequence=नया अनुक्रम
@@ -2797,6 +2815,8 @@ OjectColorsOnCutsAnd2d=कट और 2D अंदरूनी भाग पर �
 ;Oject colors on cuts and 2d inside, click to change them.
 On=चालू
 ;On
+OnEveryComputerChooseTheSame=हर कंप्यूटर पर: वही साझा फ़ोल्डर चुनें (जिसमें सभी लिख सकें) और "यह कंप्यूटर साझा करें" पर निशान लगाएँ। तब कंप्यूटर सूची में दिखते हैं, प्रोग्राम के एक ही संस्करण के साथ। उनमें से किसी पर भी हमेशा की तरह रेंडर शुरू करें (3D गणना करें, बड़ा रेंडर, मोंटे कार्लो, एनिमेशन): वह जॉब में दिखता है और कंप्यूटरों में बाँट दिया जाता है।
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=नया कीफ़्रेम डालने पर:
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=फ़ॉर्मूले का एक चक्र, ऊपर से नीचे
@@ -3039,6 +3059,8 @@ PinnedValuesBecomeNamedParametersOf=पिन किए गए मान फ़�
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=पिक्सेल; बड़ा होने पर ज़्यादा विवरण रहता है और फ़ाइल बड़ी होती है
 ;pixels; larger keeps more detail and makes a larger file
+Places=स्थान
+;Places
 PleaseChooseAnOutputFile=कृपया एक आउटपुट फ़ाइल चुनें।
 ;Please choose an output file.
 PleaseMakeASelectionInThe=कृपया पहले छवि में एक चयन करें।
@@ -3523,6 +3545,8 @@ SaveThisVoxelProject=यह वॉक्सेल प्रोजेक्ट �
 ;Save this voxel project
 SaveType=सहेजने का प्रकार:
 ;Save type:
+SaveVideo=वीडियो सहेजें
+;Save video
 SaveXYAndZMid=X, Y और Z मध्य, Z प्रारंभ, Z अंत और ज़ूम को फ़ाइल में सहेजें, ताकि उन्हें किसी दूसरे दृश्य में उपयोग किया जा सके।
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=Z बफ़र सहेजें (png)
@@ -3665,8 +3689,8 @@ SharedInThePostTextIs=फ़ोल्डर "{}" में सहेजा ग�
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=साझा, पर स्वार्म में अभी कोई अन्य कंप्यूटर नहीं है: रेंडर केवल इसी कंप्यूटर पर चलते हैं
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=साझा करना रुका: {}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=साझा करना रुका: {}। फिर से साझा करने के लिए "यह कंप्यूटर साझा करें" पर निशान लगाएँ
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween={} के साथ साझा: रेंडर {} कंप्यूटरों में बाँटे जाते हैं
 ;Sharing with {}: renders are split between the {} computers
 Sharp=तीक्ष्ण:
@@ -4091,6 +4115,8 @@ TheNewestJobSoFarRendered=अब तक का सबसे नया जॉब:
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=पैरामीटर अब अधूरी गणना से मेल नहीं खाते: उनकी गणना के लिए "Calculate 3D" दबाएँ।
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=पैरामीटर बदले गए हैं और सहेजे नहीं गए हैं। फिर भी प्रोग्राम बंद करें?
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=0 से 1: चरण का वह भाग जिस पर पड़ोसी प्रतियाँ आपस में घुलती हैं; 0 कठोर किनारे छोड़ता है
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=DE संयोजन का {} भाग dIFS फ़ॉर्मूलों ({}) को अन्य ({}) के साथ मिलाता है। हर भाग केवल एक प्रकार की गणना करता है: dIFS फ़ॉर्मूले एक भाग में और बाकी दूसरे भाग में रखें (फ़ॉर्मूला विंडो का "DE संयोजन" टैब तय करता है कि दूसरा भाग कहाँ से शुरू हो)।
@@ -4103,6 +4129,8 @@ ThePictureSFinishingAfterAll=बाकी सभी चरणों के ब�
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=तल का रंग (बदलने के लिए क्लिक करें)
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=पूर्वावलोकन वीडियो फ़ाइल (AVI) या एनिमेटेड GIF के रूप में
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=पूर्वावलोकन गणना किया हुआ चित्र छोटे आकार में है। «अभी रंगें» प्रभाव को पूरे आकार में रंगता है; यह पैरामीटरों के साथ सहेजा जाता है और एनिमेशन फ़्रेमों में प्रयोग होता है।
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=त्रिज्याएँ चित्र की छोटी भुजा के अंश के रूप में: उनके बीच का वलय चित्र का रखा जाने वाला भाग है
@@ -4167,12 +4195,16 @@ ThisEffectIsAccumulatedOnEach=यह प्रभाव हर बार बट�
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=यह फ़ाइल पहले से मौजूद है। क्या आप सचमुच इसे अधिलेखित करना चाहते हैं?
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=यह फ़ोल्डर खोला नहीं जा सकता: {}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=यह घुमाए गए बल्ब की x दिशा में निरपेक्ष ऑफ़सेट है।
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=यह mb3d-rs की एक नई कॉपी है। इसके बगल में वह कॉपी है जिसे आप पहले इस्तेमाल करते थे, फ़ोल्डर "{}" में।\n\nmb3d-rs की हर कॉपी आपकी चीज़ें अपने ही फ़ोल्डर में रखती है: आपकी सेटिंग्स, आपकी तस्वीरों का इतिहास, सहेजे गए पैरामीटर, जोड़े गए मैप, आपके बड़े रेंडर और मेश। इसीलिए वे यहाँ गायब लगती हैं।\n\nयहाँ ले आएँ: आपकी सेटिंग्स कॉपी हो जाती हैं, और आपने जो कुछ बनाया है वह इस कॉपी में आ जाता है। पुरानी कॉपी फिर भी चलती है, आपकी फ़ाइलों के बिना; उसका फ़ोल्डर आप बाद में मिटा सकते हैं।\nदूसरा फ़ोल्डर…: अपनी पिछली कॉपी का फ़ोल्डर खुद चुनें।\nइनके बिना शुरू करें: यह कॉपी इनके बिना शुरू होती है, और आपसे दोबारा नहीं पूछा जाएगा।
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=यह मेरी पहली है
 ;This is my first
+ThisIsNotANameFor=यह फ़ोल्डर का नाम नहीं हो सकता
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=यह पंक्ति अकेले वापस नहीं ली जा सकती: "सभी वापस लें" का उपयोग करें।
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=यह रेंडर अभी चल रहा है।
@@ -4315,6 +4347,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\sवस्तु निर्�
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=पहले नई भाषा का नाम लिखें; यही उसकी फ़ाइल का नाम होगा।
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=यह फ़ॉर्मूला हटाएँ
+;Unassign this formula
 UncheckThisIfTheImageLooks=यदि छवि सपाट और शोरयुक्त दिखे, तो इसे अचयनित करें।
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=पहले से गणना की गई छवियों को ओवरराइट न करने के लिए इसे हटाएँ।\nफ़ाइल नाम समान होना चाहिए (समान आउटपुट फ़ॉर्मेट, सूचकांक और स्टीरियो मोड में\n'left' या 'right' प्रत्यय)।
@@ -4644,7 +4678,3 @@ TrackBar1.Hint = चुने जाने पर, इस स्लाइडर 
 
 [TilingForm]
 Label24.Caption = शार्प:
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

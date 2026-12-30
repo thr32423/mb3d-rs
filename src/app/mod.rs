@@ -246,6 +246,13 @@ impl App for Mb3d {
             let list: Vec<String> = ui.recent_colors.iter().map(|c| crate::vcl::dialogs::hex_color(*c)).collect();
             self.ini.set_extra("RecentColors", &list.join(","));
         }
+        if let Ev::DialogResult(DialogResult::File(_) | DialogResult::Files(_)) = &e.ev {
+            // the folders typed into a file dialog (its places)
+            let places = ui.file_places.iter().map(|p| p.display().to_string()).collect::<Vec<_>>().join("|");
+            if self.ini.get_extra("FilePlaces").unwrap_or("") != places {
+                self.ini.set_extra("FilePlaces", &places);
+            }
+        }
         if let Ev::DialogResult(DialogResult::File(Some(_)) | DialogResult::Files(_)) = &e.ev {
             if let Some(d) = ui.dialog_dirs.get(&e.sender) {
                 let d = d.display().to_string();
@@ -469,6 +476,7 @@ pub fn build(args: &[String]) -> Result<Option<(Ui, Mb3d)>, String> {
     crate::vcl::theme::check()?;
     let style = Style::from_name(ini.get("VisualTheme")).unwrap_or_default();
     // the interface language (`Language` in the ini): the forms are built in it
+    crate::vcl::dates::set_choice(ini.get_extra("DateFormat").and_then(|v| v.parse().ok()).unwrap_or(0));
     if let Some(l) = ini.get_extra("Language") {
         if !crate::vcl::lang::select(l) {
             crate::elog!("no language file for '{l}': English");
@@ -485,6 +493,7 @@ pub fn build(args: &[String]) -> Result<Option<(Ui, Mb3d)>, String> {
         .collect();
     // the folders the file dialogs were last left in (LastDir.<dialog>)
     ui.dialog_dirs = ini::last_dirs(&ini);
+    ui.file_places = ini.get_extra("FilePlaces").unwrap_or("").split('|').filter(|s| !s.trim().is_empty()).map(|s| std::path::PathBuf::from(s.trim())).take(crate::vcl::dialogs::FILE_PLACES).collect();
     ui.set_ui_scale(scale_pct.clamp(50, 400) as f64 / 100.0);
     for f in FORMS {
         if let Err(e) = ui.add_form(forms::get(f)) {

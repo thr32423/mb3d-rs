@@ -72,6 +72,8 @@ ALanguageFileHasOneLabel=Een taalbestand heeft één label per regel: links van 
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=Een vermenigvuldiger die de maximale lengte van de harde-schaduwberekening bepaalt,\nten opzichte van enkele afmetingsparameters van de afbeelding (standaard = 1).\nVerhoog de waarde als schaduwen van verre objecten ontbreken.
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=Een netwerkmap wordt geschreven met de computer en de gedeelde map, bijvoorbeeld \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=AO-rekentijd:
 ;AO calc time:
 APlanarOpticWithAField=Een planaire optiek met 1 graad beeldhoek: bijna orthografisch, geen perspectief in de hoogtekaart. Daarna opnieuw berekenen.
@@ -92,6 +94,8 @@ ATransformationShowsNothingAlonePut=Een transformatie toont alleen niets: zet ee
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=Een transparante achtergrond vereist PNG-frames: kies PNG als uitvoerformaat.
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=AVI-video (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=Een video vereist afbeeldingen: kies BMP, PNG of JPG als uitvoerformaat.
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=Van een stereo-animatie wordt geen video gemaakt: schakel 'Stereo-animatie renderen' uit.
@@ -250,8 +254,6 @@ AndRemove=en verwijderen
 ;and remove
 AngleUnitConversionRoutines={ Routines voor het omrekenen van hoekeenheden }
 ;{ Angle unit conversion routines }
-AniGif=AniGif
-;AniGif
 AniKeyfrF=Ani-keyfr. (f)
 ;Ani keyfr. (f)
 AniKeyframe=Animatie-keyframe
@@ -326,6 +328,8 @@ Artist=Artiest:
 ;Artist:
 AsFullBackgroundSphere=Als volledige achtergrondbol:
 ;As full background sphere:
+AsOnThisComputer=Zoals op deze computer
+;As on this computer
 Aspect=Verhouding:
 ;Aspect:
 AssignActualFormulaSettings=Huidige formule-instellingen overnemen
@@ -726,10 +730,14 @@ Close=Sluiten
 ;Close
 CloseMesh=Mesh sluiten
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=Sluit eerst het animatievoorbeeld: de keyframes kunnen niet worden gewijzigd zolang het open is
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=Huidig venster sluiten:
 ;Close the current window:
 CloseTheMeshAtTheBorders=Sluit de mesh aan de randen
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=Het voorbeeld sluiten? De beelden worden niet bewaard.
+;Close the preview? Its frames are not kept.
 CloseWindow=Venster sluiten
 ;Close window
 CloudDriftX=Wolkendrift X
@@ -890,6 +898,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder=De map {} kon niet worden gemaakt: {}
+;Could not create the folder {}: {}
 CouldNotDelete={} kon niet worden verwijderd
 ;Could not delete {}
 CouldNotLoadFormula=Kan formule <{}> niet laden: {}
@@ -990,6 +1000,8 @@ DOUBLEIMAGESIZE=DUBBELE AFBEELDINGSGROOTTE
 ;DOUBLE IMAGESIZE
 DateModified=Gewijzigd op
 ;Date modified
+DatesInFileLists=Datums in bestandslijsten:
+;Dates in file lists:
 Day=Dag
 ;Day
 DblClickHideRightPanel=Dubbelklik: rechter paneel verbergen
@@ -2266,6 +2278,8 @@ M3FFormulaFilesLoad=M3F-formulebestanden laden:
 ;M3F formula files load:
 M3IDone=M3I klaar
 ;M3I done
+M3IFailed=M3I niet opgeslagen
+;M3I not saved
 M3ILightParameter=M3I-lichtparameters:
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=M3P-bestanden die naar M3I gerenderd moeten worden
@@ -2610,6 +2624,8 @@ Name=Naam:
 ;Name:
 Name2=Naam
 ;Name
+NameOfTheNewFolder=Naam van de nieuwe map:
+;Name of the new folder:
 NamedParams=Benoemde params:
 ;Named Params:
 NaviExperimental=Experimenteel: zoals het hoofdvenster
@@ -2636,6 +2652,8 @@ NeuralNoiseFilterOnTheShown=Neuraal ruisfilter op het getoonde beeld (Intel Open
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=nieuw
 ;new
+NewFolder=Nieuwe map
+;New folder
 NewJITCompiledFormula=Nieuwe JIT-gecompileerde formule
 ;New JIT-compiled Formula
 NewSequence=Nieuwe reeks
@@ -2796,6 +2814,8 @@ OjectColorsOnCutsAnd2d=Objectkleuren op sneden en 2D-binnenkant, klik om ze te w
 ;Oject colors on cuts and 2d inside, click to change them.
 On=Aan
 ;On
+OnEveryComputerChooseTheSame=Op elke computer: kies dezelfde gedeelde map (een waarin ze allemaal kunnen schrijven) en vink "Deze computer delen" aan. De computers verschijnen dan in de lijst, met dezelfde versie van het programma. Start een render zoals gewoonlijk op een van de computers (3D berekenen, een grote render, Monte Carlo, een animatie): hij verschijnt onder Taken en wordt over de computers verdeeld.
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=Bij het invoegen van een nieuw keyframe:
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=Eén ronde van de formule, van boven naar beneden
@@ -3038,6 +3058,8 @@ PinnedValuesBecomeNamedParametersOf=Vastgezette waarden worden benoemde paramete
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=pixels; groter houdt meer detail en geeft een groter bestand
 ;pixels; larger keeps more detail and makes a larger file
+Places=Locaties
+;Places
 PleaseChooseAnOutputFile=Kies een uitvoerbestand.
 ;Please choose an output file.
 PleaseMakeASelectionInThe=Maak eerst een selectie in de afbeelding.
@@ -3522,6 +3544,8 @@ SaveThisVoxelProject=Dit voxelproject opslaan
 ;Save this voxel project
 SaveType=Opslagtype:
 ;Save type:
+SaveVideo=Video opslaan
+;Save video
 SaveXYAndZMid=Slaat X, Y en Z midden, Z start, Z einde en zoom op in een bestand, om ze in een andere scène te gebruiken.
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=Z-buffer opslaan (png)
@@ -3664,8 +3688,8 @@ SharedInThePostTextIs=Opgeslagen in de map "{}"; de posttekst staat op het klemb
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=Gedeeld, maar er is nog geen andere computer in de zwerm: renderings lopen alleen op deze computer
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=delen gestopt: {}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=Delen gestopt: {}. Vink "Deze computer delen" aan om weer te delen
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween=Gedeeld met {}: renderings worden over de {} computers verdeeld
 ;Sharing with {}: renders are split between the {} computers
 Sharp=scherp:
@@ -4090,6 +4114,8 @@ TheNewestJobSoFarRendered=De nieuwste taak tot nu toe: gerenderde delen, delen i
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=De parameters passen niet meer bij de onvoltooide berekening: druk op "3D berekenen" om ze te berekenen.
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=De parameters zijn gewijzigd en niet opgeslagen. Het programma toch sluiten?
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=0 tot 1: het deel van een stap waarover naburige kopieën in elkaar overvloeien; 0 laat harde randen
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=Het {} deel van de DE-combinatie mengt dIFS-formules ({}) met andere ({}). Elk deel berekent maar één soort: zet de dIFS-formules in het ene deel en de andere in het andere deel (het tabblad "DEcombinate" van het formulevenster bepaalt waar het tweede deel begint).
@@ -4102,6 +4128,8 @@ ThePictureSFinishingAfterAll=De afwerking van het beeld na alle andere passes: b
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=De kleur van het vlak (klik om te wijzigen)
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=Het voorbeeld als videobestand (AVI) of geanimeerde GIF
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=Het voorbeeld is de berekende afbeelding op verkleinde grootte. Nu tekenen tekent het effect op volle grootte; het wordt met de parameters opgeslagen en gebruikt voor animatiebeelden.
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=De stralen als delen van de kortste zijde van de afbeelding: de ring ertussen is het deel van de afbeelding dat blijft
@@ -4166,12 +4194,16 @@ ThisEffectIsAccumulatedOnEach=Dit effect stapelt zich op bij elke druk op de kno
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=Dit bestand bestaat al. Wilt u het echt overschrijven?
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=Deze map kan niet worden geopend: {}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=Dit is een absolute verschuiving in de x-richting van de gedraaide bulb.
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=Dit is een nieuwe kopie van mb3d-rs. Ernaast staat de kopie die u eerder gebruikte, in de map "{}".\n\nElke kopie van mb3d-rs bewaart uw spullen in een eigen map: uw instellingen, de Geschiedenis van uw afbeeldingen, de opgeslagen parameters, toegevoegde maps, uw grote renders en meshes. Daarom lijken ze hier te ontbreken.\n\nOverzetten: uw instellingen worden gekopieerd en alles wat u gemaakt hebt, wordt naar deze kopie verplaatst. De oude kopie start nog steeds, zonder uw bestanden; de map kunt u later verwijderen.\nAndere map…: kies zelf de map van uw vorige kopie.\nZonder starten: deze kopie start zonder ze, en dit wordt niet opnieuw gevraagd.
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=Dit is mijn eerste
 ;This is my first
+ThisIsNotANameFor=dit is geen naam voor een map
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=Deze regel kan niet afzonderlijk ongedaan worden gemaakt: gebruik "Alles ongedaan maken".
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=Deze rendering loopt op dit moment.
@@ -4314,6 +4346,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\sType objectbepaling; Max its v
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=Typ eerst de naam van de nieuwe taal; dat is de naam van het bestand.
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=Deze formule verwijderen
+;Unassign this formula
 UncheckThisIfTheImageLooks=Schakel dit uit als de afbeelding vlak en ruisig lijkt.
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=Vink uit om al berekende afbeeldingen niet te overschrijven.\nDe bestandsnaam moet gelijk zijn (zelfde uitvoerformaat, index en 'left'- of 'right'-\nachtervoegsel in stereomodus).
@@ -4661,7 +4695,3 @@ Label4.Caption = toevoegen
 
 [VisualThemesFrm]
 SaveAndExitBtn.Caption = Opslaan + sluiten
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

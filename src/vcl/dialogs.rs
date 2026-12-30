@@ -6,12 +6,12 @@ use super::canvas::line_height;
 use super::control::{Column, Kind};
 use super::font::Font;
 use super::form::*;
-use super::lang::tr;
+use super::lang::{tr, trf};
 use super::input::Raw;
 use super::ui::Ui;
 use std::cmp::Ordering;
 use std::path::{Path, PathBuf};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::SystemTime;
 
 pub(crate) enum DialogState {
     Message { tag: String },
@@ -20,6 +20,8 @@ pub(crate) enum DialogState {
     Input { tag: String },
     /// "already exists, replace it?" over the save dialog `file`
     Overwrite { file: usize },
+    /// the name of a new folder, asked over the file dialog `file`
+    NewFolder { file: usize },
 }
 
 pub(crate) struct FileDlg {
@@ -45,6 +47,9 @@ pub(crate) struct FileDlg {
     eat_ok: bool,
     /// the existing file a save waits to replace (the question is open)
     pending: Option<PathBuf>,
+    /// the list shows the places to start from ([`places`]) instead of
+    /// the files of `dir`
+    places: bool,
 }
 
 #[derive(Clone)]
@@ -53,6 +58,58 @@ struct FileEntry {
     name: String,
     modified: Option<SystemTime>,
     size: u64,
+    /// one of the places: the folder it leads to (its name is that path)
+    target: Option<PathBuf>,
+}
+
+/// Where a file dialog can start from, above the folders: the drives
+/// (Windows) or the root and what is mounted, the user's folders, and
+/// the folders typed into the dialog before (`remembered`: a network
+/// folder `\\server\share` is reached by typing it, the computers of a
+/// network cannot be listed without the system's own dialog).
+fn places(remembered: &[PathBuf]) -> Vec<PathBuf> {
+    let mut v: Vec<PathBuf> = Vec::new();
+    let mut add = |p: PathBuf| {
+        if !v.contains(&p) && p.is_dir() {
+            v.push(p);
+        }
+    };
+    if cfg!(windows) {
+        for c in 'A'..='Z' {
+            add(PathBuf::from(format!("{c}:\\")));
+        }
+    } else {
+        add(PathBuf::from("/"));
+    }
+    let home = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")).filter(|h| !h.is_empty()).map(PathBuf::from);
+    if let Some(h) = &home {
+        add(h.clone());
+        for sub in ["Desktop", "Documents", "Pictures", "Downloads", "OneDrive"] {
+            add(h.join(sub));
+        }
+    }
+    if !cfg!(windows) {
+        let user = std::env::var("USER").unwrap_or_default();
+        for m in [format!("/media/{user}"), format!("/run/media/{user}"), "/mnt".to_string(), "/Volumes".to_string()] {
+            let mut subs: Vec<PathBuf> = std::fs::read_dir(&m).map(|rd| rd.flatten().map(|e| e.path()).collect()).unwrap_or_default();
+            subs.sort();
+            for s in subs.into_iter().take(16) {
+                add(s);
+            }
+        }
+    }
+    for p in remembered {
+        add(p.clone());
+    }
+    v
+}
+
+/// How many folders typed into the file dialogs are kept as places.
+pub const FILE_PLACES: usize = 8;
+
+/// A name for a new folder: one name, not a path.
+fn folder_name_ok(name: &str) -> bool {
+    !name.is_empty() && name != "." && name != ".." && !name.contains(['/', '\\', ':', '*', '?', '"', '<', '>', '|'])
 }
 
 fn name_cmp(a: &FileEntry, b: &FileEntry) -> Ordering {
@@ -129,22 +186,10 @@ fn entry_size(e: &FileEntry) -> String {
     if unit == 0 { format!("{} B", e.size) } else { format!("{size:.1} {}", UNITS[unit]) }
 }
 
-/// UTC civil date without a platform-specific time library.
+/// When the file was changed: the computer's local time, written as in
+/// its region or as chosen (`dates`).
 fn entry_modified(e: &FileEntry) -> String {
-    let Some(seconds) = e.modified.and_then(|t| t.duration_since(UNIX_EPOCH).ok()).map(|d| d.as_secs() as i64) else { return String::new() };
-    let days = seconds.div_euclid(86_400);
-    let time = seconds.rem_euclid(86_400);
-    let z = days + 719_468;
-    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
-    let doe = z - era * 146_097;
-    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
-    let mut year = yoe + era * 400;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let day = doy - (153 * mp + 2) / 5 + 1;
-    let month = mp + if mp < 10 { 3 } else { -9 };
-    year += if month <= 2 { 1 } else { 0 };
-    format!("{year:04}-{month:02}-{day:02} {:02}:{:02}", time / 3_600, time % 3_600 / 60)
+    e.modified.map(super::dates::local).unwrap_or_default()
 }
 
 fn file_columns(c: &mut super::control::Control, sort_column: usize, sort_desc: bool) {
@@ -510,8 +555,10 @@ impl Ui {
         d = d.replace("bsDialog", "bsSizeable");
         d.push_str(&format!(
             "  object LookLabel: TLabel\n    Left = 8\n    Top = 12\n    Width = 40\n    Height = 13\n    Caption = {}\n  end\n\
-             \x20 object DirEdit: TEdit\n    Left = 62\n    Top = 8\n    Width = 410\n    Height = 21\n    Anchors = [akLeft, akTop, akRight]\n    TabOrder = 0\n  end\n\
-             \x20 object UpBtn: TButton\n    Left = 478\n    Top = 7\n    Width = 74\n    Height = 23\n    Anchors = [akTop, akRight]\n    Caption = {}\n    TabOrder = 1\n  end\n\
+             \x20 object DirEdit: TEdit\n    Left = 62\n    Top = 8\n    Width = 234\n    Height = 21\n    Anchors = [akLeft, akTop, akRight]\n    TabOrder = 0\n  end\n\
+             \x20 object UpBtn: TButton\n    Left = 302\n    Top = 7\n    Width = 74\n    Height = 23\n    Anchors = [akTop, akRight]\n    Caption = {}\n    TabOrder = 1\n  end\n\
+             \x20 object PlacesBtn: TButton\n    Left = 382\n    Top = 7\n    Width = 74\n    Height = 23\n    Anchors = [akTop, akRight]\n    Caption = {}\n    TabOrder = 7\n  end\n\
+             \x20 object NewBtn: TButton\n    Left = 462\n    Top = 7\n    Width = 90\n    Height = 23\n    Anchors = [akTop, akRight]\n    Caption = {}\n    TabOrder = 8\n  end\n\
              \x20 object FileList: TListView\n    Left = 8\n    Top = 36\n    Width = 544\n    Height = 268\n    Anchors = [akLeft, akTop, akRight, akBottom]\n    ReadOnly = True\n    RowSelect = True\n    ViewStyle = vsReport\n    TabOrder = 2\n    OnColumnClick = FileListColumnClick\n    Columns = <\n      item\n        Caption = 'Name'\n        AutoSize = True\n      end\n      item\n        Caption = 'Date modified'\n        Width = 145\n      end\n      item\n        Caption = 'Type'\n        Width = 90\n      end\n      item\n        Caption = 'Size'\n        Width = 85\n      end>\n  end\n\
              \x20 object NameLabel: TLabel\n    Left = 8\n    Top = 320\n    Width = 50\n    Height = 13\n    Anchors = [akLeft, akBottom]\n    Caption = {}\n  end\n\
              \x20 object NameEdit: TEdit\n    Left = 96\n    Top = 316\n    Width = 370\n    Height = 21\n    Anchors = [akLeft, akRight, akBottom]\n    TabOrder = 3\n  end\n\
@@ -519,6 +566,8 @@ impl Ui {
              \x20 object TypeCombo: TComboBox\n    Left = 96\n    Top = 348\n    Width = 370\n    Height = 21\n    Anchors = [akLeft, akRight, akBottom]\n    Style = csDropDownList\n    TabOrder = 4\n  end\n",
             esc(&tr("@MB:LookIn")),
             esc(&tr("@MB:UpOneLevel")),
+            esc(&tr("@MB:Places")),
+            esc(&tr("@MB:NewFolder")),
             esc(&tr("@MB:FileName")),
             esc(&tr("@MB:FilesOfType"))
         ));
@@ -560,6 +609,7 @@ impl Ui {
             sort_desc: self.file_sort_desc,
             eat_ok: false,
             pending: None,
+            places: false,
         };
         {
             let f = &mut self.forms[i];
@@ -578,6 +628,9 @@ impl Ui {
             // a grid of pictures: five tiles in a line, four lines (the
             // controls follow by their anchors)
             self.set_client_size("FileDlg", 680, 530);
+        } else {
+            // room for the folder beside its three buttons
+            self.set_client_size("FileDlg", cw + 80, chh);
         }
         self.file_refresh(i);
         self.center_on_main(i);
@@ -594,7 +647,9 @@ impl Ui {
         let pats = d.filters.get(sel).map(|f| f.1.clone()).unwrap_or_else(|| vec!["*.*".into()]);
         let mut dirs = Vec::new();
         let mut files = Vec::new();
-        if let Ok(rd) = std::fs::read_dir(&d.dir) {
+        if d.places {
+            dirs = places(&self.file_places).into_iter().map(|p| FileEntry { is_dir: true, name: p.display().to_string(), modified: None, size: 0, target: Some(p) }).collect();
+        } else if let Ok(rd) = std::fs::read_dir(&d.dir) {
             for e in rd.flatten() {
                 let n = e.file_name().to_string_lossy().into_owned();
                 if n.starts_with('.') {
@@ -607,6 +662,7 @@ impl Ui {
                     name: n,
                     modified: metadata.as_ref().and_then(|m| m.modified().ok()),
                     size: metadata.as_ref().map(|m| m.len()).unwrap_or(0),
+                    target: None,
                 };
                 if is_dir {
                     dirs.push(entry);
@@ -615,13 +671,19 @@ impl Ui {
                 }
             }
         }
-        dirs.sort_by(|a, b| entry_cmp(a, b, d.sort_column, d.sort_desc));
+        // (the places stay in their order: drives, the user's folders, typed ones)
+        if !d.places {
+            dirs.sort_by(|a, b| entry_cmp(a, b, d.sort_column, d.sort_desc));
+        }
         files.sort_by(|a, b| entry_cmp(a, b, d.sort_column, d.sort_desc));
         d.entries = dirs.into_iter().chain(files).collect();
         let rows: Vec<Vec<String>> = d.entries.iter().map(|e| vec![if e.is_dir { format!("[{}]", e.name) } else { e.name.clone() }, entry_modified(e), entry_type(e), entry_size(e)]).collect();
-        let dir_s = d.dir.display().to_string();
+        let dir_s = if d.places { String::new() } else { d.dir.display().to_string() };
+        let in_places = d.places;
         let f = &mut self.forms[i];
         f.c_mut("DirEdit").set_text(&dir_s);
+        f.c_mut("NewBtn").enabled = !in_places;
+        f.c_mut("UpBtn").enabled = !in_places;
         let l = f.c_mut("FileList");
         file_columns(l, d.sort_column, d.sort_desc);
         l.selected = vec![false; rows.len()];
@@ -738,6 +800,10 @@ impl Ui {
                 return true;
             }
         }
+        // (the places are no folder to choose or to save into)
+        if d.places && !Path::new(&name).is_absolute() {
+            return false;
+        }
         if d.folder {
             let p = if name.is_empty() { d.dir.clone() } else { d.dir.join(&name) };
             let p = if p.is_dir() { p } else { d.dir.clone() };
@@ -759,6 +825,7 @@ impl Ui {
         }
         if p.is_dir() {
             d.dir = p;
+            d.places = false;
             self.forms[i].c_mut("NameEdit").set_text("");
             self.file_refresh(i);
             return false;
@@ -833,11 +900,25 @@ impl Ui {
                 }
                 ("UpBtn", "OnClick") => {
                     if let Some(DialogState::File(d)) = self.dialogs.get_mut(&i) {
-                        if let Some(p) = d.dir.parent() {
-                            d.dir = p.to_path_buf();
+                        match d.dir.parent() {
+                            Some(p) => d.dir = p.to_path_buf(),
+                            // above a drive or a network share: the places
+                            None => d.places = true,
                         }
                     }
                     self.file_refresh(i);
+                }
+                ("PlacesBtn", "OnClick") => {
+                    if let Some(DialogState::File(d)) = self.dialogs.get_mut(&i) {
+                        d.places = true;
+                    }
+                    self.file_refresh(i);
+                }
+                ("NewBtn", "OnClick") => {
+                    self.input_query("", &tr("@MB:NewFolder"), &tr("@MB:NameOfTheNewFolder"), "");
+                    if let Some(m) = self.form_index("InputQueryDlg").filter(|m| matches!(self.dialogs.get(m), Some(DialogState::Input { .. }))) {
+                        self.dialogs.insert(m, DialogState::NewFolder { file: i });
+                    }
                 }
                 ("TypeCombo", "OnChange") => {
                     self.file_type_change(i);
@@ -858,13 +939,31 @@ impl Ui {
                     self.file_refresh(i);
                 }
                 ("DirEdit", "OnKeyPress") if r.ev == Ev::KeyPress('\r') => {
-                    let t = PathBuf::from(self.forms[i].c("DirEdit").text.trim());
+                    let text = self.forms[i].c("DirEdit").text.trim().to_string();
+                    let t = PathBuf::from(&text);
+                    let ok = !text.is_empty() && t.is_dir();
                     if let Some(DialogState::File(d)) = self.dialogs.get_mut(&i) {
                         d.eat_ok = true;
-                        if t.is_dir() {
-                            d.dir = t;
-                            self.file_refresh(i);
+                        if ok {
+                            d.dir = t.clone();
+                            d.places = false;
                         }
+                    }
+                    if ok {
+                        // a folder typed by hand (a network folder, another
+                        // drive) is one of the places from now on
+                        self.file_places.retain(|p| *p != t);
+                        self.file_places.insert(0, t);
+                        self.file_places.truncate(FILE_PLACES);
+                        self.file_refresh(i);
+                    } else if !text.is_empty() {
+                        let mut msg = trf("@MB:ThisFolderCannotBeOpened", &[&text]);
+                        if text.starts_with("\\\\") || text.starts_with("//") {
+                            msg.push_str("\n\n");
+                            msg.push_str(&tr("@MB:ANetworkFolderIsWrittenWith"));
+                        }
+                        let caption = self.forms[i].caption().to_string();
+                        self.message_box("", &caption, &msg, &[MR_OK]);
                     }
                 }
                 // a click, and the arrow keys (the list view reports those as
@@ -898,7 +997,8 @@ impl Ui {
                     match entry {
                         Some(entry) if entry.is_dir => {
                             if let Some(DialogState::File(d)) = self.dialogs.get_mut(&i) {
-                                d.dir = d.dir.join(entry.name);
+                                d.dir = entry.target.unwrap_or_else(|| d.dir.join(entry.name));
+                                d.places = false;
                             }
                             self.forms[i].c_mut("NameEdit").set_text("");
                             self.file_refresh(i);
@@ -994,6 +1094,36 @@ impl Ui {
                 // Yes: the save goes on; No: the save dialog stays open
                 if let Some(p) = p.filter(|_| mr == MR_YES) {
                     self.file_finish(file, p);
+                }
+                return;
+            }
+            DialogState::NewFolder { file } => {
+                let name = self.forms[i].c("ValueEdit").text.trim().to_string();
+                let dir = match self.dialogs.get(&file) {
+                    Some(DialogState::File(d)) if mr == MR_OK && !d.places => d.dir.clone(),
+                    _ => return,
+                };
+                let made = if folder_name_ok(&name) { std::fs::create_dir(dir.join(&name)).map_err(|e| e.to_string()) } else { Err(tr("@MB:ThisIsNotANameFor")) };
+                match made {
+                    Ok(()) => {
+                        // the new folder, selected in the list
+                        self.file_refresh(file);
+                        let at = match self.dialogs.get(&file) {
+                            Some(DialogState::File(d)) => d.entries.iter().position(|e| e.is_dir && e.name == name),
+                            _ => None,
+                        };
+                        if let Some(k) = at {
+                            let l = self.forms[file].c_mut("FileList");
+                            l.item_index = k as i32;
+                            if let Some(s) = l.selected.get_mut(k) {
+                                *s = true;
+                            }
+                        }
+                    }
+                    Err(e) => {
+                        let caption = self.forms[file].caption().to_string();
+                        self.message_box("", &caption, &trf("@MB:CouldNotCreateTheFolder", &[&name, &e]), &[MR_OK]);
+                    }
                 }
                 return;
             }
@@ -1292,6 +1422,87 @@ mod tests {
         ui.close_index(m);
         assert_eq!(result(&ui), Some(file.clone()));
         assert!(!ui.forms[i].visible);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The places above the folders, a folder typed by hand kept as one
+    /// of them, and "New folder".
+    #[test]
+    fn places_typed_folders_and_new_folder() {
+        let dir = std::env::temp_dir().join(format!("mb3d-places-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("far").join("away")).unwrap();
+        let mut ui = Ui::default();
+        ui.save_dialog("t", &FileOptions { filter: "M3P|*.m3p".into(), default_ext: "m3p".into(), initial_dir: Some(dir.clone()), ..Default::default() });
+        let i = ui.form_index("FileDlg").unwrap();
+        let ev = |ui: &mut Ui, ctl: &str, name: &'static str, ev: Ev| {
+            let id = ui.forms[i].id(ctl).unwrap();
+            ui.dialog_event(i, &Raw { id, name, ev });
+        };
+        let names = |ui: &Ui| -> Vec<String> {
+            match ui.dialogs.get(&i) {
+                Some(DialogState::File(d)) => d.entries.iter().map(|e| e.name.clone()).collect(),
+                _ => Vec::new(),
+            }
+        };
+        // a folder typed by hand opens and becomes a place
+        let away = dir.join("far").join("away");
+        ui.forms[i].c_mut("DirEdit").set_text(&away.display().to_string());
+        ev(&mut ui, "DirEdit", "OnKeyPress", Ev::KeyPress('\r'));
+        assert_eq!(ui.file_places, vec![away.clone()]);
+        assert_eq!(ui.forms[i].c("DirEdit").text, away.display().to_string());
+        // one that is none says so, and is not kept
+        ui.forms[i].c_mut("DirEdit").set_text(&dir.join("nowhere").display().to_string());
+        ev(&mut ui, "DirEdit", "OnKeyPress", Ev::KeyPress('\r'));
+        let m = ui.modal_top().unwrap();
+        assert_ne!(m, i, "a message says that the folder cannot be opened");
+        ui.forms[m].modal_result = MR_OK;
+        ui.close_index(m);
+        assert_eq!(ui.file_places.len(), 1);
+        // the places: the root or the drives first, the typed folder among them
+        ev(&mut ui, "PlacesBtn", "OnClick", Ev::Click);
+        let list = names(&ui);
+        assert!(list.contains(&away.display().to_string()), "{list:?}");
+        assert_eq!(ui.forms[i].c("DirEdit").text, "");
+        assert!(!ui.forms[i].c("NewBtn").enabled);
+        // nothing is saved into the places
+        ui.forms[i].c_mut("NameEdit").set_text("x");
+        assert!(!ui.file_accept(i));
+        assert!(ui.forms[i].visible);
+        // a double click on a place goes there
+        let k = list.iter().position(|n| *n == away.display().to_string()).unwrap();
+        ui.forms[i].c_mut("FileList").item_index = k as i32;
+        ev(&mut ui, "FileList", "OnDblClick", Ev::DblClick);
+        assert_eq!(ui.forms[i].c("DirEdit").text, away.display().to_string());
+        // "New folder": asked for its name, made, selected
+        ev(&mut ui, "NewBtn", "OnClick", Ev::Click);
+        let m = ui.modal_top().unwrap();
+        assert_ne!(m, i);
+        ui.forms[m].c_mut("ValueEdit").set_text("frames 1");
+        ui.forms[m].modal_result = MR_OK;
+        ui.close_index(m);
+        assert!(away.join("frames 1").is_dir());
+        assert_eq!(names(&ui), ["frames 1"]);
+        assert_eq!(ui.forms[i].c("FileList").item_index, 0);
+        // a name that is a path is refused with a message
+        ev(&mut ui, "NewBtn", "OnClick", Ev::Click);
+        let m = ui.modal_top().unwrap();
+        ui.forms[m].c_mut("ValueEdit").set_text("a/b");
+        ui.forms[m].modal_result = MR_OK;
+        ui.close_index(m);
+        assert!(!away.join("a").exists());
+        let m = ui.modal_top().unwrap();
+        assert_ne!(m, i, "a message says why");
+        ui.forms[m].modal_result = MR_OK;
+        ui.close_index(m);
+        // "Up one level" above the root leads to the places
+        let mut ups = 0;
+        while ui.forms[i].c("UpBtn").enabled && ups < 64 {
+            ev(&mut ui, "UpBtn", "OnClick", Ev::Click);
+            ups += 1;
+        }
+        assert!(ups < 64);
+        assert!(names(&ui).contains(&away.display().to_string()));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

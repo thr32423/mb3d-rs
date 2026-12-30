@@ -9,7 +9,7 @@ license = "LGPL-2.1-only"
 # the desktop application (Mandelbulb3D window and forms); without it only
 # the command line renderer is built, which has no dependencies
 default = ["gui", "gpu", "jit", "oidn"]
-gui = ["dep:winit", "dep:softbuffer", "dep:fontdue", "dep:rustybuzz", "dep:unicode-bidi", "dep:arboard", "dep:open"]
+gui = ["dep:winit", "dep:softbuffer", "dep:fontdue", "dep:rustybuzz", "dep:unicode-bidi", "dep:arboard", "dep:open", "dep:chrono", "dep:sys-locale"]
 # ray marching on the graphics card (wgpu: Vulkan, Metal, DirectX 12),
 # see src/gpu.rs
 gpu = ["dep:wgpu", "dep:pollster"]
@@ -31,6 +31,10 @@ arboard = { version = "3", optional = true, default-features = false, features =
 wgpu = { version = "30.0.1", optional = true }
 pollster = { version = "1.0.1", optional = true }
 open = { version = "5", optional = true }
+# the file lists' dates: the local time (chrono) written as in the
+# computer's region (sys-locale), see src/vcl/dates.rs
+chrono = { version = "0.4", optional = true, default-features = false, features = ["clock"] }
+sys-locale = { version = "0.3", optional = true }
 libloading = { version = "0.8", optional = true }
 
 cranelift-codegen = { version = "0.130", optional = true }

@@ -43,6 +43,9 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 pub const STALE_SECS: u64 = 30;
 /// Heartbeats are written this often while a unit is calculated.
 const BEAT_SECS: f64 = 4.0;
+/// An idle worker whose heartbeat cannot be written goes on trying for
+/// this long before it gives up sharing.
+const HEART_TROUBLE_SECS: u64 = 120;
 /// The owner looks for finished units this often while it waits.
 const WAIT_SECS: u64 = 5;
 /// A job whose owner has sent no heartbeat for this long is abandoned:
@@ -2401,6 +2404,8 @@ pub fn worker_controlled(swarm: &Path, name: &str, threads: usize, once: bool, q
     }
     let mut seen = HashSet::new();
     let mut sweep = Instant::now();
+    // since when the idle heartbeat could not be written
+    let mut trouble: Option<Instant> = None;
     loop {
         let mut worked = 0;
         let now = now_secs();
@@ -2452,7 +2457,27 @@ pub fn worker_controlled(swarm: &Path, name: &str, threads: usize, once: bool, q
             return Ok(());
         }
         if worked == 0 {
-            heart.beat_now("idle")?;
+            // one heartbeat that cannot be written (a network folder: the
+            // file is being read by another computer, the server is busy)
+            // does not end sharing: only the folder staying away does
+            match heart.beat_now("idle") {
+                Ok(()) => {
+                    if trouble.take().is_some() {
+                        control.set_note(String::new());
+                    }
+                }
+                Err(e) => {
+                    let since = *trouble.get_or_insert_with(Instant::now);
+                    if since.elapsed().as_secs() >= HEART_TROUBLE_SECS {
+                        heart.leave();
+                        return Err(e);
+                    }
+                    if !quiet {
+                        crate::elog!("  the shared folder does not answer, trying again: {e}");
+                    }
+                    control.set_note(format!("the shared folder does not answer, trying again: {e}"));
+                }
+            }
             for _ in 0..8 {
                 if control.stopping() {
                     heart.leave();

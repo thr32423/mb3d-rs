@@ -72,6 +72,8 @@ ALanguageFileHasOneLabel=Eine Sprachdatei hat ein Label pro Zeile: links vom „
 ;A language file has one label per line: left of the "=" its ID, right of it your text. A window section after the labels gives one control a text of its own.
 AMultiplierThatDefinesTheMiximal=Ein Multiplikator, der die maximale Länge der Berechnung harter Schatten festlegt,\nrelativ zu einigen Bildgrößen-Parametern (Standard = 1).\nErhöhen Sie den Wert, wenn Schatten entfernter Objekte fehlen.
 ;A multiplier that defines the miximal length of the hard shadow calculation,\nrelative to some image size parameters (default = 1).\nIncrease the value if shadows of far objects are missing.
+ANetworkFolderIsWrittenWith=Ein Netzwerkordner wird mit seinem Computer und seinem freigegebenen Ordner geschrieben, zum Beispiel \\\\server\\share
+;A network folder is written with its computer and its shared folder, like \\\\server\\share
 AOCalcTime=AO-Berechnung:
 ;AO calc time:
 APlanarOpticWithAField=Eine planare Optik mit 1 Grad Blickwinkel: fast orthografisch, keine Perspektive in der Höhenkarte. Danach neu berechnen.
@@ -92,6 +94,8 @@ ATransformationShowsNothingAlonePut=Eine Transformation zeigt allein nichts: ein
 ;A transformation shows nothing alone: put a shape in slot 1 and this in slot 2, or the other way round.
 ATransparentBackgroundNeedsPNGFrames=Ein transparenter Hintergrund braucht PNG-Frames: Wählen Sie PNG als Ausgabeformat.
 ;A transparent background needs PNG frames: choose PNG as the output format.
+AVIVideoMotionJPEG=AVI-Video (Motion JPEG)
+;AVI video (Motion JPEG)
 AVideoNeedsImagesChooseBMP=Ein Video braucht Bilder: Wählen Sie BMP, PNG oder JPG als Ausgabeformat.
 ;A video needs images: choose BMP, PNG or JPG as the output format.
 AVideoOfAStereoAnimation=Aus einer Stereo-Animation wird kein Video erstellt: Schalten Sie „Stereo-Animation rendern“ aus.
@@ -250,8 +254,6 @@ AndRemove=und Entfernen
 ;and remove
 AngleUnitConversionRoutines={ Routinen zur Umrechnung von Winkeleinheiten }
 ;{ Angle unit conversion routines }
-AniGif=AniGif
-;AniGif
 AniKeyfrF=Ani-Keyfr. (f)
 ;Ani keyfr. (f)
 AniKeyframe=Ani-Keyframe
@@ -326,6 +328,8 @@ Artist=Künstler:
 ;Artist:
 AsFullBackgroundSphere=Als volle Hintergrundkugel:
 ;As full background sphere:
+AsOnThisComputer=Wie auf diesem Computer
+;As on this computer
 Aspect=Seitenverh.:
 ;Aspect:
 AssignActualFormulaSettings=Aktuelle Formeleinstellungen übernehmen
@@ -726,10 +730,14 @@ Close=Schließen
 ;Close
 CloseMesh=Mesh schließen
 ;Close Mesh
+CloseTheAnimationPreviewFirstThe=Zuerst die Animationsvorschau schließen: Die Keyframes können nicht geändert werden, solange sie offen ist
+;Close the animation preview first: the keyframes cannot be changed while it is open
 CloseTheCurrentWindow=Aktuelles Fenster schließen:
 ;Close the current window:
 CloseTheMeshAtTheBorders=Schließt das Mesh an den Rändern
 ;Close the mesh at the borders
+CloseThePreviewItsFramesAre=Vorschau schließen? Ihre Bilder werden nicht behalten.
+;Close the preview? Its frames are not kept.
 CloseWindow=Fenster schließen
 ;Close window
 CloudDriftX=Wolkendrift X
@@ -890,6 +898,8 @@ Cos22=Cos/2+\s
 ;Cos/2+\s
 Cos23=(Cos/2+)²
 ;(Cos/2+)²
+CouldNotCreateTheFolder=Der Ordner {} konnte nicht angelegt werden: {}
+;Could not create the folder {}: {}
 CouldNotDelete={} konnte nicht gelöscht werden
 ;Could not delete {}
 CouldNotLoadFormula=Formel <{}> konnte nicht geladen werden: {}
@@ -990,6 +1000,8 @@ DOUBLEIMAGESIZE=DOPPELTE BILDGRÖSSE
 ;DOUBLE IMAGESIZE
 DateModified=Änderungsdatum
 ;Date modified
+DatesInFileLists=Datum in Dateilisten:
+;Dates in file lists:
 Day=Tag
 ;Day
 DblClickHideRightPanel=Doppelklick: rechtes Panel ausblenden
@@ -2266,6 +2278,8 @@ M3FFormulaFilesLoad=M3F-Formeldateien laden:
 ;M3F formula files load:
 M3IDone=M3I fertig
 ;M3I done
+M3IFailed=M3I nicht gespeichert
+;M3I not saved
 M3ILightParameter=M3I-Lichtparameter:
 ;M3I light parameter:
 M3PFilesThatShouldBeRendered=M3P-Dateien, die zu M3I gerendert werden sollen
@@ -2610,6 +2624,8 @@ Name=Name:
 ;Name:
 Name2=Name
 ;Name
+NameOfTheNewFolder=Name des neuen Ordners:
+;Name of the new folder:
 NamedParams=Benannte Parameter:
 ;Named Params:
 NaviExperimental=Experimentell: wie das Hauptfenster
@@ -2636,6 +2652,8 @@ NeuralNoiseFilterOnTheShown=Neuronaler Rauschfilter für das angezeigte Bild (In
 ;Neural noise filter on the shown picture (Intel Open Image Denoise).\nThe rendering itself is not changed; the next update shows it unfiltered again.
 New=neu
 ;new
+NewFolder=Neuer Ordner
+;New folder
 NewJITCompiledFormula=Neue JIT-kompilierte Formel
 ;New JIT-compiled Formula
 NewSequence=Neue Sequenz
@@ -2796,6 +2814,8 @@ OjectColorsOnCutsAnd2d=Objektfarben an Schnitten und 2D-Innenseite, klicken zum 
 ;Oject colors on cuts and 2d inside, click to change them.
 On=An
 ;On
+OnEveryComputerChooseTheSame=Auf jedem Computer: denselben gemeinsamen Ordner wählen (einen, in den alle schreiben können) und „Diesen Computer teilen“ ankreuzen. Die Computer erscheinen dann in der Liste, mit derselben Version des Programms. Ein Rendering wie gewohnt auf einem von ihnen starten (3D berechnen, ein großes Bild, Monte Carlo, eine Animation): Es erscheint unter Aufträge und wird auf die Computer verteilt.
+;On every computer: choose the same shared folder (one that all of them can write to) and tick "Share this computer". The computers then appear in the list, with the same version of the program. Start a render as usual on any of them (Calculate 3D, a big render, Monte Carlo, an animation): it appears under Jobs and is split between the computers.
 OnInsertingANewKeyframe=Beim Einfügen eines neuen Keyframes:
 ;On inserting a new keyframe:
 OneRoundOfTheFormulaTop=Eine Runde der Formel, von oben nach unten
@@ -3038,6 +3058,8 @@ PinnedValuesBecomeNamedParametersOf=Angeheftete Werte werden zu benannten Parame
 ;Pinned values become named parameters of the formula (the Formula window shows them, animations can change them). In hand-written code a note like  // Name slider[min, default, max]  makes the parameter by itself.
 PixelsLargerKeepsMoreDetailAnd=Pixel; größer behält mehr Details und ergibt eine größere Datei
 ;pixels; larger keeps more detail and makes a larger file
+Places=Orte
+;Places
 PleaseChooseAnOutputFile=Bitte wählen Sie eine Ausgabedatei.
 ;Please choose an output file.
 PleaseMakeASelectionInThe=Bitte wählen Sie zuerst einen Bereich im Bild aus.
@@ -3522,6 +3544,8 @@ SaveThisVoxelProject=Dieses Voxel-Projekt speichern
 ;Save this voxel project
 SaveType=Speichertyp:
 ;Save type:
+SaveVideo=Video speichern
+;Save video
 SaveXYAndZMid=X, Y und Z Mitte, Z Start, Z Ende und Zoom in einer Datei speichern, um sie in einer anderen Szene zu verwenden.
 ;Save X, Y and Z mid, Z start, Z end and zoom in a file, to use them in another scene.
 SaveZBufferPng=Z-Buffer speichern (png)
@@ -3664,8 +3688,8 @@ SharedInThePostTextIs=Im Ordner "{}" gespeichert; der Beitragstext ist in der Zw
 ;Saved in the folder "{}"; the post text is on the clipboard.
 SharingButNoOtherComputerIs=Geteilt, aber noch kein anderer Computer im Schwarm: Renderings laufen nur auf diesem Computer
 ;Sharing, but no other computer is in the swarm yet: renders run on this computer alone
-SharingStopped=Teilen gestoppt: {}
-;sharing stopped: {}
+SharingStoppedTickShareThisComputer=Teilen gestoppt: {}. „Diesen Computer teilen“ ankreuzen, um wieder zu teilen
+;Sharing stopped: {}. Tick "Share this computer" to share again
 SharingWithRendersAreSplitBetween=Geteilt mit {}: Renderings werden auf die {} Computer aufgeteilt
 ;Sharing with {}: renders are split between the {} computers
 Sharp=scharf:
@@ -4090,6 +4114,8 @@ TheNewestJobSoFarRendered=Der bisher neueste Auftrag: gerenderte Teile, Teile in
 ;The newest job so far: rendered parts, parts under way (with their progress), missing parts
 TheParametersDoNotMatchThe=Die Parameter passen nicht mehr zur unfertigen Berechnung: Drücken Sie „3D berechnen“, um sie zu berechnen.
 ;The parameters do not match the unfinished calculation any more: press "Calculate 3D" to calculate them.
+TheParametersWereChangedAndAre=Die Parameter wurden geändert und sind nicht gespeichert. Das Programm trotzdem schließen?
+;The parameters were changed and are not saved. Close the program anyway?
 ThePartOfAStepOverWhich=0 bis 1: der Teil eines Schritts, über den benachbarte Kopien ineinander übergehen; 0 lässt harte Kanten
 ;0 to 1: the part of a step over which neighbouring copies crossfade; 0 leaves hard edges
 ThePartOfTheDECombination=Der {} Teil der DE-Kombination mischt dIFS-Formeln ({}) mit anderen ({}). Jeder Teil berechnet nur eine Art: Legen Sie die dIFS-Formeln in den einen Teil und die anderen in den anderen Teil (der Reiter "DEcombinate" im Formelfenster legt fest, wo der zweite Teil beginnt).
@@ -4102,6 +4128,8 @@ ThePictureSFinishingAfterAll=Die Veredelung des Bildes nach allen anderen Durchg
 ;The picture's finishing after all other passes: exposure, glow around bright light, filmic tone mapping, colour grading, a vignette and colour fringes
 ThePlaneSColourClickTo=Die Farbe der Ebene (zum Ändern klicken)
 ;The plane's colour (click to change)
+ThePreviewAsAVideoFile=Die Vorschau als Videodatei (AVI) oder animiertes GIF
+;The preview as a video file (AVI) or an animated GIF
 ThePreviewIsTheCalculatedPicture=Die Vorschau ist das berechnete Bild in verkleinerter Größe. Jetzt malen malt den Effekt in voller Größe; er wird mit den Parametern gespeichert und für Animationsbilder verwendet.
 ;The preview is the calculated picture at a reduced size. Paint now paints the effect at full size; it is saved with the parameters and used for animation frames.
 TheRadiiAsPartsOfThe=Die Radien als Anteile an der kürzeren Bildseite: der Ring dazwischen ist der Teil des Bildes, der bleibt
@@ -4166,12 +4194,16 @@ ThisEffectIsAccumulatedOnEach=Dieser Effekt summiert sich bei jedem Klick; Sie k
 ;This effect is accumulated on each button press, you can reset by pressing\nthe 'Reset' button - but reflections would also be undone!
 ThisFileAlreadyExistsDoYou=Diese Datei existiert bereits. Möchten Sie sie wirklich überschreiben?
 ;This file already exists. Do you really want to overwrite it?
+ThisFolderCannotBeOpened=Dieser Ordner kann nicht geöffnet werden: {}
+;This folder cannot be opened: {}
 ThisIsAAbsoluteOffsetIn=Dies ist ein absoluter Versatz in x-Richtung des gedrehten Bulbs.
 ;This is a absolute offset in x direction of the rotated bulb.
 ThisIsANewCopyOf=Dies ist eine neue Kopie von mb3d-rs. Daneben liegt die Kopie, die Sie bisher benutzt haben, im Ordner „{}“.\n\nJede Kopie von mb3d-rs bewahrt Ihre Sachen in ihrem eigenen Ordner auf: Ihre Einstellungen, den Verlauf Ihrer Bilder, die gespeicherten Parameter, hinzugefügte Maps, Ihre großen Renderings und Meshes. Deshalb scheinen sie hier zu fehlen.\n\nÜbernehmen: Ihre Einstellungen werden kopiert, und alles, was Sie gemacht haben, wird in diese Kopie verschoben. Die alte Kopie startet weiterhin, nur ohne Ihre Dateien; ihren Ordner können Sie später löschen.\nAnderer Ordner…: Wählen Sie den Ordner Ihrer früheren Kopie selbst.\nOhne sie starten: Diese Kopie startet ohne sie, und Sie werden nicht noch einmal gefragt.
 ;This is a new copy of mb3d-rs. Next to it is the copy you used before, in the folder "{}".\n\nEvery copy of mb3d-rs keeps your things in its own folder: your settings, the History of your pictures, the parameters you saved, the maps you added, your Big renders and meshes. That is why they seem to be missing here.\n\nBring them over: your settings are copied, and everything you made moves into this copy. The old copy still starts, without your files; you can delete its folder later.\nAnother folder…: choose the folder of your earlier copy yourself.\nStart without them: this copy starts without them, and you will not be asked again.
 ThisIsMyFirst=Das ist meine erste
 ;This is my first
+ThisIsNotANameFor=das ist kein Name für einen Ordner
+;this is not a name for a folder
 ThisLineCannotBeTakenBack=Diese Zeile lässt sich nicht einzeln zurücknehmen: "Alle zurücknehmen" verwenden.
 ;This line cannot be taken back alone: use Undo all.
 ThisRenderIsRunningRightNow=Dieses Rendering läuft gerade.
@@ -4314,6 +4346,8 @@ TypeOfObjectDeterminationLoweringMaxExclamation=\sArt der Objektbestimmung; ein 
 ;\sType of object determination, lowering Max its or increasing DE\n(dependend on the choosen option), will make the object thicker.\nNote:  DEcombinate formulas work only in the Distance estimation mode!
 TypeTheNameOfTheNew=Geben Sie zuerst den Namen der neuen Sprache ein; er ist der Name ihrer Datei.
 ;Type the name of the new language first; it is the name of its file.
+UnassignThisFormula=Diese Formel entfernen
+;Unassign this formula
 UncheckThisIfTheImageLooks=Deaktivieren Sie dies, wenn das Bild flach und verrauscht aussieht.
 ;Uncheck this, if the image looks flat and noisy.
 UncheckToNotOverwriteImagesThat=Deaktivieren, um bereits berechnete Bilder nicht zu überschreiben.\nDer Dateiname muss gleich sein (gleiches Ausgabeformat, Index und im Stereomodus\nder Zusatz „left“ oder „right“).
@@ -4657,7 +4691,3 @@ Label6.Caption = Spiegelnd
 [MutaGenFrm]
 Label4.Caption = von Formeln
 Label11.Caption = Ändern der
-
-[Labels]
-; Not translated yet (shown in English): remove the ";" and translate
-;M3IFailed=M3I not saved

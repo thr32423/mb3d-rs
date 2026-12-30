@@ -7,7 +7,7 @@
 <!-- languages:end -->
 
 <!-- latest:start -->
-**Latest release: [v0.3.31](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.31)** (20 Dec 2026, 09:09 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
+**Latest release: [v0.3.33](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.33)** (30 Dec 2026, 13:28 UTC) · [Download](#download) · [What's new](docs/UPDATES.md)
 <!-- latest:end -->
 
 mb3d-rs is [Mandelbulb3D](https://github.com/thargor6/mb3d) (MB3D), the
@@ -1566,6 +1566,45 @@ Each commit links to its full description and code on GitHub; the downloads
 of a release are on its page. Times are in UTC.
 
 <!-- updates:start -->
+### [v0.3.33](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.33) · 30 Dec 2026, 13:28 UTC
+
+| Commit | What it does |
+|---|---|
+| [`1f8a32f`](https://github.com/thr32423/mb3d-rs/commit/1f8a32f2ec38bf880d1651e54bcbc4b604116096) | Version number and release notes of this release |
+| [`90516ac`](https://github.com/thr32423/mb3d-rs/commit/90516ac170ba1317c45fe905a9df94f9224191c3) | Fixes after PatCook1's discussions 61 to 63 |
+| [`975370c`](https://github.com/thr32423/mb3d-rs/commit/975370c3dffc9e2f27e1172b834eba0e593f4a97) | Navigator on the card: the coarse passes stay on the CPU in Auto (they waited for the card's rounds) |
+| [`a6d9ceb`](https://github.com/thr32423/mb3d-rs/commit/a6d9cebb37a99f9e6197876e27dadcff729afb7f) | Navigator: the picture keeps up with held keys and the mouse (PatCook1, discussions 61 to 63). A preview replaced by a newer one finishes and shows its first pass (every key and mouse move started the picture again: none while the mouse moved); every pass is shown at once (the window looked ten times a second); a held key's or button's repeats wait for the last step's picture (the camera ran ahead of it); the first move starts from the view's zoom and comes to the automatic one over the next moves (a jump, in MB3D too); on the card the coarse passes go by the last precision probe of the scene (one ran with every pass) |
+| [`d88ec0f`](https://github.com/thr32423/mb3d-rs/commit/d88ec0f8e75afb411d5f1a9cfbdc170a1bfb0744) | Version number and release notes of this release |
+| [`0243cc8`](https://github.com/thr32423/mb3d-rs/commit/0243cc84e6ea6649f23c7d2f8aae9e02fd88ab17) | Nightly tests: macOS in a workflow of its own, no more false reports |
+| [`a27c935`](https://github.com/thr32423/mb3d-rs/commit/a27c935eb82a47e9059227db170e73b580ed3889) | What changed window (Internal tab): the settings that differ from the parameters as they were opened, each line taken back alone, all at once, or compared from now on. The opened scene is kept as its own start (a calculation does not replace it). The idea of such a list is Mandelcloud's |
+| [`6c1bd36`](https://github.com/thr32423/mb3d-rs/commit/6c1bd3665fbc986b16a79970a4a3c85818041cb2) | MutaGen: variations of the looks too (not in MB3D): the surface colours, the lights and the fog and background colours, each with a probability and a strength in the window (off until turned up; the shapes of a variation stay as they were). After a wish of Lelle on Fractalforums (2016) and Mandelcloud's areas to vary |
+| [`c797b8d`](https://github.com/thr32423/mb3d-rs/commit/c797b8da1d85b6a25561a068561ddfbbd7ad10a4) | The MutaGen window test sees the same variations every run (a seed) and sends its variation while the generation is held; the reflection pass's compile writes the scene shader once; target-* and History are ignored |
+| [`ccb2cb9`](https://github.com/thr32423/mb3d-rs/commit/ccb2cb9888ed52845adfba2903280fe57c056fdc) | Monte Carlo pictures: one path for the command line, the assistants' tools and the window's neural filter (noise filter, then finishing and Droste); the command line and the neural filter left the Droste effect out, the tools filtered after the finishing |
+| [`1e40168`](https://github.com/thr32423/mb3d-rs/commit/1e4016804806fe53c7f4e422c507b788780418d4) | Post step settings: the card's shadow and occlusion passes march with them too (they kept the main pass's and the passes ran twice, or the settings were skipped in the window); the post passes and the reflections keep the card's double precision and overflow state |
+| [`e35d419`](https://github.com/thr32423/mb3d-rs/commit/e35d41909865f1342f5a0c96eb8c5fc578c0559c) | Ambient occlusion (15 bit): the steepest slope of a bucket is kept without branches, one bucket a sample goes straight to it (about a third faster, the same pictures) |
+| [`217fcb2`](https://github.com/thr32423/mb3d-rs/commit/217fcb279a89ad28e058c2598bb72e7522559adf) | Swarm: the memory test uses one tile of the largest picture and is left out where it fits |
+| [`fe98b92`](https://github.com/thr32423/mb3d-rs/commit/fe98b92956151ffe0bebe9af80b0de668a6c32e0) | PNG: dynamic Huffman codes (smaller files, the same pixels); the swarm's memory test uses the largest picture allowed |
+| [`e250a87`](https://github.com/thr32423/mb3d-rs/commit/e250a8700702f126bf0988877fd7ab0bb2e8f8aa) | Old parameter files: two more sums of a broken file wrap |
+| [`f0a86a5`](https://github.com/thr32423/mb3d-rs/commit/f0a86a5f13b90dc3479c2f8b0b944c5b969cc6bf) | Batch window: number .m3i names that collide, show a failed save as failed |
+| [`e740c78`](https://github.com/thr32423/mb3d-rs/commit/e740c78b8d185d8ba442a7cda750f1e55827efe2) | PNG: keep a 32 KiB ring of match links instead of one per input byte |
+| [`983dbf7`](https://github.com/thr32423/mb3d-rs/commit/983dbf79a5e07061b0791a51909090a18bd78d66) | Old parameter files: the numbers of a broken file wrap instead of overflowing |
+| [`b43d388`](https://github.com/thr32423/mb3d-rs/commit/b43d388873cfb0596af3df4e7e4111da89cec8ec) | download.sh: removing a folder leaves the commands of an installation inside it (macOS removed them) |
+| [`cc72ea2`](https://github.com/thr32423/mb3d-rs/commit/cc72ea2c9715a8cae16458d80e546a11b74abd09) | tools/test_download.sh: the count of files without the spaces the wc of macOS puts before it |
+| [`99bbaf3`](https://github.com/thr32423/mb3d-rs/commit/99bbaf3e2a3f13df5ca04f53273cbb48d01173c4) | GPU: the passes that write the shader next no longer write it for the check too |
+| [`14fd8f3`](https://github.com/thr32423/mb3d-rs/commit/14fd8f39cfa10a5afa99dd0ce5b5943773e17214) | A picture whose writing fails is not kept as a finished one |
+| [`a42e254`](https://github.com/thr32423/mb3d-rs/commit/a42e254e29e00469528193493ecedede8f0dfb7c) | MCP: bound the request queue, count animation frames before building |
+| [`32aae05`](https://github.com/thr32423/mb3d-rs/commit/32aae0559be925a027b8f22744b34e314705994c) | Formulas: limit source size and nesting depth |
+| [`9412577`](https://github.com/thr32423/mb3d-rs/commit/9412577d06f8a9cdab840203d1fbd44d71108993) | Scene: refuse picture sides above 65536, no i32 overflow in paint |
+| [`e0d29f6`](https://github.com/thr32423/mb3d-rs/commit/e0d29f607dead8bbeaa41fb917606c19c933b554) | tests/scanner_words.rs: scan download.sh too |
+| [`8e02b41`](https://github.com/thr32423/mb3d-rs/commit/8e02b4161b994352368ba2236ad5e8340a14d90a) | tools/check.sh: pre-push hook also watches tools/ and download.sh (download.sh alone runs only its test); one target folder for the build without default features |
+| [`217a67b`](https://github.com/thr32423/mb3d-rs/commit/217a67bc32832d189ddf30655d4038dfaea7fb31) | Release: wait for the CI run of the tagged commit and require it to have passed |
+| [`c20ee51`](https://github.com/thr32423/mb3d-rs/commit/c20ee514a7dc0d54487d26479e2ea44683f6d3cd) | Release: publish a tag's release only when every build succeeded and all six files are there |
+| [`43eb77d`](https://github.com/thr32423/mb3d-rs/commit/43eb77de34c623c7cb301198378a0129d90b90a9) | Checkpoint key covers the custom formulas and the maps of the march; a swarm worker uses each job's own maps, and jobs carry the maps their formulas use |
+| [`5f49e0d`](https://github.com/thr32423/mb3d-rs/commit/5f49e0db243df2a3369243a26a57358cb2a5aab6) | Parameters are read before --save-scene writes over their file; MCP save keeps the bytes of unchanged parameters; help: an unchanged .m3p is copied as it is |
+| [`ad0b75c`](https://github.com/thr32423/mb3d-rs/commit/ad0b75cb5df68c7eeef62e467290a0b2fd47eba9) | tools/test_cli_exports.sh: the PNG type check takes od's first line with numbers (the od of macOS ends with an empty line, which failed the check there) |
+| [`1b9cf56`](https://github.com/thr32423/mb3d-rs/commit/1b9cf56c0091a481f501150d11bd20813bfd03fd) | tools/test_cli_exports.sh says which check failed (the macOS CI run of 0.3.31 stopped in it without a word) |
+| [`3d83801`](https://github.com/thr32423/mb3d-rs/commit/3d838016a5ff2a64554390b95a8bb0ca9fb59e89) | README: Updates for v0.3.31 |
+
 ### [v0.3.31](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.31) · 20 Dec 2026, 09:09 UTC
 
 | Commit | What it does |
@@ -1587,16 +1626,7 @@ of a release are on its page. Times are in UTC.
 | [`8f25ea2`](https://github.com/thr32423/mb3d-rs/commit/8f25ea2e0c80c62a0e84927aca866a9d9d6dc521) | Several graphics cards: each further card has the precision probe of its own and stays out of a scene it is too coarse for, or clearly coarser in than the first card (only the first was probed: the second one's rows showed as bands that moved from run to run, up to 9 % of the pixels of MengerTrees); the frames of an animation too, each on its card |
 | [`3bcaaee`](https://github.com/thr32423/mb3d-rs/commit/3bcaaee99579cde4b9f96a20eacc2ba44cb96a67) | README: Updates for v0.3.29 |
 
-### [v0.3.29](https://github.com/thr32423/mb3d-rs/releases/tag/v0.3.29) · 13 Dec 2026, 18:24 UTC
-
-| Commit | What it does |
-|---|---|
-| [`bf74fbe`](https://github.com/thr32423/mb3d-rs/commit/bf74fbe9851d57af596ef9614f0d5b80738e7cbc) | Version number and release notes of this release |
-| [`d07f98d`](https://github.com/thr32423/mb3d-rs/commit/d07f98d8f9d04c01ba2894cfd14a8c4a2a95148b) | Mandelbulber 2.35 settings files open with their formulas (the object tree that replaced formula_N), not as a plain Mandelbulb. New formulas CrossBulb (Eric Zimmermann and Stefan Bruckner, Bridges 2025) and PseudoKleinianTrig (amoser, knighty, Pupukuusikko; in Mandelbulber by mclarekin) |
-| [`194e26f`](https://github.com/thr32423/mb3d-rs/commit/194e26f6309a685b314b6dcd5d9564ea993d8a2b) | Menger formulas in Julia mode run in the compiled hybrid loop again: it adds the Julia constant itself (since 0.3.16 such scenes ran without it, up to 3.5 times as long on the processor); pictures unchanged |
-| [`5c4220a`](https://github.com/thr32423/mb3d-rs/commit/5c4220a010f89c264c85d533848f69bc81209dfa) | README: Updates for v0.3.28 |
-
-All 142 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
+All 143 releases, back to v0.1.0: [the whole list](docs/UPDATES.md).
 <!-- updates:end -->
 
 ## For developers
